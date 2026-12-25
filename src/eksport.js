@@ -4,7 +4,7 @@
 //
 // Demo: npm run demo  henter demodata i en midlertidig database og eksporterer den.
 
-import { stotteFor, egenskaperFor } from './data/modeller.js';
+import { stotteFor, egenskaperFor, norskStr } from './data/modeller.js';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { apneDb } from './db.js';
@@ -52,10 +52,10 @@ export function lagTilbud(db, { butikker = alleButikker, dager = 30 } = {}) {
     // Alle butikkene med sine priser per størrelse, så brukeren kan velge butikk selv.
     let b = g.butikker.get(r.butikk);
     if (!b) g.butikker.set(r.butikk, b = { navn: navn[r.butikk] ?? r.butikk, lenke: r.lenke, str: [], ...(utenEpost.has(r.butikk) ? { epost: false } : {}) });
-    b.str.push({ eu: r.storrelse_eu, t: r.storrelse_raa, pris: r.pris, forpris: r.forpris, frakt: r.frakt, lenke: r.lenke });
+    b.str.push({ eu: r.storrelse_eu, t: norskStr(r.storrelse_raa), pris: r.pris, forpris: r.forpris, frakt: r.frakt, lenke: r.lenke });
     if (r.bredde === 'bred') g.bredde = 'bred';
     const s = g.str.get(r.storrelse_eu);
-    if (!s || r.pris < s.pris) g.str.set(r.storrelse_eu, { eu: r.storrelse_eu, t: r.storrelse_raa, pris: r.pris, forpris: r.forpris, frakt: r.frakt, butikk: navn[r.butikk] ?? r.butikk, lenke: r.lenke });
+    if (!s || r.pris < s.pris) g.str.set(r.storrelse_eu, { eu: r.storrelse_eu, t: norskStr(r.storrelse_raa), pris: r.pris, forpris: r.forpris, frakt: r.frakt, butikk: navn[r.butikk] ?? r.butikk, lenke: r.lenke });
     if (r.pris < g.pris) Object.assign(g, { pris: r.pris, forpris: r.forpris, lenke: r.lenke, butikk: navn[r.butikk] ?? r.butikk });
     // «Lavest på 30 dager» gjelder modellen: dagens beste pris er like lav som den laveste
     // vi har sett på 30 dager, i alle størrelser og butikker. Krever litt historikk først.

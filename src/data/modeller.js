@@ -20,6 +20,9 @@ const NOYTRAL = [
 ];
 
 /** 'stabil', 'noytral' eller null når vi ikke kjenner modellen. */
+// Butikkene skriver «43.5». På norsk heter det «43,5».
+export const norskStr = (t) => (/^\d+\.\d+$/.test(String(t ?? '')) ? String(t).replace('.', ',') : t);
+
 export function stotteFor(tittel = '') {
   const t = tittel.toLowerCase();
   if (STABIL.some((r) => r.test(t))) return 'stabil';

@@ -25,11 +25,11 @@
   /* Toppen: et stykke løpebane med hvite banelinjer */
   .bane { background: var(--bane); color: #fff; position: relative; overflow: hidden; }
   .bane svg.linjer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .bane .inn { position: relative; max-width: 1100px; margin: 0 auto; padding: 14px 16px 22px; }
+  .bane .inn { position: relative; max-width: 1100px; margin: 0 auto; padding: 12px 16px 16px; }
   .topplinje { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 0; }
   .logo { font: 800 24px/1 var(--tall); letter-spacing: .2px; text-decoration: none; }
   .demo { font: 600 13px/1 Barlow, sans-serif; background: #fff; color: var(--bane-mork); padding: 5px 9px; border-radius: 4px; }
-  .bane h1 { font: 800 clamp(34px, 8vw, 52px)/1.02 var(--tall); margin: 16px 0 4px; }
+  .bane h1 { font: 800 clamp(30px, 7.4vw, 52px)/1.02 var(--tall); margin: 6px 0 4px; }
   .bane .tillit { display: flex; align-items: flex-start; line-height: 1.35; font-size: 14px; margin-top: 8px; opacity: .95; }
   .bane .tillit .ikon { width: 17px; height: 17px; flex: none; margin: 1px 5px 0 0; }
   .lapp small { display: block; font: 600 11px/1 Barlow, system-ui, sans-serif; color: var(--soft); margin-top: 2px; }
@@ -136,6 +136,8 @@
   .profil b { font: 800 22px/1.1 var(--tall); display: block; }
   .profil button { min-height: 40px; padding: 0 14px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; border-radius: 4px; font: 600 15px Barlow, system-ui, sans-serif; cursor: pointer; }
   .minsko.start { border-left-color: #16181D; }
+  /* Har vi alt størrelsen, ligger skjemaet bak Endre-knappen og tar ikke plass over skoene. */
+  .minsko:not(.start):not([open]) { display: none; }
   .minsko.start summary { font: 800 22px/1.15 var(--tall); }
   .dinstr { margin-top: 6px; font-size: 14px; color: var(--ink); }
   .dinstr b { font: 800 17px/1 var(--tall); }
@@ -298,7 +300,7 @@
     <button type="button" class="arkvis" id="ark-vis">Vis sko</button>
   </section>
 
-  <div class="resultat"><h2 id="overskrift">Resultatliste</h2><label class="sorter"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3.5-3.5M7 20l3.5-3.5M17 20V4M17 4l-3.5 3.5M17 4l3.5 3.5"/></svg><span class="sr">Sorter etter</span><select id="sorter"></select></label></div>
+  <div class="resultat"><h2 id="overskrift">Resultater</h2><label class="sorter"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3.5-3.5M7 20l3.5-3.5M17 20V4M17 4l-3.5 3.5M17 4l3.5 3.5"/></svg><span class="sr">Sorter etter</span><select id="sorter"></select></label></div>
   <p class="oppdatert" id="oppdatert"></p>
   <p class="skjulte" id="skjulte" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
@@ -430,7 +432,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
       ${(() => {
         const liste = t.liste;
         if (liste.length < 1 || (liste.length < 2 && !t.butikker?.length)) return '';
-        return `<details class="flere"><summary>${liste.length > 1 ? `Se de ${liste.length} billigste butikkene` : 'Se butikken'}</summary><ol>${liste.map((b) => `
+        return `<details class="flere"><summary>${liste.length > 1 ? `Se de ${liste.length} billigste butikkene` : 'Skjul denne butikken'}</summary><ol>${liste.map((b) => `
           <li><span><b>${esc(b.navn)}</b><span class="liten">Str. ${b.str.map((s) => esc(s.t)).join(', ')}${valg.frakt ? ` · ${fraktTekst(b.frakt)}` : ''}</span></span>
             <span class="knapper"><button type="button" class="skjul" data-butikk="${esc(b.navn)}" aria-label="Skjul ${esc(b.navn)}">Skjul</button>
             <a class="kjop" href="${esc(b.lenke)}" target="_blank" rel="noopener sponsored">${kr(b.total)} ›</a></span></li>`).join('')}</ol></details>`;
@@ -480,7 +482,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     }
     $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
     $('antall').textContent = !valg.str.length ? 'Velg størrelse, så skooper vi inn de beste prisene.'
-      : liste.length ? `Vi har skoopet inn ${liste.length} løpesko ${malStr({ merke: 'hoka' }) !== valg.str ? 'i din størrelse i hvert merke' : `i størrelse ${valg.str.map(visStr).join(' og ')}`}`
+      : liste.length ? `Vi har skoopet inn ${liste.length} løpesko ${malStr({ merke: 'hoka' }) !== valg.str ? 'i din størrelse, regnet ut for hvert merke' : `i størrelse ${valg.str.map(visStr).join(' og ')}`}`
       : 'Ingen løpesko i størrelsen din akkurat nå.';
     $('filter-opps').textContent = [KJONN.find(([v]) => v === valg.kjonn)?.[1],
       valg.str.length ? `str. ${valg.str.map(visStr).join(' og ')}` : 'alle størrelser',

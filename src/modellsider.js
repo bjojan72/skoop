@@ -7,6 +7,7 @@ import { writeFile, mkdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { apneDb } from './db.js';
 import { modellNavn, modellNokkel } from './normaliser/modell.js';
+import { stotteFor, egenskaperFor, norskStr, UNDERLAG, BRUK } from './data/modeller.js';
 import { butikker as alleButikker } from '../config/butikker.js';
 import { LANSERT, ADRESSE, HISTORIKK_DAGER, VARSEL_API } from '../config/side.js';
 
@@ -39,7 +40,7 @@ export function lagModeller(db, { butikker = alleButikker, dager = HISTORIKK_DAG
     }
     if (!m.bilde && r.bilde) m.bilde = r.bilde;
     m.tilbud.push({
-      butikk: navn[r.butikk] ?? r.butikk, eu: r.storrelse_eu, t: r.storrelse_raa,
+      butikk: navn[r.butikk] ?? r.butikk, eu: r.storrelse_eu, t: norskStr(r.storrelse_raa),
       pris: r.pris, forpris: r.forpris, frakt: r.frakt, bredde: r.bredde, lenke: r.lenke,
     });
   }
@@ -100,6 +101,21 @@ const KJONN = { herre: 'herre', dame: 'dame', barn: 'barn' };
 const tittelFor = (m) => `${m.merke} ${m.navn}${KJONN[m.kjonn] ? ` ${KJONN[m.kjonn]}` : ''}`;
 const datoTekst = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
 
+// Det vi vet om skoen, med samme ord som filtrene i søket. Tomt felt vises ikke.
+function omSkoen(tittel, bred) {
+  const e = egenskaperFor(tittel) ?? {};
+  const navn = (liste, koder) => (koder ?? []).map((k) => liste.find(([v]) => v === k)?.[1]).filter(Boolean);
+  const stotte = { stabil: 'Stabil, for deg som overpronerer', noytral: 'Nøytral' }[stotteFor(tittel)];
+  const rader = [['Type', [stotte, bred && 'Finnes i bred utgave'].filter(Boolean)], ['Underlag', navn(UNDERLAG, e.underlag)], ['Passer til', navn(BRUK, e.bruk)]]
+    .filter(([, v]) => v.length);
+  if (!rader.length) return '';
+  return `<section class="boks om">
+    <h2>Om skoen</h2>
+    <dl>${rader.map(([k, v]) => `<div><dt>${k}</dt><dd>${v.map((x) => `<span>${esc(x)}</span>`).join('')}</dd></div>`).join('')}</dl>
+    <p class="liten">Merkelappene er Skoops egen sortering og de samme som filtrene i søket bruker. <a href="../../guide/pronasjon/">Hva betyr stabil og nøytral?</a></p>
+  </section>`;
+}
+
 export function modellside(m, dato, { demo = false } = {}) {
   const tittel = tittelFor(m);
   const spart = m.forpris - m.lavest;
@@ -128,6 +144,7 @@ ${topp(demo, '../../', `<h1>${esc(tittel)}</h1>
     <p>Fra <b>${kr(m.lavest)}</b>${spart > 0 ? ` · spar opptil ${kr(spart)}` : ''} · ${m.butikker.length} ${m.butikker.length === 1 ? 'butikk' : 'butikker'}</p>`)}
 <main class="inn2" data-merke="${esc(m.merke.toLowerCase())}" data-kjonn="${esc(m.kjonn ?? '')}" data-navn="${esc(m.merke)}" data-slug="${esc(m.nokkel)}">
   <section class="boks din" id="din" hidden></section>
+  ${omSkoen(tittel, m.bred)}
   <section class="boks">
     <h2>Laveste pris i hver størrelse</h2>
     <table class="tabell">
@@ -334,6 +351,12 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .boks { background: var(--kort); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
   .boks h2 { font: 800 24px/1.1 var(--tall); margin: 0 0 10px; }
   .liten { color: var(--soft); font-size: 14px; margin: 0 0 10px; }
+  .om dl { margin: 0 0 10px; display: grid; gap: 10px; }
+  .om dl div { display: grid; grid-template-columns: 86px 1fr; gap: 8px; align-items: start; }
+  .om dt { color: var(--soft); font-size: 14px; padding-top: 5px; }
+  .om dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .om dd span { background: var(--bg); border: 1.5px solid var(--linje); border-radius: 999px; padding: 4px 11px; font-weight: 600; font-size: 14px; }
+  .om .liten { margin: 0; font-size: 13px; }
   .rod { color: var(--bane); }
   .tabell { width: 100%; border-collapse: collapse; font-size: 15px; }
   .tabell th { text-align: left; color: var(--soft); font-weight: 600; font-size: 13px; padding: 0 6px 6px 0; }

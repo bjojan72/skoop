@@ -42,6 +42,12 @@
   .boks { background: var(--kort); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
   .boks h2 { font: 800 24px/1.1 var(--tall); margin: 0 0 10px; }
   .liten { color: var(--soft); font-size: 14px; margin: 0 0 10px; }
+  .om dl { margin: 0 0 10px; display: grid; gap: 10px; }
+  .om dl div { display: grid; grid-template-columns: 86px 1fr; gap: 8px; align-items: start; }
+  .om dt { color: var(--soft); font-size: 14px; padding-top: 5px; }
+  .om dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .om dd span { background: var(--bg); border: 1.5px solid var(--linje); border-radius: 999px; padding: 4px 11px; font-weight: 600; font-size: 14px; }
+  .om .liten { margin: 0; font-size: 13px; }
   .rod { color: var(--bane); }
   .tabell { width: 100%; border-collapse: collapse; font-size: 15px; }
   .tabell th { text-align: left; color: var(--soft); font-weight: 600; font-size: 13px; padding: 0 6px 6px 0; }
@@ -132,12 +138,17 @@
 </header>
 <main class="inn2" data-merke="nike" data-kjonn="herre" data-navn="Nike" data-slug="nike-vomero-18-herre">
   <section class="boks din" id="din" hidden></section>
+  <section class="boks om">
+    <h2>Om skoen</h2>
+    <dl><div><dt>Type</dt><dd><span>Nøytral</span></dd></div><div><dt>Underlag</dt><dd><span>Asfalt, grus og mølle</span></dd></div><div><dt>Passer til</dt><dd><span>Daglig trening</span><span>Rolige turer</span></dd></div></dl>
+    <p class="liten">Merkelappene er Skoops egen sortering og de samme som filtrene i søket bruker. <a href="../../guide/pronasjon/">Hva betyr stabil og nøytral?</a></p>
+  </section>
   <section class="boks">
     <h2>Laveste pris i hver størrelse</h2>
     <table class="tabell">
       <thead><tr><th>Str.</th><th>Pris</th><th>Butikk</th><th></th></tr></thead>
       <tbody>
-        <tr id="str-40-5" data-eu="40.5" data-t="40.5" data-pris="1399" data-butikk="Eksempelbutikk C" data-frakt="0"><td class="nr">40.5</td>
+        <tr id="str-40-5" data-eu="40.5" data-t="40,5" data-pris="1399" data-butikk="Eksempelbutikk C" data-frakt="0"><td class="nr">40,5</td>
           <td><b>1 399 kr</b> <s>1 999 kr</s><span class="frakt">Fri frakt</span></td>
           <td>Eksempelbutikk C</td>
           <td><a class="til" href="/eksempelbutikk/?sko=Nike+Vomero+18+Herre&amp;str=40.5&amp;pris=1399&amp;butikk=Eksempelbutikk+C" target="_blank" rel="noopener sponsored">Til butikk</a></td></tr>
@@ -149,7 +160,7 @@
           <td><b>1 399 kr</b> <s>1 999 kr</s><span class="frakt">Fri frakt</span></td>
           <td>Eksempelbutikk C</td>
           <td><a class="til" href="/eksempelbutikk/?sko=Nike+Vomero+18+Herre&amp;str=44&amp;pris=1399&amp;butikk=Eksempelbutikk+C" target="_blank" rel="noopener sponsored">Til butikk</a></td></tr>
-        <tr id="str-44-5" data-eu="44.5" data-t="44.5" data-pris="1399" data-butikk="Eksempelbutikk C" data-frakt="0"><td class="nr">44.5</td>
+        <tr id="str-44-5" data-eu="44.5" data-t="44,5" data-pris="1399" data-butikk="Eksempelbutikk C" data-frakt="0"><td class="nr">44,5</td>
           <td><b>1 399 kr</b> <s>1 999 kr</s><span class="frakt">Fri frakt</span></td>
           <td>Eksempelbutikk C</td>
           <td><a class="til" href="/eksempelbutikk/?sko=Nike+Vomero+18+Herre&amp;str=44.5&amp;pris=1399&amp;butikk=Eksempelbutikk+C" target="_blank" rel="noopener sponsored">Til butikk</a></td></tr>
