@@ -7,6 +7,8 @@
 // Mizuno er lest på merkets side for Australia og New Zealand, der beskrivelsen og en merkelapp ved størrelsesvelgeren
 // noen ganger sier ulike ting. De radene er holdt utenfor til vi har lest den europeiske siden.
 export const MODELLPASSFORM = [
+  // adidas slipper ikke roboter inn. Radene er lest av Jan Rune i vanlig nettleser. adidas bygger rådet på returer.
+  { merke: 'adidas', modell: 'Adizero Adios Pro 4', halv: 0.5, sitat: 'Runs small: Based on returns, we recommend you size up. (If you usually wear size 7, order 7.5)', kilde: 'https://www.adidas.com/us/adizero-adios-pro-4-shoes/JR1247.html' },
   { merke: 'Nike', modell: 'Structure 26', halv: 0.5, sitat: 'Liten i størrelsen – vi anbefaler at du bestiller en halv størrelse større', kilde: 'https://www.nike.com/no/t/structure-26-lopesko-for-vei-til-herre-pFJcKv' },
   { merke: 'Nike', modell: 'Streakfly 2', halv: 0.5, sitat: 'Fits small; we recommend ordering a half size up', kilde: 'https://www.nike.com/t/streakfly-2-road-racing-shoes-I1ybhouy' },
   { merke: 'Nike', modell: 'Pegasus 42', halv: null, merknad: 'Mer plass i tåboksen og forfoten enn Pegasus 41', sitat: 'We updated the fit to give you a little extra room at the toes and forefoot compared to the 41.', kilde: 'https://www.nike.com/t/pegasus-42-mens-road-running-shoes-S1bYkOza' },

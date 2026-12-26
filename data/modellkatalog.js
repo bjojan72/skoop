@@ -8,6 +8,7 @@
 // Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
 // håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
 export const MODELLKATALOG = [
+  {"merke": "adidas", "modell": "Adizero Adios Pro 4", "underlag": [], "bruk": ["konk", "lang"], "stotte": "noytral", "kilde": "https://www.adidas.com/us/adizero-adios-pro-4-shoes/JR1247.html"},
   {"merke": "Altra", "modell": "Escalante 5", "underlag": ["vei"], "bruk": ["daglig", "tempo", "hverdag"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-escalante-5-al0a85t2"},
   {"merke": "Altra", "modell": "Escalante Racer 2", "underlag": ["vei"], "bruk": ["tempo", "konk"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-escalante-racer-2-al0a85ng"},
   {"merke": "Altra", "modell": "Experience Flow 3", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-experience-flow-3-al0a85ss"},
