@@ -78,6 +78,11 @@
   .pass select { width: 100%; min-height: 48px; margin-top: 4px; font: 500 17px Barlow, system-ui, sans-serif; color: var(--ink);
     background: var(--kort); border: 1.5px solid var(--linje); border-radius: 12px; padding: 0 12px; min-height: 50px; }
   .felt2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .pass .modellfelt { margin: -4px 0 14px; }
+  .pass .modellfelt[hidden] { display: none; }
+  .modellfelt span { font-weight: 500; opacity: .8; }
+  .modellfelt input { display: block; width: 100%; min-height: 50px; margin-top: 4px; font: 500 17px Barlow, system-ui, sans-serif; color: var(--ink);
+    background: var(--kort); border: 1.5px solid var(--linje); border-radius: 12px; padding: 0 12px; }
   .snarveier { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
   .snarveier a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.45); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
   .snarveier a::after { content: "→"; opacity: .8; }
@@ -226,6 +231,7 @@
           <label>Merke<select id="p-merke"></select></label>
           <label>Størrelse<select id="p-str"></select></label>
         </div>
+        <label class="modellfelt" id="p-modell-lbl" hidden>Modell <span>valgfritt</span><input id="p-modell" type="text" list="p-modeller" autocomplete="off" autocapitalize="words" maxlength="40" placeholder="for eksempel Pegasus 41"><datalist id="p-modeller"></datalist></label>
         <label id="p-pass-lbl">Hvordan passer den?</label>
         <div class="chips tre" id="p-pass" role="group" aria-labelledby="p-pass-lbl"></div>
         <div id="p-flere"></div>
@@ -311,6 +317,7 @@
 </div></div>
 </main>
 <script type="module">
+import { MODELLKATALOG } from './data/modellkatalog.js';
 import { LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
 const LAGRING = 'skoop:valg';
 const $ = (id) => document.getElementById(id);
@@ -319,14 +326,17 @@ let valg = {};
 try { valg = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
 const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony'];
 const STR = []; for (let n = 35; n <= 49; n += 0.5) STR.push(n);
-const p = { kjonn: valg.kjonn || 'herre', merke: '', str: 44, passform: '', plager: [], ...(valg.minSko || {}) };
+const p = { kjonn: valg.kjonn || 'herre', merke: '', modell: '', str: 44, passform: '', plager: [], ...(valg.minSko || {}) };
+// Modellnavn vi har lest på merkenes egne sider. Andre merker får fritekst uten forslag.
+const modellerFor = (merke) => [...new Set(MODELLKATALOG.filter((r) => r.merke.toLowerCase() === String(merke).toLowerCase()).map((r) => r.modell))].sort();
+const EKSEMPEL = { Adidas: 'Adizero SL', Asics: 'Novablast 5', Brooks: 'Ghost 17', Hoka: 'Clifton 10', Mizuno: 'Wave Rider 29', 'New Balance': '1080 v14', Nike: 'Pegasus 41', On: 'Cloudmonster 2', Puma: 'Velocity Nitro 3', Salomon: 'Speedcross 6', Saucony: 'Ride 18', Altra: 'Torin 9' };
 if (!Array.isArray(p.plager)) p.plager = [];
 if (p.passform === 'vrist') { p.passform = 'passe'; if (!p.plager.includes('vrist')) p.plager.push('vrist'); }
 if (!Array.isArray(p.flere)) p.flere = [];
 p.fotCm = valg.fotCm || null;
 p.dstr = Array.isArray(valg.str) && valg.str.length === 1 ? Number(valg.str[0]) : 44;
 p.modus = valg.fotCm ? 'fot' : !valg.minSko && Array.isArray(valg.str) && valg.str.length === 1 ? 'str' : 'sko';
-const sko = () => ({ merke: p.merke, str: p.str, passform: p.passform, plager: p.plager, flere: p.flere.filter((x) => x.merke && x.passform) });
+const sko = () => ({ merke: p.merke, modell: (p.modell || '').trim().slice(0, 40), str: p.str, passform: p.passform, plager: p.plager, flere: p.flere.filter((x) => x.merke && x.passform) });
 if (valg.kjonn) p.kjonn = valg.kjonn;
 const NAVN = MERKENAVN;
 
@@ -347,6 +357,13 @@ function tegn() {
   if (fot && document.activeElement !== $('p-fotcm')) $('p-fotcm').value = p.fotCm ?? '';
   knapper($('p-pass'), LENGDE, (v) => p.passform === v, (v) => p.passform = v);
   knapper($('p-plager'), PLAGER, (v) => p.plager.includes(v), (v) => { p.plager = p.plager.includes(v) ? p.plager.filter((x) => x !== v) : [...p.plager, v]; });
+  const medModell = Boolean(p.merke) && p.merke !== 'annet';
+  $('p-modell-lbl').hidden = !medModell;
+  if (medModell) {
+    $('p-modeller').innerHTML = modellerFor(p.merke).map((m) => `<option value="${esc(m)}">`).join('');
+    $('p-modell').placeholder = `for eksempel ${EKSEMPEL[p.merke] || 'modellnavnet'}`;
+    if (document.activeElement !== $('p-modell')) $('p-modell').value = p.modell || '';
+  }
   const harSko = p.merke && p.passform;
   const klar = direkte ? true : fot ? Boolean(p.fotCm) : harSko;
   // Flere sko gir sikrere svar: vi regner fra alle, og stoler mest på merkene med offisiell fotlengde.
@@ -398,6 +415,7 @@ function tegn() {
       + (sko().flere.length ? `<p class="merker"><b>Regnet fra ${sko().flere.length + 1} sko.</b> Merker med offisiell fotlengde teller mest.</p>` : '')
       + (a.str !== p.str ? `<p class="merker">Siden skoen din er ${a.str > p.str ? 'litt for liten' : 'litt for stor'}, har vi regnet ut fra størrelse <b>${esc(visStr(a.str))}</b>.</p>` : '')
       + (a.bredde ? '<p class="merker"><b>Bred passform</b> anbefales. Vi viser brede modeller først.</p>' : '')
+      + '<p class="merker" style="font-size:13.5px">Tallene følger merkets størrelsestabell. Enkelte modeller sitter trangere eller romsligere enn merket ellers.</p>'
       + (anslag ? '<p class="merker" style="font-size:13.5px"><i>ca.</i> betyr anslag. Ikke alle merker oppgir fotlengde selv, så svaret kan avvike med en halv størrelse.</p>' : '')
       + (a.rad.length ? `<ul class="radliste">${a.rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li class="lege">${esc(LEGERAD)}</li></ul>` : '');
   }
@@ -409,8 +427,9 @@ fyll($('p-merke'), [['', 'Velg merke'], ...MERKER.map((m) => [m, m]), ['annet', 
 fyll($('p-str'), STR.map((n) => [n, visStr(n)]), p.str);
 fyll($('p-dstr'), STR.map((n) => [n, visStr(n)]), p.dstr);
 $('p-dstr').onchange = (e) => { p.dstr = Number(e.target.value); tegn(); };
-$('p-nullstill').onclick = () => { Object.assign(p, { merke: '', str: 44, passform: '', plager: [], flere: [], fotCm: null, modus: 'sko' }); $('p-merke').value = ''; $('p-str').value = '44'; tegn(); };
-$('p-merke').onchange = (e) => { p.merke = e.target.value; tegn(); };
+$('p-nullstill').onclick = () => { Object.assign(p, { merke: '', modell: '', str: 44, passform: '', plager: [], flere: [], fotCm: null, modus: 'sko' }); $('p-merke').value = ''; $('p-str').value = '44'; tegn(); };
+$('p-merke').onchange = (e) => { p.merke = e.target.value; p.modell = ''; $('p-modell').value = ''; tegn(); };
+$('p-modell').oninput = (e) => { p.modell = e.target.value; };
 $('p-fotcm').oninput = (e) => { const cm = Number(String(e.target.value).replace(',', '.')); p.fotCm = cm >= 18 && cm <= 34 ? Math.round(cm * 10) / 10 : null; tegn(); };
 $('p-str').onchange = (e) => { p.str = Number(e.target.value); tegn(); };
 $('p-ga').onclick = () => {

@@ -453,7 +453,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
       ? `Størrelse ${visStr(a.str)}${a.bredde ? ' · bred passform' : ''}`
       : `Fotlengde ${String(valg.fotCm).replace('.', ',')} cm`;
     $('profil-sko').textContent = valg.minSko?.merke && valg.minSko.merke !== 'annet'
-      ? `Ut fra ${valg.minSko.merke} ${visStr(valg.minSko.str)}${pf ? `, ${pf.toLowerCase()}` : ''}` : '';
+      ? `Ut fra ${valg.minSko.merke}${valg.minSko.modell ? ` ${valg.minSko.modell}` : ''} ${visStr(valg.minSko.str)}${pf ? `, ${pf.toLowerCase()}` : ''}` : '';
   }
 
   function tegn() {
