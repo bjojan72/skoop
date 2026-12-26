@@ -51,7 +51,9 @@ test('merkets størrelsesråd gjelder bare nøyaktig modell og versjon', async (
   assert.equal(passformFor('Nike Structure 25 herre'), null);
   assert.equal(passformFor('Nike Pegasus 41 herre'), null);
   assert.equal(passformFor('Nike Pegasus 42 herre').halv, null);
-  assert.equal(passformFor('adidas Adizero Adios Pro 4 herre').halv, 0.5);
+  assert.equal(passformFor('adidas Adizero Adios Pro 4 dame').halv, 0.5);
+  assert.equal(passformFor('adidas Adizero Adios Pro 4 herre').halv, null);
+  assert.equal(passformFor('adidas Adizero SL2 herre').halv, 0);
   assert.equal(passformFor('adidas Adizero Adios Pro 3 herre'), null);
   assert.equal(passformFor('adidas Adizero SL herre'), null);
 });

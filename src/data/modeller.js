@@ -28,7 +28,8 @@ export function stotteFor(tittel = '') {
   const t = tittel.toLowerCase();
   if (STABIL.some((r) => r.test(t))) return 'stabil';
   if (NOYTRAL.some((r) => r.test(t))) return 'noytral';
-  return null;
+  // Ellers det merket selv oppgir på produktsiden, når vi har lest den.
+  return katalograd(tittel)?.stotte ?? null;
 }
 
 // Steget til løperen, og hvilken skotype det gir.

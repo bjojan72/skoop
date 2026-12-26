@@ -10,7 +10,11 @@ export const MODELLPASSFORM = [
   // adidas slipper ikke roboter inn. Adios Pro 4 er lest av Jan Rune på adidas.com/us; der bygger adidas rådet på returer.
   // Radene fra adidas.no er lest 26. og 27. desember 2026 av en annen assistent med nettleser. Boston 13 herre er
   // kontrollert av Jan Rune mot siden. «kjonn» står der bare den ene siden er lest, og rådet brukes da bare for det kjønnet.
-  { merke: 'adidas', modell: 'Adizero Adios Pro 4', halv: 0.5, sitat: 'Runs small: Based on returns, we recommend you size up. (If you usually wear size 7, order 7.5)', kilde: 'https://www.adidas.com/us/adizero-adios-pro-4-shoes/JR1247.html' },
+  // adidas gir rådet per utgave (produktkode), ikke per modell. For Adios Pro 4 sier to utgaver «Runs small» og én «True to size».
+  // Da sier vi nettopp det, og gir ikke ett tall.
+  { merke: 'adidas', modell: 'Adizero Adios Pro 4', kjonn: 'dame', halv: 0.5, sitat: 'Runs small: Based on returns, we recommend you size up. (If you usually wear size 7, order 7.5)', kilde: 'https://www.adidas.com/us/adizero-adios-pro-4-running-shoes/KH7344.html' },
+  { merke: 'adidas', modell: 'Adizero Adios Pro 4', halv: null, merknad: 'adidas anbefaler en halv størrelse opp på noen utgaver av denne modellen og vanlig størrelse på andre', sitat: 'Runs small: Based on returns, we recommend you size up. / True to size: We recommend ordering your usual size.', kilde: 'https://www.adidas.com/us/adizero-adios-pro-4-shoes/JR1247.html' },
+  { merke: 'adidas', modell: 'Adizero SL2', halv: 0, sitat: 'Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.', kilde: 'https://www.adidas.no/adizero-sl2-lightstrikepro-lopesko/JQ0351.html' },
   { merke: 'adidas', modell: 'Adizero Adios Pro 5', kjonn: 'herre', halv: 0, sitat: 'Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.', kilde: 'https://www.adidas.no/adizero-adios-pro-5-lightstrikepro-running-sko/LC1624.html' },
   { merke: 'adidas', modell: 'Adizero Adios Pro 5', kjonn: 'dame', halv: 0, sitat: 'Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.', kilde: 'https://www.adidas.no/adizero-adios-pro-5-lightstrikepro-running-sko/LC1621.html' },
   { merke: 'adidas', modell: 'Adizero Evo SL 2', kjonn: 'herre', halv: 0, sitat: 'Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.', kilde: 'https://www.adidas.no/adizero-evo-sl-2-m-sko/LB0593.html' },

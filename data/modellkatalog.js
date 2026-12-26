@@ -8,6 +8,31 @@
 // Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
 // håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
 export const MODELLKATALOG = [
+  // Asics er lest 27. desember 2026 på asics.com/no/en-no av en annen assistent med nettleser. «Road» = vei, «Trail» = sti.
+  // «Designed For Neutral / Overpronation» = stabil, «Neutral / Underpronation» = nøytral. «Further» og «Faster» er Asics sine egne
+  // grupper og gir ingen bruk her; bruk er bare satt der teksten sier det rett ut og vi ikke har modellen i den håndskrevne listen.
+  // Én setning som «everyday running» stryker ikke de andre brukene: da står bruk tomt og den håndskrevne listen gjelder. Asics oppgir ikke størrelsesråd per modell.
+  {"merke": "Asics", "modell": "Gel-Nimbus 29", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/gel-nimbus-29/p/1011C302-022.html"},
+  {"merke": "Asics", "modell": "Gel-Nimbus 28", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/gel-nimbus--28/p/1011C127-001.html"},
+  {"merke": "Asics", "modell": "Superblast 3", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/superblast--3/p/1013A177-001.html"},
+  {"merke": "Asics", "modell": "Metaspeed Sky Tokyo", "underlag": ["vei"], "bruk": ["konk"], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/metaspeed-sky-tokyo/p/1013A162-102.html"},
+  {"merke": "Asics", "modell": "Metaspeed Edge Tokyo", "underlag": ["vei"], "bruk": ["konk"], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/metaspeed-edge-tokyo/p/1013A163-102.html"},
+  {"merke": "Asics", "modell": "Megablast", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/megablast/p/1013A170-101.html"},
+  {"merke": "Asics", "modell": "Gel-Kayano 33", "underlag": ["vei"], "bruk": [], "stotte": "stabil", "kilde": "https://www.asics.com/no/en-no/gel-kayano-33/p/1011C167-103.html"},
+  {"merke": "Asics", "modell": "Novablast 6", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/novablast-6/p/1011C243-400.html"},
+  {"merke": "Asics", "modell": "Novablast 6 Distance", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/novablast-6-distance/p/1013A263-400.html"},
+  {"merke": "Asics", "modell": "Gel-Venture 11", "underlag": ["sti"], "bruk": ["hverdag"], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/gel-venture-%C2%A011/p/1011C160-003.html"},
+  {"merke": "Asics", "modell": "GT-2000 15", "underlag": ["vei"], "bruk": [], "stotte": "stabil", "kilde": "https://www.asics.com/no/en-no/gt-2000-15/p/1011C235-004.html"},
+  {"merke": "Asics", "modell": "Gel-Cumulus 29", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/gel-cumulus-29/p/1011C332-300.html"},
+  {"merke": "Asics", "modell": "Gel-Cumulus 28", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/gel-cumulus--28/p/1011C143-403.html"},
+  {"merke": "Asics", "modell": "Sonicblast 2", "underlag": ["vei"], "bruk": ["tempo", "daglig", "konk"], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/sonicblast-2/p/1011C244-400.html"},
+  {"merke": "Asics", "modell": "Sonicblast", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/sonicblast/p/1011C083-401.html"},
+  {"merke": "Asics", "modell": "Gel-Pulse 18", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.asics.com/no/en-no/gel-pulse-18/p/1011C329-300.html"},
+  {"merke": "Asics", "modell": "Gel-Pulse 17", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/gel-pulse-17/p/1011C153-001.html"},
+  {"merke": "Asics", "modell": "GT-1000 15", "underlag": ["vei"], "bruk": [], "stotte": "stabil", "kilde": "https://www.asics.com/no/en-no/gt-1000-15/p/1011C230-002.html"},
+  {"merke": "Asics", "modell": "Magic Speed 5", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/magic-speed-5/p/1013A183-102.html"},
+  {"merke": "Asics", "modell": "Trabuco Max 5", "underlag": ["sti"], "bruk": [], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/trabuco--max-5/p/1011C164-400.html"},
+  {"merke": "adidas", "modell": "Adizero SL2", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.adidas.no/adizero-sl2-lightstrikepro-lopesko/JQ0351.html"},
   {"merke": "adidas", "modell": "Adizero Adios Pro 5", "underlag": ["vei"], "bruk": ["konk"], "stotte": "noytral", "kilde": "https://www.adidas.no/adizero-adios-pro-5-lightstrikepro-running-sko/LC1624.html"},
   {"merke": "adidas", "modell": "Adizero Prime X3", "underlag": ["vei"], "bruk": ["konk"], "stotte": "noytral", "kilde": "https://www.adidas.no/adizero-prime-x3-strung-sko/KI3249.html"},
   {"merke": "adidas", "modell": "Adizero Takumi Sen 11", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/adizero-takumi-sen-11-running-sko/KI5711.html"},
