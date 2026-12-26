@@ -8,6 +8,19 @@
 // Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
 // håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
 export const MODELLKATALOG = [
+  {"merke": "adidas", "modell": "Adizero Adios Pro 5", "underlag": ["vei"], "bruk": ["konk"], "stotte": "noytral", "kilde": "https://www.adidas.no/adizero-adios-pro-5-lightstrikepro-running-sko/LC1624.html"},
+  {"merke": "adidas", "modell": "Adizero Prime X3", "underlag": ["vei"], "bruk": ["konk"], "stotte": "noytral", "kilde": "https://www.adidas.no/adizero-prime-x3-strung-sko/KI3249.html"},
+  {"merke": "adidas", "modell": "Adizero Takumi Sen 11", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/adizero-takumi-sen-11-running-sko/KI5711.html"},
+  {"merke": "adidas", "modell": "Terrex Agravic GTX 2", "underlag": ["sti"], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/terrex-agravic-gtx-2-trail-running-sko/HQ5089.html"},
+  {"merke": "adidas", "modell": "Terrex Agravic Speed Ultra 2", "underlag": ["sti"], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/terrex-agravic-speed-ultra-2-trail-running-sko/KK3305.html"},
+  {"merke": "adidas", "modell": "Adizero Evo SL 2", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/adizero-evo-sl-2-m-sko/LB0593.html"},
+  {"merke": "adidas", "modell": "Adistar 5", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/adistar-5-running-sko/IH7178.html"},
+  {"merke": "adidas", "modell": "Adizero Boston 13", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/adizero-boston-13-sko/KK4238.html"},
+  {"merke": "adidas", "modell": "Adizero Adios 9", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/adizero-adios-9-running-sko/JQ0776.html"},
+  {"merke": "adidas", "modell": "Adizero Evo SL", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/adizero-evo-sl-lightstrikepro-running-sko/HQ9717.html"},
+  {"merke": "adidas", "modell": "Supernova Prima 3", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/supernova-prima-3-running-sko/KI3182.html"},
+  {"merke": "adidas", "modell": "Adistar BYD 2", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/adistar-byd-2-running-sko/KH8279.html"},
+  {"merke": "adidas", "modell": "Supernova Rise 3", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://www.adidas.no/supernova-rise-3-lopesko/KI9227.html"},
   {"merke": "adidas", "modell": "Adizero Adios Pro 4", "underlag": [], "bruk": ["konk", "lang"], "stotte": "noytral", "kilde": "https://www.adidas.com/us/adizero-adios-pro-4-shoes/JR1247.html"},
   {"merke": "Altra", "modell": "Escalante 5", "underlag": ["vei"], "bruk": ["daglig", "tempo", "hverdag"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-escalante-5-al0a85t2"},
   {"merke": "Altra", "modell": "Escalante Racer 2", "underlag": ["vei"], "bruk": ["tempo", "konk"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-escalante-racer-2-al0a85ng"},

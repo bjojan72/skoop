@@ -112,7 +112,8 @@ export function katalograd(tittel = '') {
  */
 export function passformFor(tittel = '') {
   const t = norm(tittel);
-  const r = MODELLPASSFORM.filter((x) => new RegExp(` ${norm(`${x.merke} ${x.modell}`).trim()}(?![0-9a-z])(?! [0-9])`).test(t))
+  const kjonn = / dame /.test(t) ? 'dame' : / herre /.test(t) ? 'herre' : '';
+  const r = MODELLPASSFORM.filter((x) => (!x.kjonn || !kjonn || x.kjonn === kjonn) && new RegExp(` ${norm(`${x.merke} ${x.modell}`).trim()}(?![0-9a-z])(?! [0-9])`).test(t))
     .sort((a, b) => b.modell.length - a.modell.length)[0];
   if (!r) return null;
   const tekst = r.halv > 0 ? `${r.merke} anbefaler en halv størrelse opp på denne modellen`
