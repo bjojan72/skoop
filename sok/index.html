@@ -140,6 +140,7 @@
   .minsko:not(.start):not([open]) { display: none; }
   .minsko.start summary { font: 800 22px/1.15 var(--tall); }
   .dinstr { margin-top: 6px; font-size: 14px; color: var(--ink); }
+  .modellrad { margin-top: 6px; font-size: 13.5px; line-height: 1.3; color: #14574C; background: #E3EFEC; border-radius: 8px; padding: 6px 8px; }
   .dinstr b { font: 800 17px/1 var(--tall); }
   .minsko table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
   .minsko th, .minsko td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--linje); }
@@ -427,6 +428,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
         <div class="butikk">${esc(t.butikk)}${pct ? ` · ${pct} % rabatt` : ''}${t.antallButikker > 1 ? ` · <a href="../sko/${encodeURIComponent(t.side)}/">${t.antallButikker} butikker</a>` : ''}</div>
         <div class="str">${t.str.map((s) => `<span>${esc(s.t)}</span>`).join('')}</div>
         ${dinStr(t)}
+        ${t.modellrad ? `<div class="modellrad">${esc(t.modellrad.tekst)}</div>` : ''}
         ${tags.length ? `<div class="tags">${tags.map((x) => `<span class="tag">${x}</span>`).join('')}</div>` : ''}
       </div>
       ${(() => {

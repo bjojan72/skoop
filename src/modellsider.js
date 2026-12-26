@@ -7,7 +7,7 @@ import { writeFile, mkdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { apneDb } from './db.js';
 import { modellNavn, modellNokkel } from './normaliser/modell.js';
-import { stotteFor, egenskaperFor, norskStr, UNDERLAG, BRUK } from './data/modeller.js';
+import { stotteFor, egenskaperFor, passformFor, norskStr, UNDERLAG, BRUK } from './data/modeller.js';
 import { butikker as alleButikker } from '../config/butikker.js';
 import { LANSERT, ADRESSE, HISTORIKK_DAGER, VARSEL_API } from '../config/side.js';
 
@@ -108,10 +108,12 @@ function omSkoen(tittel, bred) {
   const stotte = { stabil: 'Stabil, for deg som overpronerer', noytral: 'Nøytral' }[stotteFor(tittel)];
   const rader = [['Type', [stotte, bred && 'Finnes i bred utgave'].filter(Boolean)], ['Underlag', navn(UNDERLAG, e.underlag)], ['Passer til', navn(BRUK, e.bruk)]]
     .filter(([, v]) => v.length);
-  if (!rader.length) return '';
+  const rad = passformFor(tittel);
+  if (!rader.length && !rad) return '';
   return `<section class="boks om">
     <h2>Om skoen</h2>
     <dl>${rader.map(([k, v]) => `<div><dt>${k}</dt><dd>${v.map((x) => `<span>${esc(x)}</span>`).join('')}</dd></div>`).join('')}</dl>
+    ${rad ? `<p class="modellrad"><b>${esc(rad.tekst)}.</b> Merkets egne ord: «${esc(rad.sitat)}» <a href="${esc(rad.kilde)}" target="_blank" rel="noopener">Kilde</a></p>` : ''}
     <p class="liten">Merkelappene er Skoops egen sortering og de samme som filtrene i søket bruker. <a href="../../guide/pronasjon/">Hva betyr stabil og nøytral?</a></p>
   </section>`;
 }
@@ -357,6 +359,7 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .om dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .om dd span { background: var(--bg); border: 1.5px solid var(--linje); border-radius: 999px; padding: 4px 11px; font-weight: 600; font-size: 14px; }
   .om .liten { margin: 0; font-size: 13px; }
+  .om .modellrad { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: #E3EFEC; font-size: 15px; }
   .rod { color: var(--bane); }
   .tabell { width: 100%; border-collapse: collapse; font-size: 15px; }
   .tabell th { text-align: left; color: var(--soft); font-weight: 600; font-size: 13px; padding: 0 6px 6px 0; }

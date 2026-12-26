@@ -40,3 +40,16 @@ test('varsel om butikk som forbyr e-postlenker peker til Skoop, ikke til butikke
   assert.ok(!e.tekst.includes('butikk.example') && !e.html.includes('butikk.example'));
   assert.ok(e.html.includes('Se tilbudet hos Skoop') && e.tekst.includes('https://skooper.no/sko/m/'));
 });
+
+test('merkets størrelsesråd gjelder bare nøyaktig modell og versjon', async () => {
+  const { passformFor } = await import('../src/data/modeller.js');
+  assert.equal(passformFor('On Cloudmonster 2 herre').halv, -0.5);
+  assert.equal(passformFor('On Cloudmonster 3 dame').halv, 0);
+  assert.equal(passformFor('On Cloudmonster herre'), null);
+  assert.equal(passformFor('On Cloudboom Strike 2 herre').sitat, 'Regular. True to size.');
+  assert.equal(passformFor('Nike Structure 26 herre').halv, 0.5);
+  assert.equal(passformFor('Nike Structure 25 herre'), null);
+  assert.equal(passformFor('Nike Pegasus 41 herre'), null);
+  assert.equal(passformFor('Nike Pegasus 42 herre').halv, null);
+  assert.equal(passformFor('adidas Adizero Adios Pro 4 herre'), null);
+});

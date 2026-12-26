@@ -1,4 +1,5 @@
 import { MODELLKATALOG } from '../../data/modellkatalog.js';
+import { MODELLPASSFORM } from '../../data/modellpassform.js';
 // Støtte per modell: nøytral eller stabil, slik merkene selv plasserer skoen.
 // Stabile sko er laget for løpere som overpronerer. Løpere som underpronerer (supinerer)
 // eller har nøytralt steg bruker nøytrale sko. Modeller vi ikke kjenner får ingen merking,
@@ -103,6 +104,21 @@ export function katalograd(tittel = '') {
   const t = norm(tittel);
   const lengst = (felt) => RADER.filter((r) => t.includes(r[felt])).sort((a, b) => b[felt].length - a[felt].length)[0];
   return lengst('hel') || lengst('familie') || null;
+}
+
+/**
+ * Merkets eget størrelsesråd for akkurat denne modellen og versjonen, eller null.
+ * Versjonen må stemme: «Cloudmonster 2» treffer ikke «Cloudmonster 3», og «Pegasus 4» treffer ikke «Pegasus 41».
+ */
+export function passformFor(tittel = '') {
+  const t = norm(tittel);
+  const r = MODELLPASSFORM.filter((x) => new RegExp(` ${norm(`${x.merke} ${x.modell}`).trim()}(?![0-9a-z])(?! [0-9])`).test(t))
+    .sort((a, b) => b.modell.length - a.modell.length)[0];
+  if (!r) return null;
+  const tekst = r.halv > 0 ? `${r.merke} anbefaler en halv størrelse opp på denne modellen`
+    : r.halv < 0 ? `${r.merke} anbefaler en halv størrelse ned på denne modellen`
+    : r.halv === 0 ? `${r.merke} sier at modellen er normal i størrelsen` : r.merknad;
+  return { halv: r.halv, tekst, sitat: r.sitat, kilde: r.kilde };
 }
 
 /** { underlag: [...], bruk: [...] } eller null når vi ikke kjenner modellen. Merkets egne ord går foran vår liste. */
