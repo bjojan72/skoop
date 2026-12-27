@@ -288,6 +288,8 @@
     <div class="rad" id="kjonn"></div>
     <div class="lbl">Størrelse, velg én eller flere</div>
     <div class="rad" id="storrelser"></div>
+    <div class="lbl">Merke, velg ett eller flere</div>
+    <div class="rad" id="merker"></div>
     <div class="lbl">Passform</div>
     <div class="rad" id="bredde"></div>
     <div class="lbl">Steget ditt <span style="font-weight:500;opacity:.8">For deg som kjenner pronasjonen din.</span> <a href="../guide/pronasjon/" style="font-weight:600;white-space:nowrap">Hva betyr ordene?</a></div>
@@ -339,8 +341,9 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  let valg = { kjonn: 'herre', str: [], bredde: '', steg: '', frakt: false, skjult: [], minSko: null };
+  let valg = { kjonn: 'herre', str: [], merker: [], bredde: '', steg: '', frakt: false, skjult: [], minSko: null };
   try { valg = { ...valg, ...JSON.parse(localStorage.getItem(LAGRING)) }; } catch {}
+  if (!Array.isArray(valg.merker)) valg.merker = [];
   let data = { tilbud: [] };
   const lagre = () => { try { localStorage.setItem(LAGRING, JSON.stringify(valg)); } catch {} };
 
@@ -382,8 +385,19 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     try { return treff().length; } finally { valg.str = lagret; }
   }
 
+  const merkeAv = (t) => String(t.merke ?? '').toLowerCase();
+  const merkenavn = (m) => MERKENAVN[m] ?? data.tilbud.find((t) => merkeAv(t) === m)?.merke ?? m;
+  // Merkene som har sko med de andre filtrene som de står, med antall. Valgte merker vises alltid, så de kan slås av.
+  function merkerMedAntall() {
+    const lagret = valg.merker; valg.merker = [];
+    const antall = new Map(lagret.map((m) => [m, 0]));
+    try { for (const t of treff()) if (merkeAv(t)) antall.set(merkeAv(t), (antall.get(merkeAv(t)) ?? 0) + 1); } finally { valg.merker = lagret; }
+    return [...antall].map(([m, n]) => [m, merkenavn(m), n]).sort((a, b) => a[1].localeCompare(b[1], 'nb'));
+  }
+
   function treff() {
     return data.tilbud
+      .filter((t) => !valg.merker.length || valg.merker.includes(merkeAv(t)))
       .filter((t) => !valg.kjonn || [valg.kjonn, 'unisex', 'ukjent'].includes(t.kjonn))
       .filter((t) => !valg.bredde || t.bredde === valg.bredde)
       .filter((t) => !valg.steg || t.stotte === STOTTE_FOR_STEG[valg.steg])
@@ -469,6 +483,8 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     knapper($('kjonn'), 'fane', KJONN, (v) => valg.kjonn === v, (v) => { valg.kjonn = v; });
     knapper($('storrelser'), 'lapp', [...new Set([...STORRELSER, ...valg.str])].sort((a, b) => a - b).map((s) => [s, visStr(s), antallI(s)]), (v) => valg.str.includes(v),
       (v) => { valg.str = valg.str.includes(v) ? valg.str.filter((x) => x !== v) : [...valg.str, v].sort((a, b) => a - b); });
+    knapper($('merker'), 'fane', merkerMedAntall(), (v) => valg.merker.includes(v),
+      (v) => { valg.merker = valg.merker.includes(v) ? valg.merker.filter((x) => x !== v) : [...valg.merker, v]; });
     knapper($('bredde'), 'fane', BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
     knapper($('steg'), 'fane', STEG, (v) => (valg.steg || '') === v, (v) => { valg.steg = v; });
     $('stegtekst').textContent = STEGTEKST[valg.steg] || '';
@@ -490,19 +506,21 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
     $('antall').textContent = !valg.str.length ? 'Velg størrelse, så skooper vi inn de beste prisene.'
       : liste.length ? `Vi har skoopet inn ${liste.length} løpesko ${malStr({ merke: 'hoka' }) !== valg.str ? 'i din størrelse, regnet ut for hvert merke' : `i størrelse ${valg.str.map(visStr).join(' og ')}`}`
-      : 'Ingen løpesko i størrelsen din akkurat nå.';
+      : valg.merker.length ? 'Ingen løpesko fra merkene du har valgt akkurat nå.' : 'Ingen løpesko i størrelsen din akkurat nå.';
     $('filter-opps').textContent = [KJONN.find(([v]) => v === valg.kjonn)?.[1],
       valg.str.length ? `str. ${valg.str.map(visStr).join(' og ')}` : 'alle størrelser',
+      valg.merker.length > 2 ? `${valg.merker.length} merker` : valg.merker.map(merkenavn).join(' og '),
       valg.bredde ? BREDDE.find(([v]) => v === valg.bredde)[1].toLowerCase() + ' passform' : '', valg.frakt ? 'med frakt' : ''].filter(Boolean).join(' · ');
     const brikker = [
       ...valg.str.map((v) => [`Str. ${visStr(v)}`, () => { valg.str = valg.str.filter((x) => x !== v); }]),
+      ...valg.merker.map((m) => [merkenavn(m), () => { valg.merker = valg.merker.filter((x) => x !== m); }]),
       ...(valg.bredde ? [[`${BREDDE.find(([v]) => v === valg.bredde)[1]} passform`, () => { valg.bredde = ''; }]] : []),
       ...(valg.steg ? [[STEG.find(([v]) => v === valg.steg)[1], () => { valg.steg = ''; }]] : []),
       ...(valg.underlag ? [[UNDERLAG.find(([v]) => v === valg.underlag)[1], () => { valg.underlag = ''; }]] : []),
       ...(valg.bruk ? [[BRUK.find(([v]) => v === valg.bruk)[1], () => { valg.bruk = ''; }]] : []),
       ...(valg.frakt ? [['Med frakt', () => { valg.frakt = false; }]] : []),
     ];
-    const nullstill = () => { valg.str = []; valg.bredde = ''; valg.steg = ''; valg.underlag = ''; valg.bruk = ''; valg.frakt = false; };
+    const nullstill = () => { valg.str = []; valg.merker = []; valg.bredde = ''; valg.steg = ''; valg.underlag = ''; valg.bruk = ''; valg.frakt = false; };
     if (brikker.length > 1) brikker.push(['Nullstill alle', nullstill]);
     $('nullstill').hidden = !brikker.length;
     $('nullstill').onclick = () => { nullstill(); lagre(); tegn(); };
@@ -519,7 +537,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     if (valg.skjult.length) $('visalle').onclick = () => { valg.skjult = []; lagre(); tegn(); };
     $('grid').innerHTML = (utvidet ? `<div class="tom">Ingen modeller i bred passform i ${valg.str.map(visStr).join(' og ')} akkurat nå. Her er alle i størrelsen din. Se etter modeller med romslig tåboks, og sjekk om butikken har en Wide-utgave.</div>` : '')
       + (liste.length ? liste.map(kort).join('')
-      : '<div class="tom">Vi fant ingenting å skoope inn i dine valg akkurat nå. Prøv en størrelse til, eller velg «Alle» under passform.</div>');
+      : `<div class="tom">Vi fant ingenting å skoope inn i dine valg akkurat nå. ${valg.merker.length ? 'Prøv et merke til, eller en annen størrelse.' : 'Prøv en størrelse til, eller velg «Alle» under passform.'}</div>`);
   }
 
   $('sorter').onchange = (e) => { valg.sorter = e.target.value; lagre(); tegn(); };
