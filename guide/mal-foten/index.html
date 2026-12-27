@@ -24,6 +24,22 @@
 <meta property="og:image" content="https://skooper.no/delebilde.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Slik måler du foten", "description": "Mål fotlengden riktig hjemme på fem minutter, og finn riktig størrelse i alle merker med Skoop.", "inLanguage": "nb", "mainEntityOfPage": "https://skooper.no/guide/mal-foten/", "image": "https://skooper.no/delebilde.png", "author": {"@type": "Organization", "name": "Skoop"}, "publisher": {"@type": "Organization", "name": "Skoop", "logo": {"@type": "ImageObject", "url": "https://skooper.no/ikon-180.png"}}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Skoop", "item": "https://skooper.no/"}, {"@type": "ListItem", "position": 2, "name": "Guider", "item": "https://skooper.no/guide/"}, {"@type": "ListItem", "position": 3, "name": "Slik måler du foten", "item": "https://skooper.no/guide/mal-foten/"}]}]</script>
+<style id="mal-tegninger">
+.mal { width: 100%; max-width: 460px; display: block; margin: 10px 0 18px; font: 600 14px Barlow, system-ui, sans-serif; fill: var(--ink);
+  --papir: light-dark(#FFFFFF, #24272B); --sokk: light-dark(#A9DCCF, #2F7466); }
+.mal .t-ark { fill: var(--papir); stroke: light-dark(#CFCAC0, #4A4E54); stroke-width: 1.5; }
+.mal .t-strek { stroke: var(--soft); } .mal .t-papir { fill: var(--papir); stroke: var(--papir); }
+.mal .t-fot { fill: var(--sokk); stroke: var(--ink); } .mal .t-fyll { fill: var(--sokk); }
+.mal .t-sokk { fill: var(--sokk); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.mal .t-stripe { stroke: var(--bane); stroke-width: 3; }
+.mal .t-gulv { stroke: var(--ink); stroke-width: 1.8; } .mal .t-merke { stroke: var(--bane); stroke-width: 3; stroke-linecap: round; }
+.mal .t-linjal { fill: #F9D79A; stroke: #16181D; stroke-width: 1.5; } .mal .t-tynn { stroke: #16181D; stroke-width: 1; fill: none; }
+.mal .t-lite { font-size: 11px; fill: #16181D; }
+.mal .t-gul { fill: #F2B632; stroke: #16181D; stroke-width: 1.5; stroke-linejoin: round; } .mal .t-tre { fill: #F7E3C0; stroke: #16181D; stroke-width: 1.5; stroke-linejoin: round; }
+.mal .t-spiss { fill: light-dark(#16181D, #8A8F96); } .mal .t-visk { fill: var(--bane); stroke: #16181D; stroke-width: 1.5; }
+.mal .t-pil { stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; } .mal .t-bak { fill: var(--bg); }
+.mal .t-stor { font: 800 24px var(--tall); } .mal .t-ja { fill: light-dark(#155C50, #7FDCC8); } .mal .t-nei { fill: light-dark(#A63520, #F0765A); }
+</style>
 </head>
 <body>
 <div class="toppbar kompakt"><div class="inn">
@@ -42,13 +58,8 @@
 <a class="teaser skjul-innebygd" href="/"><span><b>Ny sko?</b> Finn størrelsen din i andre merker på ett minutt.</span><i>→</i></a>
 
 <h2>1. Gjør klar</h2>
-<svg viewBox="0 0 320 120" role="img" aria-label="Linjal, to ark og en blyant" style="width:100%;max-width:420px;display:block;margin:8px 0 16px">
-  <g fill="none" stroke="currentColor" stroke-width="2">
-    <rect x="10" y="10" width="22" height="100" rx="2"/>
-    <path d="M32 20h-8M32 30h-5M32 40h-8M32 50h-5M32 60h-8M32 70h-5M32 80h-8M32 90h-5M32 100h-8"/>
-    <rect x="60" y="10" width="80" height="100" rx="2"/><rect x="160" y="10" width="80" height="100" rx="2"/>
-    <path d="M280 15l10 0l0 75l-5 15l-5-15z"/>
-  </g>
+<svg viewBox="0 0 344 138" role="img" aria-label="To ark, en linjal, en blyant og løpesokkene dine." class="mal">
+  <rect class="t-ark" x="28" y="16" width="76" height="106" rx="3" transform="rotate(-4 66 69)"/><rect class="t-ark" x="44" y="18" width="76" height="106" rx="3"/><g transform="translate(150 118) rotate(-90)"><rect class="t-linjal" x="0" y="0" width="100.0" height="30" rx="3"/><path class="t-tynn" d="M6.0 0v10M14.4 0v6M22.8 0v6M31.2 0v6M39.6 0v6M48.0 0v10M56.4 0v6M64.8 0v6M73.2 0v6M81.6 0v6M90.0 0v10"/></g><g transform="translate(222 118) rotate(0)"><path class="t-gul" d="M-6-14V-84h12V-14z"/><path class="t-tre" d="M-6-14L0 0L6-14z"/><path class="t-spiss" d="M-2.2-5L0 0L2.2-5z"/><path class="t-visk" d="M-6 -84v-7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v7z"/></g><g transform="translate(262 22)"><path class="t-sokk" d="M8 0h34v52c0 8 5 12 14 17c12 6 12 25-4 25H32C16 94 8 84 8 68z"/><path class="t-stripe" d="M8 13h34M8 21h34"/></g>
 </svg>
 <ul>
   <li>Du trenger to ark som er lengre enn foten, en blyant og en linjal eller et målebånd.</li>
@@ -57,12 +68,8 @@
 </ul>
 
 <h2>2. Tegn rundt foten</h2>
-<svg viewBox="0 0 320 130" role="img" aria-label="Blyanten holdes loddrett mot hælen og tåa" style="width:100%;max-width:420px;display:block;margin:8px 0 16px">
-  <g fill="none" stroke="currentColor" stroke-width="2">
-    <path d="M10 115h300"/>
-    <path d="M60 113c-14 0-18-14-14-26c6-16 24-24 44-32c30-12 80-16 120-10c30 4 66 14 74 36c4 14-6 32-30 32z"/>
-    <path d="M46 30v83M288 30v83" stroke="var(--bane)" stroke-width="3"/>
-  </g>
+<svg viewBox="0 0 344 310" role="img" aria-label="Foten i sokk står på arket, sett ovenfra. Et rødt merke bak hælen og ett foran den lengste tåa. Under vises blyanten loddrett mot tåa, som er riktig, og på skrå, som gir for kort mål." class="mal">
+  <rect class="t-ark" x="14" y="26" width="316" height="144" rx="4"/><g fill="none"><g class="t-strek" stroke-width="11" stroke-linejoin="round"><path d="M50 102C50 80 64 70 84 70C112 70 140 77 165 69C190 59 212 53 232 55C248 58 252 74 250 88C248 110 238 128 222 139C206 148 186 144 166 138C140 130 112 134 86 134C64 134 50 124 50 102Z"/><ellipse cx="262" cy="70" rx="24" ry="15.5"/><ellipse cx="262" cy="94" rx="18" ry="10"/><ellipse cx="253" cy="112" rx="16" ry="9.5"/><ellipse cx="242" cy="127" rx="14" ry="9"/><ellipse cx="226" cy="139" rx="13" ry="8.5"/></g></g><g class="t-papir" stroke-width="7.5" stroke-linejoin="round"><path d="M50 102C50 80 64 70 84 70C112 70 140 77 165 69C190 59 212 53 232 55C248 58 252 74 250 88C248 110 238 128 222 139C206 148 186 144 166 138C140 130 112 134 86 134C64 134 50 124 50 102Z"/><ellipse cx="262" cy="70" rx="24" ry="15.5"/><ellipse cx="262" cy="94" rx="18" ry="10"/><ellipse cx="253" cy="112" rx="16" ry="9.5"/><ellipse cx="242" cy="127" rx="14" ry="9"/><ellipse cx="226" cy="139" rx="13" ry="8.5"/></g><g class="t-fot" stroke-width="1.8" paint-order="stroke" stroke-linejoin="round"><path d="M50 102C50 80 64 70 84 70C112 70 140 77 165 69C190 59 212 53 232 55C248 58 252 74 250 88C248 110 238 128 222 139C206 148 186 144 166 138C140 130 112 134 86 134C64 134 50 124 50 102Z"/><ellipse cx="262" cy="70" rx="24" ry="15.5"/><ellipse cx="262" cy="94" rx="18" ry="10"/><ellipse cx="253" cy="112" rx="16" ry="9.5"/><ellipse cx="242" cy="127" rx="14" ry="9"/><ellipse cx="226" cy="139" rx="13" ry="8.5"/></g><g class="t-fyll"><path d="M50 102C50 80 64 70 84 70C112 70 140 77 165 69C190 59 212 53 232 55C248 58 252 74 250 88C248 110 238 128 222 139C206 148 186 144 166 138C140 130 112 134 86 134C64 134 50 124 50 102Z"/><ellipse cx="262" cy="70" rx="24" ry="15.5"/><ellipse cx="262" cy="94" rx="18" ry="10"/><ellipse cx="253" cy="112" rx="16" ry="9.5"/><ellipse cx="242" cy="127" rx="14" ry="9"/><ellipse cx="226" cy="139" rx="13" ry="8.5"/><path d="M225 60L262 80V100L240 124L215 130Z"/></g><path class="t-merke" d="M46 40v116M290 40v116"/><text x="46" y="17" text-anchor="middle">Bak hælen</text><text x="330" y="17" text-anchor="end">Foran lengste tå</text><g transform="translate(0 0)"><path class="t-gulv" d="M12 274h140"/><path class="t-sokk" d="M12 214C44 214 72 226 92 240C106 250 106 273 90 273H12"/><g transform="translate(108 273) rotate(0)"><path class="t-gul" d="M-6-14V-70h12V-14z"/><path class="t-tre" d="M-6-14L0 0L6-14z"/><path class="t-spiss" d="M-2.2-5L0 0L2.2-5z"/><path class="t-visk" d="M-6 -70v-7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v7z"/></g><text x="12" y="300" class="t-ja">✓ Rett opp og ned</text></g><g transform="translate(178 0)"><path class="t-gulv" d="M12 274h140"/><path class="t-sokk" d="M12 214C44 214 72 226 92 240C106 250 106 273 90 273H12"/><g transform="translate(97 273) rotate(26)"><path class="t-gul" d="M-6-14V-70h12V-14z"/><path class="t-tre" d="M-6-14L0 0L6-14z"/><path class="t-spiss" d="M-2.2-5L0 0L2.2-5z"/><path class="t-visk" d="M-6 -70v-7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v7z"/></g><text x="12" y="300" class="t-nei">✗ På skrå: for kort</text></g>
 </svg>
 <ul>
   <li>Stå med full vekt på foten, rett opp og ned. Få gjerne hjelp av noen.</li>
@@ -72,12 +79,8 @@
 </ul>
 
 <h2>3. Mål lengden</h2>
-<svg viewBox="0 0 320 90" role="img" aria-label="Linjalen legges rett mellom de to merkene" style="width:100%;max-width:420px;display:block;margin:8px 0 16px">
-  <g fill="none" stroke="currentColor" stroke-width="2">
-    <rect x="20" y="40" width="280" height="22" rx="2"/>
-    <path d="M40 40v8M70 40v6M100 40v8M130 40v6M160 40v8M190 40v6M220 40v8M250 40v6M280 40v8"/>
-    <path d="M30 20v60M290 20v60" stroke="var(--bane)" stroke-width="3"/>
-  </g>
+<svg viewBox="0 0 344 184" role="img" aria-label="Omrisset av foten på arket. Linjalen ligger rett mellom de to merkene og viser 27,2 centimeter." class="mal">
+  <rect class="t-ark" x="14" y="34" width="316" height="144" rx="4"/><g fill="none"><g class="t-strek" stroke-width="11" stroke-linejoin="round"><path d="M50 102C50 80 64 70 84 70C112 70 140 77 165 69C190 59 212 53 232 55C248 58 252 74 250 88C248 110 238 128 222 139C206 148 186 144 166 138C140 130 112 134 86 134C64 134 50 124 50 102Z"/><ellipse cx="262" cy="70" rx="24" ry="15.5"/><ellipse cx="262" cy="94" rx="18" ry="10"/><ellipse cx="253" cy="112" rx="16" ry="9.5"/><ellipse cx="242" cy="127" rx="14" ry="9"/><ellipse cx="226" cy="139" rx="13" ry="8.5"/></g></g><g class="t-papir" stroke-width="7.5" stroke-linejoin="round"><path d="M50 102C50 80 64 70 84 70C112 70 140 77 165 69C190 59 212 53 232 55C248 58 252 74 250 88C248 110 238 128 222 139C206 148 186 144 166 138C140 130 112 134 86 134C64 134 50 124 50 102Z"/><ellipse cx="262" cy="70" rx="24" ry="15.5"/><ellipse cx="262" cy="94" rx="18" ry="10"/><ellipse cx="253" cy="112" rx="16" ry="9.5"/><ellipse cx="242" cy="127" rx="14" ry="9"/><ellipse cx="226" cy="139" rx="13" ry="8.5"/></g><rect class="t-linjal" x="40" y="87" width="285.1" height="30" rx="3"/><path class="t-tynn" d="M46.0 87v10M55.0 87v6M63.9 87v6M72.9 87v6M81.9 87v6M90.9 87v10M99.8 87v6M108.8 87v6M117.8 87v6M126.7 87v6M135.7 87v10M144.7 87v6M153.6 87v6M162.6 87v6M171.6 87v6M180.6 87v10M189.5 87v6M198.5 87v6M207.5 87v6M216.4 87v6M225.4 87v10M234.4 87v6M243.4 87v6M252.3 87v6M261.3 87v6M270.3 87v10M279.2 87v6M288.2 87v6M297.2 87v6M306.1 87v6M315.1 87v10"/><text x="90.9" y="109" text-anchor="middle" class="t-lite">5</text><text x="135.7" y="109" text-anchor="middle" class="t-lite">10</text><text x="180.6" y="109" text-anchor="middle" class="t-lite">15</text><text x="225.4" y="109" text-anchor="middle" class="t-lite">20</text><text x="270.3" y="109" text-anchor="middle" class="t-lite">25</text><text x="315.1" y="109" text-anchor="middle" class="t-lite">30</text><path class="t-merke" d="M46 40v124M290 40v124"/><path class="t-pil" d="M52 24h232M60 18l-8 6l8 6M276 18l8 6l-8 6"/><rect class="t-bak" x="124" y="8" width="88" height="25"/><text x="168" y="31" text-anchor="middle" class="t-stor">27,2 cm</text>
 </svg>
 <ul>
   <li>Mål rett mellom de to merkene, ikke på skrå over arket.</li>
