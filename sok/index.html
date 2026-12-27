@@ -554,7 +554,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   });
 
   // Størrelsesveileder: fra en sko brukeren har til størrelse og passform i søket.
-  const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Icebug', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony', 'VJ'];
+  const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Craft', 'Hoka', 'Icebug', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony', 'VJ'];
   const msStr = []; for (let n = 35; n <= 49; n += 0.5) msStr.push(n);
   let ms = { merke: '', str: 44, passform: '', plager: [], ...(valg.minSko ?? {}) };
   if (!Array.isArray(ms.plager)) ms.plager = [];

@@ -8,6 +8,32 @@
 // Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
 // håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
 export const MODELLKATALOG = [
+  // Craft, lest 27. desember 2026 på craftsportswear.com/no av en annen assistent med nettleser. Vei til sti gir begge merkene.
+  // Underlag er tomt der Craft bare skriver «løpesko», «ulikt terreng» eller grus.
+  {"merke": "Craft", "modell": "Pacer 2", "underlag": ["vei"], "bruk": ["tempo", "daglig"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/pacer-2-m-white-flourange-1917018-900576"},
+  {"merke": "Craft", "modell": "Pacer", "underlag": [], "bruk": ["daglig", "rolig"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/pacer-m-male-ray-blaze-1915025-355396"},
+  {"merke": "Craft", "modell": "Endurance 3", "underlag": ["vei", "sti"], "bruk": ["daglig", "lang"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/endurance-3-w-pale-leaf-contrast-white-c17702-655w"},
+  {"merke": "Craft", "modell": "Endurance 2", "underlag": [], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/endurance-2-m-male-granite-acid-1914832-985618"},
+  {"merke": "Craft", "modell": "OL Norway Endurance 2", "underlag": ["vei", "sti"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/ol-norway-endurance-2-m-tofu-team-1916825-905777"},
+  {"merke": "Craft", "modell": "Atmosfär 1", "underlag": ["vei"], "bruk": ["rolig", "lang", "daglig"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/atmosfar-1-m-white-contrast-blue-c17703-100l"},
+  {"merke": "Craft", "modell": "Vild 1", "underlag": ["sti", "fjell"], "bruk": ["tempo"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/vild-1-m-pace-c17741-5770"},
+  {"merke": "Craft", "modell": "Kype PRO", "underlag": [], "bruk": ["konk"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/kype-pro-m-bright-azure-1915503-3650"},
+  {"merke": "Craft", "modell": "Kype Gravel", "underlag": [], "bruk": ["konk", "lang"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/kype-gravel-m-white-c18385-1000"},
+  {"merke": "Craft", "modell": "Nordic Trail 2", "underlag": ["sti", "vei"], "bruk": [], "stotte": null, "kilde": "https://www.craftsportswear.com/no/nordic-trail-2-m-black-1915497-9990"},
+  {"merke": "Craft", "modell": "Nordlite Speed 2", "underlag": ["vei"], "bruk": ["lang", "tempo"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/nordlite-speed-2-m-black-c17699-9990"},
+  {"merke": "Craft", "modell": "Xplor 2", "underlag": ["vei", "sti"], "bruk": [], "stotte": null, "kilde": "https://www.craftsportswear.com/no/xplor-2-m-flourange-contrast-black-1916806-576k"},
+  {"merke": "Craft", "modell": "Nordlite Ultra 2", "underlag": ["vei", "sti"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/nordlite-ultra-2-m-ash-white-1915200-895000"},
+  {"merke": "Craft", "modell": "Nordlite Ultra Pro", "underlag": ["vei", "sti"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/nordlite-ultra-pro-m-leaf-contrast-yellow-1916804-647y"},
+  {"merke": "Craft", "modell": "Nordlite Ultra Pro Matryx", "underlag": ["vei", "sti"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/nordlite-ultra-pro-matryx-m-granite-slate-1917022-985992"},
+  {"merke": "Craft", "modell": "Xplor Pro", "underlag": ["vei", "sti"], "bruk": [], "stotte": null, "kilde": "https://www.craftsportswear.com/no/xplor-pro-m-granite-1916068-9850"},
+  {"merke": "Craft", "modell": "Xplor Pro Matryx", "underlag": ["vei", "sti"], "bruk": [], "stotte": null, "kilde": "https://www.craftsportswear.com/no/xplor-pro-matryx-m-granite-slate-1917020-985992"},
+  {"merke": "Craft", "modell": "Nordlite Tempo", "underlag": [], "bruk": ["tempo"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/nordlite-tempo-m-male-white-1915501-900000"},
+  {"merke": "Craft", "modell": "Repel", "underlag": ["vei", "sti"], "bruk": [], "stotte": null, "kilde": "https://www.craftsportswear.com/no/repel-m-granite-c17824-9850"},
+  {"merke": "Craft", "modell": "V150 Engineered", "underlag": [], "bruk": ["hverdag"], "stotte": "noytral", "kilde": "https://www.craftsportswear.com/no/v150-engineered-m-men-royal-1908265-345000"},
+  {"merke": "Craft", "modell": "OL Norway Pure Trail X", "underlag": ["sti"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/ol-norway-pure-trail-x-m-real-team-1916827-376777"},
+  {"merke": "Craft", "modell": "Endurance Trail", "underlag": ["sti"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/endurance-trail-m-26398"},
+  {"merke": "Craft", "modell": "Trail Elite", "underlag": ["sti"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.craftsportswear.com/no/trail-elite-m-men-black-silver-1911737-999926"},
+  {"merke": "Craft", "modell": "ADV Nordic Trail", "underlag": ["sti"], "bruk": [], "stotte": null, "kilde": "https://www.craftsportswear.com/no/adv-nordic-trail-m-black-1912177-999000"},
   // VJ, lest 27. desember 2026 på vjshoes.no, vjshoes.uk og vjshoes.ca av en annen assistent med nettleser. VJ oppgir ikke pronasjonsstøtte.
   {"merke": "VJ", "modell": "Ultra 3", "underlag": ["sti", "fjell", "vei"], "bruk": ["lang", "ultra"], "stotte": null, "kilde": "https://vjshoes.no/products/vj-ultra-bl"},
   {"merke": "VJ", "modell": "MAXx2", "underlag": ["sti", "fjell", "myr"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-maxx2"},

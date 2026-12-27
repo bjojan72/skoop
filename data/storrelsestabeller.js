@@ -3,6 +3,14 @@
 // Nøkkel: merkenavn med små bokstaver. system: hvilket system feeden bruker.
 
 export const STORRELSESTABELLER = {
+  craft: {
+    system: 'US',
+    // Kilde: Crafts egen størrelsesguide på produktsidene (craftsportswear.com/no, Pacer 2 M og Endurance 3 W), kolonnene US og EUR,
+    // lest 27.12.2026 av en annen assistent med nettleser. Dametabellen har en trykkfeil: EUR 29 ½ ved UK 6. Herretabellen
+    // har 39 ½ ved UK 6, og det brukes her. Dame-US er herre-US pluss 1.
+    tilEu: { 7: 39.5, 7.5: 40, 8: 40.5, 8.5: 41.5, 9: 42, 9.5: 43, 10: 43.5, 10.5: 44, 11: 44.5, 11.5: 45, 12: 45.5, 12.5: 46.5, 13: 47, 14: 48.5, 15: 49.5 },
+    tilEuDame: { 5: 35.5, 5.5: 36, 6: 37, 6.5: 37.5, 7: 38, 7.5: 38.5, 8: 39.5, 8.5: 40, 9: 40.5, 9.5: 41.5, 10: 42, 11: 43.5 },
+  },
   icebug: {
     system: 'UK',
     // Kilde: Icebugs egen størrelsesguide (icebug.com/en-NO, Myr Men's og Myr Women's BUGrip), lest 27.12.2026 av en annen

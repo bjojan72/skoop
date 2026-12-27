@@ -93,6 +93,15 @@ export const FOTLENGDE = {
       50: 320, [50 + 2 / 3]: 325,
     },
   },
+  craft: {
+    // Craft oppgir CM uten forklaring. US 9 er 27 cm, altså den japanske størrelsen (som hos Asics og Mizuno), ikke foten.
+    // Fotlengden er derfor et ANSLAG fra merkets egen US-størrelse (se fraUs). Dame-US ligger 1 over herre-US (EU 42: 10 og 9).
+    kilde: 'Craft sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    anslagTekst: 'Craft oppgir centimeter i størrelsesguiden sin, men forklarer ikke hva som er målt. Tallene følger den japanske størrelsen, som er lengre enn foten. Tallene under er derfor vårt anslag, regnet fra Crafts egne amerikanske størrelser. De kan avvike med en halv størrelse.',
+    mm: fraUs(STORRELSESTABELLER.craft.tilEu, 0),
+    dame: fraUs(STORRELSESTABELLER.craft.tilEuDame, 1),
+  },
   icebug: {
     // Icebug oppgir CM, men skriver «The cm and inches length is the length of the innersole». Det er innersålen, ikke foten.
     // Fotlengden er derfor et ANSLAG fra merkets egen US-størrelse (se fraUs). Dame-US ligger 1,5 over herre-US (EU 40: 8,5 og 7).

@@ -156,7 +156,7 @@ export const MERKER_MED_TABELL = Object.keys(FOTLENGDE).sort();
 export const UTEN_OMREGNING = [...Object.keys(EGNE_TABELLER), ...Object.keys(UTEN_TABELL)];
 
 /** Visningsnavn for merkene i omregneren. */
-export const MERKENAVN = { altra: 'Altra', brooks: 'Brooks', mizuno: 'Mizuno', puma: 'Puma', salomon: 'Salomon', saucony: 'Saucony', adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', icebug: 'Icebug', 'new balance': 'New Balance', nike: 'Nike', on: 'On', vj: 'VJ', northug: 'Northug', ezinne: 'Ezinne' };
+export const MERKENAVN = { altra: 'Altra', brooks: 'Brooks', craft: 'Craft', mizuno: 'Mizuno', puma: 'Puma', salomon: 'Salomon', saucony: 'Saucony', adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', icebug: 'Icebug', 'new balance': 'New Balance', nike: 'Nike', on: 'On', vj: 'VJ', northug: 'Northug', ezinne: 'Ezinne' };
 
 /** Viser tredjedeler som 42 2/3, slik merkene selv skriver dem. */
 export function visEu(n) {

@@ -358,12 +358,12 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let valg = {};
 try { valg = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
-const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Icebug', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony', 'VJ'];
+const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Craft', 'Hoka', 'Icebug', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony', 'VJ'];
 const STR = []; for (let n = 35; n <= 49; n += 0.5) STR.push(n);
 const p = { kjonn: valg.kjonn || 'herre', merke: '', modell: '', str: 44, passform: '', plager: [], ...(valg.minSko || {}) };
 // Modellnavn vi har lest på merkenes egne sider. Andre merker får fritekst uten forslag.
 const modellerFor = (merke) => [...new Set(MODELLKATALOG.filter((r) => r.merke.toLowerCase() === String(merke).toLowerCase()).map((r) => r.modell))].sort();
-const EKSEMPEL = { Adidas: 'Adizero SL', Asics: 'Novablast 5', Brooks: 'Ghost 17', Hoka: 'Clifton 10', Icebug: 'Pytho 7 BUGrip', Mizuno: 'Wave Rider 29', 'New Balance': '1080 v14', Nike: 'Pegasus 41', On: 'Cloudmonster 2', Puma: 'Velocity Nitro 3', Salomon: 'Speedcross 6', Saucony: 'Ride 18', Altra: 'Torin 9' };
+const EKSEMPEL = { Adidas: 'Adizero SL', Asics: 'Novablast 5', Brooks: 'Ghost 17', Craft: 'Endurance 3', Hoka: 'Clifton 10', Icebug: 'Pytho 7 BUGrip', Mizuno: 'Wave Rider 29', 'New Balance': '1080 v14', Nike: 'Pegasus 41', On: 'Cloudmonster 2', Puma: 'Velocity Nitro 3', Salomon: 'Speedcross 6', Saucony: 'Ride 18', Altra: 'Torin 9' };
 if (!Array.isArray(p.plager)) p.plager = [];
 if (!Array.isArray(p.fotform)) p.fotform = [];
 if (p.passform === 'vrist') { p.passform = 'passe'; if (!p.plager.includes('vrist')) p.plager.push('vrist'); }

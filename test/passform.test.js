@@ -213,6 +213,16 @@ test('Icebug: fotlengde fra US-størrelsen, ikke fra innersålen, og kjønn midt
   assert.equal(passformFor('Icebug Aura W RB9X').generelt, true);
 });
 
+test('Craft: fotlengde fra US-størrelsen, og riktig modell når navnene ligner', async () => {
+  const { katalograd, passformFor } = await import('../src/data/modeller.js');
+  assert.equal(fotlengde('Craft', 42, 'herre'), 262.5);
+  assert.equal(fotlengde('Craft', 39.5, 'dame'), fotlengde('Craft', 39.5, 'herre'));
+  assert.equal(katalograd('Craft Nordlite Ultra Pro Matryx W').modell, 'Nordlite Ultra Pro Matryx');
+  assert.equal(katalograd('Craft Endurance 3 M').modell, 'Endurance 3');
+  assert.match(passformFor('Craft OL Norway Endurance 2 dame').tekst, /liten i størrelsen/);
+  assert.match(passformFor('Craft OL Norway Endurance 2 herre').tekst, /romslig forfot/);
+});
+
 test('VJ: egen tabell og egne råd, men aldri omregning til eller fra andre merker', async () => {
   const { storrelseIMerke, storrelseForFot, storrelserFor, MERKER_MED_TABELL } = await import('../src/passform.js');
   const { passformFor } = await import('../src/data/modeller.js');
@@ -332,7 +342,7 @@ test('spesifikasjonene er plausible, har merkets egen kilde og treffer en modell
   const { SPESIFIKASJONER } = await import('../data/spesifikasjoner.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`));
-  const VERTER = { Asics: 'asics.com', adidas: /^www\.adidas\.(com|no)$/, Altra: 'altrarunning.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: 'salomon.com', Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk)$/, VJ: /vj(shoes|sport)\./ };
+  const VERTER = { Asics: 'asics.com', adidas: /^www\.adidas\.(com|no)$/, Altra: 'altrarunning.com', Craft: 'craftsportswear.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: 'salomon.com', Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk)$/, VJ: /vj(shoes|sport)\./ };
   const sett = new Set();
   for (const s of SPESIFIKASJONER) {
     const id = `${s.merke}|${s.modell}|${s.kjonn}`;
