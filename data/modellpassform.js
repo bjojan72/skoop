@@ -7,6 +7,27 @@
 // Mizuno er lest på merkets side for Australia og New Zealand, der beskrivelsen og en merkelapp ved størrelsesvelgeren
 // noen ganger sier ulike ting. De radene er holdt utenfor til vi har lest den europeiske siden.
 export const MODELLPASSFORM = [
+  // On, lest 27. desember 2026 på on.com/en-no under «Size & Fit». Bare kjønnet som ble lest, der bare ett ble lest.
+  { merke: 'On', modell: 'Cloudmonster 3 Hyper', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudmonster-3-hyper-3mg1006/mens/dew-black-shoes-3MG10063374' },
+  { merke: 'On', modell: 'Cloudsoma', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudsoma-m-3mf3065/mens/urchin-agave-shoes-3MF30655314' },
+  { merke: 'On', modell: 'Cloudrunner 3 Max', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudrunner-3-max-m-3mg3020/mens/white-glacier-shoes-3MG30200813' },
+  { merke: 'On', modell: 'Cloudultra Peak', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudultra-peak-w-3wf3008/womens/black-black-shoes-3WF30081043' },
+  { merke: 'On', modell: 'Cloudspike Amplius 2', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudspike-amplius-2-w-3wf1020/womens/white-frost-shoes-3WF10200664' },
+  { merke: 'On', modell: 'Cloudswift 4', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudswift-4-3mf1013/mens/alloy-glacier-shoes-3MF10131014' },
+  { merke: 'On', modell: 'Cloudspike Citius 2', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudspike-citius-2-w-3wf1021/womens/white-frost-shoes-3WF10210664' },
+  { merke: 'On', modell: 'Cloudspike XC', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudspike-xc-3we3032/womens/white-white-shoes-3WE30321200' },
+  { merke: 'On', modell: 'Cloudultra Pro', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudultra-pro-m-3mf3017/mens/ivory-celeste-shoes-3MF30175298' },
+  { merke: 'On', modell: 'Cloudmonster Hyper', kjonn: 'herre', halv: 0, sitat: 'True to size.', kilde: 'https://www.on.com/en-no/products/cloudmonster-hyper-m-3me1013/mens/black-lima-shoes-3ME10132535' },
+  { merke: 'On', modell: 'Cloudsurfer Trail 2', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudsurfer-trail-2-m-3mf3022/mens/black-eclipse-shoes-3MF30220106' },
+  { merke: 'On', modell: 'Cloudboom Volt', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudboom-volt-m-3mg1112/mens/iceberg-mantis-shoes-3MG11124915' },
+  { merke: 'On', modell: 'Cloudsurfer Next', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudsurfer-next-3me3002/mens/stone-marsh-shoes-3ME30024720' },
+  { merke: 'On', modell: 'Cloudrise Cyclon', halv: 0, sitat: 'True to size.', kilde: 'https://www.on.com/en-no/products/cloudrise-cyclon-m-3me1056/mens/undyed-shoes-3ME10560481' },
+  { merke: 'On', modell: 'Cloudrise Cyclon 1.1', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudrise-cyclon-1-1-w-3wf3069/womens/undyed-shoes-3WF30690481' },
+  { merke: 'On', modell: 'Cloudspark', kjonn: 'dame', halv: 0, sitat: 'True to size.', kilde: 'https://www.on.com/en-no/products/cloudspark-w-3we1040/womens/cream-honeydew-shoes-3WE10403186' },
+  { merke: 'On', modell: 'Cloudneo', kjonn: 'dame', halv: 0, sitat: 'True to size.', kilde: 'https://www.on.com/en-no/products/cloudneo-42cloudneo/womens/undyed-shoes-42.98709' },
+  { merke: 'On', modell: 'Cloudvista 2', kjonn: 'dame', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudvista-2-3we3013/womens/black-black-shoes-3WE30131043' },
+  { merke: 'On', modell: 'Cloudvista 3', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudvista-3-w-3wg3019/womens/oyster-barberry-shoes-3WG30195308' },
+  { merke: 'On', modell: 'Cloudboom Echo 3', halv: 0, sitat: 'True to size.', kilde: 'https://www.on.com/en-us/products/cloudboom-echo-3-3wd1049' },
   // New Balance, FuelCell Rebel v5 dame: sett av Jan Rune 27.12.2026 under «FAQs» på produktsiden. Rådet gjelder den som ligger
   // mellom to størrelser, så det er merknad og ikke tall. Herresiden er ikke lest.
   { merke: 'New Balance', modell: 'FuelCell Rebel v5', kjonn: 'dame', halv: null, merknad: 'New Balance sier at modellen sitter tett og at mange synes den er litt liten. Ligger du mellom to størrelser, anbefaler de den største', sitat: "This shoe is designed for a snug fit, and many runners find it runs slightly small. If you're between sizes, New Balance recommends sizing up.", kilde: 'https://www.newbalance.com/pd/fuelcell-rebel-v5/WFCXV5-50688.html?dwvar_WFCXV5-50688_style=WFCX3WA' },

@@ -82,6 +82,14 @@ export const FOTLENGDE = {
       50: 320, [50 + 2 / 3]: 325,
     },
   },
+  on: {
+    // Kilde: on.com «Size & Fit» på Cloudmonster 3, herre og dame, lest 27.12.2026. On oppgir JP-størrelse i cm og skriver selv
+    // at den er fotlengden pluss «about 1 cm». Fotlengden er derfor JP minus 10 mm, og merkes som ANSLAG fordi On sier «about».
+    kilde: 'On sin offisielle størrelsestabell (JP-størrelse minus ca. 1 cm)',
+    anslag: true,
+    mm: { 40: 240, 40.5: 245, 41: 250, 42: 255, 42.5: 260, 43: 265, 44: 270, 44.5: 275, 45: 280, 46: 285, 47: 290, 47.5: 295, 48: 300, 49: 310 },
+    dame: { 36: 210, 36.5: 215, 37: 220, 37.5: 225, 38: 230, 38.5: 235, 39: 240, 40: 245, 40.5: 250, 41: 255, 42: 260, 42.5: 265, 43: 270, 44: 280 },
+  },
   adidas: {
     // Kilde: adidas.com «Size Guide», Men's and women's adidas footwear sizing, «Heel-toe» i cm. Sjekket 21.12.2026.
     // Samme tabell for herre og dame. JP-raden er skostørrelse, ikke fotlengde, og brukes ikke.
