@@ -11,7 +11,7 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 
 ## Teknikk
 
-- Node 22 med `node:sqlite`, ESM, ingen avhengigheter. `npm test` skal være grønn før alt som publiseres (66 tester på grenen `icebug-venter`).
+- Node 22 med `node:sqlite`, ESM, ingen avhengigheter. `npm test` skal være grønn før alt som publiseres (66 tester).
 - `npm run demo` bygger `sok/tilbud.json` og modellsidene i `sko/` fra eksempeldata i `test/fixtures`.
   Rediger aldri filene i `sko/` for hånd. Malene ligger i `src/modellsider.js`.
 - Publisering: GitHub Pages fra `main`, med `CNAME` skooper.no. Et push er ute etter ett til tre minutter.
@@ -111,11 +111,11 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
 - Kundeskalaer (New Balance, Salomon, Nike, Asics) er samlet, men ikke brukt. Grensen for «liten» og «stor» er ikke bestemt.
 - Felt som fall, såletykkelse, vekt og demping samles fra og med Saucony. Tidligere merker mangler dem.
 - Forsiden spør «Hva skal du bruke dem til?» (underlag og bruk, valgfritt). Svaret lagres i `skoop:valg` og brukes som filter i søket.
-- Icebug ligger på grenen `icebug-venter` til eieren har godkjent den: 15 modeller, herre- og dametabell. CM hos Icebug er innersålen, ikke foten,
+- Icebug er publisert 27. desember: 15 modeller, herre- og dametabell. Herretabellen er kontrollert mot Icebugs side, dametabellen er bare lest av Dot. CM hos Icebug er innersålen, ikke foten,
   så fotlengden er et anslag fra US-størrelsen. adidas 44 gir derfor ca. 43. Icebug har ikke selv sagt noe om størrelse mot andre merker.
 - VJ (`vj-venter`): CM hos VJ er fotlengde med trang konkurransepassform, ikke et etikettall. Utregningen gir lavere størrelse enn VJs egne råd
   om vanlig størrelse, også fra US-størrelsen. Merkets råd per modell må gå foran utregningen før grenen kan flettes.
-- Hver modell i katalogen har egen side i `guide/storrelse/<merke>/<modell>/`, med merkets råd, omregner og bruk. Elleve merker på main, tolv med Icebug.
+- Hver modell i katalogen har egen side i `guide/storrelse/<merke>/<modell>/`, med merkets råd, omregner og bruk. Tolv merker.
   Sidene, `guide/sokeindeks.json` og størrelseslinjene i `sitemap.xml` bygges med `npm run merkeguider`. Får en modell nytt navn eller fjernes,
   slettes merkets mappe først, ellers blir den gamle siden liggende.
 - Nye guider: piggsko, vinterstørrelse, smal fot og «Hvor gnager det?». Guideoversikten har kategorier og søk.
