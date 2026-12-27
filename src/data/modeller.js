@@ -117,7 +117,7 @@ export function passformFor(tittel = '') {
   const r = MODELLPASSFORM.filter((x) => (!x.kjonn || x.kjonn === kjonn) && new RegExp(` ${norm(`${x.merke} ${x.modell}`).trim()}(?![0-9a-z])(?! [0-9])`).test(t))
     .sort((a, b) => b.modell.length - a.modell.length)[0];
   if (!r) return null;
-  const tekst = r.halv > 0 ? `${r.merke} anbefaler en halv størrelse opp på denne modellen`
+  const tekst = r.merknad ? r.merknad : r.halv > 0 ? `${r.merke} anbefaler en halv størrelse opp på denne modellen`
     : r.halv < 0 ? `${r.merke} anbefaler en halv størrelse ned på denne modellen`
     : r.halv === 0 ? `${r.merke} sier at modellen er normal i størrelsen` : r.merknad;
   return { halv: r.halv, tekst, sitat: r.sitat, kilde: r.kilde };
