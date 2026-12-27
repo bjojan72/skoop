@@ -7,6 +7,7 @@
 // Hiking er ikke løping og gir ingen merking. Rene tursko (Transport, Speedgoat Hike) er utelatt.
 // Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
 // håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
+// Modellnavn skrives slik merket selv skriver dem. De oversettes aldri, med mindre merket har et offisielt norsk navn.
 export const MODELLKATALOG = [
   // La Sportiva, lest 27. desember 2026 på lasportiva.com/no av en annen assistent med nettleser.
   {"merke": "La Sportiva", "modell": "Prodigio 2", "underlag": ["sti"], "bruk": ["lang", "konk"], "stotte": null, "kilde": "https://www.lasportiva.com/no/shoes-trail-running-prodigio-2-man-zfrs106"},

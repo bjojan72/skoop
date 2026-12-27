@@ -234,7 +234,6 @@ test('La Sportiva, inov8 og NNormal: fotlengde, bredde og riktig modell og kjøn
   assert.equal(k('La Sportiva Bushido III Wide Woman Gtx'), 'Bushido III');
   assert.equal(k('inov-8 TRAILFLY™ MAX V2 Womens'), 'Trailfly Max V2');
   assert.equal(k('NNormal Cadi Gore-Tex'), 'Cadí GTX');
-  assert.equal(k('Craft Atmosfære 1 W'), 'Atmosfär 1');
   assert.equal(passformFor('inov8 Trailtalon herre').halv, 0.5);
   assert.equal(passformFor('inov8 Trailtalon Max dame').halv, 0.5);
   assert.equal(passformFor('inov8 Trailtalon Max herre'), null);

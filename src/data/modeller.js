@@ -94,7 +94,7 @@ const KATALOG = [
 
 // «9+» er en egen modell hos Altra, ikke det samme som «9». Plusstegnet skrives derfor ut.
 // Northug og Ezinne skriver størrelsesspennet i navnet («UP 30 (41-46)»). Det tas bort, så det ikke leses som en versjon.
-const rens = (t) => ` ${String(t).toLowerCase().replace(/\(?\b3\d\s?[-–]\s?4\d\b\)?|\(?\b4\d\s?[-–]\s?4\d\b\)?/g, ' ').replace(/(\d)\s?(\+|plus\b)/g, '$1 pluss ').replace(/atmosfære/g, 'atmosfar').replace(/ä/g, 'a').replace(/í/g, 'i').replace(/inov-8/g, 'inov8').replace(/[^a-z0-9æøå]+/g, ' ').trim()} `;
+const rens = (t) => ` ${String(t).toLowerCase().replace(/\(?\b3\d\s?[-–]\s?4\d\b\)?|\(?\b4\d\s?[-–]\s?4\d\b\)?/g, ' ').replace(/(\d)\s?(\+|plus\b)/g, '$1 pluss ').replace(/ä/g, 'a').replace(/í/g, 'i').replace(/inov-8/g, 'inov8').replace(/[^a-z0-9æøå]+/g, ' ').trim()} `;
 // Icebug, La Sportiva og Craft skriver kjønnet midt i navnet («Pytho6 M BUGrip», «Myr Women's BUGrip»). Det flyttes bakerst, så modellnavnet henger sammen.
 function norm(tekst) {
   const t = rens(tekst);
