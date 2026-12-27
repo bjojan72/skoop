@@ -6,6 +6,7 @@ import { STORRELSESTABELLER } from '../data/storrelsestabeller.js';
 import { MODELLPASSFORM, MERKEPASSFORM, ALTRA_FORM } from '../data/modellpassform.js';
 import { MODELLKATALOG } from '../data/modellkatalog.js';
 import { SPESIFIKASJONER } from '../data/spesifikasjoner.js';
+import { BREDDER } from '../data/bredder.js';
 import { passformFor, egenskaperFor, UNDERLAG, BRUK } from './data/modeller.js';
 import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, visEu, modellAvvik } from './passform.js';
 
@@ -349,6 +350,46 @@ ${linjer.map(([l, v]) => `<tr><th scope="row">${l}</th>${(l === 'Plate i sålen'
 <p class="kildelinje">${esc(noter.join(' '))} ${kilder.map((x) => `<a href="${esc(x.kilde)}" rel="nofollow noopener">Kilde${kilder.length > 1 ? ` ${x.kjonn}` : ''}: ${esc(vert(x.kilde))}</a>`).join('. ')}</p>`;
 }
 
+// Hvilke bredder modellen finnes i. Mangler modellen her, sier vi ingenting, for da vet vi det ikke.
+const BREDDENAVN = { smal: 'Smal', normal: 'Vanlig', bred: 'Bred', ekstra: 'Ekstra bred' };
+const breddeinfo = (r) => BREDDER.filter((x) => x.merke === r.merke && x.modell === r.modell).sort((a, b) => (b.kjonn || '').localeCompare(a.kjonn || ''));
+function breddeseksjon(r, navn) {
+  const k = breddeinfo(r);
+  if (!k.length) return '';
+  const bred = k.some((x) => 'bred' in x.bredder || 'ekstra' in x.bredder);
+  const linjer = Object.keys(BREDDENAVN).filter((b) => k.some((x) => b in x.bredder));
+  const strek = linjer.some((b) => k.some((x) => !(b in x.bredder)));
+  const kilder = [...new Map(k.map((x) => [x.kilde, x])).values()];
+  return `<h2>Finnes ${esc(r.modell)} i ${bred ? 'bred' : 'smal'} utgave?</h2>
+<p><b>Ja${k.length === 1 && k[0].kjonn ? `, til ${k[0].kjonn}` : ''}.</b> ${esc(navn)} lager den i disse breddene:</p>
+<div class="rull"><table class="tabell tett spes">${k[0].kjonn ? `<tr><th></th>${k.map((x) => `<th>${storForbokstav(x.kjonn)}</th>`).join('')}</tr>` : ''}
+${linjer.map((b) => `<tr><th scope="row">${BREDDENAVN[b]}</th>${k.map((x) => `<td>${b in x.bredder ? `Ja${x.bredder[b] ? `<small>${esc(x.bredder[b])}</small>` : ''}` : '–'}</td>`).join('')}</tr>`).join('\n')}</table></div>
+<p class="kildelinje">${strek ? 'Strek betyr at vi ikke fant bredden på siden. ' : ''}Norske butikker kan ha færre bredder enn merket selv. <a href="/guide/bred-fot/">Hva betyr breddene?</a> ${kilder.map((x) => `<a href="${esc(x.kilde)}" rel="nofollow noopener">Kilde${kilder.length > 1 ? ` ${x.kjonn}` : ''}: ${esc(vert(x.kilde))}</a>`).join('. ')}</p>
+
+`;
+}
+
+// Listen over modeller i bred eller smal utgave, satt inn mellom merkelappene i de to håndskrevne guidene.
+function breddeliste(typer) {
+  const altra = typer.includes('bred') ? Object.entries(ALTRA_FORM.modeller).filter(([, x]) => x.bred).flatMap(([modell, x]) => x.bred.map((kjonn) => ({ merke: 'Altra', modell, kjonn, bredder: { bred: '' } }))) : [];
+  const treff = [...BREDDER, ...altra].filter((x) => typer.some((t) => t in x.bredder) && MODELLER.some((r) => r.merke === x.merke && r.modell === x.modell));
+  const merker = [...new Set(treff.map((x) => x.merke))].sort((a, b) => a.localeCompare(b, 'nb'));
+  return merker.map((m) => {
+    const modeller = [...new Set(treff.filter((x) => x.merke === m).map((x) => x.modell))].sort((a, b) => a.localeCompare(b, 'nb', { numeric: true }));
+    return `<details class="valg"><summary>${esc(MERKENAVN[nokkel(m)])}<small>${modeller.length}</small></summary><ul>${modeller.map((modell) => {
+      const k = treff.filter((x) => x.merke === m && x.modell === modell);
+      const om = [k.length === 1 && k[0].kjonn ? `bare funnet til ${k[0].kjonn}` : '', typer.includes('bred') && k.some((x) => 'ekstra' in x.bredder) ? (k.some((x) => 'bred' in x.bredder) ? 'også ekstra bred' : 'ekstra bred') : ''].filter(Boolean).join(', ');
+      return `<li><a href="/guide/storrelse/${modellsti({ merke: m, modell })}">${esc(modell)}</a>${om ? ` (${om})` : ''}</li>`;
+    }).join('')}</ul></details>`;
+  }).join('\n');
+}
+async function settInnBreddeliste(sti, typer) {
+  const fil = new URL(sti, ROT), html = await readFile(fil, 'utf8');
+  const ny = html.replace(/(<!-- breddeliste -->)[\s\S]*?(<!-- \/breddeliste -->)/, (_, a, b) => `${a}\n${breddeliste(typer)}\n${b}`);
+  if (!ny.includes('<!-- breddeliste -->')) throw new Error(`Mangler merkelapp for breddeliste i ${sti}`);
+  await writeFile(fil, ny);
+}
+
 function modellside(r) {
   const m = nokkel(r.merke), navn = MERKENAVN[m], full = `${navn} ${r.modell}`;
   const t = FOTLENGDE[m];
@@ -423,7 +464,7 @@ ${lapper.length ? `<h2>Hva er ${esc(r.modell)} laget for?</h2>
 <ul class="merkelapper">${lapper.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
 <p class="kildelinje">Hentet fra ${esc(genitiv(navn))} egen omtale av modellen. <a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a>${r.stotte ? '. <a href="/guide/pronasjon/">Hva betyr nøytral og stabil?</a>' : ''}${r.stotte === 'stabil' ? ' <a href="/guide/stabile-lopesko/">Se alle stabile løpesko</a>' : ''}</p>` : ''}
 
-${spesseksjon(r, navn)}
+${breddeseksjon(r, navn)}${spesseksjon(r, navn)}
 
 <h2>Tre råd før du bestiller</h2>
 <ul>
@@ -520,6 +561,8 @@ ${bunn}
 }
 await mkdir(new URL('guide/stabile-lopesko/', ROT), { recursive: true });
 await writeFile(new URL('guide/stabile-lopesko/index.html', ROT), stabilside());
+await settInnBreddeliste('guide/bred-fot/index.html', ['bred', 'ekstra']);
+await settInnBreddeliste('guide/smal-fot/index.html', ['smal']);
 
 await mkdir(new URL('guide/storrelse/', ROT), { recursive: true });
 await writeFile(new URL('guide/storrelse/index.html', ROT), oversikt());

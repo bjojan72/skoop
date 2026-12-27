@@ -364,3 +364,22 @@ test('Northug og Ezinne: rådet for UP 30 smitter ikke over på 4.0, og vi regne
     assert.deepEqual(Object.keys(t.storrelser).sort(), modeller);
   }
 });
+
+test('Bredder: kjente modeller, gyldige bredder, merkets egen side og ingen dobble rader', async () => {
+  const { BREDDER } = await import('../data/bredder.js');
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`)), sett = new Set();
+  const VERT = { Brooks: 'brooksrunning.com', Hoka: 'hoka.com', 'New Balance': /newbalance\.(com|co\.uk)$/, On: 'on.com', Salomon: 'salomon.com', Saucony: 'saucony.com' };
+  for (const x of BREDDER) {
+    const id = `${x.merke}|${x.modell}|${x.kjonn}`;
+    assert.ok(kjente.has(`${x.merke}|${x.modell}`), `ukjent modell: ${id}`);
+    assert.ok(!sett.has(id), `dobbel rad: ${id}`); sett.add(id);
+    assert.ok([null, 'herre', 'dame'].includes(x.kjonn), id);
+    const b = Object.keys(x.bredder);
+    assert.ok(b.every((y) => ['smal', 'normal', 'bred', 'ekstra'].includes(y)) && b.some((y) => y !== 'normal'), `bredder: ${id}`);
+    const koder = x.kjonn === 'dame' ? { smal: '2A', normal: 'B', bred: 'D', ekstra: '2E' } : { smal: 'B', normal: 'D', bred: '2E', ekstra: '4E' };
+    for (const y of b) assert.ok(!x.bredder[y] || x.bredder[y] === koder[y], `kode: ${id} ${y} ${x.bredder[y]}`);
+    const v = new URL(x.kilde).host;
+    assert.ok(VERT[x.merke] instanceof RegExp ? VERT[x.merke].test(v) : v.endsWith(VERT[x.merke]), `kilde: ${id} ${v}`);
+  }
+});
