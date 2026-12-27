@@ -8,6 +8,30 @@
 // Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
 // håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
 export const MODELLKATALOG = [
+  // New Balance er lest 27. desember 2026 på newbalance.com og newbalance.co.uk av en annen assistent med nettleser. Delresultat:
+  // lesingen stoppet ved HTTP 403. Navnene er skrevet med mellomrom før versjonen, slik butikkene oftest skriver dem.
+  // New Balance oppgir sjelden underlag på veiskoene; «vei» er satt der skoen ligger i veiløpekategorien.
+  {"merke": "New Balance", "modell": "Fresh Foam X 1080 v15", "underlag": ["vei"], "bruk": ["daglig", "rolig", "lang"], "stotte": "noytral", "kilde": "https://www.newbalance.com/pd/1080v15/M1080V15_RU-FTW-802829-PMG-NA.html"},
+  {"merke": "New Balance", "modell": "Fresh Foam X 1080 v14", "underlag": ["vei"], "bruk": ["daglig", "rolig", "lang", "hverdag"], "stotte": "noytral", "kilde": "https://www.newbalance.co.uk/pd/fresh-foam-x-1080-v14/M1080V14-47512.html"},
+  {"merke": "New Balance", "modell": "Fresh Foam X 880 v15", "underlag": ["vei"], "bruk": ["daglig", "hverdag", "lang"], "stotte": "noytral", "kilde": "https://www.newbalance.com/pd/fresh-foam-x-880v15/M880V15-48603.html"},
+  {"merke": "New Balance", "modell": "Fresh Foam X 860 v15", "underlag": ["vei"], "bruk": [], "stotte": "stabil", "kilde": "https://www.newbalance.com/pd/860v15/M860V15_RU-FTW-802888.html"},
+  {"merke": "New Balance", "modell": "Fresh Foam X 860 v14", "underlag": ["vei"], "bruk": ["daglig"], "stotte": "stabil", "kilde": "https://www.newbalance.co.uk/pd/fresh-foam-x-860v14/M860V14-45483.html"},
+  {"merke": "New Balance", "modell": "Fresh Foam X Vongo v6", "underlag": ["vei"], "bruk": ["daglig"], "stotte": "stabil", "kilde": "https://www.newbalance.co.uk/pd/fresh-foam-x-vongo-v6/MVNGOV6-48034.html"},
+  {"merke": "New Balance", "modell": "Fresh Foam X More v6", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.newbalance.com/pd/fresh-foam-x-more-v6/MMORV6-50399.html"},
+  {"merke": "New Balance", "modell": "Fresh Foam X More v5", "underlag": ["vei"], "bruk": ["daglig", "lang", "hverdag"], "stotte": "noytral", "kilde": "https://www.newbalance.co.uk/pd/fresh-foam-x-more-v5/WMORV5-46569.html"},
+  {"merke": "New Balance", "modell": "FuelCell Rebel v5", "underlag": ["vei"], "bruk": ["daglig", "tempo"], "stotte": "noytral", "kilde": "https://www.newbalance.com/pd/fuelcell-rebel-v5/MFCXV5-50690.html"},
+  {"merke": "New Balance", "modell": "FuelCell Propel v5", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": "noytral", "kilde": "https://www.newbalance.co.uk/pd/fuelcell-propel-v5/MFCPRV5-46570.html"},
+  {"merke": "New Balance", "modell": "SuperComp Rebel", "underlag": ["vei"], "bruk": ["daglig", "konk"], "stotte": "noytral", "kilde": "https://www.newbalance.com/pd/supercomp-rebel/MREBXV1_RU-FTW-814193-PMG-NA.html"},
+  {"merke": "New Balance", "modell": "FuelCell SuperComp Elite v6", "underlag": ["vei"], "bruk": ["konk"], "stotte": "noytral", "kilde": "https://www.newbalance.com/pd/supercomp-elite-v6/MRCELV6_RU-FTW-826130.html"},
+  {"merke": "New Balance", "modell": "FuelCell SuperComp Elite v5", "underlag": ["vei"], "bruk": ["konk"], "stotte": "noytral", "kilde": "https://www.newbalance.co.uk/pd/fuelcell-supercomp-elite-v5/WRCELV5-52219.html"},
+  {"merke": "New Balance", "modell": "FuelCell SuperComp Elite v4", "underlag": ["vei"], "bruk": ["konk"], "stotte": "noytral", "kilde": "https://www.newbalance.co.uk/pd/fuelcell-supercomp-elitev4/MRCELV4-50667.html"},
+  {"merke": "New Balance", "modell": "FuelCell SuperComp Pacer v2", "underlag": ["vei"], "bruk": ["daglig", "konk"], "stotte": "noytral", "kilde": "https://www.newbalance.com/pd/fuelcell-supercomp-pacer-v2/MFCRRV2-50695.html"},
+  {"merke": "New Balance", "modell": "FuelCell SuperComp Trainer v3", "underlag": ["vei"], "bruk": ["daglig", "konk"], "stotte": "noytral", "kilde": "https://www.newbalance.co.uk/pd/fuelcell-supercomp-trainer-v3/MRCXV4-48670.html"},
+  {"merke": "New Balance", "modell": "Kaiha Road v2", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.newbalance.com/pd/kaiha-road-v2/MKAIRV2_RU-FTW-802434.html"},
+  {"merke": "New Balance", "modell": "Fresh Foam X Hierro v9", "underlag": ["sti"], "bruk": ["hverdag"], "stotte": "noytral", "kilde": "https://www.newbalance.com/pd/fresh-foam-x-hierro-v9/MTHIERV9-50176.html"},
+  {"merke": "New Balance", "modell": "Fresh Foam X Garoé v2", "underlag": ["sti"], "bruk": ["hverdag"], "stotte": "noytral", "kilde": "https://www.newbalance.co.uk/pd/fresh-foam-x-garoe-v2/MTGAROV2-51681.html"},
+  {"merke": "New Balance", "modell": "Fresh Foam Garoé", "underlag": ["sti"], "bruk": ["hverdag"], "stotte": "noytral", "kilde": "https://www.newbalance.co.uk/pd/fresh-foam-garoe/MTGAROV1-47294.html"},
+  {"merke": "New Balance", "modell": "FuelCell Rebel Trail", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://www.newbalance.com/pd/fuelcell-rebel-trail/MRBTV1_RU-FTW-802442.html"},
   // Brooks er lest 27. desember 2026 på brooksrunning.com (en_us og en_gb) av en annen assistent med nettleser. Bruk er Brooks sine
   // «Best for»-ord lagt sammen med den håndskrevne listen, aldri snevret inn. «Structured support» og «Support» = stabil,
   // «Balanced», «Neutral» og «Flexible» = nøytral. «Max support» er Brooks sin gruppe for mye demping og gir ingen støttetype her.
