@@ -259,7 +259,7 @@ function merkeside(m) {
 ${t.anslag
     ? t.anslagTekst ? `<p>${esc(t.anslagTekst)}</p>` : `<p>${esc(navn)} oppgir ikke selv hvilken fotlengde hver størrelse er laget for. Tallene under er <b>vårt anslag</b>, regnet fra ${esc(genitiv(navn))} egne amerikanske størrelser. De kan avvike med en halv størrelse.</p>`
     : `<p>${esc(navn)} oppgir selv hvilken fotlengde hver størrelse er laget for. Mål foten din, og velg størrelsen som ligger nærmest.</p>`}
-${tabell(herre)}
+${t.raad ? `<p><b>${esc(t.raad.tekst)}</b> Har du allerede en løpesko som passer, bruker du heller tabellen lenger ned. <a href="${esc(t.raad.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(t.raad.kilde))}</a></p>\n` : ''}${tabell(herre)}
 <p class="kildelinje">Kilde: ${esc(t.kilde)}. <a href="/guide/mal-foten/">Slik måler du foten</a>.</p>
 ${dame ? `<h2>Dame</h2>\n<p>Damemodellene har egen tabell hos ${esc(navn)}:</p>\n${tabell(dame)}` : ''}
 ${likDame ? `<p>Tabellen gjelder både herre og dame. ${esc(navn)} bruker samme EU-størrelser og fotlengder for begge.</p>` : ''}
@@ -509,7 +509,7 @@ ${merker.map((m) => `<section class="stabil"><h3>${esc(m)}</h3><ul>${av(m).map((
 <ul>
   <li>Bytter du fra nøytral til stabil sko, ta de første turene korte og rolige.</li>
   <li>Skoen skal kjennes behagelig fra første skritt. Trykker den under fotbuen, prøv en annen modell. Se <a href="/guide/gnagsar/">Hvor gnager det?</a></li>
-  <li>Størrelsen varierer mellom merkene. Klikk på modellen for å se størrelsen din. Saucony mangler vi tabell for, så de lenkene går til merkets egen side.</li>
+  <li>Størrelsen varierer mellom merkene. Klikk på modellen for å se størrelsen din.</li>
 </ul>
 ${teaser('Se pris på stabile sko', 'Velg «Overpronerer» i filteret i søket, så viser Skoop de stabile skoene i din størrelse.')}
 ${bunn}

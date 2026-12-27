@@ -56,6 +56,17 @@ export const FOTLENGDE = {
     bareHerre: true,
     mm: fraUs(STORRELSESTABELLER.asics.tilEu, 0),
   },
+  saucony: {
+    // Saucony har kolonnen «Foot Length (in)», men tallene er de samme som JPN-kolonnen (US 9 = 10 5/8 tommer = 27 cm),
+    // altså den japanske størrelsen og ikke foten skoen er laget for. Fotlengden er derfor et ANSLAG fra merkets
+    // egen US-størrelse (se fraUs), slik som hos New Balance, Asics, Altra og Mizuno. Dame-US ligger 1,5 over herre-US.
+    kilde: 'Saucony sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    anslagTekst: 'Saucony har en kolonne for fotlengde i tabellen sin, men tallene der er de samme som den japanske størrelsen, og den er lengre enn foten. Tallene under er derfor vårt anslag, regnet fra Sauconys egne amerikanske størrelser. De kan avvike med en halv størrelse.',
+    raad: { tekst: 'Saucony anbefaler å velge en størrelse større i løpesko enn i hverdagsskoene dine.', kilde: 'https://www.saucony.com/en/content?caid=sizechart-universal' },
+    mm: fraUs(STORRELSESTABELLER.saucony.tilEu, 0),
+    dame: fraUs(STORRELSESTABELLER.saucony.tilEuDame, 1.5),
+  },
   mizuno: {
     // Mizuno oppgir «Japan (CM)», som er den japanske størrelsen (US 9 = 27 cm), ikke foten skoen er laget for.
     // Fotlengden er derfor et ANSLAG fra merkets egen US-størrelse (se fraUs). Dame-US ligger 1,5 over herre-US.

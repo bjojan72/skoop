@@ -52,6 +52,14 @@ export const STORRELSESTABELLER = {
       10: 42, 10.5: 42.5, 11: 43, 11.5: 44, 12: 44.5, 13: 46,
     },
   },
+  saucony: {
+    system: 'US',
+    // Kilde: Sauconys egen størrelsestabell (saucony.com/en/content?caid=sizechart-universal), kolonnene US Men/Unisex,
+    // US Women og EU. Sjekket 27.12.2026. Tabellen er den samme for herre, dame og unisex. Dame-US er herre-US pluss 1,5.
+    // Tabellen går fra EU 35 til 53. Her er størrelsene voksne herrer (38,5 til 50) og damer (35 til 45) bruker.
+    tilEu: { 6: 38.5, 6.5: 39, 7: 40, 7.5: 40.5, 8: 41, 8.5: 42, 9: 42.5, 9.5: 43, 10: 44, 10.5: 44.5, 11: 45, 11.5: 46, 12: 46.5, 12.5: 47, 13: 48, 13.5: 48.5, 14: 49, 14.5: 49.5, 15: 50 },
+    tilEuDame: { 4.5: 35, 5: 35.5, 5.5: 36, 6: 37, 6.5: 37.5, 7: 38, 7.5: 38.5, 8: 39, 8.5: 40, 9: 40.5, 9.5: 41, 10: 42, 10.5: 42.5, 11: 43, 11.5: 44, 12: 44.5, 12.5: 45 },
+  },
   mizuno: {
     system: 'US',
     // Kilde: Mizunos egen «Footwear Size Guide» (nzl.mizuno.com), kolonnene Men's US, Women's US og EU. Sjekket 23.12.2026.

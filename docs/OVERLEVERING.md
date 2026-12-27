@@ -52,7 +52,7 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 
 - Fotlengde i millimeter hentes fra merkenes egne tabeller. adidas, Hoka, Nike og Salomon er offisielle.
   Altra, Asics, Brooks, Mizuno, New Balance og Puma er anslag fra US-størrelsen og vises med «ca.».
-  On er også anslag: On skriver at JP-størrelsen er fotlengden pluss omtrent 1 cm. Saucony mangler fortsatt tabell.
+  On er også anslag: On skriver at JP-størrelsen er fotlengden pluss omtrent 1 cm. Saucony er anslag fra US-størrelsen: kolonnen «Foot Length» hos Saucony er lik den japanske størrelsen.
 - Asics oppgir en CM-kolonne, men tallene oppfører seg som eskemerking og ikke som fotlengde. Derfor «ca.».
 - Brukeren kan legge inn flere sko. Sko fra merker med offisiell fotlengde styrer svaret, anslag teller bare alene.
 - Søket bruker brukerens størrelse i hvert merke, ikke samme tall overalt.
@@ -94,7 +94,7 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
 ## Neste steg, i rekkefølge
 
 1. Modellkatalogen: kontroller underlag og bruk mot merkenes sider, og utvid den til modellene butikkene fører.
-2. Tabeller for Saucony, On og Icebug, og dametabeller for Asics og Puma. Nye merker får guide automatisk.
+2. Dametabeller for Asics og Puma. Nye merker får guide automatisk.
 3. Når butikkene er koblet på: ekte feeds, og modellsidene åpnes for søkemotorer.
 4. Anonym innsamling av svar fra «Har du denne skoen?», når det er trafikk og et sted å samle dem.
 5. Senere: guide om piggsko, prisvarsel på e-post, hilsen til den som kommer tilbake, delbart størrelseskort,
@@ -126,4 +126,4 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
   i `data/fotlengde.js` og regnes aldri om til eller fra andre merker, fordi utregningen ga mindre størrelser enn VJ selv anbefaler.
 - `guide/stabile-lopesko/` er publisert 27. desember: 38 modeller fra 10 merker. Bygges av `npm run merkeguider` fra modellene med `stotte: stabil`.
 - Altra er utvidet og publisert 27. desember: 45 modeller, 29 størrelsesråd fordelt på herre og dame, tåboksform (`ALTRA_FORM`). `ingen: true` i `data/modellpassform.js` hindrer at GTX og BOA arver rådet til grunnmodellen. «9+» er en egen modell.
-- Saucony: størrelsestabellen er lest på saucony.com/en/content?caid=sizechart-universal. Ikke bygget inn ennå.
+- Saucony: størrelsestabellen er lest på saucony.com/en/content?caid=sizechart-universal, og bygget inn.

@@ -35,7 +35,7 @@ test('fotlengde fra offisielle tabeller', () => {
   assert.equal(fotlengde('Hoka', 44), 272);
   assert.equal(fotlengde('Hoka', 42 + 2 / 3), 264);
   assert.equal(fotlengde('Nike', 42.5), 261.9);
-  assert.equal(fotlengde('Saucony', 44), null);
+  assert.equal(fotlengde('Salming', 44), null);
 });
 
 test('Hoka 44 blir Nike 44, og Nike 44 blir Hoka 44', () => {
@@ -57,8 +57,16 @@ test('Hoka-modeller som er korte gir en halv størrelse opp', () => {
   assert.ok(tecton > vanlig);
 });
 
+test('Saucony regnes fra merkets US-størrelse og vises som anslag', () => {
+  assert.equal(fotlengde('Saucony', 42.5), 262.5);
+  assert.equal(fotlengde('Saucony', 40, 'dame'), fotlengde('Saucony', 40));
+  const r = storrelseIMerke({ merke: 'Brooks', str: 44, passform: 'passe' }, 'Saucony');
+  assert.equal(r.eu, 44);
+  assert.equal(r.anslag, true);
+});
+
 test('ukjent merke gir ikke noe svar', () => {
-  assert.equal(storrelseIMerke({ merke: 'Saucony', str: 44, passform: 'passe' }, 'Hoka'), null);
+  assert.equal(storrelseIMerke({ merke: 'Salming', str: 44, passform: 'passe' }, 'Hoka'), null);
 });
 
 test('tredjedeler vises som brøk', () => {
@@ -324,7 +332,7 @@ test('spesifikasjonene er plausible, har merkets egen kilde og treffer en modell
   const { SPESIFIKASJONER } = await import('../data/spesifikasjoner.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`));
-  const VERTER = { Altra: 'altrarunning.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', VJ: /vj(shoes|sport)\./ };
+  const VERTER = { Altra: 'altrarunning.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', VJ: /vj(shoes|sport)\./ };
   const sett = new Set();
   for (const s of SPESIFIKASJONER) {
     const id = `${s.merke}|${s.modell}|${s.kjonn}`;
