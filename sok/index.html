@@ -420,7 +420,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   }
 
   function kort(t, i) {
-    const tags = [t.lavest30 && 'Lavest på 30 dager', t.falt && 'Prisen falt', t.bredde === 'bred' && 'Bred passform', t.stotte === 'stabil' && 'Stabil', t.stotte === 'noytral' && 'Nøytral'].filter(Boolean);
+    const tags = [t.lavest30 && 'Lavest på 30 dager', t.falt && 'Prisen falt', t.bredde === 'bred' && 'Bred passform', t.stotte === 'stabil' && 'Stabil sko, for overpronasjon', t.stotte === 'noytral' && 'Nøytral sko'].filter(Boolean);
     const pct = t.forpris > t.pris ? Math.round((1 - t.pris / t.forpris) * 100) : 0;
     return `<div class="kort">
       <div class="plass">${i + 1}</div>
