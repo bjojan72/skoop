@@ -125,5 +125,5 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
 - VJ er publisert 27. desember, og størrelsestabellen er kontrollert mot VJs side: 26 modeller, VJs egne råd, VJs passformskala og VJs tabell. VJ står i `EGNE_TABELLER`
   i `data/fotlengde.js` og regnes aldri om til eller fra andre merker, fordi utregningen ga mindre størrelser enn VJ selv anbefaler.
 - `guide/stabile-lopesko/` er publisert 27. desember: 38 modeller fra 10 merker. Bygges av `npm run merkeguider` fra modellene med `stotte: stabil`.
-- Altra er utvidet på grenen `altra-dot` (ikke publisert før eieren har godkjent): 45 modeller, 29 størrelsesråd fordelt på herre og dame, tåboksform (`ALTRA_FORM`). `ingen: true` i `data/modellpassform.js` hindrer at GTX og BOA arver rådet til grunnmodellen. «9+» er en egen modell.
+- Altra er utvidet og publisert 27. desember: 45 modeller, 29 størrelsesråd fordelt på herre og dame, tåboksform (`ALTRA_FORM`). `ingen: true` i `data/modellpassform.js` hindrer at GTX og BOA arver rådet til grunnmodellen. «9+» er en egen modell.
 - Saucony: størrelsestabellen er lest på saucony.com/en/content?caid=sizechart-universal. Ikke bygget inn ennå.
