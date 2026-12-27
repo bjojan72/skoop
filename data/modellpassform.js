@@ -7,6 +7,10 @@
 // Mizuno er lest på merkets side for Australia og New Zealand, der beskrivelsen og en merkelapp ved størrelsesvelgeren
 // noen ganger sier ulike ting. De radene er holdt utenfor til vi har lest den europeiske siden.
 export const MODELLPASSFORM = [
+  // Brooks er lest 27. desember 2026 på brooksrunning.com av en annen assistent med nettleser. Kundeskalaen viste «50%» på alle
+  // 74 sider, som ser ut som en standardverdi og ikke et måleresultat. Den er ikke brukt.
+  { merke: 'Brooks', modell: 'Ariel GTS 26', kjonn: 'dame', halv: 0.5, sitat: 'For best fit, we recommend buying a 1/2 size up.', kilde: 'https://www.brooksrunning.com/en_us/womens/shoes/road-running-shoes/ariel-gts-26/120444.html' },
+  { merke: 'Brooks', modell: 'Cascadia Elite', halv: 0.5, sitat: 'For best fit, we recommend buying a 1/2 size up.', kilde: 'https://www.brooksrunning.com/en_us/featured/unisex-running-shoes/cascadia-elite/100055.html' },
   // Hoka er lest 27. desember 2026 på hoka.com/en/no av en annen assistent med nettleser. Rådet gjelder Hokas egne EU-størrelser
   // på damemodellen, ikke at skoen er stor: derfor merknad og ikke et tall. Clifton 11 og Challenger 8 i GORE-TEX har samme tekst.
   // Mach 7 og Speedgoat 7: Hoka viser selv på produktsiden at kundene anbefaler en halv størrelse opp. Det er samme slags
