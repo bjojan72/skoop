@@ -22,6 +22,7 @@ export function platetype(x) {
 const KRAV = {
   merke: (s, x, v) => s.merke === v,
   underlag: (s, x, v) => (s.underlag.length ? s.underlag.includes(v) : null),
+  bruk: (s, x, v) => (s.bruk?.length ? s.bruk.includes(v) : null),
   vekt: (s, x, v) => (x.vekt == null ? null : x.vekt < VEKT.find(([k]) => k === v)[3]),
   dropp: (s, x, v) => { const [, , fra, til] = DROPP.find(([k]) => k === v); return x.dropp == null ? null : x.dropp >= fra && x.dropp <= til; },
   saale: (s, x, v) => { const [, , fra, til] = SAALE.find(([k]) => k === v); return x.hael == null ? null : x.hael >= fra && x.hael <= til; },
@@ -33,7 +34,7 @@ export const FELT = Object.keys(KRAV);
 
 const navn = (a, b) => a.navn.localeCompare(b.navn, 'nb') || a.modell.localeCompare(b.modell, 'nb', { numeric: true });
 
-/** valg: { merke, underlag, vekt, dropp, saale, plate, bredde }, tomme felt teller ikke. Gir { treff, mangler }. */
+/** valg: { merke, underlag, bruk, vekt, dropp, saale, plate, bredde }, tomme felt teller ikke. Gir { treff, mangler }. */
 export function filtrer(data, kjonn, valg, sorter = 'vekt') {
   const aktive = FELT.filter((f) => valg[f]), treff = [], mangler = [];
   for (const s of data) {

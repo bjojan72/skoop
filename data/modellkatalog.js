@@ -591,4 +591,15 @@ export const MODELLKATALOG = [
   // Hybridsko: treningssko som også er laget for å løpe i.
   {"merke": "adidas", "modell": "Adizero Dropset Elite", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://www.adidas.no/adizero-dropset-elite-training-sko/HP4916.html"},
   {"merke": "Puma", "modell": "HYROX Deviate NITRO Elite 4", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://eu.puma.com/no/en/pd/puma-x-hyrox-deviate-nitro-elite-4-training-shoes-men/314156"},
+  {"merke": "Puma", "modell": "HYROX Deviate NITRO 4", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://eu.puma.com/no/en/pd/puma-x-hyrox-deviate-nitro-4-training-shoes-men/314155"},
+  {"merke": "Puma", "modell": "HYROX Velocity NITRO 5", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://eu.puma.com/no/en/pd/puma-x-hyrox-velocity-nitro-5-training-shoes-men/313686"},
+  {"merke": "Puma", "modell": "HYROX Activate NITRO", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://eu.puma.com/no/en/pd/activate-nitro-training-hyrox-shoes-unisex/314057"},
+  {"merke": "adidas", "modell": "Adizero Dropset Pro", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://www.adidas.no/adizero-dropset-pro-training-sko/KK3116.html"},
+  {"merke": "adidas", "modell": "Adizero Dropset Plus", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://www.adidas.no/adizero-dropset-plus-training-sko/KJ5169.html"},
+  {"merke": "Nike", "modell": "Hybrid RN", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://www.nike.com/no/en/t/hybrid-rn-mens-training-shoes-9l4JDWAx/IV5066-001"},
+  {"merke": "On", "modell": "Cloud X Tempo", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://www.on.com/en-no/products/cloud-x-tempo-m-3mg3011/mens/ivory-pearl-shoes-3MG30111021"},
+  {"merke": "On", "modell": "Cloud X Tempo Pro", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://www.on.com/en-no/products/cloud-x-tempo-pro-m-3mh1033/mens/white-celeste-shoes-3MH10335109"},
+  {"merke": "inov8", "modell": "F-Fly Max", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://www.inov8.com/no/f-fly-max-mens"},
+  {"merke": "inov8", "modell": "F-Fly", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://www.inov8.com/no/f-fly-mens-cardio-gym-shoes"},
+  {"merke": "Asics", "modell": "Versablast 4", "underlag": ["vei"], "bruk": ["daglig"], "stotte": "noytral", "kilde": "https://www.asics.com/no/en-no/versablast-4/p/1012B775-502.html"},
 ];

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://skooper.no/guide/finn-lopesko/">
 <title>Finn løpesko etter vekt, dropp og plate · Skoop</title>
-<meta name="description" content="Filtrer 553 løpesko på vekt, dropp, plate, underlag og bredde. Tallene er hentet fra merkenes egne sider.">
+<meta name="description" content="Filtrer 564 løpesko på vekt, dropp, plate, underlag, bruk og bredde. Tallene er hentet fra merkenes egne sider.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -56,11 +56,11 @@
 <meta property="og:site_name" content="Skoop">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:title" content="Finn løpesko etter vekt, dropp og plate · Skoop">
-<meta property="og:description" content="Filtrer 553 løpesko på vekt, dropp, plate, underlag og bredde. Tallene er hentet fra merkenes egne sider.">
+<meta property="og:description" content="Filtrer 564 løpesko på vekt, dropp, plate, underlag, bruk og bredde. Tallene er hentet fra merkenes egne sider.">
 <meta property="og:url" content="https://skooper.no/guide/finn-lopesko/">
 <meta property="og:image" content="https://skooper.no/delebilde.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Finn løpesko etter vekt, dropp og plate","description":"Filtrer 553 løpesko på vekt, dropp, plate, underlag og bredde. Tallene er hentet fra merkenes egne sider.","inLanguage":"nb","mainEntityOfPage":"https://skooper.no/guide/finn-lopesko/","image":"https://skooper.no/delebilde.png","author":{"@type":"Organization","name":"Skoop"},"publisher":{"@type":"Organization","name":"Skoop","logo":{"@type":"ImageObject","url":"https://skooper.no/ikon-180.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skoop","item":"https://skooper.no/"},{"@type":"ListItem","position":2,"name":"Guider","item":"https://skooper.no/guide/"},{"@type":"ListItem","position":3,"name":"Finn løpesko","item":"https://skooper.no/guide/finn-lopesko/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Finn løpesko etter vekt, dropp og plate","description":"Filtrer 564 løpesko på vekt, dropp, plate, underlag, bruk og bredde. Tallene er hentet fra merkenes egne sider.","inLanguage":"nb","mainEntityOfPage":"https://skooper.no/guide/finn-lopesko/","image":"https://skooper.no/delebilde.png","author":{"@type":"Organization","name":"Skoop"},"publisher":{"@type":"Organization","name":"Skoop","logo":{"@type":"ImageObject","url":"https://skooper.no/ikon-180.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skoop","item":"https://skooper.no/"},{"@type":"ListItem","position":2,"name":"Guider","item":"https://skooper.no/guide/"},{"@type":"ListItem","position":3,"name":"Finn løpesko","item":"https://skooper.no/guide/finn-lopesko/"}]}]</script>
 </head>
 <body>
 <div class="toppbar kompakt"><div class="inn">
@@ -103,6 +103,7 @@
 <div class="kj" role="group" aria-label="Sko for"><button type="button" data-k="herre" aria-pressed="true">Herre</button><button type="button" data-k="dame" aria-pressed="false">Dame</button></div>
 <div class="valgene">
 <label>Underlag<select id="underlag"><option value="">Alle</option><option value="Asfalt, grus og mølle">Asfalt, grus og mølle</option><option value="Sti og lett terreng">Sti og lett terreng</option><option value="Teknisk terreng og fjell">Teknisk terreng og fjell</option><option value="Gjørme og myr">Gjørme og myr</option><option value="Snø og is">Snø og is</option><option value="Bane">Bane</option></select></label>
+<label>Bruk<select id="bruk"><option value="">Alle</option><option value="Daglig trening">Daglig trening</option><option value="Rolige turer">Rolige turer</option><option value="Lange turer og maraton">Lange turer og maraton</option><option value="Intervall og tempo">Intervall og tempo</option><option value="Konkurranse">Konkurranse</option><option value="Ultraløp">Ultraløp</option><option value="Hverdag og gange">Hverdag og gange</option><option value="Hybrid: løping og styrke">Hybrid: løping og styrke</option></select></label>
 <label>Vekt per sko<select id="vekt"><option value="">Alle</option><option value="200">Under 200 g</option><option value="225">Under 225 g</option><option value="250">Under 250 g</option><option value="275">Under 275 g</option><option value="300">Under 300 g</option></select></label>
 <label>Dropp<select id="dropp"><option value="">Alle</option><option value="lav">Lav: 0 til 4 mm</option><option value="middels">Middels: 5 til 8 mm</option><option value="hoy">Høy: 9 mm og mer</option></select></label>
 <label>Såletykkelse<select id="saale"><option value="">Alle</option><option value="30">Maks 30 mm</option><option value="40">Maks 40 mm</option><option value="over">Over 40 mm</option></select></label>
@@ -141,7 +142,7 @@ const lenke = (s) => '/guide/storrelse/' + s.id + '/';
 const linje = (s) => {
   const x = s[kjonn], bred = (x.bredder || []).filter((b) => b !== 'normal').map((b) => ({ smal: 'smal', bred: 'bred', ekstra: 'ekstra bred' })[b]);
   return '<li><a href="' + lenke(s) + '"><b>' + esc(s.navn + ' ' + s.modell) + '</b><span>' + [
-    x.vekt == null ? 'Vekt mangler' : '<strong>' + x.vekt + ' g</strong>' + (x.str ? ' (' + esc(x.str) + ')' : ''),
+    x.vekt == null ? 'Vekt mangler' : '<strong>' + String(x.vekt).replace('.', ',') + ' g</strong>' + (x.str ? ' (' + esc(x.str) + ')' : ''),
     x.dropp == null ? 'Dropp mangler' : '<strong>' + x.dropp.toLocaleString('nb-NO') + ' mm</strong> dropp',
     $('saale').value && x.hael != null ? '<strong>' + x.hael.toLocaleString('nb-NO') + ' mm</strong> såle' : '', x.plate ? esc(x.plate) : '', bred.length ? 'Finnes også ' + bred.join(', ') : ''].filter(Boolean).join(' · ') + '</span></a></li>';
 };

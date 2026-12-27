@@ -259,6 +259,13 @@ export const MODELLPASSFORM = [
   { merke: 'Nike', modell: 'Zoom Rival Multi', halv: 0.5, sitat: 'Liten i størrelsen – vi anbefaler at du bestiller en halv størrelse større', kilde: 'https://www.nike.com/no/t/zoom-rival-multi-friidrettspiggsko-til-mangekamp-XrFHP6/FZ9664-801' },
   { merke: 'Nike', modell: 'Vaporfly 4', kjonn: 'dame', halv: 0.5, sitat: 'Liten i størrelsen – vi anbefaler at du bestiller en halv størrelse større', kilde: 'https://www.nike.com/no/t/vaporfly-4-lopesko-for-vei-til-dame-HL90jq/HF6412-102' },
   { merke: 'adidas', modell: 'Adizero Dropset Elite', halv: 0, sitat: 'Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.', kilde: 'https://www.adidas.no/adizero-dropset-elite-training-sko/HP4916.html' },
+  { merke: 'adidas', modell: 'Adizero Dropset Pro', halv: 0, sitat: "Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.", kilde: 'https://www.adidas.no/adizero-dropset-pro-training-sko/KK3116.html' },
+  { merke: 'adidas', modell: 'Adizero Dropset Plus', halv: 0, sitat: "Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.", kilde: 'https://www.adidas.no/adizero-dropset-plus-training-sko/KJ5169.html' },
+  { merke: 'Nike', modell: 'Hybrid RN', halv: 0.5, sitat: "Fits small; we recommend ordering half a size up", kilde: 'https://www.nike.com/no/en/t/hybrid-rn-mens-training-shoes-9l4JDWAx/IV5066-001' },
+  { merke: 'On', modell: 'Cloud X Tempo', halv: 0, sitat: "True to size.", kilde: 'https://www.on.com/en-no/products/cloud-x-tempo-m-3mg3011/mens/ivory-pearl-shoes-3MG30111021' },
+  { merke: 'On', modell: 'Cloud X Tempo Pro', halv: 0, sitat: "True to size.", kilde: 'https://www.on.com/en-no/products/cloud-x-tempo-pro-m-3mh1033/mens/white-celeste-shoes-3MH10335109' },
+  { merke: 'inov8', modell: 'F-Fly Max', halv: 0.5, sitat: "Can size small: Size up half a size on your usual INOV8 size or if you're unsure.", kilde: 'https://www.inov8.com/no/f-fly-max-mens' },
+  { merke: 'inov8', modell: 'F-Fly', halv: 0.5, sitat: "Can size small: Size up half a size on your usual INOV8 size or if you're unsure.", kilde: 'https://www.inov8.com/no/f-fly-mens-cardio-gym-shoes' },
 ];
 
 // Råd merket gir for alle sine sko, ikke for én modell. Vises når modellen ikke har et eget råd.

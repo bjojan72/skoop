@@ -322,7 +322,7 @@ function spesifikasjoner(r) {
 }
 const tallNo = (n) => n.toLocaleString('nb-NO', { maximumFractionDigits: 1 });
 const storForbokstav = (s) => `${s[0].toUpperCase()}${s.slice(1)}`;
-const vekttekst = (x) => `${x.vekt} g${x.str ? ` (${x.str})` : ''}`;
+const vekttekst = (x) => `${tallNo(x.vekt)} g${x.str ? ` (${x.str})` : ''}`;
 
 // Over 40 mm under hælen er for tykt for gateløp i junior og senior. Knappen åpnes med trykk, og med mus når man holder over.
 const tykkSaale = (r) => spesifikasjoner(r).some((x) => x.hael > 40);
@@ -685,8 +685,9 @@ ${bunn}
 // ---- Finn løpesko etter tall. Siden er tom ramme, src/filter.js velger skoene fra guide/sammenlign/data.json. ----
 function finnside(data) {
   const tittel = 'Finn løpesko etter vekt, dropp og plate';
-  const beskrivelse = `Filtrer ${data.length} løpesko på vekt, dropp, plate, underlag og bredde. Tallene er hentet fra merkenes egne sider.`;
+  const beskrivelse = `Filtrer ${data.length} løpesko på vekt, dropp, plate, underlag, bruk og bredde. Tallene er hentet fra merkenes egne sider.`;
   const valg = (id, navn, alle, liste) => `<label>${navn}<select id="${id}">${alle ? `<option value="">${alle}</option>` : ''}${liste.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('')}</select></label>`;
+  const bruk = BRUK.filter(([k, v]) => k && data.some((x) => x.bruk.includes(v))).map(([, v]) => [v, v]);
   const under = UNDERLAG.filter(([k, v]) => k && data.some((x) => x.underlag.includes(v))).map(([, v]) => [v, v]);
   return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'finn-lopesko/', brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Finn løpesko', `${ADRESSE}/guide/finn-lopesko/`]] })}
 <style>
@@ -713,6 +714,7 @@ ${SKJEMASTIL}.finn .valgene { display: grid; grid-template-columns: 1fr 1fr; gap
 <div class="kj" role="group" aria-label="Sko for"><button type="button" data-k="herre" aria-pressed="true">Herre</button><button type="button" data-k="dame" aria-pressed="false">Dame</button></div>
 <div class="valgene">
 ${valg('underlag', 'Underlag', 'Alle', under)}
+${valg('bruk', 'Bruk', 'Alle', bruk)}
 ${valg('vekt', 'Vekt per sko', 'Alle', VEKT)}
 ${valg('dropp', 'Dropp', 'Alle', DROPP)}
 ${valg('saale', 'Såletykkelse', 'Alle', SAALE)}
@@ -751,7 +753,7 @@ const lenke = (s) => '/guide/storrelse/' + s.id + '/';
 const linje = (s) => {
   const x = s[kjonn], bred = (x.bredder || []).filter((b) => b !== 'normal').map((b) => ({ smal: 'smal', bred: 'bred', ekstra: 'ekstra bred' })[b]);
   return '<li><a href="' + lenke(s) + '"><b>' + esc(s.navn + ' ' + s.modell) + '</b><span>' + [
-    x.vekt == null ? 'Vekt mangler' : '<strong>' + x.vekt + ' g</strong>' + (x.str ? ' (' + esc(x.str) + ')' : ''),
+    x.vekt == null ? 'Vekt mangler' : '<strong>' + String(x.vekt).replace('.', ',') + ' g</strong>' + (x.str ? ' (' + esc(x.str) + ')' : ''),
     x.dropp == null ? 'Dropp mangler' : '<strong>' + x.dropp.toLocaleString('nb-NO') + ' mm</strong> dropp',
     $('saale').value && x.hael != null ? '<strong>' + x.hael.toLocaleString('nb-NO') + ' mm</strong> såle' : '', x.plate ? esc(x.plate) : '', bred.length ? 'Finnes også ' + bred.join(', ') : ''].filter(Boolean).join(' · ') + '</span></a></li>';
 };

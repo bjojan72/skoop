@@ -472,6 +472,8 @@ test('hybridsko får egen merking og blandes ikke med den vanlige modellen', asy
   assert.deepEqual(katalograd('PUMA x HYROX Deviate NITRO Elite 4 Training Shoes').bruk, ['hybrid']);
   assert.deepEqual(katalograd('Puma Deviate NITRO Elite 4').bruk, ['konk']);
   assert.deepEqual(katalograd('adidas Adizero Dropset Elite Training').bruk, ['hybrid']);
+  for (const [tittel, modell] of [['PUMA Activate NITRO Training HYROX Shoes', 'HYROX Activate NITRO'], ['On Cloud X Tempo Pro', 'Cloud X Tempo Pro'], ['On Cloud X Tempo', 'Cloud X Tempo'], ['Inov8 F-Fly Max', 'F-Fly Max'], ['Nike Hybrid RN', 'Hybrid RN'], ['PUMA x HYROX Deviate NITRO 4', 'HYROX Deviate NITRO 4'], ['adidas Adizero Dropset Plus', 'Adizero Dropset Plus']]) assert.equal(katalograd(tittel).modell, modell);
+  assert.equal(katalograd('Puma Deviate NITRO 4').modell, 'Deviate NITRO 4');
 });
 
 test('såletykkelse: 40 mm er med i «Maks 40 mm», og sko uten tall gjettes ikke', async () => {
@@ -493,4 +495,14 @@ test('utropstegnet for såle over 40 mm står bare på modellene det gjelder', a
   // 40 mm er innenfor, og 39 mm er innenfor.
   assert.doesNotMatch(await side('puma/fast-r-nitro-elite-3'), /saaleinfo/);
   assert.doesNotMatch(await side('adidas/adizero-adios-pro-4'), /saaleinfo/);
+});
+
+test('bruk: hybridskoene kan velges, og sko uten oppgitt bruk gjettes ikke', async () => {
+  const { filtrer } = await import('../src/filter.js');
+  const { readFile } = await import('node:fs/promises');
+  const data = JSON.parse(await readFile(new URL('../guide/sammenlign/data.json', import.meta.url), 'utf8'));
+  const sko = Array.isArray(data) ? data : data.sko;
+  const svar = filtrer(sko, 'herre', { bruk: 'Hybrid: løping og styrke' });
+  assert.equal(svar.treff.length, 12);
+  assert.ok(svar.mangler.every((s) => !s.bruk.length));
 });

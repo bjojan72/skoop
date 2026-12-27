@@ -112,7 +112,7 @@ const RADER = MODELLKATALOG.map((r) => ({ ...r, hel: norm(`${r.merke} ${r.modell
  */
 export function katalograd(tittel = '') {
   // Samarbeid skrives «PUMA x HYROX», mens modellen heter «HYROX …» hos oss.
-  const t = norm(tittel).replace(' x hyrox ', ' hyrox ');
+  const t = norm(tittel).replace(' x hyrox ', ' hyrox ').replace(' activate nitro training hyrox ', ' hyrox activate nitro ');
   const lengst = (felt) => RADER.filter((r) => t.includes(r[felt])).sort((a, b) => b[felt].length - a[felt].length)[0];
   return lengst('hel') || lengst('familie') || null;
 }
