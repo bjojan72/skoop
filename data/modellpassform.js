@@ -7,6 +7,27 @@
 // Mizuno er lest på merkets side for Australia og New Zealand, der beskrivelsen og en merkelapp ved størrelsesvelgeren
 // noen ganger sier ulike ting. De radene er holdt utenfor til vi har lest den europeiske siden.
 export const MODELLPASSFORM = [
+  // Mizuno, lest 27. desember 2026 på emea.mizuno.com. Teksten står i størrelsesverktøyet på produktsiden. «A bit small» og
+  // «a bit large» er merknad og ikke tall, fordi Mizuno ikke sier hvor mye. Bare kjønnet som ble lest, der bare ett ble lest.
+  { merke: 'Mizuno', modell: 'Wave Ultima 17', kjonn: 'dame', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-ultima-17/J1GD261872.html' },
+  { merke: 'Mizuno', modell: 'Wave Rider 29', kjonn: 'dame', halv: null, merknad: 'Mizuno opplyser at modellen er litt liten i størrelsen', sitat: 'This shoe runs a bit small!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-rider-29/J1GD250322.html' },
+  { merke: 'Mizuno', modell: 'Wave Inspire 22', kjonn: 'dame', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-inspire-22/J1GD264427.html' },
+  { merke: 'Mizuno', modell: 'Wave Horizon 9', kjonn: 'dame', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-horizon-9/J1GD262671.html' },
+  { merke: 'Mizuno', modell: 'Neo Zen 2', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/mizuno-neo-zen-2/J1GC268605.html' },
+  { merke: 'Mizuno', modell: 'Neo Cosmo', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/mizuno-neo-cosmo/J1GC251331.html' },
+  { merke: 'Mizuno', modell: 'Wave Rebellion Flash 3', kjonn: 'herre', halv: null, merknad: 'Mizuno opplyser at modellen er litt liten i størrelsen', sitat: 'This shoe runs a bit small!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-rebellion-flash-3/J1GC253551.html' },
+  { merke: 'Mizuno', modell: 'Wave Serene 2', kjonn: 'herre', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-serene-2/J1GC255953.html' },
+  { merke: 'Mizuno', modell: 'Wave Rider TT 3', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-rider-tt-3/J1GD253273.html' },
+  { merke: 'Mizuno', modell: 'Enerzy Runnerz 2', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/enerzy-runnerz-2/K1GA251002.html' },
+  { merke: 'Mizuno', modell: 'Wave Mujin 11', kjonn: 'dame', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-mujin-11/J1GK257091.html' },
+  { merke: 'Mizuno', modell: 'Wave Daichi 9', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-daichi-9/J1GK257132.html' },
+  { merke: 'Mizuno', modell: 'Wave Daichi 9 GTX', kjonn: 'dame', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-daichi-9-gtx/J1GK255632.html' },
+  { merke: 'Mizuno', modell: 'Wave Rider 30', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-rider-30/J1GM262055.html' },
+  { merke: 'Mizuno', modell: 'Revolt 4', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/mizuno-revolt-4/J1GC251432.html' },
+  { merke: 'Mizuno', modell: 'Wave Skyrise 6', kjonn: 'herre', halv: null, merknad: 'Mizuno opplyser at modellen er litt stor i størrelsen', sitat: 'This shoe runs a bit large!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-skyrise-6/J1GC250952.html' },
+  { merke: 'Mizuno', modell: 'Wave Equate 9', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-equate-9/J1GD254823.html' },
+  { merke: 'Mizuno', modell: 'Wave Equate 8', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-equate-8/J1GC244801.html' },
+  { merke: 'Mizuno', modell: 'Wave Rebellion Sonic 2', kjonn: 'herre', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-rebellion-sonic-2/J1GC243051.html' },
   // On, lest 27. desember 2026 på on.com/en-no under «Size & Fit». Bare kjønnet som ble lest, der bare ett ble lest.
   { merke: 'On', modell: 'Cloudmonster 3 Hyper', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudmonster-3-hyper-3mg1006/mens/dew-black-shoes-3MG10063374' },
   { merke: 'On', modell: 'Cloudsoma', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-no/products/cloudsoma-m-3mf3065/mens/urchin-agave-shoes-3MF30655314' },
