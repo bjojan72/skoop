@@ -383,3 +383,24 @@ test('Bredder: kjente modeller, gyldige bredder, merkets egen side og ingen dobb
     assert.ok(VERT[x.merke] instanceof RegExp ? VERT[x.merke].test(v) : v.endsWith(VERT[x.merke]), `kilde: ${id} ${v}`);
   }
 });
+
+test('Sammenligning: data for alle modeller, vekt kåres bare på samme grunnlag, og manglende tall gjettes ikke', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { rader, kortFortalt, storrelseI, kanRegnes, MANGLER } = await import('../src/sammenlign.js');
+  const data = JSON.parse(await readFile(new URL('../guide/sammenlign/data.json', import.meta.url)));
+  assert.equal(new Set(data.map((x) => x.id)).size, data.length);
+  const finn = (id) => data.find((x) => x.id === id);
+  const g17 = finn('brooks/ghost-17'), g18 = finn('brooks/ghost-18'), c11 = finn('hoka/clifton-11'), vj = data.find((x) => x.merke === 'vj');
+  assert.ok(kortFortalt(g17, g18, 'herre').some((t) => /lettere|veier det samme/.test(t)));
+  assert.ok(!kortFortalt(c11, g18, 'herre').some((t) => /lettere|veier det samme/.test(t)), 'ulike merker uten oppgitt størrelse');
+  const tom = { ...g18, id: 'x', modell: 'X', form: null, herre: {}, dame: {} };
+  assert.equal(rader(g18, tom, 'herre').find(([n]) => n === 'Dropp')[2], MANGLER);
+  assert.ok(!kortFortalt(g18, tom, 'herre').some((t) => /dropp|såle/.test(t)));
+  assert.equal(storrelseI(g18, vj, 43, 'herre'), null);
+  assert.equal(kanRegnes(g18, vj), false);
+  assert.equal(storrelseI(g17, g18, 43, 'herre').eu, 43);
+  for (let i = 0; i < data.length; i++) for (const k of ['herre', 'dame']) {
+    const b = data[(i * 7 + 3) % data.length], t = JSON.stringify([rader(data[i], b, k), kortFortalt(data[i], b, k)]);
+    assert.ok(!/undefined|NaN|null/.test(t), `${data[i].id} mot ${b.id}: ${t}`);
+  }
+});

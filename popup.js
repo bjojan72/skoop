@@ -19,7 +19,7 @@ dialog.skoop-pop iframe{width:100%;height:calc(100% - 65px);border:0;display:blo
 
   const erHjelpeside = url =>
     url.origin === location.origin &&
-    /\/(guide\/[^/]+|om|personvern)\/?$/.test(url.pathname.replace(/index\.html$/, ''));
+    /\/(guide\/(?!sammenlign)[^/]+|om|personvern)\/?$/.test(url.pathname.replace(/index\.html$/, ''));
 
   let d;
   const apne = (url, tittel) => {
