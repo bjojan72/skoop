@@ -8,6 +8,7 @@ import { MODELLKATALOG } from '../data/modellkatalog.js';
 import { SPESIFIKASJONER } from '../data/spesifikasjoner.js';
 import { BREDDER } from '../data/bredder.js';
 import { passformFor, egenskaperFor, UNDERLAG, BRUK } from './data/modeller.js';
+import { VEKT, DROPP, PLATE, BREDDE, SORTER } from './filter.js';
 import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, visEu, modellAvvik } from './passform.js';
 
 // Alle merker med egen guide. VJ og andre i EGNE_TABELLER får side, men aldri omregning.
@@ -560,12 +561,18 @@ ${bunn}
 </html>
 `;
 }
+const SKJEMASTIL = `.sml label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); margin-top: 6px; }
+.sml select { width: 100%; min-height: 48px; margin-top: 3px; border: 1.5px solid var(--linje); border-radius: 12px; background: var(--bg); color: var(--ink); font: 600 16px Barlow, sans-serif; padding: 0 8px; text-overflow: ellipsis; }
+.sml .kj { display: flex; gap: 8px; margin: 0 0 12px; }
+.sml button { min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink); font: 600 16px Barlow, sans-serif; cursor: pointer; }
+.sml button[aria-pressed=true] { background: light-dark(#E4F1EE, #17352F); border: 2px solid light-dark(#1F7A6B, #4CC3AC); color: light-dark(#155C50, #7FDCC8); }
+`;
 // ---- Sammenligning av to sko. Siden er tom ramme, src/sammenlign.js fyller den fra data.json. ----
 const sammenligndata = () => GUIDER.flatMap(modellerFor).map((r) => {
   const m = nokkel(r.merke), e = egenskaperFor(`${r.merke} ${r.modell}`) || {}, spes = spesifikasjoner(r), altra = r.merke === 'Altra' && ALTRA_FORM.modeller[r.modell];
   const per = (k) => {
     const s = spes.find((x) => !x.kjonn || x.kjonn === k) || {}, b = breddeinfo(r).find((x) => !x.kjonn || x.kjonn === k);
-    const ut = { raad: passformFor(`${r.merke} ${r.modell} ${k}`)?.tekst, bredder: b ? Object.keys(b.bredder) : altra && altra.bred?.includes(k) ? ['normal', 'bred'] : undefined, ...Object.fromEntries(FELT.map((x) => [x, s[x]])) };
+    const ut = { raad: passformFor(`${r.merke} ${r.modell} ${k}`)?.tekst, bredder: b ? Object.keys(b.bredder) : altra && altra.bred?.includes(k) ? ['normal', 'bred'] : undefined, ...Object.fromEntries(FELT.map((x) => [x, s[x]])), ingenPlate: s.plate === '' || undefined };
     return Object.fromEntries(Object.entries(ut).filter(([, v]) => v !== undefined && v !== null && v !== ''));
   };
   return { id: modellsti(r).slice(0, -1), merke: m, navn: MERKENAVN[m], modell: r.modell, stotte: r.stotte || null, form: skalatekst(m, r.modell) || (altra ? `${altra.form}: ${ALTRA_FORM.tekst[altra.form]}` : null),
@@ -582,12 +589,7 @@ function sammenlignside(data) {
 .sml fieldset { border: 1.5px solid var(--linje); border-radius: 14px; background: var(--kort); padding: 6px 12px 12px; margin: 0; }
 .sml legend { font: 800 20px/1 var(--tall); padding: 0 6px; }
 .sml .par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.sml label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); margin-top: 6px; }
-.sml select { width: 100%; min-height: 48px; margin-top: 3px; border: 1.5px solid var(--linje); border-radius: 12px; background: var(--bg); color: var(--ink); font: 600 16px Barlow, sans-serif; padding: 0 8px; text-overflow: ellipsis; }
-.sml .kj { display: flex; gap: 8px; margin: 0 0 12px; }
-.sml button { min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink); font: 600 16px Barlow, sans-serif; cursor: pointer; }
-.sml button[aria-pressed=true] { background: light-dark(#E4F1EE, #17352F); border: 2px solid light-dark(#1F7A6B, #4CC3AC); color: light-dark(#155C50, #7FDCC8); }
-.smt { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--kort); border-radius: 14px; margin: 14px 0; font-variant-numeric: tabular-nums; }
+${SKJEMASTIL}.smt { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--kort); border-radius: 14px; margin: 14px 0; font-variant-numeric: tabular-nums; }
 .smt th, .smt td { text-align: left; vertical-align: top; padding: 2px 12px 11px; overflow-wrap: anywhere; } .smt td { font-weight: 600; font-size: 16px; line-height: 1.4; }
 .smt thead th { font: 800 21px/1.15 var(--tall); padding: 14px 12px; } .smt thead small { display: block; font: 600 14px Barlow, sans-serif; color: var(--soft); }
 .smt tbody th { padding: 9px 12px 0; font-weight: 600; font-size: 14px; color: var(--soft); border-top: 1px solid var(--linje); }
@@ -658,10 +660,111 @@ ${bunn}
 </html>
 `;
 }
+// ---- Finn løpesko etter tall. Siden er tom ramme, src/filter.js velger skoene fra guide/sammenlign/data.json. ----
+function finnside(data) {
+  const tittel = 'Finn løpesko etter vekt, dropp og plate';
+  const beskrivelse = `Filtrer ${data.length} løpesko på vekt, dropp, plate, underlag og bredde. Tallene er hentet fra merkenes egne sider.`;
+  const valg = (id, navn, alle, liste) => `<label>${navn}<select id="${id}">${alle ? `<option value="">${alle}</option>` : ''}${liste.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('')}</select></label>`;
+  const under = UNDERLAG.filter(([k, v]) => k && data.some((x) => x.underlag.includes(v))).map(([, v]) => [v, v]);
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'finn-lopesko/', brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Finn løpesko', `${ADRESSE}/guide/finn-lopesko/`]] })}
+<style>
+${SKJEMASTIL}.finn .valgene { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+@media (min-width: 640px) { .finn .valgene { grid-template-columns: 1fr 1fr 1fr; } }
+.topplinje { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 4px; min-height: 46px; }
+.topplinje p { margin: 0; font: 800 24px/1.1 var(--tall); }
+.skoliste { list-style: none; margin: 8px 0 0; padding: 0; background: var(--kort); border-radius: 14px; }
+.skoliste li { margin: 0; }
+.skoliste li + li { border-top: 1px solid var(--linje); }
+.skoliste a { display: block; padding: 12px 14px; color: var(--ink); text-decoration: none; }
+.skoliste a:hover b { text-decoration: underline; }
+.skoliste b { display: block; font-size: 17px; font-weight: 600; }
+.skoliste span { display: block; color: var(--soft); font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.skoliste strong { color: var(--ink); font-weight: 600; }
+#flere { width: 100%; margin-top: 10px; }
+#mangler { margin-top: 12px; }
+.finn [hidden], .topplinje [hidden] { display: none; }
+</style>
+<main class="inn">
+<h1>Finn løpesko etter vekt, dropp og plate</h1>
+<p class="ingress">Velg det som er viktig for deg. Vi viser bare tall merkene selv oppgir.</p>
+<form class="sml finn" onsubmit="return false">
+<div class="kj" role="group" aria-label="Sko for"><button type="button" data-k="herre" aria-pressed="true">Herre</button><button type="button" data-k="dame" aria-pressed="false">Dame</button></div>
+<div class="valgene">
+${valg('underlag', 'Underlag', 'Alle', under)}
+${valg('vekt', 'Vekt per sko', 'Alle', VEKT)}
+${valg('dropp', 'Dropp', 'Alle', DROPP)}
+${valg('plate', 'Plate', 'Alle', PLATE)}
+${valg('bredde', 'Finnes i bredde', 'Alle', BREDDE)}
+${valg('merke', 'Merke', 'Alle', [...new Map(data.map((x) => [x.merke, x.navn])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'nb')))}
+</div>
+<label>Sorter${valg('sorter', '', '', SORTER).replace(/^<label>|<\/label>$/g, '')}</label>
+</form>
+<div class="sml topplinje"><p id="antall" aria-live="polite"></p><button type="button" id="nullstill" hidden>Nullstill</button></div>
+<ul class="skoliste" id="liste"></ul>
+<div class="sml finn"><button type="button" id="flere" hidden></button></div>
+<details class="valg" id="mangler" hidden><summary></summary><p>Disse kan passe, men vi har ikke alle tallene du filtrerer på.</p><ul></ul></details>
+<noscript><p>Filteret trenger JavaScript. Du finner de samme tallene på siden til hver modell under <a href="/guide/storrelse/">Størrelsesguider</a>.</p></noscript>
+<h2>Slik leser du tallene</h2>
+<ul>
+<li><b>Vekt</b> gjelder én sko i størrelsen merket oppgir. Merkene bruker ulike størrelser, så noen få gram forskjell sier lite.</li>
+<li><b>Dropp</b> er hvor mye høyere hælen ligger enn forfoten.</li>
+<li><b>Ingen plate oppgitt</b> betyr at vi har lest merkets side, og at den ikke nevner noen plate.</li>
+<li><b>Bredde</b> viser modeller der vi har funnet bred eller smal utgave hos merket. Andre kan også finnes.</li>
+</ul>
+<script type="module">
+import { filtrer, FELT } from '/src/filter.js';
+const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search), STEG = 25;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+let kjonn = q.get('k') === 'dame' ? 'dame' : 'herre', antall = STEG;
+for (const f of [...FELT, 'sorter']) if ([...$(f).options].some((o) => o.value === q.get(f))) $(f).value = q.get(f);
+const svar = await fetch('/guide/sammenlign/data.json').catch(() => null);
+const data = svar?.ok ? await svar.json() : [];
+const lenke = (s) => '/guide/storrelse/' + s.id + '/';
+const linje = (s) => {
+  const x = s[kjonn], bred = (x.bredder || []).filter((b) => b !== 'normal').map((b) => ({ smal: 'smal', bred: 'bred', ekstra: 'ekstra bred' })[b]);
+  return '<li><a href="' + lenke(s) + '"><b>' + esc(s.navn + ' ' + s.modell) + '</b><span>' + [
+    x.vekt == null ? 'Vekt mangler' : '<strong>' + x.vekt + ' g</strong>' + (x.str ? ' (' + esc(x.str) + ')' : ''),
+    x.dropp == null ? 'Dropp mangler' : '<strong>' + x.dropp.toLocaleString('nb-NO') + ' mm</strong> dropp',
+    x.plate ? esc(x.plate) : '', bred.length ? 'Finnes også ' + bred.join(', ') : ''].filter(Boolean).join(' · ') + '</span></a></li>';
+};
+function vis() {
+  if (!data.length) { $('antall').textContent = 'Vi fikk ikke hentet skoene. Last siden på nytt.'; return; }
+  for (const b of document.querySelectorAll('.kj button')) b.setAttribute('aria-pressed', b.dataset.k === kjonn);
+  const valg = Object.fromEntries(FELT.map((f) => [f, $(f).value])), { treff, mangler } = filtrer(data, kjonn, valg, $('sorter').value);
+  const p = new URLSearchParams(Object.entries(valg).filter(([, v]) => v));
+  if ($('sorter').value !== 'vekt') p.set('sorter', $('sorter').value);
+  if (kjonn === 'dame') p.set('k', 'dame');
+  history.replaceState(null, '', p.size ? '?' + p : location.pathname);
+  $('antall').textContent = treff.length ? treff.length + (treff.length === 1 ? ' sko passer' : ' sko') : 'Ingen sko passer. Prøv å ta bort ett valg.';
+  $('nullstill').hidden = !FELT.some((f) => valg[f]);
+  $('liste').innerHTML = treff.slice(0, antall).map(linje).join('');
+  $('flere').hidden = treff.length <= antall;
+  $('flere').textContent = 'Vis ' + Math.min(STEG, treff.length - antall) + ' til';
+  $('mangler').hidden = !mangler.length;
+  $('mangler').querySelector('summary').innerHTML = 'Mangler tall<small>' + mangler.length + '</small>';
+  $('mangler').querySelector('ul').innerHTML = mangler.map((s) => '<li><a href="' + lenke(s) + '">' + esc(s.navn + ' ' + s.modell) + '</a></li>').join('');
+}
+const nytt = () => { antall = STEG; vis(); };
+for (const f of [...FELT, 'sorter']) $(f).addEventListener('change', nytt);
+for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; nytt(); });
+$('nullstill').addEventListener('click', () => { for (const f of FELT) $(f).value = ''; nytt(); $('underlag').focus(); });
+$('flere').addEventListener('click', () => { const forrige = antall; antall += STEG; vis(); $('liste').children[forrige]?.querySelector('a').focus({ preventScroll: true }); });
+vis();
+</script>
+${teaser('Funnet favoritten?', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser laveste pris i din størrelse.')}
+${bunn}
+</main>
+</body>
+</html>
+`;
+}
 await mkdir(new URL('guide/sammenlign/', ROT), { recursive: true });
 const smldata = sammenligndata();
 await writeFile(new URL('guide/sammenlign/data.json', ROT), JSON.stringify(smldata));
 await writeFile(new URL('guide/sammenlign/index.html', ROT), sammenlignside(smldata));
+
+await mkdir(new URL('guide/finn-lopesko/', ROT), { recursive: true });
+await writeFile(new URL('guide/finn-lopesko/index.html', ROT), finnside(smldata));
 
 await mkdir(new URL('guide/stabile-lopesko/', ROT), { recursive: true });
 await writeFile(new URL('guide/stabile-lopesko/index.html', ROT), stabilside());

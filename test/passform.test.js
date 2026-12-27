@@ -404,3 +404,29 @@ test('Sammenligning: data for alle modeller, vekt kåres bare på samme grunnlag
     assert.ok(!/undefined|NaN|null/.test(t), `${data[i].id} mot ${b.id}: ${t}`);
   }
 });
+
+test('Filter: vekt, dropp, plate og bredde treffer riktig, og ukjente tall havner i egen liste', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { filtrer, platetype } = await import('../src/filter.js');
+  const data = JSON.parse(await readFile(new URL('../guide/sammenlign/data.json', import.meta.url)));
+  const har = (l, id) => l.some((x) => x.id === id);
+  assert.equal(filtrer(data, 'herre', {}).treff.length, data.length);
+  for (const k of ['herre', 'dame']) {
+    const { treff, mangler } = filtrer(data, k, { vekt: '250', dropp: 'lav' });
+    assert.ok(treff.length && treff.every((x) => x[k].vekt < 250 && x[k].dropp <= 4));
+    assert.ok(mangler.every((x) => x[k].vekt == null || x[k].dropp == null));
+    assert.deepEqual(treff.map((x) => x[k].vekt), treff.map((x) => x[k].vekt).sort((a, b) => a - b));
+    // De tre droppgruppene dekker alle modeller med kjent dropp, uten overlapp.
+    const n = ['lav', 'middels', 'hoy'].map((d) => filtrer(data, k, { dropp: d }).treff.length).reduce((a, b) => a + b);
+    assert.equal(n, data.filter((x) => x[k].dropp != null).length);
+    const p = ['karbon', 'annen', 'stein', 'ingen'].map((d) => filtrer(data, k, { plate: d }).treff.length).reduce((a, b) => a + b);
+    assert.equal(p, data.filter((x) => platetype(x[k])).length);
+  }
+  assert.equal(platetype({ plate: 'Uten steinplate', vekt: 200 }), 'ingen');
+  assert.equal(platetype({ vekt: 200 }), null);
+  assert.ok(har(filtrer(data, 'herre', { plate: 'karbon' }).treff, 'puma/deviate-nitro-elite-4') && !har(filtrer(data, 'herre', { plate: 'ingen' }).treff, 'on/cloudboom-strike-2'));
+  assert.ok(har(filtrer(data, 'herre', { plate: 'karbon' }).treff, 'asics/metaspeed-sky-tokyo'));
+  assert.ok(har(filtrer(data, 'herre', { bredde: 'bred' }).treff, 'asics/gel-kayano-33') && !har(filtrer(data, 'dame', { bredde: 'bred' }).treff, 'asics/gel-kayano-33'));
+  assert.ok(har(filtrer(data, 'herre', { vekt: '250' }).mangler, 'asics/gel-cumulus-29'));
+  assert.ok(filtrer(data, 'herre', { merke: 'hoka', underlag: 'Sti og lett terreng' }).treff.every((x) => x.merke === 'hoka'));
+});
