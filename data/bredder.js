@@ -165,4 +165,6 @@ export const BREDDER = [
   {"merke":"inov8","modell":"X-Talon 212","kjonn":null,"bredder":{"smal":"","normal":""},"kilde":"https://www.inov8.com/no/x-talon-212-precision"},
   {"merke":"inov8","modell":"X-Talon Pro","kjonn":"dame","bredder":{"smal":""},"kilde":"https://www.inov8.com/no/x-talon-pro-womens"},
   {"merke":"inov8","modell":"X-Talon Pro","kjonn":"herre","bredder":{"smal":""},"kilde":"https://www.inov8.com/no/x-talon-pro-mens"},
+  {"merke":"Asics","modell":"Gel-Cumulus 28","kjonn":"dame","bredder":{"smal":"","normal":""},"kilde":"https://www.asics.com/no/en-no/gel-cumulus--28-narrow/p/1012B920-002.html"},
+  {"merke":"Asics","modell":"Gel-Cumulus 29","kjonn":"dame","bredder":{"normal":"","bred":""},"kilde":"https://www.asics.com/no/en-no/gel-cumulus-29-wide/p/1012C092-002.html"},
 ];

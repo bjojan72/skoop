@@ -453,6 +453,6 @@ test('Filter: vekt, dropp, plate og bredde treffer riktig, og ukjente tall havne
   assert.ok(har(filtrer(data, 'herre', { plate: 'karbon' }).treff, 'puma/deviate-nitro-elite-4') && !har(filtrer(data, 'herre', { plate: 'ingen' }).treff, 'on/cloudboom-strike-2'));
   assert.ok(har(filtrer(data, 'herre', { plate: 'karbon' }).treff, 'asics/metaspeed-sky-tokyo'));
   assert.ok(har(filtrer(data, 'herre', { bredde: 'bred' }).treff, 'asics/gel-kayano-33') && !har(filtrer(data, 'dame', { bredde: 'bred' }).treff, 'asics/gel-kayano-33'));
-  assert.ok(har(filtrer(data, 'herre', { vekt: '250' }).mangler, 'asics/gel-cumulus-29'));
+  assert.ok(har(filtrer(data, 'herre', { vekt: '250' }).mangler, 'la-sportiva/bushido-iii'));
   assert.ok(filtrer(data, 'herre', { merke: 'hoka', underlag: 'Sti og lett terreng' }).treff.every((x) => x.merke === 'hoka'));
 });
