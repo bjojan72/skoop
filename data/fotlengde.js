@@ -87,6 +87,7 @@ export const FOTLENGDE = {
     // at den er fotlengden pluss «about 1 cm». Fotlengden er derfor JP minus 10 mm, og merkes som ANSLAG fordi On sier «about».
     kilde: 'On sin offisielle størrelsestabell (JP-størrelse minus ca. 1 cm)',
     anslag: true,
+    anslagTekst: 'On oppgir den japanske størrelsen i centimeter, og skriver selv at den er fotlengden pluss omtrent 1 cm. Tallene under er regnet ut fra det, og kan avvike litt.',
     mm: { 40: 240, 40.5: 245, 41: 250, 42: 255, 42.5: 260, 43: 265, 44: 270, 44.5: 275, 45: 280, 46: 285, 47: 290, 47.5: 295, 48: 300, 49: 310 },
     dame: { 36: 210, 36.5: 215, 37: 220, 37.5: 225, 38: 230, 38.5: 235, 39: 240, 40: 245, 40.5: 250, 41: 255, 42: 260, 42.5: 265, 43: 270, 44: 280 },
   },

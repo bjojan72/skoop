@@ -124,7 +124,7 @@ function merkeside(m) {
 
 <h2>${esc(genitiv(navn))} størrelser og fotlengde${t.bareHerre ? ', herre' : ''}</h2>
 ${t.anslag
-    ? `<p>${esc(navn)} oppgir ikke selv hvilken fotlengde hver størrelse er laget for. Tallene under er <b>vårt anslag</b>, regnet fra ${esc(genitiv(navn))} egne amerikanske størrelser. De kan avvike med en halv størrelse.</p>`
+    ? t.anslagTekst ? `<p>${esc(t.anslagTekst)}</p>` : `<p>${esc(navn)} oppgir ikke selv hvilken fotlengde hver størrelse er laget for. Tallene under er <b>vårt anslag</b>, regnet fra ${esc(genitiv(navn))} egne amerikanske størrelser. De kan avvike med en halv størrelse.</p>`
     : `<p>${esc(navn)} oppgir selv hvilken fotlengde hver størrelse er laget for. Mål foten din, og velg størrelsen som ligger nærmest.</p>`}
 ${tabell(herre)}
 <p class="kildelinje">Kilde: ${esc(t.kilde)}. <a href="/guide/mal-foten/">Slik måler du foten</a>.</p>
