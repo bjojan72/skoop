@@ -77,6 +77,11 @@
   .pass label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); }
   .pass select { width: 100%; min-height: 48px; margin-top: 4px; font: 500 17px Barlow, system-ui, sans-serif; color: var(--ink);
     background: var(--kort); border: 1.5px solid var(--linje); border-radius: 12px; padding: 0 12px; min-height: 50px; }
+  .felt2.like { grid-template-columns: 1fr 1fr; margin-bottom: 0; }
+  .bruk { padding: 14px 0 0; margin: 14px 0 16px; border-top: 1px solid var(--linje); min-width: 0; }
+  .bruktittel { margin: 0 0 10px; font-weight: 700; font-size: 16px; color: var(--ink); }
+  .bruktittel span { font-weight: 500; font-size: 13px; color: var(--soft); margin-left: 4px; }
+  .bruk select { min-width: 0; width: 100%; }
   .felt2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 14px; }
   .pass .modellfelt { margin: -4px 0 14px; }
   .pass .modellfelt[hidden] { display: none; }
@@ -237,6 +242,13 @@
         <div id="p-flere"></div>
         </div>
         <div class="svar" id="p-svar" aria-live="polite"></div>
+        <div class="bruk" role="group" aria-labelledby="p-bruk-lbl">
+          <p class="bruktittel" id="p-bruk-lbl">Hva skal du bruke dem til? <span>valgfritt</span></p>
+          <div class="felt2 like">
+            <label>Hvor løper du mest?<select id="p-underlag"></select></label>
+            <label>Hva slags løping?<select id="p-bruk"></select></label>
+          </div>
+        </div>
         <a class="knapp" id="p-ga" href="sok/" aria-disabled="true"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px;margin-right:8px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Vis sko som passer meg</a>
         <details class="mer"><summary>Noe som plager? <span>Få et tips til</span></summary>
         <span id="p-plag-lbl" hidden>Noe som plager</span>
@@ -318,6 +330,7 @@
 </main>
 <script type="module">
 import { MODELLKATALOG } from './data/modellkatalog.js';
+import { UNDERLAG, BRUK } from './src/data/modeller.js';
 import { LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
 const LAGRING = 'skoop:valg';
 const $ = (id) => document.getElementById(id);
@@ -334,6 +347,7 @@ if (!Array.isArray(p.plager)) p.plager = [];
 if (p.passform === 'vrist') { p.passform = 'passe'; if (!p.plager.includes('vrist')) p.plager.push('vrist'); }
 if (!Array.isArray(p.flere)) p.flere = [];
 p.fotCm = valg.fotCm || null;
+p.underlag = valg.underlag || ''; p.bruk = valg.bruk || '';
 p.dstr = Array.isArray(valg.str) && valg.str.length === 1 ? Number(valg.str[0]) : 44;
 p.modus = valg.fotCm ? 'fot' : !valg.minSko && Array.isArray(valg.str) && valg.str.length === 1 ? 'str' : 'sko';
 const sko = () => ({ merke: p.merke, modell: (p.modell || '').trim().slice(0, 40), str: p.str, passform: p.passform, plager: p.plager, flere: p.flere.filter((x) => x.merke && x.passform) });
@@ -425,9 +439,13 @@ function tegn() {
 $('p-tips').textContent = PLAGETIPS;
 fyll($('p-merke'), [['', 'Velg merke'], ...MERKER.map((m) => [m, m]), ['annet', 'Annet merke']], p.merke);
 fyll($('p-str'), STR.map((n) => [n, visStr(n)]), p.str);
+fyll($('p-underlag'), UNDERLAG.map(([v, t]) => [v, v ? t : 'Alle underlag']), p.underlag);
+fyll($('p-bruk'), BRUK.map(([v, t]) => [v, v ? t : 'All slags løping']), p.bruk);
+$('p-underlag').onchange = (e) => { p.underlag = e.target.value; };
+$('p-bruk').onchange = (e) => { p.bruk = e.target.value; };
 fyll($('p-dstr'), STR.map((n) => [n, visStr(n)]), p.dstr);
 $('p-dstr').onchange = (e) => { p.dstr = Number(e.target.value); tegn(); };
-$('p-nullstill').onclick = () => { Object.assign(p, { merke: '', modell: '', str: 44, passform: '', plager: [], flere: [], fotCm: null, modus: 'sko' }); $('p-merke').value = ''; $('p-str').value = '44'; tegn(); };
+$('p-nullstill').onclick = () => { Object.assign(p, { merke: '', modell: '', str: 44, passform: '', plager: [], flere: [], fotCm: null, modus: 'sko', underlag: '', bruk: '' }); $('p-underlag').value = ''; $('p-bruk').value = ''; $('p-merke').value = ''; $('p-str').value = '44'; tegn(); };
 $('p-merke').onchange = (e) => { p.merke = e.target.value; p.modell = ''; $('p-modell').value = ''; tegn(); };
 $('p-modell').oninput = (e) => { p.modell = e.target.value; };
 $('p-fotcm').oninput = (e) => { const cm = Number(String(e.target.value).replace(',', '.')); p.fotCm = cm >= 18 && cm <= 34 ? Math.round(cm * 10) / 10 : null; tegn(); };
@@ -435,6 +453,7 @@ $('p-str').onchange = (e) => { p.str = Number(e.target.value); tegn(); };
 $('p-ga').onclick = () => {
   // Legger til ved siden av det som er lagret fra før, sletter aldri gamle valg.
   let lagret = {}; try { lagret = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
+  lagret = { ...lagret, underlag: p.underlag, bruk: p.bruk };
   if (p.modus === 'str') {
     try { localStorage.setItem(LAGRING, JSON.stringify({ ...lagret, kjonn: p.kjonn, str: [p.dstr], minSko: null, fotCm: null, bredde: '' })); } catch {}
     return;
