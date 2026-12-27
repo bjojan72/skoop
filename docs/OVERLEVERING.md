@@ -124,4 +124,4 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
 - Ønsket, ikke bygget: linjen «sist kontrollert» på modellsidene, sammenligning av to modeller.
 - VJ er publisert 27. desember, og størrelsestabellen er kontrollert mot VJs side: 26 modeller, VJs egne råd, VJs passformskala og VJs tabell. VJ står i `EGNE_TABELLER`
   i `data/fotlengde.js` og regnes aldri om til eller fra andre merker, fordi utregningen ga mindre størrelser enn VJ selv anbefaler.
-- `guide/stabile-lopesko/` ligger på grenen `stabile-lopesko` til eieren har godkjent den. Bygges av `npm run merkeguider` fra modellene med `stotte: stabil`.
+- `guide/stabile-lopesko/` er publisert 27. desember: 38 modeller fra 10 merker. Bygges av `npm run merkeguider` fra modellene med `stotte: stabil`.
