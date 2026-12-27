@@ -7,8 +7,9 @@
 // Mizuno er lest på merkets side for Australia og New Zealand, der beskrivelsen og en merkelapp ved størrelsesvelgeren
 // noen ganger sier ulike ting. De radene er holdt utenfor til vi har lest den europeiske siden.
 export const MODELLPASSFORM = [
-  // New Balance: rådet for FuelCell Rebel v5 dame («Designed for a snug fit…») ble ikke funnet igjen ved kontroll 27.12.2026.
-  // Det er tatt ut til det er sett på siden.
+  // New Balance, FuelCell Rebel v5 dame: sett av Jan Rune 27.12.2026 under «FAQs» på produktsiden. Rådet gjelder den som ligger
+  // mellom to størrelser, så det er merknad og ikke tall. Herresiden er ikke lest.
+  { merke: 'New Balance', modell: 'FuelCell Rebel v5', kjonn: 'dame', halv: null, merknad: 'New Balance sier at modellen sitter tett og at mange synes den er litt liten. Ligger du mellom to størrelser, anbefaler de den største', sitat: "This shoe is designed for a snug fit, and many runners find it runs slightly small. If you're between sizes, New Balance recommends sizing up.", kilde: 'https://www.newbalance.com/pd/fuelcell-rebel-v5/WFCXV5-50688.html?dwvar_WFCXV5-50688_style=WFCX3WA' },
   // Brooks er lest 27. desember 2026 på brooksrunning.com av en annen assistent med nettleser. Kundeskalaen viste «50%» på alle
   // 74 sider, som ser ut som en standardverdi og ikke et måleresultat. Den er ikke brukt.
   { merke: 'Brooks', modell: 'Ariel GTS 26', kjonn: 'dame', halv: 0.5, sitat: 'For best fit, we recommend buying a 1/2 size up.', kilde: 'https://www.brooksrunning.com/en_us/womens/shoes/road-running-shoes/ariel-gts-26/120444.html' },
