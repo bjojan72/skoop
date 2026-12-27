@@ -227,6 +227,8 @@
         <div id="p-fot" hidden>
           <label>Fotlengde i cm<input id="p-fotcm" type="text" inputmode="decimal" autocomplete="off" placeholder="for eksempel 27,1"></label>
           <p class="fothjelp">Mål den lengste foten, stående, om kvelden. <a href="guide/mal-foten/">Slik måler du foten</a></p>
+          <p class="fothjelp" id="p-form-lbl" style="margin-bottom:0">Har du noe av dette? <span style="opacity:.75">valgfritt</span></p>
+          <div class="chips" id="p-fotform" role="group" aria-labelledby="p-form-lbl"></div>
         </div>
         <div id="p-direkte" hidden>
           <label>Størrelse<select id="p-dstr"></select></label>
@@ -345,6 +347,7 @@ const p = { kjonn: valg.kjonn || 'herre', merke: '', modell: '', str: 44, passfo
 const modellerFor = (merke) => [...new Set(MODELLKATALOG.filter((r) => r.merke.toLowerCase() === String(merke).toLowerCase()).map((r) => r.modell))].sort();
 const EKSEMPEL = { Adidas: 'Adizero SL', Asics: 'Novablast 5', Brooks: 'Ghost 17', Hoka: 'Clifton 10', Mizuno: 'Wave Rider 29', 'New Balance': '1080 v14', Nike: 'Pegasus 41', On: 'Cloudmonster 2', Puma: 'Velocity Nitro 3', Salomon: 'Speedcross 6', Saucony: 'Ride 18', Altra: 'Torin 9' };
 if (!Array.isArray(p.plager)) p.plager = [];
+if (!Array.isArray(p.fotform)) p.fotform = [];
 if (p.passform === 'vrist') { p.passform = 'passe'; if (!p.plager.includes('vrist')) p.plager.push('vrist'); }
 if (!Array.isArray(p.flere)) p.flere = [];
 p.fotCm = valg.fotCm || null;
@@ -371,6 +374,7 @@ function tegn() {
   $('p-tittel').textContent = fot ? 'Hvor lang er foten din?' : direkte ? 'Hvilken størrelse bruker du?' : 'Hvilken løpesko bruker du nå?';
   if (fot && document.activeElement !== $('p-fotcm')) $('p-fotcm').value = p.fotCm ?? '';
   knapper($('p-pass'), LENGDE, (v) => p.passform === v, (v) => p.passform = v);
+  knapper($('p-fotform'), [['vrist', 'Høy vrist'], ['bred', 'Bred fot']], (v) => p.fotform.includes(v), (v) => { p.fotform = p.fotform.includes(v) ? p.fotform.filter((x) => x !== v) : [...p.fotform, v]; });
   knapper($('p-plager'), PLAGER, (v) => p.plager.includes(v), (v) => { p.plager = p.plager.includes(v) ? p.plager.filter((x) => x !== v) : [...p.plager, v]; });
   const medModell = Boolean(p.merke) && p.merke !== 'annet';
   $('p-modell-lbl').hidden = !medModell;
@@ -413,9 +417,11 @@ function tegn() {
     $('p-svar').innerHTML = `<h3 class="svartittel">Din størrelse i hvert merke</h3>`
       + `<div class="fliser">${flis('Fotlengde', p.fotCm.toLocaleString('nb-NO') + ' cm', false, true)}${treff.map(([m, r]) => flis(NAVN[m] || m, visEu(r.eu), r.anslag)).join('')}</div>`
       + kryss
+      + (p.fotform.length ? `<p class="kryss obs"><b>${p.fotform.length === 2 ? 'Høy vrist og bred fot' : p.fotform[0] === 'vrist' ? 'Høy vrist' : 'Bred fot'}:</b> da tar foten mer plass enn lengden viser. Størrelsene over passer lengden din, men kan bli trange. Se først etter bred passform. I modeller uten bred utgave går mange opp en halv eller hel størrelse. Har du en sko som sitter godt, er den et sikrere mål enn målebåndet. <a href="guide/bred-fot/">Løpesko for bred fot</a> <button type="button" class="brukSko" id="p-bruksko2">Regn fra en sko jeg har</button></p>` : '')
       + '<p class="merker">Størrelsen er den merket selv lager for en fot på denne lengden. Tåplassen er allerede regnet inn.</p>'
       + (anslag ? '<p class="merker" style="font-size:13.5px"><i>ca.</i> betyr anslag. Ikke alle merker oppgir fotlengde selv, så svaret kan avvike med en halv størrelse.</p>' : '');
     if ($('p-bruksko')) $('p-bruksko').onclick = () => { p.modus = 'sko'; tegn(); };
+    if ($('p-bruksko2')) $('p-bruksko2').onclick = () => { p.modus = 'sko'; tegn(); };
   } else if (!a) {
     $('p-svar').innerHTML = '<p class="merker" style="margin:0">Velg merke, størrelse og hvordan skoen passer.</p>';
   } else {
@@ -446,7 +452,7 @@ $('p-underlag').onchange = (e) => { p.underlag = e.target.value; };
 $('p-bruk').onchange = (e) => { p.bruk = e.target.value; };
 fyll($('p-dstr'), STR.map((n) => [n, visStr(n)]), p.dstr);
 $('p-dstr').onchange = (e) => { p.dstr = Number(e.target.value); tegn(); };
-$('p-nullstill').onclick = () => { Object.assign(p, { merke: '', modell: '', str: 44, passform: '', plager: [], flere: [], fotCm: null, modus: 'sko', underlag: '', bruk: '' }); $('p-underlag').value = ''; $('p-bruk').value = ''; $('p-merke').value = ''; $('p-str').value = '44'; tegn(); };
+$('p-nullstill').onclick = () => { Object.assign(p, { merke: '', modell: '', str: 44, passform: '', plager: [], flere: [], fotform: [], fotCm: null, modus: 'sko', underlag: '', bruk: '' }); $('p-underlag').value = ''; $('p-bruk').value = ''; $('p-merke').value = ''; $('p-str').value = '44'; tegn(); };
 $('p-merke').onchange = (e) => { p.merke = e.target.value; p.modell = ''; $('p-modell').value = ''; tegn(); };
 $('p-modell').oninput = (e) => { p.modell = e.target.value; };
 $('p-fotcm').oninput = (e) => { const cm = Number(String(e.target.value).replace(',', '.')); p.fotCm = cm >= 18 && cm <= 34 ? Math.round(cm * 10) / 10 : null; tegn(); };

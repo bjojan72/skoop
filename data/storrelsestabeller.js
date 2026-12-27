@@ -59,6 +59,11 @@ export const STORRELSESTABELLER = {
       6: 38, 6.5: 38.5, 7: 39, 7.5: 40, 8.5: 41, 9: 42, 9.5: 42.5, 10: 43, 10.5: 44, 11: 44.5, 11.5: 45, 12: 46,
       12.5: 46.5, 13: 47, 14: 48.5, 15: 49.5, 16: 51,
     },
+    // Dame. Kilde: størrelsesguiden på produktsiden til Deviate Pure NITRO dame (eu.puma.com/no), kolonnene US og DE.
+    // Lest 27.12.2026. Den er regelmessig og stemmer med herretabellen (dame-US = herre-US + 1,5), i motsetning til den generelle.
+    tilEuDame: {
+      5.5: 35.5, 6: 36, 6.5: 37, 7: 37.5, 7.5: 38, 8: 38.5, 8.5: 39, 9: 40, 9.5: 40.5, 10: 41, 10.5: 42, 11: 42.5,
+    },
   },
   'new balance': {
     system: 'US',

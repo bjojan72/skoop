@@ -65,11 +65,11 @@ export const FOTLENGDE = {
     dame: fraUs(STORRELSESTABELLER.mizuno.tilEuDame, 1.5),
   },
   puma: {
-    // Puma oppgir ikke fotlengde i størrelsesguiden. ANSLAG fra merkets egen US-størrelse (se fraUs). Bare herre.
+    // Puma oppgir ikke fotlengde i størrelsesguiden. ANSLAG fra merkets egen US-størrelse (se fraUs).
     kilde: 'Puma sin US-størrelse og Brannock-standarden',
     anslag: true,
-    bareHerre: true,
     mm: fraUs(STORRELSESTABELLER.puma.tilEu, 0),
+    dame: fraUs(STORRELSESTABELLER.puma.tilEuDame, 1.5),
   },
   salomon: {
     // Kilde: Salomons egen «Footwear Sizing Guide» (sg.salomon.com), kolonnen «Foot length (cm)». Sjekket 23.12.2026.
