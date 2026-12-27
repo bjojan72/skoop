@@ -332,7 +332,7 @@ test('spesifikasjonene er plausible, har merkets egen kilde og treffer en modell
   const { SPESIFIKASJONER } = await import('../data/spesifikasjoner.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`));
-  const VERTER = { Altra: 'altrarunning.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', VJ: /vj(shoes|sport)\./ };
+  const VERTER = { Altra: 'altrarunning.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: 'salomon.com', VJ: /vj(shoes|sport)\./ };
   const sett = new Set();
   for (const s of SPESIFIKASJONER) {
     const id = `${s.merke}|${s.modell}|${s.kjonn}`;
