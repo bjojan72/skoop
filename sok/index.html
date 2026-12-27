@@ -96,6 +96,8 @@
   .str span { font: 600 14px/1 var(--tall); border: 1px solid var(--linje); border-radius: 2px; padding: 4px 6px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .tag { font-size: 13px; font-weight: 600; color: var(--bane); }
+  .tag.type { color: #3C4348; }
+  .tag.type i { font-style: normal; font-weight: 500; font-size: 12px; color: #5E666C; white-space: nowrap; }
   .pris { text-align: right; text-decoration: none; }
   .pris .frakt { display: block; color: var(--soft); font-size: 12px; margin-top: 2px; }
   .pris .tilbutikk { display: flex; width: max-content; margin-left: auto; align-items: center; margin-top: 10px; font: 800 15px/1 var(--tall); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; padding: 7px 9px; white-space: nowrap; }
@@ -420,7 +422,8 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   }
 
   function kort(t, i) {
-    const tags = [t.lavest30 && 'Lavest på 30 dager', t.falt && 'Prisen falt', t.bredde === 'bred' && 'Bred passform', t.stotte === 'stabil' && 'Støtte mot overpronasjon', t.stotte === 'noytral' && 'Uten pronasjonsstøtte'].filter(Boolean);
+    const tags = [t.lavest30 && 'Lavest på 30 dager', t.falt && 'Prisen falt', t.bredde === 'bred' && 'Bred passform'].filter(Boolean);
+    const type = t.stotte === 'stabil' ? ['Stabil', 'støtte mot overpronasjon'] : t.stotte === 'noytral' ? ['Nøytral', 'uten pronasjonsstøtte'] : null;
     const pct = t.forpris > t.pris ? Math.round((1 - t.pris / t.forpris) * 100) : 0;
     return `<div class="kort">
       <div class="plass">${i + 1}</div>
@@ -430,7 +433,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
         <div class="str">${t.str.map((s) => `<span>${esc(s.t)}</span>`).join('')}</div>
         ${dinStr(t)}
         ${t.modellrad ? `<div class="modellrad">${esc(t.modellrad.tekst)}</div>` : ''}
-        ${tags.length ? `<div class="tags">${tags.map((x) => `<span class="tag">${x}</span>`).join('')}</div>` : ''}
+        ${tags.length || type ? `<div class="tags">${tags.map((x) => `<span class="tag">${x}</span>`).join('')}${type ? `<span class="tag type">${type[0]} <i>(${type[1]})</i></span>` : ''}</div>` : ''}
       </div>
       ${(() => {
         const liste = t.liste;
