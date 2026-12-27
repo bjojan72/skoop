@@ -239,3 +239,15 @@ test('Merkets egen beskrivelse går foran, og lengste modellnavn vinner', async 
     assert.equal(katalograd(`${r.merke} ${r.modell} herre`).modell, r.modell);
   }
 });
+
+test('merkets eget modellråd flytter størrelsen en halv, og bare for riktig versjon og kjønn', () => {
+  assert.equal(modellAvvik('Brooks', 'Brooks Ariel GTS 26 dame', 'dame'), 1);
+  assert.equal(modellAvvik('Brooks', 'Brooks Ariel GTS 24 dame', 'dame'), 0);
+  assert.equal(modellAvvik('adidas', 'Adizero Adios Pro 4', 'dame'), 1);
+  assert.equal(modellAvvik('adidas', 'Adizero Adios Pro 4', 'herre'), 0);
+  assert.equal(modellAvvik('Nike', 'Nike Structure 26 herre', 'herre'), 1);
+  assert.equal(modellAvvik('Nike', 'Nike Structure 25 herre', 'herre'), 0);
+  assert.equal(modellAvvik('Hoka', 'HOKA Clifton 11 dame', 'dame'), -1);
+  const min = { merke: 'adidas', str: 44, passform: 'passe' };
+  assert.ok(storrelseIMerke(min, 'Nike', { kjonn: 'herre', modell: 'Nike Structure 26 herre' }).eu > storrelseIMerke(min, 'Nike', { kjonn: 'herre' }).eu);
+});

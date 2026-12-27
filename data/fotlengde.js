@@ -140,6 +140,7 @@ export const FOTLENGDE = {
 // Positivt tall: modellen er kort, gå opp. Gjelder modellnavn som inneholder teksten.
 // Kilder, sjekket 21.12.2026: Framsport (norsk Hoka-forhandler) sin størrelsesguide for de korte
 // modellene. Hoka selv for dame Clifton 10, Arahi 8 og Challenger 8: en halv størrelse ned.
+// Lagt til 27.12.2026 fra hoka.com/en/no, samme tekst fra Hoka: dame Clifton 11, Clifton PRO, Arahi 9 og Rincon 5.
 export const MODELLJUSTERING = {
   hoka: [
     { modell: 'mach 6', halve: 1 }, { modell: 'mach 7', halve: 1 },
@@ -149,5 +150,7 @@ export const MODELLJUSTERING = {
     { modell: 'speedgoat 7', halve: 1 }, { modell: 'mafate hike', halve: 1 },
     { modell: 'arahi 8', halve: -1, kjonn: 'dame' }, { modell: 'arahi sr', halve: -1, kjonn: 'dame' },
     { modell: 'challenger 8', halve: -1, kjonn: 'dame' }, { modell: 'clifton 10', halve: -1, kjonn: 'dame' },
+    { modell: 'clifton 11', halve: -1, kjonn: 'dame' }, { modell: 'clifton pro', halve: -1, kjonn: 'dame' },
+    { modell: 'arahi 9', halve: -1, kjonn: 'dame' }, { modell: 'rincon 5', halve: -1, kjonn: 'dame' },
   ],
 };

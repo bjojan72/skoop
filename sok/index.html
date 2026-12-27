@@ -313,7 +313,7 @@
 </main>
 
 <script type="module">
-import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu, breddeForFot, merkeliste } from '../src/passform.js';
+import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, modellAvvik, MERKER_MED_TABELL, MERKENAVN, visEu, breddeForFot, merkeliste } from '../src/passform.js';
   import { STEG, STOTTE_FOR_STEG, STEGTEKST, UNDERLAG, BRUK } from '../src/data/modeller.js';
 {
   const LAGRING = 'skoop:valg';
@@ -407,7 +407,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     const merke = String(t.merke ?? '').toLowerCase();
     let eu = null, ca = '';
     if (MERKER_MED_TABELL.includes(merke)) {
-      const r = valg.fotCm ? storrelseForFot(valg.fotCm * 10, merke, { kjonn: valg.kjonn }) : storrelseIMerke(valg.minSko, merke, { kjonn: valg.kjonn });
+      const r = valg.fotCm ? storrelseForFot(valg.fotCm * 10, merke, { kjonn: valg.kjonn, modell: t.tittel }) : storrelseIMerke(valg.minSko, merke, { kjonn: valg.kjonn, modell: t.tittel });
       eu = r?.eu ?? null;
       if (r?.anslag) ca = 'ca. ';
     }
@@ -415,7 +415,8 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     const str = eu != null ? visEu(eu) : a ? visStr(a.str) : null;
     if (str == null) return '';
     const bred = a?.bredde === 'bred' ? (t.bredde === 'bred' ? '' : ' · se etter Wide-utgave') : '';
-    return `<div class="dinstr">Din størrelse her: <b>${eu != null ? ca : ''}${esc(str)}</b>${esc(bred)}</div>`;
+    const just = eu != null && modellAvvik(merke, t.tittel, valg.kjonn) ? ' · justert for modellen' : '';
+    return `<div class="dinstr">Din størrelse her: <b>${eu != null ? ca : ''}${esc(str)}</b>${esc(just)}${esc(bred)}</div>`;
   }
 
   function kort(t, i) {

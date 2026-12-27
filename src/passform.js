@@ -6,6 +6,13 @@
 // spriker med opptil en centimeter mellom kildene.
 
 import { FOTLENGDE, MODELLJUSTERING } from '../data/fotlengde.js';
+import { MODELLPASSFORM } from '../data/modellpassform.js';
+
+// Merkets eget størrelsesråd per modell, gjort om til halve størrelser. Versjonen må stemme nøyaktig.
+const MERKERAD = MODELLPASSFORM.filter((x) => x.halv).map((x) => ({
+  merke: x.merke.toLowerCase(), kjonn: x.kjonn, halve: x.halv * 2,
+  re: new RegExp(`(^|[^a-z0-9])${x.modell.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![0-9a-z])(?! [0-9])`),
+}));
 
 // Hvordan skoen brukeren har passer, og hva det betyr for neste kjøp.
 export const PASSFORM = [
@@ -86,6 +93,8 @@ export function fotlengde(merke, eu, kjonn) {
 /** Hvor mange halve størrelser en modell avviker fra merkets vanlige størrelse. */
 export function modellAvvik(merke, modell = '', kjonn) {
   const m = modell.toLowerCase();
+  const rad = MERKERAD.find((j) => j.merke === merke?.toLowerCase() && (!j.kjonn || j.kjonn === kjonn) && j.re.test(m));
+  if (rad) return rad.halve;
   const treff = (MODELLJUSTERING[merke?.toLowerCase()] ?? [])
     .find((j) => m.includes(j.modell) && (!j.kjonn || j.kjonn === kjonn));
   return treff?.halve ?? 0;
