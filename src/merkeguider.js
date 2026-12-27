@@ -2,6 +2,8 @@
 // Kjør: npm run merkeguider. Sidene skal aldri redigeres for hånd.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { FOTLENGDE } from '../data/fotlengde.js';
+import { MODELLPASSFORM, MERKEPASSFORM } from '../data/modellpassform.js';
+import { passformFor } from './data/modeller.js';
 import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, visEu } from './passform.js';
 
 const ROT = new URL('../', import.meta.url);
@@ -70,6 +72,22 @@ ${topp}`;
 const merkevalg = (aktiv) => `<ul class="merkevalg" aria-label="Velg merke">${MERKER_MED_TABELL.map((m) => `<li><a href="/guide/storrelse/${slug(m)}/"${m === aktiv ? ' aria-current="page"' : ''}>${esc(MERKENAVN[m])}</a></li>`).join('')}</ul>`;
 const teaser = (h, t) => `<aside class="teaser stor skjul-innebygd"><div><h2>${h}</h2><p>${t}</p></div><div class="tk"><a class="tknapp" href="/">Finn størrelsen min</a><a class="tlenke" href="/sok/">Se priser i søket</a></div></aside>`;
 
+// Rådene merket selv gir: først det som gjelder alle skoene, så modellene med eget råd.
+function merkerad(navn) {
+  const lik = (x) => x.merke.toLowerCase() === navn.toLowerCase();
+  const kj = (x) => (x.kjonn ? `, ${x.kjonn}` : '');
+  const generelt = MERKEPASSFORM.filter(lik);
+  const modeller = MODELLPASSFORM.filter(lik);
+  if (!generelt.length && !modeller.length) return '';
+  const gen = generelt.map((g) => `<p><b>Gjelder alle ${esc(navn)}${g.kjonn === 'dame' ? ' damesko' : g.kjonn === 'herre' ? ' herresko' : '-sko'}:</b> ${esc(g.merknad)}. <span class="kildelinje">${esc(navn)} skriver: «${esc(g.sitat)}» <a href="${esc(g.kilde)}" rel="nofollow noopener">Kilde</a></span></p>`).join('\n');
+  const liste = modeller.map((x) => `<li><b>${esc(x.modell)}${kj(x)}:</b> ${esc(passformFor(`${x.merke} ${x.modell} ${x.kjonn || ''}`)?.tekst ?? x.merknad ?? '')}. <a href="${esc(x.kilde)}" rel="nofollow noopener">Kilde</a></li>`).join('\n');
+  return `<h2>Rådene ${esc(navn)} selv gir</h2>
+${gen}
+${modeller.length ? `<p>${generelt.length ? 'Disse modellene har i tillegg et eget råd' : `Disse modellene har et eget størrelsesråd fra ${esc(navn)}`}. Modeller som ikke står her, har vi ikke funnet noe eget råd for.</p>\n<ul>\n${liste}\n</ul>` : ''}
+<p class="kildelinje">Rådene er hentet fra ${esc(genitiv(navn))} egne sider og vises også på hver sko i søket.</p>
+`;
+}
+
 function merkeside(m) {
   const t = FOTLENGDE[m], navn = MERKENAVN[m], herre = rader(t.mm);
   const dame = t.dame ? rader(t.dame) : null;
@@ -98,6 +116,7 @@ ${dame ? `<h2>Dame</h2>\n<p>Damemodellene har egen tabell hos ${esc(navn)}:</p>\
 ${likDame ? `<p>Tabellen gjelder både herre og dame. ${esc(navn)} bruker samme EU-størrelser og fotlengder for begge.</p>` : ''}
 ${t.bareHerre ? `<p>Vi har foreløpig bare herretabellen til ${esc(navn)}. Damestørrelsene legger vi inn når vi har dem fra merket selv.</p>` : ''}
 
+${merkerad(navn)}
 <h2>${esc(navn)} mot andre merker</h2>
 <p>Passer ${esc(navn)} i størrelsen øverst, er dette størrelsen som ligger nærmest i de andre merkene.${sammenlign.some(([, r]) => r.some((x) => x?.anslag)) ? ' «ca.» betyr at tallet er et anslag.' : ''}</p>
 <div class="rull"><table class="tabell"><tr><th>${esc(navn)}</th>${prover.map((eu) => `<th>${esc(visEu(eu))}</th>`).join('')}</tr>
