@@ -42,6 +42,7 @@ export const STORRELSESTABELLER = {
   altra: {
     system: 'US',
     // Kilde: altrarunning.com «Size Chart», Men's Shoes Size Chart og Women's Shoes Size Chart, sjekket 23.12.2026.
+    // Samme 40 linjer på eu.altrarunning.com/en-gb 27.12.2026. Altra ber kunden legge 0,5 cm til fotmålet før CM leses.
     tilEu: {
       4: 37, 4.5: 37.5, 5: 38, 5.5: 38.5, 6: 39, 6.5: 39.5, 7: 40, 7.5: 40.5, 8: 41, 8.5: 42, 9: 42.5, 9.5: 43,
       10: 44, 10.5: 44.5, 11: 45, 11.5: 46, 12: 46.5, 12.5: 47, 13: 48, 14: 49, 15: 50, 16: 51.5,

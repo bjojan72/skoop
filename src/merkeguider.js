@@ -3,7 +3,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { FOTLENGDE, EGNE_TABELLER } from '../data/fotlengde.js';
 import { STORRELSESTABELLER } from '../data/storrelsestabeller.js';
-import { MODELLPASSFORM, MERKEPASSFORM } from '../data/modellpassform.js';
+import { MODELLPASSFORM, MERKEPASSFORM, ALTRA_FORM } from '../data/modellpassform.js';
 import { MODELLKATALOG } from '../data/modellkatalog.js';
 import { passformFor, egenskaperFor, UNDERLAG, BRUK } from './data/modeller.js';
 import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, visEu, modellAvvik } from './passform.js';
@@ -108,7 +108,7 @@ function merkerad(navn) {
   const lik = (x) => x.merke.toLowerCase() === navn.toLowerCase();
   const kj = (x) => (x.kjonn ? `, ${x.kjonn}` : '');
   const generelt = MERKEPASSFORM.filter(lik);
-  const modeller = MODELLPASSFORM.filter(lik);
+  const modeller = MODELLPASSFORM.filter((x) => lik(x) && !x.ingen);
   if (!generelt.length && !modeller.length) return '';
   const gen = generelt.map((g) => `<p><b>Gjelder alle ${esc(navn)}${g.kjonn === 'dame' ? ' damesko' : g.kjonn === 'herre' ? ' herresko' : '-sko'}:</b> ${esc(g.merknad)}. <span class="kildelinje">${esc(navn)} skriver: «${esc(g.sitat)}» <a href="${esc(g.kilde)}" rel="nofollow noopener">Kilde</a></span></p>`).join('\n');
   const liste = modeller.map((x) => `<li><b>${esc(x.modell)}${kj(x)}:</b> ${esc(passformFor(`${x.merke} ${x.modell} ${x.kjonn || ''}`)?.tekst ?? x.merknad ?? '')}. <a href="${esc(x.kilde)}" rel="nofollow noopener">Kilde</a></li>`).join('\n');
@@ -117,6 +117,25 @@ ${gen}
 ${modeller.length ? `<p>${generelt.length ? 'Disse modellene har i tillegg et eget råd' : `Disse modellene har et eget størrelsesråd fra ${esc(navn)}`}. Modeller som ikke står her, har vi ikke funnet noe eget råd for.</p>\n<ul>\n${liste}\n</ul>` : ''}
 <p class="kildelinje">Rådene er hentet fra ${esc(genitiv(navn))} egne sider og vises også på hver sko i søket.</p>
 `;
+}
+
+// Altra deler skoene i tre former. Merkesiden forklarer dem, og modellsiden sier hvilken skoen har.
+const formkilde = `<p class="kildelinje"><a href="${ALTRA_FORM.kilde}" rel="nofollow noopener">Kilde: ${new URL(ALTRA_FORM.kilde).host}</a></p>`;
+function altraformer() {
+  const med = (f) => MODELLER.filter((r) => r.merke === 'Altra' && ALTRA_FORM.modeller[r.modell]?.form === f).sort((a, b) => a.modell.localeCompare(b.modell, 'nb', { numeric: true }));
+  return `<h2>Tre former på Altra-sko</h2>
+<p>Alle Altra-sko har god plass til tærne. Forskjellen ligger mest i hvor tett de sitter rundt mellomfoten.</p>
+<ul>
+${Object.entries(ALTRA_FORM.tekst).map(([f, t]) => `<li><b>${f}:</b> ${t}. ${med(f).map((r) => `<a href="/guide/storrelse/${modellsti(r)}">${esc(r.modell)}</a>`).join(', ')}.</li>`).join('\n')}
+</ul>
+${formkilde}
+`;
+}
+function altraform(r) {
+  const x = r.merke === 'Altra' && ALTRA_FORM.modeller[r.modell];
+  if (!x) return '';
+  const bred = !x.bred ? '' : ` Altra selger den også i bred utgave (Wide)${x.bred.length === 1 ? ` til ${x.bred[0]}` : ''}.`;
+  return `<h2>Hvor god plass får tærne i ${esc(r.modell)}?</h2>\n<p>Skoen har formen <b>${x.form}</b>: ${ALTRA_FORM.tekst[x.form]}.${bred}</p>\n${formkilde}\n\n`;
 }
 
 // Merkets egen tabell, for merker vi ikke regner om til eller fra.
@@ -202,7 +221,7 @@ ${dame ? `<h2>Dame</h2>\n<p>Damemodellene har egen tabell hos ${esc(navn)}:</p>\
 ${likDame ? `<p>Tabellen gjelder både herre og dame. ${esc(navn)} bruker samme EU-størrelser og fotlengder for begge.</p>` : ''}
 ${t.bareHerre ? `<p>Vi har foreløpig bare herretabellen til ${esc(navn)}. Damestørrelsene legger vi inn når vi har dem fra merket selv.</p>` : ''}
 
-${merkerad(navn)}
+${merkerad(navn)}${m === 'altra' ? altraformer() : ''}
 <h2>${esc(navn)} mot andre merker</h2>
 <p>Passer ${esc(navn)} i størrelsen øverst, er dette størrelsen som ligger nærmest i de andre merkene.${sammenlign.some(([, r]) => r.some((x) => x?.anslag)) ? ' «ca.» betyr at tallet er et anslag.' : ''}</p>
 <div class="rull"><table class="tabell"><tr><th>${esc(navn)}</th>${prover.map((eu) => `<th>${esc(visEu(eu))}</th>`).join('')}</tr>
@@ -228,7 +247,7 @@ ${bunn}
 }
 
 // ---- Én side per modell: merkets eget størrelsesråd, hva skoen er laget for, og størrelsen din i akkurat denne modellen. ----
-const mslug = (t) => t.toLowerCase().replace(/[æåä]/g, 'a').replace(/ø/g, 'o').replace(/é/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const mslug = (t) => t.toLowerCase().replace(/[æåä]/g, 'a').replace(/ø/g, 'o').replace(/é/g, 'e').replace(/(\d)\+/g, '$1-pluss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const nokkel = (merke) => merke.toLowerCase();
 const MODELLER = MODELLKATALOG.filter((r) => GUIDER.includes(nokkel(r.merke)));
 const modellerFor = (m) => MODELLER.filter((r) => nokkel(r.merke) === m).sort((a, b) => a.modell.localeCompare(b.modell, 'nb', { numeric: true }));
@@ -275,7 +294,7 @@ ${egne.length ? raadblokk(egne, like) : `<p>${esc(navn)} gir ikke noe eget stør
 ${generelle.length ? raadblokk(generelle, generelle.length === kjonnene.length) : ''}
 ${egne.length && egne.length < kjonnene.length ? `<p class="kildelinje">Rådet gjelder ${esc(egne[0][0])}modellen. For ${esc(kjonnene.find((k) => !egne.some(([x]) => x === k)))} har vi ikke funnet noe eget råd.</p>` : ''}
 
-${skala ? `<h2>Er ${esc(r.modell)} smal eller bred?</h2>\n<p><b>${esc(skala)}.</b> 1 er smalest og 5 er bredest.</p>\n<p class="kildelinje"><a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a></p>\n\n` : ''}${egen ? `<h2>${esc(genitiv(navn))} egen størrelsestabell</h2>\n${egne.length ? `<p>Rådet over går foran tabellen.</p>\n` : ''}${egenTabell(m)}\n<p>${esc(ikkeOmregning(navn))}</p>` : `<h2>Din størrelse i ${esc(r.modell)}</h2>
+${altraform(r)}${skala ? `<h2>Er ${esc(r.modell)} smal eller bred?</h2>\n<p><b>${esc(skala)}.</b> 1 er smalest og 5 er bredest.</p>\n<p class="kildelinje"><a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a></p>\n\n` : ''}${egen ? `<h2>${esc(genitiv(navn))} egen størrelsestabell</h2>\n${egne.length ? `<p>Rådet over går foran tabellen.</p>\n` : ''}${egenTabell(m)}\n<p>${esc(ikkeOmregning(navn))}</p>` : `<h2>Din størrelse i ${esc(r.modell)}</h2>
 <p>Velg merket og størrelsen på en løpesko som passer deg i dag.</p>
 <form class="kalk" id="kalk" data-merke="${esc(m)}" data-modell="${esc(r.modell)}" onsubmit="return false">
   <div class="felt">

@@ -9,8 +9,9 @@ import { FOTLENGDE, MODELLJUSTERING, EGNE_TABELLER } from '../data/fotlengde.js'
 import { MODELLPASSFORM } from '../data/modellpassform.js';
 
 // Merkets eget størrelsesråd per modell, gjort om til halve størrelser. Versjonen må stemme nøyaktig.
-const MERKERAD = MODELLPASSFORM.filter((x) => x.halv).map((x) => ({
-  merke: x.merke.toLowerCase(), kjonn: x.kjonn, halve: x.halv * 2,
+// «ingen» er en variant merket ikke gir råd for. Lengste navn først, så varianten går foran grunnmodellen.
+const MERKERAD = MODELLPASSFORM.filter((x) => x.halv || x.ingen).sort((a, b) => b.modell.length - a.modell.length).map((x) => ({
+  merke: x.merke.toLowerCase(), kjonn: x.kjonn, halve: (x.halv ?? 0) * 2,
   re: new RegExp(`(^|[^a-z0-9])${x.modell.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![0-9a-z])(?! [0-9])`),
 }));
 

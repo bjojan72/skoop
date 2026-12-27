@@ -92,7 +92,8 @@ const KATALOG = [
   [/cloudmonster/, V, ['daglig', 'rolig', 'lang']],
 ];
 
-const rens = (t) => ` ${String(t).toLowerCase().replace(/ä/g, 'a').replace(/[^a-z0-9æøå]+/g, ' ').trim()} `;
+// «9+» er en egen modell hos Altra, ikke det samme som «9». Plusstegnet skrives derfor ut.
+const rens = (t) => ` ${String(t).toLowerCase().replace(/(\d)\s?(\+|plus\b)/g, '$1 pluss ').replace(/ä/g, 'a').replace(/[^a-z0-9æøå]+/g, ' ').trim()} `;
 // Icebug skriver kjønnet midt i navnet («Pytho6 M BUGrip», «Myr Women's BUGrip»). Det flyttes bakerst, så modellnavnet henger sammen.
 function norm(tekst) {
   const t = rens(tekst);
@@ -123,7 +124,7 @@ export function passformFor(tittel = '') {
   const kjonn = / dame /.test(t) ? 'dame' : / herre /.test(t) ? 'herre' : '';
   const r = MODELLPASSFORM.filter((x) => (!x.kjonn || x.kjonn === kjonn) && new RegExp(` ${norm(`${x.merke} ${x.modell}`).trim()}(?![0-9a-z])(?! [0-9])`).test(t))
     .sort((a, b) => b.modell.length - a.modell.length)[0];
-  if (!r) {
+  if (!r || r.ingen) {
     const m = MERKEPASSFORM.find((x) => t.startsWith(norm(x.merke)) && (!x.kjonn || x.kjonn === kjonn));
     return m ? { halv: null, tekst: m.merknad, sitat: m.sitat, kilde: m.kilde, generelt: true } : null;
   }

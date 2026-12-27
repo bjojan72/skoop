@@ -227,6 +227,28 @@ test('VJ: egen tabell og egne råd, men aldri omregning til eller fra andre merk
   for (const eu of [...Object.values(STORRELSESTABELLER.vj.tilEu), ...Object.values(STORRELSESTABELLER.vj.tilEuDame)]) assert.ok(EGNE_TABELLER.vj.mm[eu], String(eu));
 });
 
+test('Altra: rådet følger kjønn og variant, og 9+ er ikke det samme som 9', async () => {
+  const { passformFor, katalograd } = await import('../src/data/modeller.js');
+  const halv = (t) => passformFor(t)?.halv ?? null;
+  assert.equal(halv('Altra Torin 9 Herre'), 0.5);
+  assert.equal(halv('Altra Torin 9 GTX Herre'), null);
+  assert.equal(halv('Altra Lone Peak 9+ Dame'), 0.5);
+  assert.equal(halv('Altra Lone Peak 9 Plus Dame'), 0.5);
+  assert.equal(halv('Altra Lone Peak 9 Dame'), null);
+  assert.equal(halv('Altra Lone Peak 9+ GTX Dame'), null);
+  assert.equal(halv('Altra Olympus 7 Dame'), 0.5);
+  assert.equal(halv('Altra Olympus 7 Herre'), null);
+  assert.equal(halv('Altra Timp 5 GTX Dame'), 0.5);
+  assert.equal(halv('Altra Timp 5 GTX Herre'), null);
+  assert.equal(halv('Altra Timp 5 GTX'), null);
+  assert.equal(halv('Altra FWD VIA 2 Herre'), null);
+  assert.equal(katalograd('Altra Lone Peak 9+ GTX Herre').modell, 'Lone Peak 9+ GTX');
+  assert.equal(modellAvvik('Altra', 'Torin 9', 'herre'), 1);
+  assert.equal(modellAvvik('Altra', 'Torin 9 GTX', 'herre'), 0);
+  assert.equal(modellAvvik('Altra', 'Lone Peak 9+', 'dame'), 1);
+  assert.equal(modellAvvik('Altra', 'Lone Peak 9', 'dame'), 0);
+});
+
 test('Stabile løpesko: siden viser alle modellene merket selv kaller stabile, og ingen andre', async () => {
   const { readFile } = await import('node:fs/promises');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');

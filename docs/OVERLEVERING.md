@@ -11,7 +11,7 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 
 ## Teknikk
 
-- Node 22 med `node:sqlite`, ESM, ingen avhengigheter. `npm test` skal være grønn før alt som publiseres (68 tester).
+- Node 22 med `node:sqlite`, ESM, ingen avhengigheter. `npm test` skal være grønn før alt som publiseres (69 tester).
 - `npm run demo` bygger `sok/tilbud.json` og modellsidene i `sko/` fra eksempeldata i `test/fixtures`.
   Rediger aldri filene i `sko/` for hånd. Malene ligger i `src/modellsider.js`.
 - Publisering: GitHub Pages fra `main`, med `CNAME` skooper.no. Et push er ute etter ett til tre minutter.
@@ -125,3 +125,5 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
 - VJ er publisert 27. desember, og størrelsestabellen er kontrollert mot VJs side: 26 modeller, VJs egne råd, VJs passformskala og VJs tabell. VJ står i `EGNE_TABELLER`
   i `data/fotlengde.js` og regnes aldri om til eller fra andre merker, fordi utregningen ga mindre størrelser enn VJ selv anbefaler.
 - `guide/stabile-lopesko/` er publisert 27. desember: 38 modeller fra 10 merker. Bygges av `npm run merkeguider` fra modellene med `stotte: stabil`.
+- Altra er utvidet på grenen `altra-dot` (ikke publisert før eieren har godkjent): 45 modeller, 29 størrelsesråd fordelt på herre og dame, tåboksform (`ALTRA_FORM`). `ingen: true` i `data/modellpassform.js` hindrer at GTX og BOA arver rådet til grunnmodellen. «9+» er en egen modell.
+- Saucony: størrelsestabellen er lest på saucony.com/en/content?caid=sizechart-universal. Ikke bygget inn ennå.
