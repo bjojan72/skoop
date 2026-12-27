@@ -466,3 +466,10 @@ test('platesko: merkets egen beskrivelse avgjør hva slags plate filteret viser'
   assert.deepEqual(type('Mizuno', 'Wave Daichi 9'), ['stein']);
   assert.deepEqual(type('adidas', 'Adizero Evo SL ATR'), ['ingen']);
 });
+
+test('hybridsko får egen merking og blandes ikke med den vanlige modellen', async () => {
+  const { katalograd } = await import('../src/data/modeller.js');
+  assert.deepEqual(katalograd('PUMA x HYROX Deviate NITRO Elite 4 Training Shoes').bruk, ['hybrid']);
+  assert.deepEqual(katalograd('Puma Deviate NITRO Elite 4').bruk, ['konk']);
+  assert.deepEqual(katalograd('adidas Adizero Dropset Elite Training').bruk, ['hybrid']);
+});

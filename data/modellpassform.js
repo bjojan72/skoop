@@ -258,6 +258,7 @@ export const MODELLPASSFORM = [
   { merke: 'Nike', modell: 'Maxfly 2', halv: 0.5, sitat: 'Liten i størrelsen – vi anbefaler at du bestiller en halv størrelse større', kilde: 'https://www.nike.com/no/t/maxfly-2-piggsko-til-sprintlop-F7d6fF/FD8395-103' },
   { merke: 'Nike', modell: 'Zoom Rival Multi', halv: 0.5, sitat: 'Liten i størrelsen – vi anbefaler at du bestiller en halv størrelse større', kilde: 'https://www.nike.com/no/t/zoom-rival-multi-friidrettspiggsko-til-mangekamp-XrFHP6/FZ9664-801' },
   { merke: 'Nike', modell: 'Vaporfly 4', kjonn: 'dame', halv: 0.5, sitat: 'Liten i størrelsen – vi anbefaler at du bestiller en halv størrelse større', kilde: 'https://www.nike.com/no/t/vaporfly-4-lopesko-for-vei-til-dame-HL90jq/HF6412-102' },
+  { merke: 'adidas', modell: 'Adizero Dropset Elite', halv: 0, sitat: 'Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.', kilde: 'https://www.adidas.no/adizero-dropset-elite-training-sko/HP4916.html' },
 ];
 
 // Råd merket gir for alle sine sko, ikke for én modell. Vises når modellen ikke har et eget råd.

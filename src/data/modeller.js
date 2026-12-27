@@ -54,7 +54,7 @@ export const UNDERLAG = [
 ];
 export const BRUK = [
   ['', 'Alle'], ['daglig', 'Daglig trening'], ['rolig', 'Rolige turer'], ['lang', 'Lange turer og maraton'],
-  ['tempo', 'Intervall og tempo'], ['konk', 'Konkurranse'], ['ultra', 'Ultraløp'], ['hverdag', 'Hverdag og gange'],
+  ['tempo', 'Intervall og tempo'], ['konk', 'Konkurranse'], ['ultra', 'Ultraløp'], ['hverdag', 'Hverdag og gange'], ['hybrid', 'Hybrid: løping og styrke'],
 ];
 const V = ['vei'];
 const KATALOG = [
