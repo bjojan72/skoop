@@ -8,6 +8,41 @@
 // Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
 // håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
 export const MODELLKATALOG = [
+  // Salomon er lest 27. desember 2026 på salomon.com/en-no av en annen assistent med nettleser. Salomon oppgir underlag selv:
+  // «Asfalt» og «Vei til gravel» = vei, «Blandet» = sti, «Gjørme» = myr, «Steinete og teknisk» = fjell, «Snø» = vinter.
+  // Alle terrengskoene har i tillegg «sti», siden Salomon selger dem som terrengløpesko.
+  // «Løpsfølelse: Stabil» er følelsen i skoen, ikke pronasjonsstøtte, så støtte står tomt. Lagt sammen med den håndskrevne listen.
+  {"merke": "Salomon", "modell": "Aero Glide 4", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/aero-glide-4-li8681/L49226400"},
+  {"merke": "Salomon", "modell": "Spectur 3", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/spectur-3-li8685/L49137400"},
+  {"merke": "Salomon", "modell": "S/LAB Phantasm 3", "underlag": ["vei"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/s-lab-phantasm-3-li8687/L49161600"},
+  {"merke": "Salomon", "modell": "Aero Blaze 4", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/aero-blaze-4-li9270/L45395800"},
+  {"merke": "Salomon", "modell": "S/LAB Spectur", "underlag": ["vei"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/s-lab-spectur-li5293/L47376000"},
+  {"merke": "Salomon", "modell": "S/LAB Stratos", "underlag": ["bane"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/s-lab-stratos-li6233/L47518900"},
+  {"merke": "Salomon", "modell": "S/LAB SLR Max", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/s-lab-slr-max-li1767/L45465200"},
+  {"merke": "Salomon", "modell": "Aero Blaze 3", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/aero-blaze-3-li8246/L47874400"},
+  {"merke": "Salomon", "modell": "S/LAB Genesis 2", "underlag": ["sti", "fjell"], "bruk": ["ultra"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/s-lab-genesis-2-li9276/L49190100"},
+  {"merke": "Salomon", "modell": "Genesis 2 GTX Spike", "underlag": ["sti", "vinter"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/genesis-2-gtx-spike-li1280/L45388400"},
+  {"merke": "Salomon", "modell": "Ultra Glide 4", "underlag": ["sti"], "bruk": ["ultra"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/ultra-glide-4-li8842/L49299200"},
+  {"merke": "Salomon", "modell": "XA Pro 3D V9", "underlag": ["sti"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/xa-pro-3d-v9-li3125/L47467500"},
+  {"merke": "Salomon", "modell": "Speedcross 6", "underlag": ["sti", "myr"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/speedcross-6-lg9212/L45402100"},
+  {"merke": "Salomon", "modell": "Genesis 2", "underlag": ["sti", "fjell"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/genesis-2-li9180/L49300100"},
+  {"merke": "Salomon", "modell": "Pulsar", "underlag": ["sti", "fjell"], "bruk": ["tempo"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/pulsar-quiver-li1566/L45433600"},
+  {"merke": "Salomon", "modell": "S/LAB Ultra V2", "underlag": ["sti"], "bruk": ["ultra"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/s-lab-ultra-v2-li8159/L47827800"},
+  {"merke": "Salomon", "modell": "Temper", "underlag": ["sti"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/temper-li8216/L47793000"},
+  {"merke": "Salomon", "modell": "S/LAB Pulsar 4", "underlag": ["sti", "fjell"], "bruk": ["tempo"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/s-lab-pulsar-4-li8091/L47770300"},
+  {"merke": "Salomon", "modell": "S/LAB Ultra Glide 2", "underlag": ["sti"], "bruk": ["ultra"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/s-lab-ultra-glide-2-li1865/L45484100"},
+  {"merke": "Salomon", "modell": "Supercross 4", "underlag": ["sti", "myr"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/supercross-4-lg9292/L45447500"},
+  {"merke": "Salomon", "modell": "Ultra Flow 2", "underlag": ["sti"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/ultra-flow-2-li8076/L45474000"},
+  {"merke": "Salomon", "modell": "S/LAB Ultra Dust", "underlag": ["sti"], "bruk": ["ultra"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/s-lab-ultra-dust-li7021/L47723900"},
+  {"merke": "Salomon", "modell": "Aero Glide 4 GRVL", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/aero-glide-4-grvl-li9266/L49174900"},
+  {"merke": "Salomon", "modell": "Aero Blaze 4 GRVL", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/aero-blaze-4-grvl-li9271/L45472600"},
+  {"merke": "Salomon", "modell": "Aero Flow GRVL", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/aero-flow-grvl-li9339/L49255900"},
+  {"merke": "Salomon", "modell": "Aero Blaze 3 GRVL", "underlag": ["vei", "sti"], "bruk": [], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/aero-blaze-3-grvl-li8649/L49106200"},
+  {"merke": "Salomon", "modell": "DRX Defy GRVL", "underlag": ["vei", "sti"], "bruk": [], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/drx-defy-grvl-li6257/L47809600"},
+  {"merke": "Salomon", "modell": "Aero Glide 3 GRVL", "underlag": ["vei", "sti"], "bruk": [], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/aero-glide-3-grvl-li8220/L47797300"},
+  {"merke": "Salomon", "modell": "DRX Bliss 2", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.salomon.com/en-no/product/drx-bliss-2-li6099/L47565500"},
+  {"merke": "Salomon", "modell": "Spikecross 6 GTX", "underlag": ["sti", "vinter"], "bruk": [], "stotte": null, "kilde": "https://www.salomon.com/en-us/product/spikecross-6-gore-tex-li4417"},
+  {"merke": "Salomon", "modell": "Winter Cross Spike", "underlag": ["sti", "vinter"], "bruk": [], "stotte": null, "kilde": "https://www.salomon.com/en-us/product/winter-cross-spike-li4420"},
   // New Balance er lest 27. desember 2026 på newbalance.com og newbalance.co.uk av en annen assistent med nettleser. Delresultat:
   // lesingen stoppet ved HTTP 403. Navnene er skrevet med mellomrom før versjonen, slik butikkene oftest skriver dem.
   // New Balance oppgir sjelden underlag på veiskoene; «vei» er satt der skoen ligger i veiløpekategorien.
