@@ -8,6 +8,10 @@
 // Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
 // håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
 export const MODELLKATALOG = [
+  // Saucony, tillegg lest 27. desember 2026 på saucony.com/en av en annen assistent med nettleser.
+  {"merke": "Saucony", "modell": "Procyon Max", "underlag": [], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.saucony.com/en/procyon-max/61265W.html?dwvar_61265W_color=S101916-1005"},
+  {"merke": "Saucony", "modell": "Spitfire 5", "underlag": ["bane"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.saucony.com/en/spitfire-5/35879M.html?dwvar_35879M_color=S29055-10"},
+  {"merke": "Saucony", "modell": "Kilkenny XC10 Spike", "underlag": [], "bruk": ["konk"], "stotte": null, "kilde": "https://www.saucony.com/en/kilkenny-xc10-spike/60335U.html?dwvar_60335U_color=S101449-1002"},
   // Salomon er lest 27. desember 2026 på salomon.com/en-no av en annen assistent med nettleser. Salomon oppgir underlag selv:
   // «Asfalt» og «Vei til gravel» = vei, «Blandet» = sti, «Gjørme» = myr, «Steinete og teknisk» = fjell, «Snø» = vinter.
   // Alle terrengskoene har i tillegg «sti», siden Salomon selger dem som terrengløpesko.
@@ -283,18 +287,18 @@ export const MODELLKATALOG = [
   {"merke": "Puma", "modell": "Voyage NITRO 4", "underlag": ["sti"], "bruk": ["lang"], "stotte": "noytral", "kilde": "https://eu.puma.com/de/en/pd/voyage-nitro-4-running-shoes-men/311041"},
   {"merke": "Saucony", "modell": "Cohesion 19", "underlag": ["vei"], "bruk": ["daglig"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/cohesion-19/61247M.html"},
   {"merke": "Saucony", "modell": "Echelon 11", "underlag": [], "bruk": ["daglig", "hverdag"], "stotte": "stabil", "kilde": "https://www.saucony.com/en/echelon-11/61273M.html"},
-  {"merke": "Saucony", "modell": "Endorphin Azura", "underlag": [], "bruk": ["tempo", "daglig"], "stotte": null, "kilde": "https://www.saucony.com/en/endorphin-azura/60807M.html"},
-  {"merke": "Saucony", "modell": "Endorphin Elite 3", "underlag": [], "bruk": ["konk"], "stotte": null, "kilde": "https://www.saucony.com/en/endorphin-elite-3/61243U.html"},
-  {"merke": "Saucony", "modell": "Endorphin Pro 5", "underlag": [], "bruk": ["konk"], "stotte": null, "kilde": "https://www.saucony.com/en/endorphin-pro-5/60803M.html"},
-  {"merke": "Saucony", "modell": "Endorphin Speed 6", "underlag": [], "bruk": ["tempo"], "stotte": null, "kilde": "https://www.saucony.com/en/endorphin-speed-6/61331M.html"},
+  {"merke": "Saucony", "modell": "Endorphin Azura", "underlag": [], "bruk": ["tempo", "daglig"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/endorphin-azura/60807M.html"},
+  {"merke": "Saucony", "modell": "Endorphin Elite 3", "underlag": [], "bruk": ["konk"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/endorphin-elite-3/61243U.html"},
+  {"merke": "Saucony", "modell": "Endorphin Pro 5", "underlag": [], "bruk": ["konk", "tempo"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/endorphin-pro-5/60803M.html"},
+  {"merke": "Saucony", "modell": "Endorphin Speed 6", "underlag": [], "bruk": ["tempo"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/endorphin-speed-6/61331M.html"},
   {"merke": "Saucony", "modell": "Guide 19", "underlag": [], "bruk": ["daglig", "rolig", "hverdag"], "stotte": null, "kilde": "https://www.saucony.com/en/guide-19/60838M.html"},
   {"merke": "Saucony", "modell": "Guide TR", "underlag": ["vei", "sti"], "bruk": ["rolig", "lang", "hverdag"], "stotte": null, "kilde": "https://www.saucony.com/en/guide-tr/61277M.html"},
   {"merke": "Saucony", "modell": "Hurricane 26", "underlag": [], "bruk": ["daglig", "rolig", "hverdag"], "stotte": "stabil", "kilde": "https://www.saucony.com/en/hurricane-26/61249M.html"},
-  {"merke": "Saucony", "modell": "Kinvara 16", "underlag": [], "bruk": ["daglig"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/kinvara-16/60309M.html"},
-  {"merke": "Saucony", "modell": "Omni ST 23", "underlag": [], "bruk": [], "stotte": "stabil", "kilde": "https://www.saucony.com/en/omni-st-23/60844M.html"},
+  {"merke": "Saucony", "modell": "Kinvara 16", "underlag": [], "bruk": ["daglig", "tempo"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/kinvara-16/60309M.html"},
+  {"merke": "Saucony", "modell": "Omni ST 23", "underlag": [], "bruk": ["daglig", "lang"], "stotte": "stabil", "kilde": "https://www.saucony.com/en/omni-st-23/60844M.html"},
   {"merke": "Saucony", "modell": "Paramount Max", "underlag": [], "bruk": ["daglig", "rolig"], "stotte": null, "kilde": "https://www.saucony.com/en/paramount-max/61251M.html"},
   {"merke": "Saucony", "modell": "Peregrine 16", "underlag": ["sti", "fjell"], "bruk": [], "stotte": null, "kilde": "https://www.saucony.com/en/peregrine-16/60848M.html"},
-  {"merke": "Saucony", "modell": "Ride 19", "underlag": [], "bruk": ["daglig", "lang"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/ride-19/60823M.html"},
+  {"merke": "Saucony", "modell": "Ride 19", "underlag": [], "bruk": ["daglig", "lang", "rolig", "tempo"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/ride-19/60823M.html"},
   {"merke": "Saucony", "modell": "Ride TR3", "underlag": ["vei", "sti"], "bruk": ["daglig"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/ride-tr3/61276M.html"},
   {"merke": "Saucony", "modell": "Triumph 24", "underlag": [], "bruk": ["daglig", "lang"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/triumph-24/61229M.html"},
   {"merke": "Saucony", "modell": "Xodus Ultra 4", "underlag": ["sti"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.saucony.com/en/xodus-ultra-4/60330M.html"}
