@@ -79,7 +79,7 @@
   .oppdatert:empty { display: none; }
   .oppdatert .ikon { width: 16px; height: 16px; flex: none; }
   .sorter { display: inline-flex; align-items: center; color: var(--ink); }
-  .sorter .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sorter .sr, .merkeliste .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .sorter select { min-height: 44px; font: 600 15px Barlow, system-ui, sans-serif; color: var(--ink); background: var(--kort); border: 1.5px solid var(--linje); border-radius: 6px; padding: 0 8px; cursor: pointer; }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; padding-bottom: 32px; }
@@ -187,6 +187,18 @@
   .lapp { padding-top: 0; }
   .lapp[aria-pressed="true"] small { color: var(--tone-tekst); }
   .velger, .minsko, .profil, .tom { border-radius: 16px; }
+  .merkevelger { max-width: 640px; border: 1.5px solid var(--linje); border-radius: 12px; background: var(--bg); }
+  .merkevelger summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 14px 0 16px; font-weight: 600; cursor: pointer; list-style: none; }
+  .merkevelger summary::-webkit-details-marker { display: none; }
+  .merkevelger summary .ikon { margin: 0; width: 22px; height: 22px; flex: none; transition: transform .15s; }
+  .merkevelger[open] summary .ikon { transform: rotate(180deg); }
+  .merkevelger.valgt { border: 2px solid var(--gronn); }
+  .merkevelger.valgt summary { color: var(--tone-tekst); }
+  .merkeliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 12px; padding: 4px 14px 10px; border-top: 1px solid var(--linje); }
+  .merkeliste label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
+  .merkeliste input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--gronn); }
+  .merkeliste small { color: var(--soft); font-weight: 500; font-size: 14px; }
+  .merkeliste .ingen { color: var(--soft); font-weight: 500; }
   .minsko { border-left: 0; }
   .minsko summary { min-height: 44px; display: flex; align-items: center; }
   .minsko input, .minsko select, .sorter select { border-radius: 12px; border-width: 1.5px; }
@@ -288,8 +300,11 @@
     <div class="rad" id="kjonn"></div>
     <div class="lbl">Størrelse, velg én eller flere</div>
     <div class="rad" id="storrelser"></div>
-    <div class="lbl">Merke, velg ett eller flere</div>
-    <div class="rad" id="merker"></div>
+    <div class="lbl" id="merke-lbl">Merke, velg ett eller flere</div>
+    <details class="merkevelger" id="merkevelger">
+      <summary><span id="merke-valgt">Alle merker</span><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="merkeliste" id="merker" role="group" aria-labelledby="merke-lbl"></div>
+    </details>
     <div class="lbl">Passform</div>
     <div class="rad" id="bredde"></div>
     <div class="lbl">Steget ditt <span style="font-weight:500;opacity:.8">For deg som kjenner pronasjonen din.</span> <a href="../guide/pronasjon/" style="font-weight:600;white-space:nowrap">Hva betyr ordene?</a></div>
@@ -387,10 +402,10 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
 
   const merkeAv = (t) => String(t.merke ?? '').toLowerCase();
   const merkenavn = (m) => MERKENAVN[m] ?? data.tilbud.find((t) => merkeAv(t) === m)?.merke ?? m;
-  // Merkene som har sko med de andre filtrene som de står, med antall. Valgte merker vises alltid, så de kan slås av.
+  // Alle merkene i Skoop, med antall sko med de andre filtrene som de står.
   function merkerMedAntall() {
     const lagret = valg.merker; valg.merker = [];
-    const antall = new Map(lagret.map((m) => [m, 0]));
+    const antall = new Map([...Object.keys(MERKENAVN), ...lagret].map((m) => [m, 0]));
     try { for (const t of treff()) if (merkeAv(t)) antall.set(merkeAv(t), (antall.get(merkeAv(t)) ?? 0) + 1); } finally { valg.merker = lagret; }
     return [...antall].map(([m, n]) => [m, merkenavn(m), n]).sort((a, b) => a[1].localeCompare(b[1], 'nb'));
   }
@@ -483,8 +498,12 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     knapper($('kjonn'), 'fane', KJONN, (v) => valg.kjonn === v, (v) => { valg.kjonn = v; });
     knapper($('storrelser'), 'lapp', [...new Set([...STORRELSER, ...valg.str])].sort((a, b) => a - b).map((s) => [s, visStr(s), antallI(s)]), (v) => valg.str.includes(v),
       (v) => { valg.str = valg.str.includes(v) ? valg.str.filter((x) => x !== v) : [...valg.str, v].sort((a, b) => a - b); });
-    knapper($('merker'), 'fane', merkerMedAntall(), (v) => valg.merker.includes(v),
-      (v) => { valg.merker = valg.merker.includes(v) ? valg.merker.filter((x) => x !== v) : [...valg.merker, v]; });
+    const fokus = document.activeElement?.closest?.('#merker') && document.activeElement.value;
+    $('merker').innerHTML = merkerMedAntall().map(([m, navn, n]) =>
+      `<label${n ? '' : ' class="ingen"'}><input type="checkbox" value="${esc(m)}"${valg.merker.includes(m) ? ' checked' : ''}><span>${esc(navn)} <small aria-hidden="true">${n}</small><span class="sr">, ${n} sko</span></span></label>`).join('');
+    if (fokus) [...$('merker').querySelectorAll('input')].find((x) => x.value === fokus)?.focus({ preventScroll: true });
+    $('merkevelger').classList.toggle('valgt', valg.merker.length > 0);
+    $('merke-valgt').textContent = !valg.merker.length ? 'Alle merker' : valg.merker.length > 3 ? `${valg.merker.length} merker valgt` : valg.merker.map(merkenavn).join(', ');
     knapper($('bredde'), 'fane', BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
     knapper($('steg'), 'fane', STEG, (v) => (valg.steg || '') === v, (v) => { valg.steg = v; });
     $('stegtekst').textContent = STEGTEKST[valg.steg] || '';
@@ -540,6 +559,11 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
       : `<div class="tom">Vi fant ingenting å skoope inn i dine valg akkurat nå. ${valg.merker.length ? 'Prøv et merke til, eller en annen størrelse.' : 'Prøv en størrelse til, eller velg «Alle» under passform.'}</div>`);
   }
 
+  $('merker').onchange = (e) => {
+    const m = e.target.value;
+    valg.merker = e.target.checked ? [...valg.merker, m] : valg.merker.filter((x) => x !== m);
+    lagre(); tegn();
+  };
   $('sorter').onchange = (e) => { valg.sorter = e.target.value; lagre(); tegn(); };
 
   // Filterarket på mobil. Fokus flyttes inn når det åpnes og tilbake til knappen når det lukkes.
