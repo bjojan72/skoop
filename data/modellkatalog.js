@@ -418,7 +418,7 @@ export const MODELLKATALOG = [
   {"merke": "Saucony", "modell": "Endorphin Elite 3", "underlag": [], "bruk": ["konk"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/endorphin-elite-3/61243U.html"},
   {"merke": "Saucony", "modell": "Endorphin Pro 5", "underlag": [], "bruk": ["konk", "tempo"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/endorphin-pro-5/60803M.html"},
   {"merke": "Saucony", "modell": "Endorphin Speed 6", "underlag": [], "bruk": ["tempo"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/endorphin-speed-6/61331M.html"},
-  {"merke": "Saucony", "modell": "Guide 19", "underlag": [], "bruk": ["daglig", "rolig", "hverdag"], "stotte": null, "kilde": "https://www.saucony.com/en/guide-19/60838M.html"},
+  {"merke": "Saucony", "modell": "Guide 19", "underlag": [], "bruk": ["daglig", "rolig", "hverdag"], "stotte": "stabil", "kilde": "https://www.saucony.com/en/guide-19/"},
   {"merke": "Saucony", "modell": "Guide TR", "underlag": ["vei", "sti"], "bruk": ["rolig", "lang", "hverdag"], "stotte": null, "kilde": "https://www.saucony.com/en/guide-tr/61277M.html"},
   {"merke": "Saucony", "modell": "Hurricane 26", "underlag": [], "bruk": ["daglig", "rolig", "hverdag"], "stotte": "stabil", "kilde": "https://www.saucony.com/en/hurricane-26/61249M.html"},
   {"merke": "Saucony", "modell": "Kinvara 16", "underlag": [], "bruk": ["daglig", "tempo"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/kinvara-16/60309M.html"},

@@ -23,8 +23,20 @@ const mal = await readFile(new URL('guide/bred-fot/index.html', ROT), 'utf8');
 const topp = mal.slice(mal.indexOf('<div class="toppbar'), mal.indexOf('<main class="inn">'));
 const bunn = mal.slice(mal.indexOf('<footer>'), mal.indexOf('</footer>') + '</footer>'.length).replaceAll('href="../../', 'href="/');
 
-function hode({ tittel, beskrivelse, sti, brod, faq }) {
-  const url = `${ADRESSE}/guide/storrelse/${sti}`;
+const STABILSTIL = `
+.valg { background: var(--kort); border: 1.5px solid var(--linje); border-radius: 12px; margin: 0 0 8px; padding: 0 14px; }
+.valg summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; cursor: pointer; }
+.valg summary small { font: 800 18px/1 var(--tall); color: var(--soft); }
+.valg summary::-webkit-details-marker { display: none; }
+.valg summary small { margin-left: auto; }
+.valg summary::after { content: ''; width: 9px; height: 9px; border: solid var(--soft); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-2px, -2px); }
+.valg[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.valg ul { margin: 0 0 12px; padding: 0; list-style: none; } .valg li { padding: 7px 0; border-top: 1px solid var(--linje); }
+.stabil h3 { margin: 22px 0 4px; } .stabil ul { margin: 0; padding: 0; list-style: none; }
+.stabil li { padding: 11px 0; border-bottom: 1px solid var(--linje); } .stabil li span { display: block; color: var(--soft); font-size: 15px; margin-top: 2px; }
+.stabil li .str { color: light-dark(#155C50, #7FDCC8); }`;
+function hode({ tittel, beskrivelse, sti, brod, faq, mappe = 'guide/storrelse/' }) {
+  const url = `${ADRESSE}/${mappe}${sti}`;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Article', headline: tittel, description: beskrivelse, inLanguage: 'nb', mainEntityOfPage: url,
       image: `${ADRESSE}/delebilde.png`, author: { '@type': 'Organization', name: 'Skoop' },
@@ -44,7 +56,7 @@ function hode({ tittel, beskrivelse, sti, brod, faq }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/guide/guide.css">
-<style>
+<style>${mappe === 'guide/' ? STABILSTIL : ''}
 .rull { overflow-x: auto; margin: 8px 0 20px; }
 .tabell { border-collapse: collapse; width: 100%; max-width: 520px; font-variant-numeric: tabular-nums; }
 .tabell th, .tabell td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--linje); white-space: nowrap; }
@@ -291,7 +303,7 @@ ${kjonnene.map((k) => `<h3>${k === 'herre' ? 'Herre' : 'Dame'}: fra andre merker
 
 ${lapper.length ? `<h2>Hva er ${esc(r.modell)} laget for?</h2>
 <ul class="merkelapper">${lapper.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
-<p class="kildelinje">Hentet fra ${esc(genitiv(navn))} egen omtale av modellen. <a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a>${r.stotte ? '. <a href="/guide/pronasjon/">Hva betyr nøytral og stabil?</a>' : ''}</p>` : ''}
+<p class="kildelinje">Hentet fra ${esc(genitiv(navn))} egen omtale av modellen. <a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a>${r.stotte ? '. <a href="/guide/pronasjon/">Hva betyr nøytral og stabil?</a>' : ''}${r.stotte === 'stabil' ? ' <a href="/guide/stabile-lopesko/">Se alle stabile løpesko</a>' : ''}</p>` : ''}
 
 <h2>Tre råd før du bestiller</h2>
 <ul>
@@ -327,6 +339,67 @@ ${bunn}
 </html>
 `;
 }
+
+// ---- Liste over stabile løpesko: bare modeller der merket selv sier at skoen er stabil. ----
+const STABILE = MODELLKATALOG.filter((r) => r.stotte === 'stabil');
+const merkenavn = (r) => MERKENAVN[nokkel(r.merke)] ?? r.merke;
+const harSide = (r) => GUIDER.includes(nokkel(r.merke));
+const modellnavn = (r) => (harSide(r) ? `<a href="/guide/storrelse/${modellsti(r)}">${esc(r.modell)}</a>` : `<a href="${esc(r.kilde)}" rel="nofollow noopener">${esc(r.modell)}</a> <small>hos ${esc(merkenavn(r))}</small>`);
+function storrelsesraad(r) {
+  const rad = ['herre', 'dame'].map((k) => [k, passformFor(`${r.merke} ${r.modell} ${k}`)]).filter(([, x]) => x && !x.generelt && x.halv !== 0);
+  if (!rad.length) return '';
+  const kort = (x) => (x.halv > 0 ? 'en halv størrelse opp' : x.halv < 0 ? 'en halv størrelse ned' : null);
+  const begge = rad.length === 2 && rad[0][1].tekst === rad[1][1].tekst;
+  return (begge ? [rad[0]] : rad).map(([k, x]) => `${begge ? '' : `${k === 'dame' ? 'Dame' : 'Herre'}: `}${kort(x) ? `${merkenavn(r)} anbefaler ${kort(x)}` : x.tekst}.`).join(' ');
+}
+function stabilside() {
+  const merker = [...new Set(STABILE.map(merkenavn))].sort((a, b) => a.localeCompare(b, 'nb'));
+  const av = (navn) => STABILE.filter((r) => merkenavn(r) === navn).sort((a, b) => a.modell.localeCompare(b.modell, 'nb', { numeric: true }));
+  const antall = STABILE.length;
+  const valg = [
+    ['Til daglig trening', (r) => r.bruk.includes('daglig')], ['Til rolige turer', (r) => r.bruk.includes('rolig')],
+    ['Til lange turer og maraton', (r) => r.bruk.includes('lang')], ['Til konkurranse', (r) => r.bruk.includes('konk')], ['Til sti', (r) => r.underlag.includes('sti')],
+  ].map(([t, f]) => [t, STABILE.filter(f).sort((a, b) => merkenavn(a).localeCompare(merkenavn(b), 'nb') || a.modell.localeCompare(b.modell, 'nb', { numeric: true }))]).filter(([, l]) => l.length);
+  const tittel = 'Stabile løpesko: modellene, merke for merke';
+  const beskrivelse = `${antall} stabile løpesko fra ${merker.length} merker, samlet på ett sted. For deg som overpronerer og vil ha støtte, med bruk og størrelsesråd for modellene.`;
+  const faq = [
+    ['Hva er en stabil løpesko?', 'En stabil løpesko har støtte som hjelper foten når den ruller for mye innover, det som kalles overpronasjon. En nøytral sko har ikke slik støtte.'],
+    ['Hvilke stabile løpesko finnes?', `${merker.map((m) => `${m}: ${av(m).map((r) => r.modell).join(', ')}`).join('. ')}.`],
+  ];
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'stabile-lopesko/', faq, brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Stabile løpesko', `${ADRESSE}/guide/stabile-lopesko/`]] })}
+<main class="inn">
+<h1>Stabile løpesko</h1>
+<p class="ingress">${antall} modeller fra ${merker.length} merker, samlet på ett sted. For deg som overpronerer og vil ha støtte.</p>
+
+<h2>Er stabil sko noe for deg?</h2>
+<p>Ruller foten mye innover når du løper, kalles det overpronasjon. Stabile sko er laget for det steget. Har du nøytralt steg eller supinerer, er en nøytral sko vanligvis riktig. Er du usikker, se <a href="/guide/pronasjon/">hvordan du finner steget ditt</a>.</p>
+
+<h2>Finn etter bruk</h2>
+${valg.map(([t, l]) => `<details class="valg"><summary>${t} <small>${l.length}</small></summary><ul>${l.map((r) => `<li>${esc(merkenavn(r))} ${modellnavn(r)}</li>`).join('')}</ul></details>`).join('\n')}
+<p class="kildelinje">Bruken er satt ut fra merkenes omtaler og vår egen vurdering. Noen merker sier lite om bruk, så en sko som mangler her, kan likevel passe. Hele listen står under.</p>
+
+<h2>Alle modellene</h2>
+${merker.map((m) => `<section class="stabil"><h3>${esc(m)}</h3><ul>${av(m).map((r) => {
+    const lapper = [...r.underlag.map((v) => etikett(UNDERLAG, v)), ...r.bruk.map((v) => etikett(BRUK, v))].join(' · '), raad = storrelsesraad(r);
+    return `<li><b>${modellnavn(r)}</b>${lapper ? `<span>${esc(lapper)}</span>` : ''}${raad ? `<span class="str">${esc(raad)}</span>` : ''}</li>`;
+  }).join('')}</ul></section>`).join('\n')}
+<p class="kildelinje">Listen viser modellene der merket selv oppgir at skoen er stabil, eller laget for overpronasjon. Mangler en modell, betyr det bare at vi ikke har funnet det hos merket.</p>
+
+<h2>Tre råd før du bestiller</h2>
+<ul>
+  <li>Bytter du fra nøytral til stabil sko, ta de første turene korte og rolige.</li>
+  <li>Skoen skal kjennes behagelig fra første skritt. Trykker den under fotbuen, prøv en annen modell. Se <a href="/guide/gnagsar/">Hvor gnager det?</a></li>
+  <li>Størrelsen varierer mellom merkene. Klikk på modellen for å se størrelsen din. Saucony mangler vi tabell for, så de lenkene går til merkets egen side.</li>
+</ul>
+${teaser('Se pris på stabile sko', 'Velg «Overpronerer» i filteret i søket, så viser Skoop de stabile skoene i din størrelse.')}
+${bunn}
+</main>
+</body>
+</html>
+`;
+}
+await mkdir(new URL('guide/stabile-lopesko/', ROT), { recursive: true });
+await writeFile(new URL('guide/stabile-lopesko/index.html', ROT), stabilside());
 
 await mkdir(new URL('guide/storrelse/', ROT), { recursive: true });
 await writeFile(new URL('guide/storrelse/index.html', ROT), oversikt());

@@ -227,6 +227,17 @@ test('VJ: egen tabell og egne råd, men aldri omregning til eller fra andre merk
   for (const eu of [...Object.values(STORRELSESTABELLER.vj.tilEu), ...Object.values(STORRELSESTABELLER.vj.tilEuDame)]) assert.ok(EGNE_TABELLER.vj.mm[eu], String(eu));
 });
 
+test('Stabile løpesko: siden viser alle modellene merket selv kaller stabile, og ingen andre', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  const html = await readFile(new URL('../guide/stabile-lopesko/index.html', import.meta.url), 'utf8');
+  const liste = html.slice(html.indexOf('<h2>Alle modellene'), html.indexOf('<h2>Tre råd'));
+  const stabile = MODELLKATALOG.filter((r) => r.stotte === 'stabil');
+  assert.equal((liste.match(/<li><b>/g) || []).length, stabile.length);
+  for (const r of stabile) assert.ok(liste.includes(`>${r.modell}</a>`), r.modell);
+  assert.ok(liste.includes('Guide 19') && !liste.includes('Ghost'));
+});
+
 test('Størrelsesguidene bygges for alle merker med tabell', async () => {
   const { readFile } = await import('node:fs/promises');
   const { MERKER_MED_TABELL } = await import('../src/passform.js');
