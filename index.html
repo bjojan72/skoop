@@ -340,7 +340,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let valg = {};
 try { valg = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
-const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony'];
+const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony', 'VJ'];
 const STR = []; for (let n = 35; n <= 49; n += 0.5) STR.push(n);
 const p = { kjonn: valg.kjonn || 'herre', merke: '', modell: '', str: 44, passform: '', plager: [], ...(valg.minSko || {}) };
 // Modellnavn vi har lest på merkenes egne sider. Andre merker får fritekst uten forslag.

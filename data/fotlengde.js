@@ -82,6 +82,16 @@ export const FOTLENGDE = {
       50: 320, [50 + 2 / 3]: 325,
     },
   },
+  vj: {
+    // VJ oppgir en CM-kolonne i størrelsesguiden (vjshoes.no, lest 27.12.2026), men skriver selv at den er racing-passform med
+    // bare noen få millimeter foran tærne. Brukt direkte ga den en til halvannen størrelse mindre enn andre merker, i strid med
+    // VJs eget råd om «vanlig størrelse» på flere modeller. Derfor ANSLAG fra VJs egen US-størrelse, som for Brooks og Puma.
+    kilde: 'VJ sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    anslagTekst: 'VJ har en egen kolonne med centimeter i størrelsesguiden sin, men skriver selv at den er en racing-passform med bare noen få millimeter ledig plass foran tærne. Tallene under er derfor regnet fra VJs amerikanske størrelser, på samme måte som for andre merker uten fotlengde, og kan avvike litt.',
+    mm: fraUs(STORRELSESTABELLER.vj.tilEu, 0),
+    dame: fraUs(STORRELSESTABELLER.vj.tilEuDame, 1.5),
+  },
   on: {
     // Kilde: on.com «Size & Fit» på Cloudmonster 3, herre og dame, lest 27.12.2026. On oppgir JP-størrelse i cm og skriver selv
     // at den er fotlengden pluss «about 1 cm». Fotlengden er derfor JP minus 10 mm, og merkes som ANSLAG fordi On sier «about».
