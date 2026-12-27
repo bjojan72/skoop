@@ -115,12 +115,12 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
   så fotlengden er et anslag fra US-størrelsen. adidas 44 gir derfor ca. 43. Icebug har ikke selv sagt noe om størrelse mot andre merker.
 - VJ (`vj-venter`): CM hos VJ er fotlengde med trang konkurransepassform, ikke et etikettall. Utregningen gir lavere størrelse enn VJs egne råd
   om vanlig størrelse, også fra US-størrelsen. Merkets råd per modell må gå foran utregningen før grenen kan flettes.
-- Hver modell i katalogen har egen side i `guide/storrelse/<merke>/<modell>/`, med merkets råd, omregner og bruk. Tolv merker.
+- Hver modell i katalogen har egen side i `guide/storrelse/<merke>/<modell>/`, med merkets råd, omregner og bruk. Tretten merker.
   Sidene, `guide/sokeindeks.json` og størrelseslinjene i `sitemap.xml` bygges med `npm run merkeguider`. Får en modell nytt navn eller fjernes,
   slettes merkets mappe først, ellers blir den gamle siden liggende.
 - Nye guider: piggsko, vinterstørrelse, smal fot og «Hvor gnager det?». Guideoversikten har kategorier og søk.
 - Fotmålingen på forsiden har valgene «Høy vrist» og «Bred fot». De gir et råd i tekst og flytter ikke størrelsen.
 - Merkelapper snevres aldri inn ved import. Sammenlign `stotte`, `underlag` og `bruk` i `sok/tilbud.json` før og etter `npm run demo`.
 - Ønsket, ikke bygget: linjen «sist kontrollert» på modellsidene, listeside for stabile løpesko, sammenligning av to modeller.
-- VJ ligger på grenen `vj-egne-raad` til eieren har godkjent den: 26 modeller, VJs egne råd, VJs passformskala og VJs tabell. VJ står i `EGNE_TABELLER`
+- VJ er publisert 27. desember, og størrelsestabellen er kontrollert mot VJs side: 26 modeller, VJs egne råd, VJs passformskala og VJs tabell. VJ står i `EGNE_TABELLER`
   i `data/fotlengde.js` og regnes aldri om til eller fra andre merker, fordi utregningen ga mindre størrelser enn VJ selv anbefaler.
