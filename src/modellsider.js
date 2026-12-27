@@ -390,7 +390,7 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .sitter .fjern { background: none; border: 0; padding: 0; color: var(--soft); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
   tr.din-rad td { background: light-dark(#E4F1EE, #17352F); }
   .din-merke { display: block; margin-top: 4px; font: 600 11px/1 Barlow, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: light-dark(#155C50, #7FDCC8); }
-  tr[id^="str-"] { scroll-margin-top: 90px; }
+  tr[id^="str-"] { scroll-margin-top: 108px; }
   .tag { font-size: 12px; font-weight: 600; color: var(--bane); }
   .til { display: inline-block; white-space: nowrap; background: var(--ink); color: var(--kort); text-decoration: none;
     font: 800 15px/1 var(--tall); padding: 8px 10px; border-radius: 3px; }

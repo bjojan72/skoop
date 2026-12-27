@@ -1,17 +1,23 @@
-/* Felles topplinje: hvit linje med logo og én samlet menystripe. Aktiv side er hvit med rødt ikon. */
-.toppbar { background: var(--kort, #fff); color: var(--ink, #16181D); border-bottom: 1px solid var(--linje, #E2DFD8); position: sticky; top: 0; z-index: 30; }
-.toppbar .inn { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 8px 16px; }
-.toppbar .logo { font: 800 32px/1 var(--tall, "Barlow Condensed", sans-serif); color: var(--ink, #16181D); text-decoration: none; letter-spacing: .3px; margin: 0; }
-.toppbar .logo .o1 { color: light-dark(#C9432A, #F0765A); } .toppbar .logo .o2 { color: light-dark(#1F7A6B, #4CC3AC); }
-.toppbar .meny { display: flex; gap: 2px; flex: 1 1 auto; max-width: 400px; margin: 0; padding: 3px; border-radius: 14px; background: light-dark(#ECE8DF, #26292D); }
-.toppbar .meny a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 46px; padding: 0 2px;
-  border: 0; border-radius: 11px; background: none; color: var(--ink, #16181D); text-decoration: none;
-  font: 600 12.5px/1 Barlow, system-ui, sans-serif; white-space: nowrap; opacity: 1; }
-.toppbar .meny a:hover, .toppbar .meny a:focus-visible { background: light-dark(rgba(255,255,255,.6), rgba(255,255,255,.08)); }
-.toppbar .meny a[aria-current="page"] { background: var(--kort, #fff); box-shadow: 0 1px 2px rgba(22,24,29,.14); }
-.toppbar .meny a[aria-current="page"] svg { color: light-dark(#C9432A, #F0765A); }
-.toppbar .meny svg, .tillitsstripe svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; position: static; }
+/* Felles topplinje: rød med løpebaner, hvit meny og røde ikoner. Forsiden har en høyere utgave i index.html. */
+.toppbar { position: sticky; top: 0; z-index: 30; color: #fff; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3000' height='110' viewBox='0 0 3000 110'%3E%3Cg fill='none' stroke='%23fff'%3E%3Cpath d='M0 22H2720A260 260 0 0 1 2980 282' stroke-width='20' stroke-opacity='.055'/%3E%3Cpath d='M0 12H2720A270 270 0 0 1 2990 282' stroke-width='1.4' stroke-opacity='.24'/%3E%3Cpath d='M0 32H2720A250 250 0 0 1 2970 282' stroke-width='1.4' stroke-opacity='.24'/%3E%3Cpath d='M0 62H2720A220 220 0 0 1 2940 282' stroke-width='20' stroke-opacity='.055'/%3E%3Cpath d='M0 52H2720A230 230 0 0 1 2950 282' stroke-width='1.4' stroke-opacity='.24'/%3E%3Cpath d='M0 72H2720A210 210 0 0 1 2930 282' stroke-width='1.4' stroke-opacity='.24'/%3E%3C/g%3E%3C/svg%3E") right top / 3000px 110px no-repeat, linear-gradient(90deg, light-dark(#CD462C, #A83320) 45%, light-dark(#DC5A38, #B5432A)); }
+.toppbar .inn { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 16px; }
+.toppbar .logo { font: 800 42px/1 var(--tall, "Barlow Condensed", sans-serif); color: #fff; text-decoration: none; letter-spacing: .3px; margin: 0; }
+.toppbar .logo .o1 { color: #FFD9A8; } .toppbar .logo .o2 { color: #A5EBD9; }
+.toppbar .meny { display: flex; gap: 2px; flex: 1 1 auto; max-width: 520px; margin: 0; padding: 4px; border-radius: 20px; background: light-dark(#fff, #1C1E21); box-shadow: 0 8px 22px -8px rgba(70,16,6,.5); }
+.toppbar .meny a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 50px; padding: 0 2px;
+  border: 0; border-radius: 16px; background: none; color: light-dark(#16181D, #F1F0EC); text-decoration: none;
+  font: 600 13px/1 Barlow, system-ui, sans-serif; white-space: nowrap; opacity: 1; transition: background .15s; }
+.toppbar .meny a:hover, .toppbar .meny a:focus-visible, .toppbar .meny a[aria-current="page"] { background: light-dark(#FBE9E4, #3A2420); }
+.toppbar .meny svg, .tillitsstripe svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; position: static; }
+.toppbar .meny svg { color: light-dark(#C9432A, #F0765A); }
+@media (max-width: 374px) { .toppbar .logo { font-size: 36px; } .toppbar .meny a { font-size: 12px; } .toppbar .inn { gap: 10px; } }
+@media (min-width: 700px) { .toppbar .inn { padding: 14px 16px; } .toppbar .logo { font-size: 52px; } .toppbar .meny { border-radius: 22px; } .toppbar .meny a { min-height: 56px; border-radius: 18px; font-size: 16px; } .toppbar .meny svg { width: 24px; height: 24px; } }
 .tillitsstripe { background: #16181D; color: #fff; }
 .tillitsstripe .inn { max-width: 1100px; margin: 0 auto; padding: 8px 16px; }
 .tillitsstripe .tillit { display: flex; align-items: flex-start; gap: 8px; line-height: 1.35; font-size: 14px; margin: 0; opacity: 1; }
 .tillitsstripe .tillit svg { width: 18px; height: 18px; margin-top: 1px; color: #3DB39C; }
+/* Sider med rød overskrift under toppen: alt blir ett rødt felt, uten svart stripe og uten streker bak teksten. */
+.tillitsstripe:has(+ .bane) { background: linear-gradient(90deg, light-dark(#C9432A, #A53220) 45%, light-dark(#D05032, #AC3C26)); border-top: 1px solid rgba(255,255,255,.18); }
+.tillitsstripe:has(+ .bane) .tillit svg { color: #FFD9A8; }
+.tillitsstripe + .bane { background: linear-gradient(90deg, light-dark(#C9432A, #A53220) 45%, light-dark(#D05032, #AC3C26)); }
+.tillitsstripe + .bane > svg { display: none; }
