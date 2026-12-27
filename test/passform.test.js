@@ -324,7 +324,7 @@ test('spesifikasjonene er plausible, har merkets egen kilde og treffer en modell
   const { SPESIFIKASJONER } = await import('../data/spesifikasjoner.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`));
-  const VERTER = { Altra: 'altrarunning.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Puma: 'puma.com', VJ: /vj(shoes|sport)\./ };
+  const VERTER = { Altra: 'altrarunning.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', VJ: /vj(shoes|sport)\./ };
   const sett = new Set();
   for (const s of SPESIFIKASJONER) {
     const id = `${s.merke}|${s.modell}|${s.kjonn}`;
@@ -337,5 +337,22 @@ test('spesifikasjonene er plausible, har merkets egen kilde og treffer en modell
     if (s.dropp !== null && s.hael !== null && s.forfot !== null) assert.ok(Math.abs(s.hael - s.forfot - s.dropp) < 0.6, `sålen stemmer ikke med droppen: ${id}`);
     const v = new URL(s.kilde).hostname;
     assert.ok(VERTER[s.merke] instanceof RegExp ? VERTER[s.merke].test(v) : v.endsWith(VERTER[s.merke]), `kilde: ${id} ${v}`);
+  }
+});
+
+test('Northug og Ezinne: rådet for UP 30 smitter ikke over på 4.0, og vi regner aldri om', async () => {
+  const { passformFor, katalograd } = await import('../src/data/modeller.js');
+  const { UTEN_TABELL } = await import('../data/fotlengde.js');
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  assert.match(passformFor('Northug UP 30 (41-46)').tekst, /én hel størrelse ned/);
+  assert.match(passformFor('Northug UP 30 Elite (41-46)').tekst, /én hel størrelse ned/);
+  assert.equal(passformFor('Ezinne UP 30 Elite (36-41)').halv, 0);
+  for (const t of ['Northug UP 30 4.0 (41-46)', 'Northug UP 30 Elite 4.0 (41-46)', 'Ezinne UP 30 4.0 (36-41)', 'Ezinne UP 30 Elite 4.0']) assert.equal(passformFor(t), null, t);
+  assert.equal(katalograd('Northug UP 30 Elite 4.0 (41-46)').modell, 'UP 30 Elite 4.0');
+  assert.equal(katalograd('Northug TrailPace WP Spike 41-46').modell, 'TrailPace WP Spike');
+  assert.equal(storrelseIMerke({ merke: 'adidas', str: 43, passform: 'passe' }, 'Northug', { kjonn: 'herre' }), null);
+  for (const [m, t] of Object.entries(UTEN_TABELL)) {
+    const modeller = MODELLKATALOG.filter((r) => r.merke.toLowerCase() === m).map((r) => r.modell).sort();
+    assert.deepEqual(Object.keys(t.storrelser).sort(), modeller);
   }
 });

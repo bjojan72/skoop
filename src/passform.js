@@ -5,7 +5,7 @@
 // Det er mer treffsikkert enn fotlengde i centimeter, fordi tabellene for fotlengde
 // spriker med opptil en centimeter mellom kildene.
 
-import { FOTLENGDE, MODELLJUSTERING, EGNE_TABELLER } from '../data/fotlengde.js';
+import { FOTLENGDE, MODELLJUSTERING, EGNE_TABELLER, UTEN_TABELL } from '../data/fotlengde.js';
 import { MODELLPASSFORM } from '../data/modellpassform.js';
 
 // Merkets eget størrelsesråd per modell, gjort om til halve størrelser. Versjonen må stemme nøyaktig.
@@ -153,10 +153,10 @@ export function storrelseForFot(mm, malMerke, { modell, kjonn } = {}) {
 export const MERKER_MED_TABELL = Object.keys(FOTLENGDE).sort();
 
 /** Merker med egen guide, men uten omregning til andre merker. Merkets egne råd gjelder. */
-export const UTEN_OMREGNING = Object.keys(EGNE_TABELLER);
+export const UTEN_OMREGNING = [...Object.keys(EGNE_TABELLER), ...Object.keys(UTEN_TABELL)];
 
 /** Visningsnavn for merkene i omregneren. */
-export const MERKENAVN = { altra: 'Altra', brooks: 'Brooks', mizuno: 'Mizuno', puma: 'Puma', salomon: 'Salomon', adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', icebug: 'Icebug', 'new balance': 'New Balance', nike: 'Nike', on: 'On', vj: 'VJ' };
+export const MERKENAVN = { altra: 'Altra', brooks: 'Brooks', mizuno: 'Mizuno', puma: 'Puma', salomon: 'Salomon', adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', icebug: 'Icebug', 'new balance': 'New Balance', nike: 'Nike', on: 'On', vj: 'VJ', northug: 'Northug', ezinne: 'Ezinne' };
 
 /** Viser tredjedeler som 42 2/3, slik merkene selv skriver dem. */
 export function visEu(n) {

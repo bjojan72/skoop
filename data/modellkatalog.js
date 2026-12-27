@@ -452,5 +452,18 @@ export const MODELLKATALOG = [
   {"merke": "Saucony", "modell": "Ride 19", "underlag": [], "bruk": ["daglig", "lang", "rolig", "tempo"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/ride-19/60823M.html"},
   {"merke": "Saucony", "modell": "Ride TR3", "underlag": ["vei", "sti"], "bruk": ["daglig"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/ride-tr3/61276M.html"},
   {"merke": "Saucony", "modell": "Triumph 24", "underlag": [], "bruk": ["daglig", "lang"], "stotte": "noytral", "kilde": "https://www.saucony.com/en/triumph-24/61229M.html"},
-  {"merke": "Saucony", "modell": "Xodus Ultra 4", "underlag": ["sti"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.saucony.com/en/xodus-ultra-4/60330M.html"}
+  {"merke": "Saucony", "modell": "Xodus Ultra 4", "underlag": ["sti"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.saucony.com/en/xodus-ultra-4/60330M.html"},
+  {"merke": "Northug", "modell": "UP 30", "underlag": ["vei"], "bruk": ["daglig", "konk"], "stotte": null, "kilde": "https://northug.com/product/119694"},
+  {"merke": "Northug", "modell": "UP 30 Elite", "underlag": ["vei"], "bruk": ["konk", "lang"], "stotte": null, "kilde": "https://northug.com/product/119689"},
+  {"merke": "Northug", "modell": "UP 30 4.0", "underlag": ["vei"], "bruk": ["daglig", "lang", "konk"], "stotte": null, "kilde": "https://northug.com/product/120883"},
+  {"merke": "Northug", "modell": "UP 30 Elite 4.0", "underlag": ["vei"], "bruk": ["lang", "tempo", "konk"], "stotte": null, "kilde": "https://northug.com/product/120879"},
+  {"merke": "Northug", "modell": "Taichi 7.0 Pro", "underlag": ["vei"], "bruk": ["rolig", "tempo"], "stotte": null, "kilde": "https://northug.com/product/120878"},
+  {"merke": "Northug", "modell": "TrailPace", "underlag": ["sti", "fjell"], "bruk": ["lang"], "stotte": null, "kilde": "https://northug.com/product/120601"},
+  {"merke": "Northug", "modell": "TrailPace WP", "underlag": ["sti", "fjell"], "bruk": ["lang"], "stotte": null, "kilde": "https://northug.com/product/120603"},
+  {"merke": "Northug", "modell": "TrailPace WP Spike", "underlag": ["sti", "fjell", "myr", "vinter"], "bruk": ["lang"], "stotte": null, "kilde": "https://northug.com/product/121328"},
+  {"merke": "Ezinne", "modell": "UP 30", "underlag": ["vei"], "bruk": ["daglig", "konk"], "stotte": null, "kilde": "https://ezinne.com/product/119692"},
+  {"merke": "Ezinne", "modell": "UP 30 Elite", "underlag": ["vei"], "bruk": ["konk", "lang"], "stotte": null, "kilde": "https://ezinne.com/product/119693"},
+  {"merke": "Ezinne", "modell": "UP 30 4.0", "underlag": ["vei"], "bruk": ["daglig", "lang", "konk"], "stotte": null, "kilde": "https://ezinne.com/product/120882"},
+  {"merke": "Ezinne", "modell": "UP 30 Elite 4.0", "underlag": ["vei"], "bruk": ["lang", "tempo", "konk"], "stotte": null, "kilde": "https://ezinne.com/product/120880"},
+  {"merke": "Ezinne", "modell": "Taichi 7.0 Pro", "underlag": ["vei"], "bruk": ["rolig", "tempo"], "stotte": null, "kilde": "https://ezinne.com/product/120620"}
 ];

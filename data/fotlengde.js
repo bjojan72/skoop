@@ -192,3 +192,22 @@ export const EGNE_TABELLER = {
     },
   },
 };
+
+// Merker som ikke har noen størrelsestabell på sidene sine (northug.com og ezinne.com, lest 27.12.2026). De får egen guide med
+// merkets egne råd og størrelsene hver modell lages i. Vi regner aldri om til eller fra dem.
+// `makker` er søstermerket: Northug lager de største størrelsene og Ezinne de minste av samme modell.
+export const UTEN_TABELL = {
+  northug: {
+    makker: 'ezinne', kildeUrl: 'https://northug.com/',
+    storrelser: { 'UP 30': '41 til 46', 'UP 30 Elite': '41 til 46', 'UP 30 4.0': '41 til 46', 'UP 30 Elite 4.0': '41 til 46', 'Taichi 7.0 Pro': '41 til 47', TrailPace: '36 til 46', 'TrailPace WP': '36 til 46', 'TrailPace WP Spike': '36 til 46' },
+    merknad: {
+      'UP 30 4.0': 'Den eldre UP 30 er noe stor ifølge Northug. Det rådet er ikke gitt for 4.0, så vi overfører det ikke.',
+      'UP 30 Elite 4.0': 'Den eldre UP 30 Elite er noe stor ifølge Northug. Det rådet er ikke gitt for 4.0, så vi overfører det ikke.',
+    },
+  },
+  ezinne: {
+    makker: 'northug', kildeUrl: 'https://ezinne.com/',
+    storrelser: { 'UP 30': '36 til 41', 'UP 30 Elite': '36 til 41', 'UP 30 4.0': '36 til 41', 'UP 30 Elite 4.0': '36 til 41', 'Taichi 7.0 Pro': '36 til 41' },
+    merknad: {},
+  },
+};
