@@ -319,3 +319,23 @@ test('merkets eget modellråd flytter størrelsen en halv, og bare for riktig ve
   const min = { merke: 'adidas', str: 44, passform: 'passe' };
   assert.ok(storrelseIMerke(min, 'Nike', { kjonn: 'herre', modell: 'Nike Structure 26 herre' }).eu > storrelseIMerke(min, 'Nike', { kjonn: 'herre' }).eu);
 });
+
+test('spesifikasjonene er plausible, har merkets egen kilde og treffer en modell i katalogen', async () => {
+  const { SPESIFIKASJONER } = await import('../data/spesifikasjoner.js');
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`));
+  const VERTER = { Altra: 'altrarunning.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Puma: 'puma.com', VJ: /vj(shoes|sport)\./ };
+  const sett = new Set();
+  for (const s of SPESIFIKASJONER) {
+    const id = `${s.merke}|${s.modell}|${s.kjonn}`;
+    assert.ok(kjente.has(`${s.merke}|${s.modell}`), `ukjent modell: ${id}`);
+    assert.ok(!sett.has(id), `dobbel rad: ${id}`); sett.add(id);
+    assert.ok([null, 'herre', 'dame'].includes(s.kjonn), id);
+    // Over 400 g er i praksis vekten av et par, og skal ikke vises som én sko.
+    assert.ok(s.vekt === null || (s.vekt >= 120 && s.vekt <= 400), `vekt: ${id} ${s.vekt}`);
+    assert.ok(s.dropp === null || (s.dropp >= 0 && s.dropp <= 13), `dropp: ${id} ${s.dropp}`);
+    if (s.dropp !== null && s.hael !== null && s.forfot !== null) assert.ok(Math.abs(s.hael - s.forfot - s.dropp) < 0.6, `sålen stemmer ikke med droppen: ${id}`);
+    const v = new URL(s.kilde).hostname;
+    assert.ok(VERTER[s.merke] instanceof RegExp ? VERTER[s.merke].test(v) : v.endsWith(VERTER[s.merke]), `kilde: ${id} ${v}`);
+  }
+});

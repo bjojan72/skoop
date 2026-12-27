@@ -5,6 +5,7 @@ import { FOTLENGDE, EGNE_TABELLER } from '../data/fotlengde.js';
 import { STORRELSESTABELLER } from '../data/storrelsestabeller.js';
 import { MODELLPASSFORM, MERKEPASSFORM, ALTRA_FORM } from '../data/modellpassform.js';
 import { MODELLKATALOG } from '../data/modellkatalog.js';
+import { SPESIFIKASJONER } from '../data/spesifikasjoner.js';
 import { passformFor, egenskaperFor, UNDERLAG, BRUK } from './data/modeller.js';
 import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, visEu, modellAvvik } from './passform.js';
 
@@ -69,6 +70,7 @@ function hode({ tittel, beskrivelse, sti, brod, faq, mappe = 'guide/storrelse/' 
 .tabell.tett th, .tabell.tett td { padding: 9px 8px; }
 .tabell.tett td:first-child { white-space: normal; }
 .tabell.tett td { font-size: 16px; }
+.spes { width: auto; min-width: min(100%, 340px); } .spes th[scope=row] { font-size: 16px; } .tabell.spes td, .tabell.spes td:first-child { font: 600 17px Barlow, sans-serif; white-space: normal; vertical-align: top; } .spes small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); white-space: nowrap; }
 .merkelapper { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; padding: 0; list-style: none; }
 .merkelapper li { padding: 7px 12px; border-radius: 10px; background: var(--kort); border: 1.5px solid var(--linje); font-weight: 600; font-size: 15px; }
 .raad { border-left: 4px solid light-dark(#1F7A6B, #4CC3AC); background: light-dark(#E4F1EE, #17352F); padding: 14px 16px; border-radius: 0 12px 12px 0; margin: 12px 0; }
@@ -256,6 +258,54 @@ const STOTTE = { noytral: 'Nøytral (uten pronasjonsstøtte)', stabil: 'Stabil (
 const etikett = (liste, v) => liste.find(([k]) => k === v)?.[1] ?? v;
 const vert = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'merkets side'; } };
 
+// Vekt, dropp, sålehøyde og plate. Vises bare når merket selv oppgir tallene for nøyaktig denne modellen.
+const FELT = ['vekt', 'str', 'dropp', 'hael', 'forfot', 'plate'];
+function spesifikasjoner(r) {
+  const alle = SPESIFIKASJONER.filter((x) => x.merke === r.merke && x.modell === r.modell);
+  const felles = alle.find((x) => !x.kjonn);
+  // Kjønnede tall går foran. Mangler et felt der, brukes tallet fra siden som gjelder begge.
+  const kolonner = ['herre', 'dame'].map((k) => {
+    const x = alle.find((y) => y.kjonn === k);
+    if (!x || !felles) return x;
+    const y = { ...x };
+    if (y.vekt === null) { y.vekt = felles.vekt; y.str = felles.str; }
+    for (const f of ['dropp', 'hael', 'forfot']) y[f] ??= felles[f];
+    return y;
+  }).filter(Boolean);
+  if (!kolonner.length) return felles ? [felles] : [];
+  const like = kolonner.length === 2 && FELT.every((f) => kolonner[0][f] === kolonner[1][f]);
+  return like ? [{ ...kolonner[0], kjonn: null }] : kolonner;
+}
+const tallNo = (n) => n.toLocaleString('nb-NO', { maximumFractionDigits: 1 });
+const storForbokstav = (s) => `${s[0].toUpperCase()}${s.slice(1)}`;
+const vekttekst = (x) => `${x.vekt} g${x.str ? ` (${x.str})` : ''}`;
+
+function spesseksjon(r, navn) {
+  const k = spesifikasjoner(r);
+  if (!k.length) return '';
+  const linjer = [
+    ['Vekt per sko', (x) => (x.vekt === null ? null : vekttekst(x))],
+    ['Dropp', (x) => (x.dropp === null ? null : `${tallNo(x.dropp)} mm${x.utregnet ? '*' : ''}`)],
+    ['Såle under hælen', (x) => (x.hael === null ? null : `${tallNo(x.hael)} mm`)],
+    ['Såle under forfoten', (x) => (x.forfot === null ? null : `${tallNo(x.forfot)} mm`)],
+    ['Plate i sålen', (x) => x.plate || null],
+  ].map(([l, f]) => [l, k.map(f)]).filter(([, v]) => v.some(Boolean));
+  const noter = [
+    linjer.some(([l]) => l === 'Dropp') ? 'Dropp er hvor mye høyere hælen ligger enn forfoten.' : '',
+    k.some((x) => x.utregnet) ? `* Regnet ut som hæl minus forfot, fordi ${navn} ikke oppgir droppen selv.` : '',
+    k.some((x) => x.vekt !== null && !x.str) ? `${navn} oppgir ikke hvilken størrelse vekten gjelder.` : '',
+    k.find((x) => x.merknad)?.merknad || '',
+    linjer.some(([, v]) => v.some((y) => !y)) ? `Strek betyr at vi ikke har et sikkert tall fra ${navn}.` : '',
+  ].filter(Boolean);
+  const kilder = [...new Map(k.map((x) => [x.kilde, x])).values()];
+  const har = (l) => linjer.some(([x]) => x === l), n = r.modell;
+  const sporsmal = har('Vekt per sko') ? (har('Dropp') ? `Hva veier ${n}, og hvor mye dropp har den?` : `Hva veier ${n}?`) : har('Dropp') ? `Hvor mye dropp har ${n}?` : `Sålen på ${n}`;
+  return `<h2>${esc(sporsmal)}</h2>
+<div class="rull"><table class="tabell tett spes">${k.length > 1 || k[0].kjonn ? `<tr><th></th>${k.map((x) => `<th>${storForbokstav(x.kjonn)}</th>`).join('')}</tr>` : ''}
+${linjer.map(([l, v]) => `<tr><th scope="row">${l}</th>${(l === 'Plate i sålen' && v.length === 2 && v[0] === v[1] ? [v[0]] : v).map((y, _, w) => `<td${w.length < v.length ? ' colspan="2"' : ''}>${esc(y || '–').replace(/ \((.+)\)$/, '<small>$1</small>')}</td>`).join('')}</tr>`).join('\n')}</table></div>
+<p class="kildelinje">${esc(noter.join(' '))} ${kilder.map((x) => `<a href="${esc(x.kilde)}" rel="nofollow noopener">Kilde${kilder.length > 1 ? ` ${x.kjonn}` : ''}: ${esc(vert(x.kilde))}</a>`).join('. ')}</p>`;
+}
+
 function modellside(r) {
   const m = nokkel(r.merke), navn = MERKENAVN[m], full = `${navn} ${r.modell}`;
   const t = FOTLENGDE[m];
@@ -283,6 +333,12 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
     ...(skala ? [[`Er ${full} smal eller bred?`, `Passformen er ${skala}. 1 er smalest og 5 er bredest.`]] : []),
     ...(lapper.length ? [[`Hva er ${full} laget for?`, `${lapper.join(', ')}.`]] : []),
   ];
+  const spes = spesifikasjoner(r);
+  const svarPer = (f) => spes.map((x) => [x, f(x)]).filter(([, v]) => v).map(([x, v]) => `${x.kjonn ? `${storForbokstav(x.kjonn)}: ` : ''}${v}`).join('. ');
+  const vekter = svarPer((x) => (x.vekt === null ? null : vekttekst(x)));
+  const dropper = [...new Set(spes.filter((x) => x.dropp !== null).map((x) => x.dropp))];
+  if (vekter) faq.push([`Hva veier ${full}?`, `${vekter}. Vekten er per sko, slik ${navn} oppgir den.`]);
+  if (dropper.length === 1) faq.push([`Hvor mye dropp har ${full}?`, `${tallNo(dropper[0])} mm. Dropp er hvor mye høyere hælen ligger enn forfoten.`]);
   const naboer = modellerFor(m).filter((x) => x !== r);
   return `${hode({ tittel, beskrivelse, sti: modellsti(r), faq, brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`], [r.modell, `${ADRESSE}/guide/storrelse/${modellsti(r)}`]] })}
 <main class="inn">
@@ -323,6 +379,8 @@ ${kjonnene.map((k) => `<h3>${k === 'herre' ? 'Herre' : 'Dame'}: fra andre merker
 ${lapper.length ? `<h2>Hva er ${esc(r.modell)} laget for?</h2>
 <ul class="merkelapper">${lapper.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
 <p class="kildelinje">Hentet fra ${esc(genitiv(navn))} egen omtale av modellen. <a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a>${r.stotte ? '. <a href="/guide/pronasjon/">Hva betyr nøytral og stabil?</a>' : ''}${r.stotte === 'stabil' ? ' <a href="/guide/stabile-lopesko/">Se alle stabile løpesko</a>' : ''}</p>` : ''}
+
+${spesseksjon(r, navn)}
 
 <h2>Tre råd før du bestiller</h2>
 <ul>
