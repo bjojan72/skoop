@@ -248,6 +248,16 @@ export const MODELLPASSFORM = [
   { merke: 'On', modell: 'Cloudsurfer Max', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-us/products/cloudsurfer-max-m-3mg1139/mens' },
   { merke: 'On', modell: 'Cloudboom Max', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-us/products/cloudboom-max-m-3mf3031/mens' },
   { merke: 'On', modell: 'Cloudflow 5', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-us/products/cloudflow-5-m-3mf1011/mens' },
+  // Platesko, lest 27. desember 2026.
+  { merke: 'adidas', modell: 'Adizero Adios Pro Evo 2', halv: 0, sitat: 'Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.', kilde: 'https://www.adidas.no/adizero-adios-pro-evo-2-sko/JR7259.html' },
+  { merke: 'adidas', modell: 'Adizero Evo SL ATR', kjonn: 'herre', halv: 0, sitat: 'Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.', kilde: 'https://www.adidas.no/adizero-evo-sl-atr-sko/KI7835.html' },
+  { merke: 'adidas', modell: 'Adizero Evo SL ATR', kjonn: 'dame', halv: 0, sitat: 'Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.', kilde: 'https://www.adidas.no/adizero-evo-sl-atr-lightstrikepro-lopesko/KI7837.html' },
+  { merke: 'adidas', modell: 'Terrex Agravic Speed', kjonn: 'dame', halv: 0, sitat: 'Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.', kilde: 'https://www.adidas.no/terrex-agravic-speed-trail-running-sko/IE7671.html' },
+  { merke: 'Nike', modell: 'Victory 2', halv: 0.5, sitat: 'Liten i størrelsen – vi anbefaler at du bestiller en halv størrelse større', kilde: 'https://www.nike.com/no/t/victory-2-proto-piggsko-for-distanseloping-pa-bane-87KQRl/FD8411-601' },
+  { merke: 'Nike', modell: 'Zoom Ja Fly 4', halv: 0.5, sitat: 'Liten i størrelsen – vi anbefaler at du bestiller en halv størrelse større', kilde: 'https://www.nike.com/no/t/zoom-ja-fly-4-piggsko-til-sprint-tnPvfm/DR2741-801' },
+  { merke: 'Nike', modell: 'Maxfly 2', halv: 0.5, sitat: 'Liten i størrelsen – vi anbefaler at du bestiller en halv størrelse større', kilde: 'https://www.nike.com/no/t/maxfly-2-piggsko-til-sprintlop-F7d6fF/FD8395-103' },
+  { merke: 'Nike', modell: 'Zoom Rival Multi', halv: 0.5, sitat: 'Liten i størrelsen – vi anbefaler at du bestiller en halv størrelse større', kilde: 'https://www.nike.com/no/t/zoom-rival-multi-friidrettspiggsko-til-mangekamp-XrFHP6/FZ9664-801' },
+  { merke: 'Nike', modell: 'Vaporfly 4', kjonn: 'dame', halv: 0.5, sitat: 'Liten i størrelsen – vi anbefaler at du bestiller en halv størrelse større', kilde: 'https://www.nike.com/no/t/vaporfly-4-lopesko-for-vei-til-dame-HL90jq/HF6412-102' },
 ];
 
 // Råd merket gir for alle sine sko, ikke for én modell. Vises når modellen ikke har et eget råd.

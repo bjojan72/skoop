@@ -358,7 +358,7 @@ test('spesifikasjonene er plausible, har merkets egen kilde og treffer en modell
   const { SPESIFIKASJONER } = await import('../data/spesifikasjoner.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`));
-  const VERTER = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', NNormal: 'nnormal.com', Asics: 'asics.com', adidas: /^www\.adidas\.(com|no)$/, Altra: 'altrarunning.com', Craft: 'craftsportswear.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: 'salomon.com', Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk)$/, VJ: /vj(shoes|sport)\./ };
+  const VERTER = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', NNormal: 'nnormal.com', Asics: 'asics.com', adidas: /^www\.adidas\.(com|no|co\.uk)$/, Altra: 'altrarunning.com', Craft: 'craftsportswear.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: 'salomon.com', Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk|no)$/, VJ: /vj(shoes|sport)\./ };
   const sett = new Set();
   for (const s of SPESIFIKASJONER) {
     const id = `${s.merke}|${s.modell}|${s.kjonn}`;
@@ -395,7 +395,7 @@ test('Bredder: kjente modeller, gyldige bredder, merkets egen side og ingen dobb
   const { BREDDER } = await import('../data/bredder.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`)), sett = new Set();
-  const VERT = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', Asics: 'asics.com', Brooks: 'brooksrunning.com', Hoka: 'hoka.com', 'New Balance': /newbalance\.(com|co\.uk)$/, On: 'on.com', Salomon: 'salomon.com', Saucony: 'saucony.com' };
+  const VERT = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', Asics: 'asics.com', Brooks: 'brooksrunning.com', Hoka: 'hoka.com', 'New Balance': /newbalance\.(com|co\.uk|no)$/, On: 'on.com', Salomon: 'salomon.com', Saucony: 'saucony.com' };
   for (const x of BREDDER) {
     const id = `${x.merke}|${x.modell}|${x.kjonn}`;
     assert.ok(kjente.has(`${x.merke}|${x.modell}`), `ukjent modell: ${id}`);
@@ -455,4 +455,14 @@ test('Filter: vekt, dropp, plate og bredde treffer riktig, og ukjente tall havne
   assert.ok(har(filtrer(data, 'herre', { bredde: 'bred' }).treff, 'asics/gel-kayano-33') && !har(filtrer(data, 'dame', { bredde: 'bred' }).treff, 'asics/gel-kayano-33'));
   assert.ok(har(filtrer(data, 'herre', { vekt: '250' }).mangler, 'la-sportiva/bushido-iii'));
   assert.ok(filtrer(data, 'herre', { merke: 'hoka', underlag: 'Sti og lett terreng' }).treff.every((x) => x.merke === 'hoka'));
+});
+
+test('platesko: merkets egen beskrivelse avgjør hva slags plate filteret viser', async () => {
+  const { SPESIFIKASJONER } = await import('../data/spesifikasjoner.js');
+  const { platetype } = await import('../src/filter.js');
+  const type = (merke, modell) => [...new Set(SPESIFIKASJONER.filter((s) => s.merke === merke && s.modell === modell).map((s) => platetype({ plate: s.plate, ingenPlate: s.plate === '' })))];
+  for (const [m, n] of [['Hoka', 'Tecton X 3'], ['Hoka', 'Mafate X'], ['Asics', 'Metafuji Trail 2'], ['Mizuno', 'Hyperwarp Racer'], ['Puma', 'Fast-R NITRO Elite 2']]) assert.deepEqual(type(m, n), ['karbon'], n);
+  assert.deepEqual(type('adidas', 'Adizero Takumi Sen 10'), ['annen']);
+  assert.deepEqual(type('Mizuno', 'Wave Daichi 9'), ['stein']);
+  assert.deepEqual(type('adidas', 'Adizero Evo SL ATR'), ['ingen']);
 });
