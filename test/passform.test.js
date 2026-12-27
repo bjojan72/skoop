@@ -205,6 +205,28 @@ test('Icebug: fotlengde fra US-størrelsen, ikke fra innersålen, og kjønn midt
   assert.equal(passformFor('Icebug Aura W RB9X').generelt, true);
 });
 
+test('VJ: egen tabell og egne råd, men aldri omregning til eller fra andre merker', async () => {
+  const { storrelseIMerke, storrelseForFot, storrelserFor, MERKER_MED_TABELL } = await import('../src/passform.js');
+  const { passformFor } = await import('../src/data/modeller.js');
+  const { EGNE_TABELLER } = await import('../data/fotlengde.js');
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  const { STORRELSESTABELLER } = await import('../data/storrelsestabeller.js');
+  assert.ok(!MERKER_MED_TABELL.includes('vj'));
+  assert.equal(storrelseIMerke({ merke: 'adidas', str: 43, passform: 'passe' }, 'VJ', { kjonn: 'herre' }), null);
+  assert.equal(storrelseIMerke({ merke: 'VJ', str: 43, passform: 'passe' }, 'adidas', { kjonn: 'herre' }), null);
+  assert.equal(storrelseForFot(276, 'VJ'), null);
+  assert.ok(storrelserFor('VJ').includes(44.5) && !storrelserFor('VJ').includes(43.5));
+  assert.match(passformFor('VJ Ultra 3 herre').tekst, /vanlige størrelse/);
+  assert.equal(passformFor('VJ MAXx2').halv, -0.5);
+  assert.equal(passformFor('VJ MAXx').halv, 0);
+  assert.equal(passformFor('VJ XTRM 2').halv, 0.5);
+  assert.match(passformFor('VJ Lightspeed 2').tekst, /smal/);
+  assert.equal(passformFor('VJ Lightspeed').halv, 0);
+  const modeller = new Set(MODELLKATALOG.filter((r) => r.merke === 'VJ').map((r) => r.modell));
+  for (const m of Object.keys(EGNE_TABELLER.vj.skala)) assert.ok(modeller.has(m), m);
+  for (const eu of [...Object.values(STORRELSESTABELLER.vj.tilEu), ...Object.values(STORRELSESTABELLER.vj.tilEuDame)]) assert.ok(EGNE_TABELLER.vj.mm[eu], String(eu));
+});
+
 test('Størrelsesguidene bygges for alle merker med tabell', async () => {
   const { readFile } = await import('node:fs/promises');
   const { MERKER_MED_TABELL } = await import('../src/passform.js');

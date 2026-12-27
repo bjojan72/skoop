@@ -78,6 +78,19 @@ export const STORRELSESTABELLER = {
       5.5: 35.5, 6: 36, 6.5: 37, 7: 37.5, 7.5: 38, 8: 38.5, 8.5: 39, 9: 40, 9.5: 40.5, 10: 41, 10.5: 42, 11: 42.5,
     },
   },
+  vj: {
+    system: 'US',
+    // Kilde: VJs egen størrelsesguide (vjshoes.no og vjshoes.ca, som har alle US-verdiene), kolonnene US M og EU. Lest 27.12.2026.
+    tilEu: {
+      5: 37, 5.5: 37.5, 6: 38, 6.5: 39, 7: 39.5, 7.5: 40, 8: 40.5, 8.5: 41, 9: 42, 9.5: 42.5, 10: 43, 10.5: 44, 11: 44.5,
+      11.5: 45, 12: 45.5, 12.5: 46, 13: 47, 14: 48,
+    },
+    // Samme kilde, kolonnene US W og EU.
+    tilEuDame: {
+      5.5: 35.5, 6: 36, 6.5: 37, 7: 37.5, 7.5: 38, 8: 39, 8.5: 39.5, 9: 40, 9.5: 40.5, 10: 41, 10.5: 42, 11: 42.5, 11.5: 43,
+      12: 44, 12.5: 44.5, 13: 45,
+    },
+  },
   'new balance': {
     system: 'US',
     // Kilde: newbalance.com «Size & Width Guide», Men's/Unisex og Women's, sjekket 21.12.2026.

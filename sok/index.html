@@ -315,7 +315,7 @@
 </main>
 
 <script type="module">
-import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, modellAvvik, MERKER_MED_TABELL, MERKENAVN, visEu, breddeForFot, merkeliste } from '../src/passform.js';
+import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, modellAvvik, MERKER_MED_TABELL, UTEN_OMREGNING, MERKENAVN, visEu, breddeForFot, merkeliste } from '../src/passform.js';
   import { STEG, STOTTE_FOR_STEG, STEGTEKST, UNDERLAG, BRUK } from '../src/data/modeller.js';
 {
   const LAGRING = 'skoop:valg';
@@ -407,6 +407,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   function dinStr(t) {
     if (!valg.minSko && !valg.fotCm) return '';
     const merke = String(t.merke ?? '').toLowerCase();
+    if (UTEN_OMREGNING.includes(merke)) return ''; // merkets eget råd vises på kortet, vi regner ikke
     let eu = null, ca = '';
     if (MERKER_MED_TABELL.includes(merke)) {
       const r = valg.fotCm ? storrelseForFot(valg.fotCm * 10, merke, { kjonn: valg.kjonn, modell: t.tittel }) : storrelseIMerke(valg.minSko, merke, { kjonn: valg.kjonn, modell: t.tittel });
@@ -553,7 +554,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   });
 
   // Størrelsesveileder: fra en sko brukeren har til størrelse og passform i søket.
-  const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Icebug', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony'];
+  const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Icebug', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony', 'VJ'];
   const msStr = []; for (let n = 35; n <= 49; n += 0.5) msStr.push(n);
   let ms = { merke: '', str: 44, passform: '', plager: [], ...(valg.minSko ?? {}) };
   if (!Array.isArray(ms.plager)) ms.plager = [];
@@ -593,7 +594,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
          <tr><th>Merke</th><th>Størrelse</th><th>Laget for fot</th>${visBredde ? '<th>Bredde</th>' : ''}</tr>
          ${rader.map(([m, r]) => `<tr><td>${esc(navn(m))}</td><td class="str">${r.anslag ? 'ca. ' : ''}${esc(visEu(r.eu))}</td><td>${(r.mm / 10).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} cm</td>${visBredde ? `<td>${esc(bredde(m, r) || 'Mangler tabell')}</td>` : ''}</tr>`).join('')}</table>
          <p class="kilde">${fotMm ? `For en fot på ${valg.fotCm.toLocaleString('nb-NO')} cm` : 'Justert for hvordan skoene dine passer'}, fra merkenes offisielle størrelsestabeller.${rader.some(([, r]) => r.anslag) ? ' «ca.» er et anslag: Ikke alle merker oppgir fotlengde selv, så vi regner fra US-størrelsen. Det kan avvike med en halv størrelse.' : ''} Flere merker kommer.</p>`
-      : (valg.minSko && ms.merke ? MERKER_MED_TABELL.includes(ms.merke.toLowerCase()) ? `<p class="kilde">${esc(ms.merke)} lager ikke størrelse ${esc(visStr(ms.str))} i følge merkets egen tabell. Velg nærmeste størrelse over eller under, så regner vi om.</p>` : `<p class="kilde">Vi har ikke størrelsestabellen til ${esc(ms.merke)} ennå, så vi kan ikke regne om til andre merker. Vi har ${merkeliste()}. Har du en sko fra et av dem, velg den i stedet.</p>` : ''));
+      : (valg.minSko && ms.merke ? MERKER_MED_TABELL.includes(ms.merke.toLowerCase()) ? `<p class="kilde">${esc(ms.merke)} lager ikke størrelse ${esc(visStr(ms.str))} i følge merkets egen tabell. Velg nærmeste størrelse over eller under, så regner vi om.</p>` : UTEN_OMREGNING.includes(ms.merke.toLowerCase()) ? `<p class="kilde">Vi regner ikke om fra ${esc(ms.merke)}. Størrelsene deres er laget for konkurranse og sitter tettere. Velg heller en sko fra et annet merke som passer deg. <a href="../guide/storrelse/${esc(ms.merke.toLowerCase())}/">Se rådene ${esc(ms.merke)} selv gir</a></p>` : `<p class="kilde">Vi har ikke størrelsestabellen til ${esc(ms.merke)} ennå, så vi kan ikke regne om til andre merker. Vi har ${merkeliste()}. Har du en sko fra et av dem, velg den i stedet.</p>` : ''));
     if ($('ms-ekstra-fjern')) $('ms-ekstra-fjern').onclick = () => { ms.flere = []; if (valg.minSko) valg.minSko.flere = []; lagre(); tegn(); };
   }
   function bruk() {

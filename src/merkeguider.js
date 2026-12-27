@@ -1,12 +1,15 @@
 // Bygger en størrelsesguide per merke i guide/storrelse/<merke>/ fra de samme tabellene som omregneren bruker.
 // Kjør: npm run merkeguider. Sidene skal aldri redigeres for hånd.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { FOTLENGDE } from '../data/fotlengde.js';
+import { FOTLENGDE, EGNE_TABELLER } from '../data/fotlengde.js';
+import { STORRELSESTABELLER } from '../data/storrelsestabeller.js';
 import { MODELLPASSFORM, MERKEPASSFORM } from '../data/modellpassform.js';
 import { MODELLKATALOG } from '../data/modellkatalog.js';
 import { passformFor, egenskaperFor, UNDERLAG, BRUK } from './data/modeller.js';
 import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, visEu, modellAvvik } from './passform.js';
 
+// Alle merker med egen guide. VJ og andre i EGNE_TABELLER får side, men aldri omregning.
+const GUIDER = [...MERKER_MED_TABELL, ...Object.keys(EGNE_TABELLER)].sort();
 const ROT = new URL('../', import.meta.url);
 const ADRESSE = 'https://skooper.no';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -85,7 +88,7 @@ function hode({ tittel, beskrivelse, sti, brod, faq }) {
 ${topp}`;
 }
 
-const merkevalg = (aktiv) => `<ul class="merkevalg" aria-label="Velg merke">${MERKER_MED_TABELL.map((m) => `<li><a href="/guide/storrelse/${slug(m)}/"${m === aktiv ? ' aria-current="page"' : ''}>${esc(MERKENAVN[m])}</a></li>`).join('')}</ul>`;
+const merkevalg = (aktiv) => `<ul class="merkevalg" aria-label="Velg merke">${GUIDER.map((m) => `<li><a href="/guide/storrelse/${slug(m)}/"${m === aktiv ? ' aria-current="page"' : ''}>${esc(MERKENAVN[m])}</a></li>`).join('')}</ul>`;
 const teaser = (h, t) => `<aside class="teaser stor skjul-innebygd"><div><h2>${h}</h2><p>${t}</p></div><div class="tk"><a class="tknapp" href="/">Finn størrelsen min</a><a class="tlenke" href="/sok/">Se priser i søket</a></div></aside>`;
 
 // Rådene merket selv gir: først det som gjelder alle skoene, så modellene med eget råd.
@@ -104,7 +107,62 @@ ${modeller.length ? `<p>${generelt.length ? 'Disse modellene har i tillegg et eg
 `;
 }
 
+// Merkets egen tabell, for merker vi ikke regner om til eller fra.
+function egenTabell(m) {
+  const t = EGNE_TABELLER[m], navn = MERKENAVN[m], us = STORRELSESTABELLER[m];
+  const omvendt = (x) => Object.fromEntries(Object.entries(x).map(([k, eu]) => [eu, k]));
+  const herre = omvendt(us.tilEu), dame = omvendt(us.tilEuDame), v = (x) => (x ? x.replace('.', ',') : '–');
+  return `<div class="rull"><table class="tabell tett"><tr><th>EU</th><th>Fotlengde</th><th>US herre</th><th>US dame</th></tr>${rader(t.mm).map(([eu, mm]) => `<tr><td>${esc(visEu(eu))}</td><td>${cm(mm)} cm</td><td>${v(herre[eu])}</td><td>${v(dame[eu])}</td></tr>`).join('')}</table></div>
+<p class="kildelinje">Fotlengden er målet på foten din, ikke på skoen. Er du mellom to størrelser, anbefaler ${esc(navn)} den største. <a href="${esc(t.kildeUrl)}" rel="nofollow noopener">Kilde: ${esc(t.kilde)}</a>${t.kildeUs ? `, og ${esc(t.kildeUs)} for de amerikanske størrelsene` : ''}. <a href="/guide/mal-foten/">Slik måler du foten</a>.</p>`;
+}
+const SKALAORD = { 1: 'smaleste', 5: 'bredeste' };
+const skalatekst = (m, modell) => {
+  const n = EGNE_TABELLER[m]?.skala?.[modell], navn = MERKENAVN[m];
+  return n ? `${n} av 5 på ${genitiv(navn)} egen skala${SKALAORD[n] ? `, den ${SKALAORD[n]} passformen` : ''}` : null;
+};
+const ikkeOmregning = (navn) => `Vi regner ikke om fra andre merker til ${navn}. Størrelsene er laget for konkurranse og sitter tettere, så et regnestykke gir ofte en mindre størrelse enn ${navn} selv anbefaler.`;
+
+function egenMerkeside(m) {
+  const t = EGNE_TABELLER[m], navn = MERKENAVN[m];
+  const tittel = `${navn} størrelsesguide for løpesko`;
+  const beskrivelse = `Hvilken størrelse skal du ha i ${navn}? Se rådene ${navn} selv gir for hver modell, hvor smal eller bred skoen er, og ${genitiv(navn)} egen størrelsestabell.`;
+  const skala = Object.entries(t.skala).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0], 'nb', { numeric: true }));
+  const finn = (modell) => modellerFor(m).find((x) => x.modell === modell);
+  return `${hode({ tittel, beskrivelse, sti: `${slug(m)}/`, brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`]] })}
+<main class="inn">
+<h1>${esc(navn)} størrelsesguide</h1>
+<p class="ingress">Rådet varierer fra modell til modell hos ${esc(navn)}. Finn modellen din først, og bruk tabellen etterpå.</p>
+
+${merkerad(navn)}
+<h2>Smal eller bred?</h2>
+<p>${esc(navn)} gir skoene et tall fra 1 til 5. 1 er smalest, 5 er bredest.</p>
+<div class="rull"><table class="tabell tett"><tr><th>Modell</th><th>Passform</th></tr>${skala.map(([modell, n]) => `<tr><td style="font:600 16px Barlow,sans-serif">${finn(modell) ? `<a href="/guide/storrelse/${modellsti(finn(modell))}">${esc(modell)}</a>` : esc(modell)}</td><td>${n} av 5</td></tr>`).join('')}</table></div>
+
+<h2>${esc(genitiv(navn))} egen størrelsestabell</h2>
+${egenTabell(m)}
+<p>${esc(ikkeOmregning(navn))}</p>
+
+<h2>Tre råd før du bestiller</h2>
+<ul>
+  <li>Følg rådet for modellen når det finnes. Det går foran tabellen.</li>
+  <li>Har du bred fot, se etter 4 eller 5 på skalaen. Se også <a href="/guide/bred-fot/">Løpesko for bred fot</a>.</li>
+  <li>Prøv skoene inne først, så kan de returneres. Se <a href="/guide/passform/">Slik skal en løpesko sitte</a>.</li>
+</ul>
+
+<h2>Størrelse og passform per modell</h2>
+<ul class="modelliste">${modellerFor(m).map((x) => `<li><a href="/guide/storrelse/${modellsti(x)}">${esc(x.modell)}</a></li>`).join('')}</ul>
+<h2>Andre merker</h2>
+${merkevalg(m)}
+${teaser('Finn størrelsen din i andre merker', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser laveste pris i din størrelse.')}
+${bunn}
+</main>
+</body>
+</html>
+`;
+}
+
 function merkeside(m) {
+  if (EGNE_TABELLER[m]) return egenMerkeside(m);
   const t = FOTLENGDE[m], navn = MERKENAVN[m], herre = rader(t.mm);
   const dame = t.dame ? rader(t.dame) : null;
   const likDame = !t.bareHerre && !dame;
@@ -160,7 +218,7 @@ ${bunn}
 // ---- Én side per modell: merkets eget størrelsesråd, hva skoen er laget for, og størrelsen din i akkurat denne modellen. ----
 const mslug = (t) => t.toLowerCase().replace(/[æåä]/g, 'a').replace(/ø/g, 'o').replace(/é/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const nokkel = (merke) => merke.toLowerCase();
-const MODELLER = MODELLKATALOG.filter((r) => FOTLENGDE[nokkel(r.merke)]);
+const MODELLER = MODELLKATALOG.filter((r) => GUIDER.includes(nokkel(r.merke)));
 const modellerFor = (m) => MODELLER.filter((r) => nokkel(r.merke) === m).sort((a, b) => a.modell.localeCompare(b.modell, 'nb', { numeric: true }));
 const modellsti = (r) => `${slug(nokkel(r.merke))}/${mslug(r.modell)}/`;
 const STOTTE = { noytral: 'Nøytral (uten pronasjonsstøtte)', stabil: 'Stabil (støtte mot overpronasjon)' };
@@ -171,7 +229,8 @@ function modellside(r) {
   const m = nokkel(r.merke), navn = MERKENAVN[m], full = `${navn} ${r.modell}`;
   const t = FOTLENGDE[m];
   const e = egenskaperFor(`${r.merke} ${r.modell}`) || {};
-  const kjonnene = t.bareHerre ? ['herre'] : ['herre', 'dame'];
+  const egen = Boolean(EGNE_TABELLER[m]), skala = skalatekst(m, r.modell);
+  const kjonnene = t?.bareHerre ? ['herre'] : ['herre', 'dame'];
   const raad = kjonnene.map((k) => [k, passformFor(`${r.merke} ${r.modell} ${k}`)]);
   const egne = raad.filter(([, p]) => p && !p.generelt);
   const generelle = raad.filter(([, p]) => p?.generelt);
@@ -187,23 +246,24 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
   const lapper = [...(e.underlag || []).map((v) => etikett(UNDERLAG, v)), ...(e.bruk || []).map((v) => etikett(BRUK, v)), ...(r.stotte ? [STOTTE[r.stotte]] : [])];
   const tittel = `${full}: størrelse og passform`;
   const svar = egne.length ? `${like ? '' : `${egne[0][0][0].toUpperCase()}${egne[0][0].slice(1)}: `}${egne[0][1].tekst}.` : null;
-  const beskrivelse = `${svar ? `${svar} ` : ''}Se hvilken størrelse du skal ha i ${full} ut fra skoen du bruker i dag, og hva modellen er laget for.`.slice(0, 300);
+  const beskrivelse = `${svar ? `${svar} ` : ''}${egen ? `Se hva ${navn} selv sier om størrelse og passform på ${full}, og hva modellen er laget for.` : `Se hvilken størrelse du skal ha i ${full} ut fra skoen du bruker i dag, og hva modellen er laget for.`}`.slice(0, 300);
   const faq = [
     ...(svar ? [[`Er ${full} liten eller stor i størrelsen?`, `${svar} Rådet kommer fra ${genitiv(navn)} egen produktside.`]] : []),
+    ...(skala ? [[`Er ${full} smal eller bred?`, `Passformen er ${skala}. 1 er smalest og 5 er bredest.`]] : []),
     ...(lapper.length ? [[`Hva er ${full} laget for?`, `${lapper.join(', ')}.`]] : []),
   ];
   const naboer = modellerFor(m).filter((x) => x !== r);
   return `${hode({ tittel, beskrivelse, sti: modellsti(r), faq, brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`], [r.modell, `${ADRESSE}/guide/storrelse/${modellsti(r)}`]] })}
 <main class="inn">
 <h1>${esc(full)}: størrelse og passform</h1>
-<p class="ingress">Hvilken størrelse skal du ha i ${esc(full)}? Her er det ${esc(navn)} selv sier om modellen, og størrelsen regnet ut fra skoen du bruker i dag.</p>
+<p class="ingress">Hvilken størrelse skal du ha i ${esc(full)}? Her er det ${esc(navn)} selv sier om modellen, og ${egen ? `${esc(genitiv(navn))} egen størrelsestabell` : 'størrelsen regnet ut fra skoen du bruker i dag'}.</p>
 
 <h2>Er ${esc(r.modell)} liten eller stor i størrelsen?</h2>
-${egne.length ? raadblokk(egne, like) : `<p>${esc(navn)} gir ikke noe eget størrelsesråd for ${esc(r.modell)} på produktsiden sin. Da gjelder ${esc(genitiv(navn))} vanlige størrelsestabell, som du finner i <a href="/guide/storrelse/${slug(m)}/">${esc(navn)} størrelsesguide</a>.</p>`}
+${egne.length ? raadblokk(egne, like) : `<p>${esc(navn)} gir ikke noe eget størrelsesråd for ${esc(r.modell)} på produktsiden sin. Da gjelder ${esc(genitiv(navn))} vanlige størrelsestabell, som ${egen ? 'står lenger ned på siden.' : `du finner i <a href="/guide/storrelse/${slug(m)}/">${esc(navn)} størrelsesguide</a>.`}</p>`}
 ${generelle.length ? raadblokk(generelle, generelle.length === kjonnene.length) : ''}
 ${egne.length && egne.length < kjonnene.length ? `<p class="kildelinje">Rådet gjelder ${esc(egne[0][0])}modellen. For ${esc(kjonnene.find((k) => !egne.some(([x]) => x === k)))} har vi ikke funnet noe eget råd.</p>` : ''}
 
-<h2>Din størrelse i ${esc(r.modell)}</h2>
+${skala ? `<h2>Er ${esc(r.modell)} smal eller bred?</h2>\n<p><b>${esc(skala)}.</b> 1 er smalest og 5 er bredest.</p>\n<p class="kildelinje"><a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a></p>\n\n` : ''}${egen ? `<h2>${esc(genitiv(navn))} egen størrelsestabell</h2>\n${egne.length ? `<p>Rådet over går foran tabellen.</p>\n` : ''}${egenTabell(m)}\n<p>${esc(ikkeOmregning(navn))}</p>` : `<h2>Din størrelse i ${esc(r.modell)}</h2>
 <p>Velg merket og størrelsen på en løpesko som passer deg i dag.</p>
 <form class="kalk" id="kalk" data-merke="${esc(m)}" data-modell="${esc(r.modell)}" onsubmit="return false">
   <div class="felt">
@@ -227,7 +287,7 @@ f.addEventListener('change', regn); regn();
 <p class="kildelinje">Regnet fra merkenes egne størrelsestabeller${justert.length ? `, og justert en halv størrelse fordi ${esc(navn)} anbefaler det for denne modellen${justert.length < kjonnene.length ? ` (${esc(justert[0])})` : ''}` : ''}. Forutsetter at skoen du har, passer akkurat. <a href="/">Størrelsesverktøyet</a> regner også med sko som er litt for små eller store.</p>
 
 ${kjonnene.map((k) => `<h3>${k === 'herre' ? 'Herre' : 'Dame'}: fra andre merker til ${esc(r.modell)}</h3>\n${tabell(k)}`).join('\n')}
-<p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at merket ikke lager den størrelsen.</p>
+<p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at merket ikke lager den størrelsen.</p>`}
 
 ${lapper.length ? `<h2>Hva er ${esc(r.modell)} laget for?</h2>
 <ul class="merkelapper">${lapper.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
@@ -251,14 +311,14 @@ ${bunn}
 
 function oversikt() {
   const tittel = 'Størrelsesguider for løpesko, merke for merke';
-  const beskrivelse = `Størrelsesguider for ${MERKER_MED_TABELL.length} løpeskomerker. Se hvilken fotlengde hver størrelse er laget for, og hva størrelsen din tilsvarer i andre merker.`;
+  const beskrivelse = `Størrelsesguider for ${GUIDER.length} løpeskomerker. Se hvilken fotlengde hver størrelse er laget for, og hva størrelsen din tilsvarer i andre merker.`;
   return `${hode({ tittel, beskrivelse, sti: '', brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`]] })}
 <main class="inn">
 <h1>Størrelsesguider</h1>
 <p class="ingress">Løpesko fra ulike merker er ikke like store, selv med samme nummer. Velg merket ditt og se hva størrelsen betyr.</p>
 <a class="teaser skjul-innebygd" href="/"><span><b>Raskeste vei:</b> si hvilken sko du har, så regner vi ut resten.</span><i>→</i></a>
 <div class="kort">
-${MERKER_MED_TABELL.map((m) => `  <a href="${slug(m)}/"><b>${esc(MERKENAVN[m])} størrelsesguide</b><span>${FOTLENGDE[m].anslag ? 'Anslått fotlengde per størrelse' : 'Offisiell fotlengde per størrelse'}, og størrelsen din i andre merker.</span></a>`).join('\n')}
+${GUIDER.map((m) => `  <a href="${slug(m)}/"><b>${esc(MERKENAVN[m])} størrelsesguide</b><span>${EGNE_TABELLER[m] ? `Rådene ${esc(MERKENAVN[m])} selv gir per modell, og merkets egen tabell.` : `${FOTLENGDE[m].anslag ? 'Anslått fotlengde per størrelse' : 'Offisiell fotlengde per størrelse'}, og størrelsen din i andre merker.`}</span></a>`).join('\n')}
 </div>
 ${teaser('Finn størrelsen din', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser laveste pris i din størrelse.')}
 ${bunn}
@@ -270,7 +330,7 @@ ${bunn}
 
 await mkdir(new URL('guide/storrelse/', ROT), { recursive: true });
 await writeFile(new URL('guide/storrelse/index.html', ROT), oversikt());
-for (const m of MERKER_MED_TABELL) {
+for (const m of GUIDER) {
   await mkdir(new URL(`guide/storrelse/${slug(m)}/`, ROT), { recursive: true });
   await writeFile(new URL(`guide/storrelse/${slug(m)}/index.html`, ROT), merkeside(m));
 }
@@ -283,14 +343,14 @@ for (const r of MODELLER) {
   await writeFile(new URL(`guide/storrelse/${sti}index.html`, ROT), modellside(r));
 }
 // Søkeindeks for guideoversikten: én linje per merke og modell.
-const indeks = [...MERKER_MED_TABELL.map((m) => ({ t: `${MERKENAVN[m]} størrelsesguide`, u: `/guide/storrelse/${slug(m)}/` })), ...MODELLER.map((r) => ({ t: `${MERKENAVN[nokkel(r.merke)]} ${r.modell}: størrelse og passform`, u: `/guide/storrelse/${modellsti(r)}` }))];
+const indeks = [...GUIDER.map((m) => ({ t: `${MERKENAVN[m]} størrelsesguide`, u: `/guide/storrelse/${slug(m)}/` })), ...MODELLER.map((r) => ({ t: `${MERKENAVN[nokkel(r.merke)]} ${r.modell}: størrelse og passform`, u: `/guide/storrelse/${modellsti(r)}` }))];
 await writeFile(new URL('guide/sokeindeks.json', ROT), JSON.stringify(indeks));
 // Sidekartet: alle sider under guide/storrelse skrives på nytt, resten står urørt.
 const kart = await readFile(new URL('sitemap.xml', ROT), 'utf8');
 const linjer = kart.split('\n').filter((l) => !l.includes('/guide/storrelse/'));
 const inn = linjer.findIndex((l) => l.includes('</urlset>'));
-const nye = ['', ...MERKER_MED_TABELL.map((m) => `${slug(m)}/`), ...[...sett].sort()].map((s) => `  <url><loc>${ADRESSE}/guide/storrelse/${s}</loc></url>`);
+const nye = ['', ...GUIDER.map((m) => `${slug(m)}/`), ...[...sett].sort()].map((s) => `  <url><loc>${ADRESSE}/guide/storrelse/${s}</loc></url>`);
 linjer.splice(inn, 0, ...nye);
 await writeFile(new URL('sitemap.xml', ROT), linjer.join('\n'));
 console.log(`Modellsider: ${sett.size} modeller til guide/storrelse/<merke>/<modell>/`);
-console.log(`Størrelsesguider: ${MERKER_MED_TABELL.length} merker til guide/storrelse/`);
+console.log(`Størrelsesguider: ${GUIDER.length} merker til guide/storrelse/`);

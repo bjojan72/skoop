@@ -1,6 +1,6 @@
 // Viser brukerens egen størrelse øverst på modellsiden, regnet fra skoen de la inn på forsiden eller i søket.
 // Leser bare det som ligger lagret i nettleseren. Ingenting sendes noe sted.
-import { storrelseIMerke, storrelseForFot, storrelserFor, storrelseFraSvar, MERKER_MED_TABELL, MERKENAVN, visEu, visStr } from '/src/passform.js';
+import { storrelseIMerke, storrelseForFot, storrelserFor, storrelseFraSvar, MERKER_MED_TABELL, UTEN_OMREGNING, MERKENAVN, visEu, visStr } from '/src/passform.js';
 
 const boks = document.getElementById('din');
 const hoved = document.querySelector('main[data-merke]');
@@ -35,7 +35,9 @@ if (boks && hoved) { const tegn = () => {
   if (!r && Array.isArray(valg.str) && valg.str.length === 1 && !sko && !valg.fotCm) { r = { eu: Number(valg.str[0]) }; grunn = 'Størrelsen du valgte i søket.'; etikett = `Størrelsen du søkte på, i ${navn}`; }
 
   const endre = sitter && r ? '<a href="#sitter">Endre</a>' : '<a href="/">Endre</a>';
-  if (!r && sko && !harTabell) {
+  if (!r && (sko || valg.fotCm) && UTEN_OMREGNING.includes(merke)) {
+    boks.innerHTML = `<p class="din-liten"><b>Vi regner ikke om til ${esc(navn)}.</b> Følg rådet ${esc(navn)} selv gir for modellen. <a href="/guide/storrelse/${esc(merke)}/">Se ${esc(navn)} størrelsesguide</a></p>`;
+  } else if (!r && sko && !harTabell) {
     boks.innerHTML = `<p class="din-liten"><b>Vi har ikke størrelsestabellen til ${esc(navn)} ennå,</b> så vi kan ikke regne ut størrelsen din her. Velg størrelse i listen under.</p>`;
   } else if (!r) {
     boks.innerHTML = `<p class="din-etikett">Usikker på størrelsen i ${esc(navn)}?</p><p class="din-liten">Si hvilken løpesko du har i dag, så regner vi ut størrelsen din og viser den øverst her.</p><a class="din-knapp lys" href="/">Finn størrelsen min</a>`;

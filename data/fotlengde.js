@@ -172,3 +172,23 @@ export const MODELLJUSTERING = {
     { modell: 'arahi 9', halve: -1, kjonn: 'dame' }, { modell: 'rincon 5', halve: -1, kjonn: 'dame' },
   ],
 };
+
+// Merker som viser sin egen tabell, men som vi ALDRI regner om til eller fra andre merker.
+// VJ: cm-kolonnen er fotlengde (overskriften «Foot length» på vjshoes.no/en/pages/size-guide, lest 27.12.2026), men med
+// konkurransepassform og bare noen få millimeter foran tærne. Regnet om mot andre merker gir både cm og US en størrelse
+// under det VJ selv anbefaler («vanlig størrelse» på Ultra 3 og Ultra Winter). VJs egne råd går derfor foran.
+// `skala` er VJs egen «Fit Scale» per modell, 1 er smalest og 5 er bredest. Modeller uten oppgitt tall står ikke her.
+export const EGNE_TABELLER = {
+  vj: {
+    kilde: 'VJs størrelsesguide', kildeUrl: 'https://vjshoes.no/en/pages/size-guide', kildeUs: 'vjshoes.ca',
+    mm: {
+      35.5: 227, 36: 231, 37: 235, 37.5: 239, 38: 243, 39: 248, 39.5: 252, 40: 256, 40.5: 260, 41: 264, 42: 268, 42.5: 272,
+      43: 276, 44: 280, 44.5: 284, 45: 288, 45.5: 292, 46: 296, 47: 300, 48: 308,
+    },
+    skala: {
+      'Bold Race': 1, 'BOLD XI': 2, 'BOLD Sugar': 2, 'Lightspeed 2': 3, Lightspeed: 3, IROCK4: 3, 'Integrator High': 3, 'Integrator 20': 3,
+      'Ultra 3': 4, 'Ultra 2': 4, Ultra: 4, MAXx2: 4, 'IROCK +': 4, 'Fuzion Tempo': 4, 'Fuzion Aerofly': 4, Flow: 4, 'Sarva Ace': 4,
+      'Sarva IceHero 2': 4, 'Sarva Devil5': 4, Speedhiker: 4, Falcon: 5,
+    },
+  },
+};

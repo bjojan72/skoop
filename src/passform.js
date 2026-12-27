@@ -5,7 +5,7 @@
 // Det er mer treffsikkert enn fotlengde i centimeter, fordi tabellene for fotlengde
 // spriker med opptil en centimeter mellom kildene.
 
-import { FOTLENGDE, MODELLJUSTERING } from '../data/fotlengde.js';
+import { FOTLENGDE, MODELLJUSTERING, EGNE_TABELLER } from '../data/fotlengde.js';
 import { MODELLPASSFORM } from '../data/modellpassform.js';
 
 // Merkets eget størrelsesråd per modell, gjort om til halve størrelser. Versjonen må stemme nøyaktig.
@@ -151,8 +151,11 @@ export function storrelseForFot(mm, malMerke, { modell, kjonn } = {}) {
 
 export const MERKER_MED_TABELL = Object.keys(FOTLENGDE).sort();
 
+/** Merker med egen guide, men uten omregning til andre merker. Merkets egne råd gjelder. */
+export const UTEN_OMREGNING = Object.keys(EGNE_TABELLER);
+
 /** Visningsnavn for merkene i omregneren. */
-export const MERKENAVN = { altra: 'Altra', brooks: 'Brooks', mizuno: 'Mizuno', puma: 'Puma', salomon: 'Salomon', adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', icebug: 'Icebug', 'new balance': 'New Balance', nike: 'Nike', on: 'On' };
+export const MERKENAVN = { altra: 'Altra', brooks: 'Brooks', mizuno: 'Mizuno', puma: 'Puma', salomon: 'Salomon', adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', icebug: 'Icebug', 'new balance': 'New Balance', nike: 'Nike', on: 'On', vj: 'VJ' };
 
 /** Viser tredjedeler som 42 2/3, slik merkene selv skriver dem. */
 export function visEu(n) {
@@ -189,7 +192,8 @@ export const MERKER_MED_ANSLAG = MERKER_MED_TABELL.filter((m) => FOTLENGDE[m].an
 
 /** Størrelsene et merke lager, stigende. Merker uten tabell får hele og halve fra 35 til 50. */
 export function storrelserFor(merke, kjonn) {
-  const t = FOTLENGDE[String(merke || '').toLowerCase()];
+  const m = String(merke || '').toLowerCase();
+  const t = FOTLENGDE[m] ?? EGNE_TABELLER[m];
   const kilde = t && ((kjonn === 'dame' && t.dame) || t.mm);
   if (kilde) return Object.keys(kilde).map(Number).sort((a, b) => a - b);
   return Array.from({ length: 31 }, (_, i) => 35 + i / 2);

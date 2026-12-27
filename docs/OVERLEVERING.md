@@ -11,7 +11,7 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 
 ## Teknikk
 
-- Node 22 med `node:sqlite`, ESM, ingen avhengigheter. `npm test` skal være grønn før alt som publiseres (66 tester).
+- Node 22 med `node:sqlite`, ESM, ingen avhengigheter. `npm test` skal være grønn før alt som publiseres (67 tester).
 - `npm run demo` bygger `sok/tilbud.json` og modellsidene i `sko/` fra eksempeldata i `test/fixtures`.
   Rediger aldri filene i `sko/` for hånd. Malene ligger i `src/modellsider.js`.
 - Publisering: GitHub Pages fra `main`, med `CNAME` skooper.no. Et push er ute etter ett til tre minutter.
@@ -122,3 +122,5 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
 - Fotmålingen på forsiden har valgene «Høy vrist» og «Bred fot». De gir et råd i tekst og flytter ikke størrelsen.
 - Merkelapper snevres aldri inn ved import. Sammenlign `stotte`, `underlag` og `bruk` i `sok/tilbud.json` før og etter `npm run demo`.
 - Ønsket, ikke bygget: linjen «sist kontrollert» på modellsidene, listeside for stabile løpesko, sammenligning av to modeller.
+- VJ ligger på grenen `vj-egne-raad` til eieren har godkjent den: 26 modeller, VJs egne råd, VJs passformskala og VJs tabell. VJ står i `EGNE_TABELLER`
+  i `data/fotlengde.js` og regnes aldri om til eller fra andre merker, fordi utregningen ga mindre størrelser enn VJ selv anbefaler.

@@ -8,6 +8,33 @@
 // Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
 // håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
 export const MODELLKATALOG = [
+  // VJ, lest 27. desember 2026 på vjshoes.no, vjshoes.uk og vjshoes.ca av en annen assistent med nettleser. VJ oppgir ikke pronasjonsstøtte.
+  {"merke": "VJ", "modell": "Ultra 3", "underlag": ["sti", "fjell", "vei"], "bruk": ["lang", "ultra"], "stotte": null, "kilde": "https://vjshoes.no/products/vj-ultra-bl"},
+  {"merke": "VJ", "modell": "MAXx2", "underlag": ["sti", "fjell", "myr"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-maxx2"},
+  {"merke": "VJ", "modell": "XTER", "underlag": ["vinter"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-xter-black"},
+  {"merke": "VJ", "modell": "Lightspeed 2", "underlag": ["sti", "fjell"], "bruk": ["konk", "tempo"], "stotte": null, "kilde": "https://vjshoes.no/products/vj-lightspeed-2"},
+  {"merke": "VJ", "modell": "IROCK +", "underlag": ["sti", "fjell"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-irockpluss"},
+  {"merke": "VJ", "modell": "IROCK4", "underlag": ["sti", "myr"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-irock4"},
+  {"merke": "VJ", "modell": "Lightspeed", "underlag": ["sti"], "bruk": ["konk"], "stotte": null, "kilde": "https://vjshoes.no/products/vj-lightspeed"},
+  {"merke": "VJ", "modell": "Fuzion Tempo", "underlag": ["vei", "sti"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-fzn-tempo-1"},
+  {"merke": "VJ", "modell": "Fuzion Aerofly", "underlag": ["vei", "sti"], "bruk": ["lang"], "stotte": null, "kilde": "https://vjshoes.no/products/vj-fzn-aerofly"},
+  {"merke": "VJ", "modell": "Flow", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-flow-blk"},
+  {"merke": "VJ", "modell": "BOLD XI", "underlag": ["fjell"], "bruk": ["konk"], "stotte": null, "kilde": "https://vjshoes.no/products/vj-bold-xi"},
+  {"merke": "VJ", "modell": "BOLD Sugar", "underlag": ["fjell"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-bold-sugar"},
+  {"merke": "VJ", "modell": "Bold Race", "underlag": ["sti"], "bruk": ["konk"], "stotte": null, "kilde": "https://vjshoes.no/products/vj-bold-race"},
+  {"merke": "VJ", "modell": "Integrator High", "underlag": ["fjell"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-integrator-high"},
+  {"merke": "VJ", "modell": "Falcon", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-falcon"},
+  {"merke": "VJ", "modell": "Integrator 20", "underlag": ["sti"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-integrator-20"},
+  {"merke": "VJ", "modell": "Ultra Winter", "underlag": ["vinter"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-ultra-wntr"},
+  {"merke": "VJ", "modell": "Sarva Ace", "underlag": ["vinter"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-sarva-ace-m"},
+  {"merke": "VJ", "modell": "Sarva IceHero 2", "underlag": ["vinter"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.no/products/vj-sarva-icehero-m-2"},
+  {"merke": "VJ", "modell": "Ultra 2", "underlag": ["sti", "fjell"], "bruk": ["lang"], "stotte": null, "kilde": "https://vjshoes.uk/products/vj-ultra-2"},
+  {"merke": "VJ", "modell": "Ultra", "underlag": ["sti"], "bruk": ["lang"], "stotte": null, "kilde": "https://vjshoes.uk/products/vj-ultra"},
+  {"merke": "VJ", "modell": "Sarva Devil5", "underlag": ["sti", "vinter", "vei"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.uk/products/vj-sarva-devil5"},
+  {"merke": "VJ", "modell": "Speedhiker", "underlag": ["fjell"], "bruk": ["lang"], "stotte": null, "kilde": "https://vjshoes.uk/products/vj-speedhiker"},
+  {"merke": "VJ", "modell": "XTRM 2", "underlag": ["sti", "fjell", "myr"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.ca/products/vj-xtrm-2-unisex"},
+  {"merke": "VJ", "modell": "MAXx", "underlag": ["sti", "fjell"], "bruk": ["lang"], "stotte": null, "kilde": "https://vjshoes.ca/products/vj-maxx-unisex"},
+  {"merke": "VJ", "modell": "Cryox", "underlag": ["vinter", "sti"], "bruk": [], "stotte": null, "kilde": "https://vjshoes.ca/products/vj-cryox-unisex"},
   // Icebug, lest 27. desember 2026 på icebug.com/en-NO av en annen assistent med nettleser. Road = vei, Mixed trail = sti,
   // Off trail = fjell, Winter running på sko med BUGrip-pigger = vinter. Icebug oppgir ikke pronasjonsstøtte.
   {"merke": "Icebug", "modell": "Myr BUGrip", "underlag": ["vei", "sti", "vinter"], "bruk": [], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/myr-mens-bugrip-blackgreen-glow"},
