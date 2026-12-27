@@ -192,6 +192,19 @@ test('Mizuno, Puma og Salomon fra merkenes egne tabeller', () => {
   assert.equal(fotlengde('Puma', 44, 'dame'), null);
 });
 
+test('Icebug: fotlengde fra US-størrelsen, ikke fra innersålen, og kjønn midt i modellnavnet', async () => {
+  const { katalograd, passformFor } = await import('../src/data/modeller.js');
+  // Innersålen i 43 er 280 mm. Foten er kortere.
+  assert.equal(fotlengde('Icebug', 43, 'herre'), 270.9);
+  assert.equal(fotlengde('Icebug', 40, 'dame'), fotlengde('Icebug', 40, 'herre'));
+  assert.equal(storrelseIMerke({ merke: 'adidas', str: 44, passform: 'passe' }, 'Icebug', { kjonn: 'herre' }).anslag, true);
+  assert.equal(katalograd('Icebug Pytho6 M BUGrip').modell, 'Pytho 6 BUGrip');
+  assert.equal(katalograd("Icebug Myr Women's BUGrip").modell, 'Myr BUGrip');
+  assert.equal(katalograd('Icebug Jarv Gaiter Mens RB9X GTX').modell, 'Järv Gaiter RB9X GTX');
+  assert.match(passformFor('Icebug Arcus 2 W BUGrip GTX').tekst, /bred lest/);
+  assert.equal(passformFor('Icebug Aura W RB9X').generelt, true);
+});
+
 test('Størrelsesguidene bygges for alle merker med tabell', async () => {
   const { readFile } = await import('node:fs/promises');
   const { MERKER_MED_TABELL } = await import('../src/passform.js');

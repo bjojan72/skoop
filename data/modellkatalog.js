@@ -8,6 +8,23 @@
 // Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
 // håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
 export const MODELLKATALOG = [
+  // Icebug, lest 27. desember 2026 på icebug.com/en-NO av en annen assistent med nettleser. Road = vei, Mixed trail = sti,
+  // Off trail = fjell, Winter running på sko med BUGrip-pigger = vinter. Icebug oppgir ikke pronasjonsstøtte.
+  {"merke": "Icebug", "modell": "Myr BUGrip", "underlag": ["vei", "sti", "vinter"], "bruk": [], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/myr-mens-bugrip-blackgreen-glow"},
+  {"merke": "Icebug", "modell": "Järv Gaiter BUGrip GTX", "underlag": ["vei", "sti", "fjell", "vinter"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/jarv-gaiter-mens-bugrip-gtx-iceblue"},
+  {"merke": "Icebug", "modell": "Pytho 7 BUGrip", "underlag": ["sti", "fjell", "vinter"], "bruk": [], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/pytho-7-mens-bugrip-laurelgreen-greenglow"},
+  {"merke": "Icebug", "modell": "Arcus 2 BUGrip GTX", "underlag": ["vei", "sti", "fjell", "vinter"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/arcus-2-mens-bugrip-gtx-trueblack"},
+  {"merke": "Icebug", "modell": "Myr RB9X", "underlag": ["vei", "sti"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/myr-mens-rb9x-black"},
+  {"merke": "Icebug", "modell": "Järv RB9X", "underlag": ["vei", "sti"], "bruk": ["lang", "ultra"], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/jarv-mens-rb9x-blackwhite"},
+  {"merke": "Icebug", "modell": "Järv Gaiter RB9X GTX", "underlag": ["sti", "fjell"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/jarv-gaiter-mens-rb9x-gtx-iceblueorange"},
+  {"merke": "Icebug", "modell": "Arcus 2 RB9X GTX", "underlag": ["vei", "sti"], "bruk": ["lang", "rolig"], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/arcus-2-mens-rb9x-gtx-trueblack"},
+  {"merke": "Icebug", "modell": "Acceleritas 9 RB9X", "underlag": ["fjell"], "bruk": [], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/acceleritas-9-mens-rb9x-greenlemon"},
+  {"merke": "Icebug", "modell": "Spirit 9 OLX", "underlag": ["fjell"], "bruk": [], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/spirit-9-mens-olx-blacklemon"},
+  {"merke": "Icebug", "modell": "Pytho 6 BUGrip", "underlag": ["sti", "fjell", "vinter"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/pytho6-m-bugrip"},
+  {"merke": "Icebug", "modell": "Arcus RB9X", "underlag": ["vei", "sti"], "bruk": ["lang", "rolig"], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/arcus-m-rb9x-greenstone"},
+  {"merke": "Icebug", "modell": "Aura RB9X", "underlag": ["vei"], "bruk": ["hverdag"], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/aura-m-rb9x-black"},
+  {"merke": "Icebug", "modell": "Pytho 6 RB9X", "underlag": ["sti", "fjell"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/pytho6-w-rb9x"},
+  {"merke": "Icebug", "modell": "Acceleritas 8 RB9X", "underlag": ["sti", "fjell"], "bruk": [], "stotte": null, "kilde": "https://www.icebug.com/en-NO/product/acceleritas8-m-rb9x-orangeblack"},
   // Puma, tillegg lest 27. desember 2026 på eu.puma.com og us.puma.com av en annen assistent med nettleser.
   {"merke": "Puma", "modell": "Velocity NITRO 5 GTX", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://eu.puma.com/no/en/pd/velocity-nitro-5-gtx-running-shoes-women/313303?swatch=01"},
   {"merke": "Puma", "modell": "Velocity NITRO 4", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://us.puma.com/us/en/pd/velocity-nitro-4-womens-road-running-shoes/311141?swatch=02"},

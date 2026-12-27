@@ -5,11 +5,24 @@
 export const STORRELSESTABELLER = {
   icebug: {
     system: 'UK',
-    // Unisex. Kilde: Bergfreunde (Icebug size charts) og Sport Conrad, sjekket 20.12.2026.
+    // Kilde: Icebugs egen størrelsesguide (icebug.com/en-NO, Myr Men's og Myr Women's BUGrip), lest 27.12.2026 av en annen
+    // assistent med nettleser. Herretabellen starter på UK 6. UK 3 til 5,5 står i dametabellen, med samme EU.
     // Icebug NO sin feed bruker UK uten å oppgi det (4, 7.5, 10, 13).
     tilEu: {
       3: 36, 3.5: 36.5, 4: 37, 4.5: 37.5, 5: 38, 5.5: 39, 6: 40, 6.5: 40.5, 7: 41, 7.5: 41.5,
       8: 42, 8.5: 42.5, 9: 43, 9.5: 44, 10: 45, 10.5: 45.5, 11: 46, 11.5: 46.5, 12: 47, 13: 48, 14: 49,
+    },
+    // Dame, samme kilde, kolonnene UK og EU.
+    tilEuDame: {
+      3: 36, 3.5: 36.5, 4: 37, 4.5: 37.5, 5: 38, 5.5: 39, 6: 40, 6.5: 40.5, 7: 41, 7.5: 41.5, 8: 42, 8.5: 42.5, 9: 43,
+    },
+    // Kolonnene US MEN og US WOMEN mot EU, brukt til å anslå fotlengden i data/fotlengde.js.
+    usTilEu: {
+      7: 40, 7.5: 40.5, 8: 41, 8.5: 41.5, 9: 42, 9.5: 42.5, 10: 43, 10.5: 44, 11: 45, 11.5: 45.5, 12: 46, 12.5: 46.5,
+      13: 47, 14: 48, 15: 49,
+    },
+    usTilEuDame: {
+      5.5: 36, 6: 36.5, 6.5: 37, 7: 37.5, 7.5: 38, 8: 39, 8.5: 40, 9: 40.5, 9.5: 41, 10: 41.5, 10.5: 42, 11: 42.5, 11.5: 43,
     },
   },
   brooks: {

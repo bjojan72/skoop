@@ -111,3 +111,7 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
 - Kundeskalaer (New Balance, Salomon, Nike, Asics) er samlet, men ikke brukt. Grensen for «liten» og «stor» er ikke bestemt.
 - Felt som fall, såletykkelse, vekt og demping samles fra og med Saucony. Tidligere merker mangler dem.
 - Forsiden spør «Hva skal du bruke dem til?» (underlag og bruk, valgfritt). Svaret lagres i `skoop:valg` og brukes som filter i søket.
+- Icebug ligger på grenen `icebug-venter` til eieren har godkjent den: 15 modeller, herre- og dametabell. CM hos Icebug er innersålen, ikke foten,
+  så fotlengden er et anslag fra US-størrelsen. adidas 44 gir derfor ca. 43. Icebug har ikke selv sagt noe om størrelse mot andre merker.
+- VJ (`vj-venter`): CM hos VJ er fotlengde med trang konkurransepassform, ikke et etikettall. Utregningen gir lavere størrelse enn VJs egne råd
+  om vanlig størrelse, også fra US-størrelsen. Merkets råd per modell må gå foran utregningen før grenen kan flettes.

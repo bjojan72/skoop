@@ -158,7 +158,7 @@ ${bunn}
 }
 
 // ---- Én side per modell: merkets eget størrelsesråd, hva skoen er laget for, og størrelsen din i akkurat denne modellen. ----
-const mslug = (t) => t.toLowerCase().replace(/[æå]/g, 'a').replace(/ø/g, 'o').replace(/é/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const mslug = (t) => t.toLowerCase().replace(/[æåä]/g, 'a').replace(/ø/g, 'o').replace(/é/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const nokkel = (merke) => merke.toLowerCase();
 const MODELLER = MODELLKATALOG.filter((r) => FOTLENGDE[nokkel(r.merke)]);
 const modellerFor = (m) => MODELLER.filter((r) => nokkel(r.merke) === m).sort((a, b) => a.modell.localeCompare(b.modell, 'nb', { numeric: true }));

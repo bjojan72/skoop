@@ -92,7 +92,14 @@ const KATALOG = [
   [/cloudmonster/, V, ['daglig', 'rolig', 'lang']],
 ];
 
-const norm = (t) => ` ${String(t).toLowerCase().replace(/[^a-z0-9æøå]+/g, ' ').trim()} `;
+const rens = (t) => ` ${String(t).toLowerCase().replace(/ä/g, 'a').replace(/[^a-z0-9æøå]+/g, ' ').trim()} `;
+// Icebug skriver kjønnet midt i navnet («Pytho6 M BUGrip», «Myr Women's BUGrip»). Det flyttes bakerst, så modellnavnet henger sammen.
+function norm(tekst) {
+  const t = rens(tekst);
+  if (!t.startsWith(' icebug ')) return t;
+  const kjonn = / (women s|womens|w|dame) /.test(t) ? 'dame ' : / (men s|mens|m|herre) /.test(t) ? 'herre ' : '';
+  return t.replace(/ (women s|womens|men s|mens|w|m|dame|herre)(?= )/g, '').replace(/ (pytho|acceleritas)(\d)/g, ' $1 $2') + kjonn;
+}
 const utenVersjon = (m) => m.replace(/\s+v?\d+(\.\d+)?$/i, '');
 const RADER = MODELLKATALOG.map((r) => ({ ...r, hel: norm(`${r.merke} ${r.modell}`), familie: norm(`${r.merke} ${utenVersjon(r.modell)}`) }));
 

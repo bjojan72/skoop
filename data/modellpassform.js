@@ -7,6 +7,14 @@
 // Mizuno er lest på merkets side for Australia og New Zealand, der beskrivelsen og en merkelapp ved størrelsesvelgeren
 // noen ganger sier ulike ting. De radene er holdt utenfor til vi har lest den europeiske siden.
 export const MODELLPASSFORM = [
+  // Icebug, lest 27. desember 2026. Icebug sier ingenting om å gå opp eller ned i størrelse, bare hvordan lesten er.
+  // Aura er utelatt fordi siden sier både «Regular» og «wide last». Kundeskalaen er ikke brukt.
+  { merke: 'Icebug', modell: 'Arcus 2 BUGrip GTX', halv: null, merknad: 'Icebug oppgir at modellen har bred lest', sitat: 'Last: Wide', kilde: 'https://www.icebug.com/en-NO/product/arcus-2-mens-bugrip-gtx-trueblack' },
+  { merke: 'Icebug', modell: 'Arcus 2 RB9X GTX', halv: null, merknad: 'Icebug oppgir at modellen har bred lest', sitat: 'Last: Wide', kilde: 'https://www.icebug.com/en-NO/product/arcus-2-mens-rb9x-gtx-trueblack' },
+  { merke: 'Icebug', modell: 'Arcus RB9X', halv: null, merknad: 'Icebug oppgir at modellen har bred lest', sitat: 'Last: Wide', kilde: 'https://www.icebug.com/en-NO/product/arcus-m-rb9x-greenstone' },
+  { merke: 'Icebug', modell: 'Acceleritas 8 RB9X', halv: null, merknad: 'Icebug oppgir at modellen har smal konkurransepassform', sitat: 'Last: Narrow racing fit with straight big toe line', kilde: 'https://www.icebug.com/en-NO/product/acceleritas8-m-rb9x-orangeblack' },
+  { merke: 'Icebug', modell: 'Myr BUGrip', halv: null, merknad: 'Icebug skriver at modellen har normal lest, sitter tett over foten og har romslig tåboks', sitat: 'The last is regular with a snug fit over the foot and in combination with the great fitting heel the foot is kept in place. A roomy toebox is just what toes prefer to stay warm on cold winter runs.', kilde: 'https://www.icebug.com/en-NO/product/myr-mens-bugrip-blackgreen-glow' },
+  { merke: 'Icebug', modell: 'Acceleritas 9 RB9X', halv: null, merknad: 'Icebug skriver at modellen har normal passform med litt romsligere tåboks', sitat: 'The last has a regular fit with a slightly roomier toe box.', kilde: 'https://www.icebug.com/en-NO/product/acceleritas-9-mens-rb9x-greenlemon' },
   // Mizuno, lest 27. desember 2026 på emea.mizuno.com. Teksten står i størrelsesverktøyet på produktsiden. «A bit small» og
   // «a bit large» er merknad og ikke tall, fordi Mizuno ikke sier hvor mye. Bare kjønnet som ble lest, der bare ett ble lest.
   { merke: 'Mizuno', modell: 'Wave Ultima 17', kjonn: 'dame', halv: 0, sitat: 'This shoe runs true to size!', kilde: 'https://emea.mizuno.com/eu/en-gb/wave-ultima-17/J1GD261872.html' },
@@ -115,5 +123,6 @@ export const MODELLPASSFORM = [
 // Råd merket gir for alle sine sko, ikke for én modell. Vises når modellen ikke har et eget råd.
 // Brooks: lest av Jan Rune i damenes størrelsesguide 27. desember 2026. Herreguiden er ikke lest, så rådet vises bare på damesko.
 export const MERKEPASSFORM = [
+  { merke: 'Icebug', merknad: 'Icebug skriver at centimeterne i størrelsesguiden deres er lengden på innersålen, ikke på foten', sitat: 'Please note that these are guides only. The cm and inches length is the length of the innersole.', kilde: 'https://www.icebug.com/en-NO/product/myr-mens-bugrip-blackgreen-glow' },
   { merke: 'Brooks', kjonn: 'dame', merknad: 'Brooks anbefaler generelt en tommelbredde foran lengste tå, og å vurdere en halv størrelse opp fra målt størrelse', sitat: "We recommend a thumb's width of space between your longest toe and the tip of your shoe. Consider buying a shoe that is a half size up from your measured size.", kilde: 'https://www.brooksrunning.com/en_us/main-size-guide/' },
 ];

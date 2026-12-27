@@ -82,6 +82,15 @@ export const FOTLENGDE = {
       50: 320, [50 + 2 / 3]: 325,
     },
   },
+  icebug: {
+    // Icebug oppgir CM, men skriver «The cm and inches length is the length of the innersole». Det er innersålen, ikke foten.
+    // Fotlengden er derfor et ANSLAG fra merkets egen US-størrelse (se fraUs). Dame-US ligger 1,5 over herre-US (EU 40: 8,5 og 7).
+    kilde: 'Icebug sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    anslagTekst: 'Icebug oppgir centimeter i størrelsesguiden sin, men skriver selv at det er lengden på innersålen, ikke på foten. Tallene under er derfor vårt anslag, regnet fra Icebugs egne amerikanske størrelser. De kan avvike med en halv størrelse.',
+    mm: fraUs(STORRELSESTABELLER.icebug.usTilEu, 0),
+    dame: fraUs(STORRELSESTABELLER.icebug.usTilEuDame, 1.5),
+  },
   on: {
     // Kilde: on.com «Size & Fit» på Cloudmonster 3, herre og dame, lest 27.12.2026. On oppgir JP-størrelse i cm og skriver selv
     // at den er fotlengden pluss «about 1 cm». Fotlengden er derfor JP minus 10 mm, og merkes som ANSLAG fordi On sier «about».
