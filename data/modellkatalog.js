@@ -590,5 +590,5 @@ export const MODELLKATALOG = [
   {"merke": "Nike", "modell": "Vaporfly 3", "underlag": ["vei"], "bruk": ["konk", "lang"], "stotte": null, "kilde": "https://about.nike.com/en-GB/magazine/a-decade-of-the-super-shoe-how-nike-redefined-speed"},
   // Hybridsko: treningssko som også er laget for å løpe i.
   {"merke": "adidas", "modell": "Adizero Dropset Elite", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://www.adidas.no/adizero-dropset-elite-training-sko/HP4916.html"},
-  {"merke": "Puma", "modell": "x HYROX Deviate NITRO Elite 4", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://eu.puma.com/no/en/pd/puma-x-hyrox-deviate-nitro-elite-4-training-shoes-men/314156"},
+  {"merke": "Puma", "modell": "HYROX Deviate NITRO Elite 4", "underlag": [], "bruk": ["hybrid"], "stotte": null, "kilde": "https://eu.puma.com/no/en/pd/puma-x-hyrox-deviate-nitro-elite-4-training-shoes-men/314156"},
 ];
