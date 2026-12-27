@@ -99,3 +99,15 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
 4. Anonym innsamling av svar fra «Har du denne skoen?», når det er trafikk og et sted å samle dem.
 5. Senere: guide om piggsko, prisvarsel på e-post, hilsen til den som kommer tilbake, delbart størrelseskort,
    tegning med tre størrelser side om side, selvhostede skrifter.
+
+## Status 27. desember 2026: modelldata fra merkene
+
+- Modellfakta og størrelsesråd hentes fra merkenes egne sider og ligger i `data/modellkatalog.js` og `data/modellpassform.js`.
+  Lest så langt: adidas, Asics, Hoka, Brooks, New Balance (delvis), Salomon, Nike (delvis). Igjen: Saucony, On, Mizuno, Puma, Altra.
+- `MODELLPASSFORM` har råd per modell, eventuelt per kjønn. `MERKEPASSFORM` har generelle råd per merke som speiles på merkets sko.
+  Råd med tall (`halv`) flytter «Din størrelse her» i `src/passform.js`. Råd med bare `merknad` vises som tekst.
+- Regler: bare merkets egen tekst, med sitat og kilde. Ingen sko mister underlag eller bruk fordi en kilde er taus.
+  Hvert merke kontrolleres ved at ett sitat sjekkes mot siden før publisering.
+- Kundeskalaer (New Balance, Salomon, Nike, Asics) er samlet, men ikke brukt. Grensen for «liten» og «stor» er ikke bestemt.
+- Felt som fall, såletykkelse, vekt og demping samles fra og med Saucony. Tidligere merker mangler dem.
+- Forsiden spør «Hva skal du bruke dem til?» (underlag og bruk, valgfritt). Svaret lagres i `skoop:valg` og brukes som filter i søket.
