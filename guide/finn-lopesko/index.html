@@ -105,11 +105,12 @@
 <label>Underlag<select id="underlag"><option value="">Alle</option><option value="Asfalt, grus og mølle">Asfalt, grus og mølle</option><option value="Sti og lett terreng">Sti og lett terreng</option><option value="Teknisk terreng og fjell">Teknisk terreng og fjell</option><option value="Gjørme og myr">Gjørme og myr</option><option value="Snø og is">Snø og is</option><option value="Bane">Bane</option></select></label>
 <label>Vekt per sko<select id="vekt"><option value="">Alle</option><option value="200">Under 200 g</option><option value="225">Under 225 g</option><option value="250">Under 250 g</option><option value="275">Under 275 g</option><option value="300">Under 300 g</option></select></label>
 <label>Dropp<select id="dropp"><option value="">Alle</option><option value="lav">Lav: 0 til 4 mm</option><option value="middels">Middels: 5 til 8 mm</option><option value="hoy">Høy: 9 mm og mer</option></select></label>
+<label>Såletykkelse<select id="saale"><option value="">Alle</option><option value="30">Maks 30 mm</option><option value="40">Maks 40 mm</option><option value="over">Over 40 mm</option></select></label>
 <label>Plate<select id="plate"><option value="">Alle</option><option value="karbon">Karbon i sålen</option><option value="annen">Annen plate eller staver</option><option value="stein">Beskyttelse mot stein</option><option value="ingen">Ingen plate oppgitt</option></select></label>
 <label>Finnes i bredde<select id="bredde"><option value="">Alle</option><option value="bred">Bred eller ekstra bred</option><option value="smal">Smal</option></select></label>
 <label>Merke<select id="merke"><option value="">Alle</option><option value="adidas">adidas</option><option value="altra">Altra</option><option value="asics">Asics</option><option value="brooks">Brooks</option><option value="craft">Craft</option><option value="ezinne">Ezinne</option><option value="hoka">Hoka</option><option value="icebug">Icebug</option><option value="inov8">inov8</option><option value="la sportiva">La Sportiva</option><option value="mizuno">Mizuno</option><option value="new balance">New Balance</option><option value="nike">Nike</option><option value="nnormal">NNormal</option><option value="northug">Northug</option><option value="on">On</option><option value="puma">Puma</option><option value="salomon">Salomon</option><option value="saucony">Saucony</option><option value="vj">VJ</option></select></label>
-</div>
 <label>Sorter<select id="sorter"><option value="vekt">Lettest først</option><option value="dropp">Lavest dropp først</option><option value="navn">Merke A til Å</option></select></label>
+</div>
 </form>
 <div class="sml topplinje"><p id="antall" aria-live="polite"></p><button type="button" id="nullstill" hidden>Nullstill</button></div>
 <ul class="skoliste" id="liste"></ul>
@@ -120,9 +121,14 @@
 <ul>
 <li><b>Vekt</b> gjelder én sko i størrelsen merket oppgir. Merkene bruker ulike størrelser, så noen få gram forskjell sier lite.</li>
 <li><b>Dropp</b> er hvor mye høyere hælen ligger enn forfoten.</li>
+<li><b>Såletykkelse</b> er målt under hælen, der sålen er tykkest. Mange merker oppgir den ikke.</li>
 <li><b>Ingen plate oppgitt</b> betyr at vi har lest merkets side, og at den ikke nevner noen plate.</li>
 <li><b>Bredde</b> viser modeller der vi har funnet bred eller smal utgave hos merket. Andre kan også finnes.</li>
 </ul>
+<h2 id="saalegrense">Hvor tykk såle er lov i løp?</h2>
+<p>I gateløp er grensen <b>40 mm</b>. På bane er den <b>20 mm</b>. I fjelløp, motbakkeløp og terrengultra er det ingen grense. <a href="https://www.friidrett.no/nyheter/2024/endringer-i-skoreglementet-fra-1.-november-2024" rel="nofollow noopener">Kilde: friidrett.no</a></p>
+<p>Løper du i veteranklasse, fra 40 år, kan du bruke den skoen du vil. Reglene er laget for dem som konkurrerer i junior og senior.</p>
+<p>Merkets eget tall er en god pekepinn, men det er World Athletics som godkjenner sko. Jakter du på tid eller plassering, kan du <a href="https://certcheck.worldathletics.org" rel="nofollow noopener">sjekke skoen i listen deres</a>.</p>
 <script type="module">
 import { filtrer, FELT } from '/src/filter.js';
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search), STEG = 25;
@@ -137,7 +143,7 @@ const linje = (s) => {
   return '<li><a href="' + lenke(s) + '"><b>' + esc(s.navn + ' ' + s.modell) + '</b><span>' + [
     x.vekt == null ? 'Vekt mangler' : '<strong>' + x.vekt + ' g</strong>' + (x.str ? ' (' + esc(x.str) + ')' : ''),
     x.dropp == null ? 'Dropp mangler' : '<strong>' + x.dropp.toLocaleString('nb-NO') + ' mm</strong> dropp',
-    x.plate ? esc(x.plate) : '', bred.length ? 'Finnes også ' + bred.join(', ') : ''].filter(Boolean).join(' · ') + '</span></a></li>';
+    $('saale').value && x.hael != null ? '<strong>' + x.hael.toLocaleString('nb-NO') + ' mm</strong> såle' : '', x.plate ? esc(x.plate) : '', bred.length ? 'Finnes også ' + bred.join(', ') : ''].filter(Boolean).join(' · ') + '</span></a></li>';
 };
 function vis() {
   if (!data.length) { $('antall').textContent = 'Vi fikk ikke hentet skoene. Last siden på nytt.'; return; }

@@ -8,7 +8,7 @@ import { MODELLKATALOG } from '../data/modellkatalog.js';
 import { SPESIFIKASJONER } from '../data/spesifikasjoner.js';
 import { BREDDER } from '../data/bredder.js';
 import { passformFor, egenskaperFor, UNDERLAG, BRUK } from './data/modeller.js';
-import { VEKT, DROPP, PLATE, BREDDE, SORTER } from './filter.js';
+import { VEKT, DROPP, PLATE, SAALE, BREDDE, SORTER } from './filter.js';
 import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, visEu, modellAvvik } from './passform.js';
 
 // Alle merker med egen guide. VJ og andre i EGNE_TABELLER får side, men aldri omregning.
@@ -693,11 +693,12 @@ ${SKJEMASTIL}.finn .valgene { display: grid; grid-template-columns: 1fr 1fr; gap
 ${valg('underlag', 'Underlag', 'Alle', under)}
 ${valg('vekt', 'Vekt per sko', 'Alle', VEKT)}
 ${valg('dropp', 'Dropp', 'Alle', DROPP)}
+${valg('saale', 'Såletykkelse', 'Alle', SAALE)}
 ${valg('plate', 'Plate', 'Alle', PLATE)}
 ${valg('bredde', 'Finnes i bredde', 'Alle', BREDDE)}
 ${valg('merke', 'Merke', 'Alle', [...new Map(data.map((x) => [x.merke, x.navn])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'nb')))}
+${valg('sorter', 'Sorter', '', SORTER)}
 </div>
-<label>Sorter${valg('sorter', '', '', SORTER).replace(/^<label>|<\/label>$/g, '')}</label>
 </form>
 <div class="sml topplinje"><p id="antall" aria-live="polite"></p><button type="button" id="nullstill" hidden>Nullstill</button></div>
 <ul class="skoliste" id="liste"></ul>
@@ -708,9 +709,14 @@ ${valg('merke', 'Merke', 'Alle', [...new Map(data.map((x) => [x.merke, x.navn]))
 <ul>
 <li><b>Vekt</b> gjelder én sko i størrelsen merket oppgir. Merkene bruker ulike størrelser, så noen få gram forskjell sier lite.</li>
 <li><b>Dropp</b> er hvor mye høyere hælen ligger enn forfoten.</li>
+<li><b>Såletykkelse</b> er målt under hælen, der sålen er tykkest. Mange merker oppgir den ikke.</li>
 <li><b>Ingen plate oppgitt</b> betyr at vi har lest merkets side, og at den ikke nevner noen plate.</li>
 <li><b>Bredde</b> viser modeller der vi har funnet bred eller smal utgave hos merket. Andre kan også finnes.</li>
 </ul>
+<h2 id="saalegrense">Hvor tykk såle er lov i løp?</h2>
+<p>I gateløp er grensen <b>40 mm</b>. På bane er den <b>20 mm</b>. I fjelløp, motbakkeløp og terrengultra er det ingen grense. <a href="https://www.friidrett.no/nyheter/2024/endringer-i-skoreglementet-fra-1.-november-2024" rel="nofollow noopener">Kilde: friidrett.no</a></p>
+<p>Løper du i veteranklasse, fra 40 år, kan du bruke den skoen du vil. Reglene er laget for dem som konkurrerer i junior og senior.</p>
+<p>Merkets eget tall er en god pekepinn, men det er World Athletics som godkjenner sko. Jakter du på tid eller plassering, kan du <a href="https://certcheck.worldathletics.org" rel="nofollow noopener">sjekke skoen i listen deres</a>.</p>
 <script type="module">
 import { filtrer, FELT } from '/src/filter.js';
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search), STEG = 25;
@@ -725,7 +731,7 @@ const linje = (s) => {
   return '<li><a href="' + lenke(s) + '"><b>' + esc(s.navn + ' ' + s.modell) + '</b><span>' + [
     x.vekt == null ? 'Vekt mangler' : '<strong>' + x.vekt + ' g</strong>' + (x.str ? ' (' + esc(x.str) + ')' : ''),
     x.dropp == null ? 'Dropp mangler' : '<strong>' + x.dropp.toLocaleString('nb-NO') + ' mm</strong> dropp',
-    x.plate ? esc(x.plate) : '', bred.length ? 'Finnes også ' + bred.join(', ') : ''].filter(Boolean).join(' · ') + '</span></a></li>';
+    $('saale').value && x.hael != null ? '<strong>' + x.hael.toLocaleString('nb-NO') + ' mm</strong> såle' : '', x.plate ? esc(x.plate) : '', bred.length ? 'Finnes også ' + bred.join(', ') : ''].filter(Boolean).join(' · ') + '</span></a></li>';
 };
 function vis() {
   if (!data.length) { $('antall').textContent = 'Vi fikk ikke hentet skoene. Last siden på nytt.'; return; }

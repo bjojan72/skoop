@@ -473,3 +473,14 @@ test('hybridsko får egen merking og blandes ikke med den vanlige modellen', asy
   assert.deepEqual(katalograd('Puma Deviate NITRO Elite 4').bruk, ['konk']);
   assert.deepEqual(katalograd('adidas Adizero Dropset Elite Training').bruk, ['hybrid']);
 });
+
+test('såletykkelse: 40 mm er med i «Maks 40 mm», og sko uten tall gjettes ikke', async () => {
+  const { filtrer } = await import('../src/filter.js');
+  const sko = (id, hael) => ({ id, navn: 'X', modell: id, merke: 'x', underlag: [], herre: { hael } });
+  const data = [sko('a', 40), sko('b', 40.5), sko('c', undefined), sko('d', 28)];
+  const id = (l) => l.map((s) => s.id).sort().join('');
+  assert.equal(id(filtrer(data, 'herre', { saale: '40' }).treff), 'ad');
+  assert.equal(id(filtrer(data, 'herre', { saale: 'over' }).treff), 'b');
+  assert.equal(id(filtrer(data, 'herre', { saale: '30' }).treff), 'd');
+  assert.equal(id(filtrer(data, 'herre', { saale: '40' }).mangler), 'c');
+});
