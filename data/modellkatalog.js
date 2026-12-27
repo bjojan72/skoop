@@ -73,7 +73,7 @@ export const MODELLKATALOG = [
   {"merke": "Hoka", "modell": "Clifton 10", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.hoka.com/en/no/sale-men/clifton-10/1162030S.html"},
   {"merke": "Hoka", "modell": "Skyflow", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.hoka.com/en/no/sale-men/skyflow/1155111S.html"},
   {"merke": "Hoka", "modell": "Mach X 3", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.hoka.com/en/no/sale-men/mach-x-3/1168720SS.html"},
-  {"merke": "Hoka", "modell": "Speedgoat 6", "underlag": ["sti"], "bruk": [], "stotte": "noytral", "kilde": "https://www.hoka.com/en/no/sale-women/speedgoat-6/1147811S.html"},
+  {"merke": "Hoka", "modell": "Speedgoat 6", "underlag": [], "bruk": [], "stotte": "noytral", "kilde": "https://www.hoka.com/en/no/sale-women/speedgoat-6/1147811S.html"},
   {"merke": "Hoka", "modell": "Arahi 9", "underlag": ["vei"], "bruk": [], "stotte": "stabil", "kilde": "https://www.hoka.com/en/no/men-road/arahi-9/1176531.html"},
   {"merke": "Hoka", "modell": "Bondi 10", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.hoka.com/en/no/coming-soon/bondi-10/1181350.html"},
   {"merke": "Hoka", "modell": "Bondi 9", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.hoka.com/en/no/men-road/bondi-9/1162011SS.html"},
