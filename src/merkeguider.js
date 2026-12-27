@@ -324,6 +324,28 @@ const tallNo = (n) => n.toLocaleString('nb-NO', { maximumFractionDigits: 1 });
 const storForbokstav = (s) => `${s[0].toUpperCase()}${s.slice(1)}`;
 const vekttekst = (x) => `${x.vekt} g${x.str ? ` (${x.str})` : ''}`;
 
+// Over 40 mm under hælen er for tykt for gateløp i junior og senior. Knappen åpnes med trykk, og med mus når man holder over.
+const tykkSaale = (r) => spesifikasjoner(r).some((x) => x.hael > 40);
+const SAALEVARSEL = `<span class="info"><button type="button" popovertarget="saaleinfo" aria-label="Såle over 40 mm: hva betyr det?">!</button></span>`;
+const SAALEINFO = `<style>
+.info button { width: 26px; height: 26px; min-height: 0; padding: 0; margin: 0 0 0 4px; border: 0; border-radius: 50%; background: var(--bane); color: #fff; font: 800 17px/26px Barlow, sans-serif; text-align: center; cursor: pointer; position: relative; vertical-align: 1px; }
+.info button::after { content: ""; position: absolute; inset: -10px; }
+.infoboks { position: fixed; inset: auto; margin: 0; width: min(320px, calc(100vw - 24px)); box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--linje); border-radius: 14px; background: var(--kort); color: var(--ink); box-shadow: 0 8px 28px rgb(0 0 0 / .22); font-size: 16px; line-height: 1.45; }
+.infoboks p { margin: 6px 0; font-size: 16px; }
+</style>
+<div id="saaleinfo" class="infoboks" popover><b>Sålen er over 40 mm</b><p>Grensen i gateløp er 40 mm for junior og senior. På bane, ute og inne, er den 20 mm.</p><p>Løper du i veteranklasse, i fjelløp eller i terrengultra, gjelder ikke grensen.</p><a href="/guide/finn-lopesko/#saalegrense">Les mer om reglene</a></div>
+<script>
+(() => { const b = document.querySelector('.info button'), i = document.getElementById('saaleinfo'); let t, mus = false;
+if (!i.showPopover) { i.hidden = true; b.onclick = () => { i.hidden = !i.hidden; }; return; }
+const plasser = () => { const r = b.getBoundingClientRect(); i.style.left = Math.max(12, Math.min(r.left - 20, innerWidth - i.offsetWidth - 12)) + 'px'; const ned = r.bottom + 8; i.style.top = (ned + i.offsetHeight > innerHeight ? Math.max(12, r.top - i.offsetHeight - 8) : ned) + 'px'; };
+i.addEventListener('toggle', (e) => { if (e.newState === 'open') plasser(); else mus = false; });
+const over = () => { clearTimeout(t); if (!i.matches(':popover-open')) { mus = true; i.showPopover(); plasser(); } };
+const ut = () => { t = setTimeout(() => { if (mus) i.hidePopover(); }, 250); };
+for (const x of [b, i]) { x.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && (x === b ? over() : clearTimeout(t))); x.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && ut()); }
+b.addEventListener('click', (e) => { if (mus) { e.preventDefault(); mus = false; } });
+addEventListener('scroll', () => i.matches(':popover-open') && i.hidePopover(), { passive: true }); })();
+</script>`;
+
 function spesseksjon(r, navn) {
   const k = spesifikasjoner(r);
   if (!k.length) return '';
@@ -347,8 +369,8 @@ function spesseksjon(r, navn) {
   const sporsmal = har('Vekt per sko') ? (har('Dropp') ? `Hva veier ${n}, og hvor mye dropp har den?` : `Hva veier ${n}?`) : har('Dropp') ? `Hvor mye dropp har ${n}?` : `Fakta om ${n}`;
   return `<h2>${esc(sporsmal)}</h2>
 <div class="rull"><table class="tabell tett spes">${k.length > 1 || k[0].kjonn ? `<tr><th></th>${k.map((x) => `<th>${storForbokstav(x.kjonn)}</th>`).join('')}</tr>` : ''}
-${linjer.map(([l, v]) => `<tr><th scope="row">${l}</th>${(l === 'Plate i sålen' && v.length === 2 && v[0] === v[1] ? [v[0]] : v).map((y, _, w) => `<td${w.length < v.length ? ' colspan="2"' : ''}>${esc(y || '–').replace(/ \((.+)\)$/, '<small>$1</small>')}</td>`).join('')}</tr>`).join('\n')}</table></div>
-<p class="kildelinje">${esc(noter.join(' '))} ${kilder.map((x) => `<a href="${esc(x.kilde)}" rel="nofollow noopener">Kilde${kilder.length > 1 ? ` ${x.kjonn}` : ''}: ${esc(vert(x.kilde))}</a>`).join('. ')}</p>`;
+${linjer.map(([l, v]) => `<tr><th scope="row">${l}${l === 'Såle under hælen' && tykkSaale(r) ? ` ${SAALEVARSEL}` : ''}</th>${(l === 'Plate i sålen' && v.length === 2 && v[0] === v[1] ? [v[0]] : v).map((y, _, w) => `<td${w.length < v.length ? ' colspan="2"' : ''}>${esc(y || '–').replace(/ \((.+)\)$/, '<small>$1</small>')}</td>`).join('')}</tr>`).join('\n')}</table></div>
+<p class="kildelinje">${esc(noter.join(' '))} ${kilder.map((x) => `<a href="${esc(x.kilde)}" rel="nofollow noopener">Kilde${kilder.length > 1 ? ` ${x.kjonn}` : ''}: ${esc(vert(x.kilde))}</a>`).join('. ')}</p>${tykkSaale(r) ? `\n${SAALEINFO}` : ''}`;
 }
 
 // Hvilke bredder modellen finnes i. Mangler modellen her, sier vi ingenting, for da vet vi det ikke.
@@ -714,7 +736,7 @@ ${valg('sorter', 'Sorter', '', SORTER)}
 <li><b>Bredde</b> viser modeller der vi har funnet bred eller smal utgave hos merket. Andre kan også finnes.</li>
 </ul>
 <h2 id="saalegrense">Hvor tykk såle er lov i løp?</h2>
-<p>I gateløp er grensen <b>40 mm</b>. På bane er den <b>20 mm</b>. I fjelløp, motbakkeløp og terrengultra er det ingen grense. <a href="https://www.friidrett.no/nyheter/2024/endringer-i-skoreglementet-fra-1.-november-2024" rel="nofollow noopener">Kilde: friidrett.no</a></p>
+<p>I gateløp er grensen <b>40 mm</b>. På bane, ute og inne, er den <b>20 mm</b>. I fjelløp, motbakkeløp og terrengultra er det ingen grense. <a href="https://www.friidrett.no/nyheter/2024/endringer-i-skoreglementet-fra-1.-november-2024" rel="nofollow noopener">Kilde: friidrett.no</a></p>
 <p>Løper du i veteranklasse, fra 40 år, kan du bruke den skoen du vil. Reglene er laget for dem som konkurrerer i junior og senior.</p>
 <p>Merkets eget tall er en god pekepinn, men det er World Athletics som godkjenner sko. Jakter du på tid eller plassering, kan du <a href="https://certcheck.worldathletics.org" rel="nofollow noopener">sjekke skoen i listen deres</a>.</p>
 <script type="module">

@@ -484,3 +484,13 @@ test('såletykkelse: 40 mm er med i «Maks 40 mm», og sko uten tall gjettes ikk
   assert.equal(id(filtrer(data, 'herre', { saale: '30' }).treff), 'd');
   assert.equal(id(filtrer(data, 'herre', { saale: '40' }).mangler), 'c');
 });
+
+test('utropstegnet for såle over 40 mm står bare på modellene det gjelder', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const side = (id) => readFile(new URL(`../guide/storrelse/${id}/index.html`, import.meta.url), 'utf8');
+  assert.match(await side('hoka/mafate-x'), /popovertarget="saaleinfo"/);
+  assert.match(await side('hoka/clifton-11'), /popovertarget="saaleinfo"/);
+  // 40 mm er innenfor, og 39 mm er innenfor.
+  assert.doesNotMatch(await side('puma/fast-r-nitro-elite-3'), /saaleinfo/);
+  assert.doesNotMatch(await side('adidas/adizero-adios-pro-4'), /saaleinfo/);
+});

@@ -140,9 +140,27 @@ f.addEventListener('change', regn); regn();
 <div class="rull"><table class="tabell tett spes"><tr><th></th><th>Herre</th><th>Dame</th></tr>
 <tr><th scope="row">Vekt per sko</th><td>275 g</td><td>235 g</td></tr>
 <tr><th scope="row">Dropp</th><td>8 mm</td><td>8 mm</td></tr>
-<tr><th scope="row">Såle under hælen</th><td>41 mm</td><td>41 mm</td></tr>
+<tr><th scope="row">Såle under hælen <span class="info"><button type="button" popovertarget="saaleinfo" aria-label="Såle over 40 mm: hva betyr det?">!</button></span></th><td>41 mm</td><td>41 mm</td></tr>
 <tr><th scope="row">Såle under forfoten</th><td>33 mm</td><td>33 mm</td></tr></table></div>
 <p class="kildelinje">Dropp er hvor mye høyere hælen ligger enn forfoten. Salomon oppgir ikke hvilken størrelse vekten gjelder. <a href="https://www.salomon.com/en-no/product/aero-glide-3-grvl-li8220/L47797300" rel="nofollow noopener">Kilde herre: salomon.com</a>. <a href="https://www.salomon.com/en-no/product/aero-glide-3-grvl-li8221/L47812500" rel="nofollow noopener">Kilde dame: salomon.com</a></p>
+<style>
+.info button { width: 26px; height: 26px; min-height: 0; padding: 0; margin: 0 0 0 4px; border: 0; border-radius: 50%; background: var(--bane); color: #fff; font: 800 17px/26px Barlow, sans-serif; text-align: center; cursor: pointer; position: relative; vertical-align: 1px; }
+.info button::after { content: ""; position: absolute; inset: -10px; }
+.infoboks { position: fixed; inset: auto; margin: 0; width: min(320px, calc(100vw - 24px)); box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--linje); border-radius: 14px; background: var(--kort); color: var(--ink); box-shadow: 0 8px 28px rgb(0 0 0 / .22); font-size: 16px; line-height: 1.45; }
+.infoboks p { margin: 6px 0; font-size: 16px; }
+</style>
+<div id="saaleinfo" class="infoboks" popover><b>Sålen er over 40 mm</b><p>Grensen i gateløp er 40 mm for junior og senior. På bane, ute og inne, er den 20 mm.</p><p>Løper du i veteranklasse, i fjelløp eller i terrengultra, gjelder ikke grensen.</p><a href="/guide/finn-lopesko/#saalegrense">Les mer om reglene</a></div>
+<script>
+(() => { const b = document.querySelector('.info button'), i = document.getElementById('saaleinfo'); let t, mus = false;
+if (!i.showPopover) { i.hidden = true; b.onclick = () => { i.hidden = !i.hidden; }; return; }
+const plasser = () => { const r = b.getBoundingClientRect(); i.style.left = Math.max(12, Math.min(r.left - 20, innerWidth - i.offsetWidth - 12)) + 'px'; const ned = r.bottom + 8; i.style.top = (ned + i.offsetHeight > innerHeight ? Math.max(12, r.top - i.offsetHeight - 8) : ned) + 'px'; };
+i.addEventListener('toggle', (e) => { if (e.newState === 'open') plasser(); else mus = false; });
+const over = () => { clearTimeout(t); if (!i.matches(':popover-open')) { mus = true; i.showPopover(); plasser(); } };
+const ut = () => { t = setTimeout(() => { if (mus) i.hidePopover(); }, 250); };
+for (const x of [b, i]) { x.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && (x === b ? over() : clearTimeout(t))); x.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && ut()); }
+b.addEventListener('click', (e) => { if (mus) { e.preventDefault(); mus = false; } });
+addEventListener('scroll', () => i.matches(':popover-open') && i.hidePopover(), { passive: true }); })();
+</script>
 <a class="teaser" href="/guide/sammenlign/?a=salomon/aero-glide-3-grvl"><span><b>Usikker på valget?</b> Sammenlign Aero Glide 3 GRVL med en annen sko.</span><i>→</i></a>
 
 <h2>Tre råd før du bestiller</h2>
