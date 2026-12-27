@@ -1,6 +1,6 @@
 # Overlevering for Skoop
 
-Sist oppdatert 23. desember 2026. Les denne først hvis du starter en ny samtale om prosjektet.
+Sist oppdatert 27. desember 2026. Les denne først hvis du starter en ny samtale om prosjektet.
 Arbeidsform, kontoer og søknadsstatus står ikke her, siden kodelageret er offentlig. Eieren har dem i egne notater.
 
 ## Hva Skoop er
@@ -11,7 +11,7 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 
 ## Teknikk
 
-- Node 22 med `node:sqlite`, ESM, ingen avhengigheter. `npm test` skal være grønn før alt som publiseres (53 tester).
+- Node 22 med `node:sqlite`, ESM, ingen avhengigheter. `npm test` skal være grønn før alt som publiseres (66 tester på grenen `icebug-venter`).
 - `npm run demo` bygger `sok/tilbud.json` og modellsidene i `sko/` fra eksempeldata i `test/fixtures`.
   Rediger aldri filene i `sko/` for hånd. Malene ligger i `src/modellsider.js`.
 - Publisering: GitHub Pages fra `main`, med `CNAME` skooper.no. Et push er ute etter ett til tre minutter.
@@ -25,7 +25,7 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 | `index.html` | Forsiden: størrelsesverktøyet, «Én fot. Tre ulike tall.», feltene nedover |
 | `sok/index.html` | Søket med filtre, sortering og «Steget ditt» |
 | `sko/` | Bygde modellsider og oversikten Alle sko |
-| `guide/` | Sju guider med felles `guide.css` og teasere til verktøyet |
+| `guide/` | Tolv guider, størrelsesguider per merke og modell, felles `guide.css` og teasere til verktøyet |
 | `butikker/`, `om/`, `personvern/` | Faste sider |
 | `eksempelbutikk/` | Dit «Til butikk» fører så lenge prisene er eksempler |
 | `topp.css`, `popup.js` | Felles topplinje, og hjelpesider som åpnes i vindu |
@@ -52,7 +52,7 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 
 - Fotlengde i millimeter hentes fra merkenes egne tabeller. adidas, Hoka, Nike og Salomon er offisielle.
   Altra, Asics, Brooks, Mizuno, New Balance og Puma er anslag fra US-størrelsen og vises med «ca.».
-  Saucony og On mangler (Sauconys side stenger roboter ute, On har ingen tabell vi har funnet).
+  On er også anslag: On skriver at JP-størrelsen er fotlengden pluss omtrent 1 cm. Saucony mangler fortsatt tabell.
 - Asics oppgir en CM-kolonne, men tallene oppfører seg som eskemerking og ikke som fotlengde. Derfor «ca.».
 - Brukeren kan legge inn flere sko. Sko fra merker med offisiell fotlengde styrer svaret, anslag teller bare alene.
 - Søket bruker brukerens størrelse i hvert merke, ikke samme tall overalt.
@@ -103,7 +103,7 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
 ## Status 27. desember 2026: modelldata fra merkene
 
 - Modellfakta og størrelsesråd hentes fra merkenes egne sider og ligger i `data/modellkatalog.js` og `data/modellpassform.js`.
-  Lest så langt: adidas, Asics, Hoka, Brooks, New Balance (delvis), Salomon, Nike (delvis). Igjen: Saucony, On, Mizuno, Puma, Altra.
+  Lest så langt: adidas, Asics, Hoka, Brooks, New Balance (delvis), Salomon, Nike (delvis). Saucony, On, Mizuno og Puma er også lest. Igjen: Altra.
 - `MODELLPASSFORM` har råd per modell, eventuelt per kjønn. `MERKEPASSFORM` har generelle råd per merke som speiles på merkets sko.
   Råd med tall (`halv`) flytter «Din størrelse her» i `src/passform.js`. Råd med bare `merknad` vises som tekst.
 - Regler: bare merkets egen tekst, med sitat og kilde. Ingen sko mister underlag eller bruk fordi en kilde er taus.
@@ -115,3 +115,10 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
   så fotlengden er et anslag fra US-størrelsen. adidas 44 gir derfor ca. 43. Icebug har ikke selv sagt noe om størrelse mot andre merker.
 - VJ (`vj-venter`): CM hos VJ er fotlengde med trang konkurransepassform, ikke et etikettall. Utregningen gir lavere størrelse enn VJs egne råd
   om vanlig størrelse, også fra US-størrelsen. Merkets råd per modell må gå foran utregningen før grenen kan flettes.
+- Hver modell i katalogen har egen side i `guide/storrelse/<merke>/<modell>/`, med merkets råd, omregner og bruk. Elleve merker på main, tolv med Icebug.
+  Sidene, `guide/sokeindeks.json` og størrelseslinjene i `sitemap.xml` bygges med `npm run merkeguider`. Får en modell nytt navn eller fjernes,
+  slettes merkets mappe først, ellers blir den gamle siden liggende.
+- Nye guider: piggsko, vinterstørrelse, smal fot og «Hvor gnager det?». Guideoversikten har kategorier og søk.
+- Fotmålingen på forsiden har valgene «Høy vrist» og «Bred fot». De gir et råd i tekst og flytter ikke størrelsen.
+- Merkelapper snevres aldri inn ved import. Sammenlign `stotte`, `underlag` og `bruk` i `sok/tilbud.json` før og etter `npm run demo`.
+- Ønsket, ikke bygget: linjen «sist kontrollert» på modellsidene, listeside for stabile løpesko, sammenligning av to modeller.
