@@ -1,5 +1,5 @@
 import { MODELLKATALOG } from '../../data/modellkatalog.js';
-import { MODELLPASSFORM } from '../../data/modellpassform.js';
+import { MODELLPASSFORM, MERKEPASSFORM } from '../../data/modellpassform.js';
 // Støtte per modell: nøytral eller stabil, slik merkene selv plasserer skoen.
 // Stabile sko er laget for løpere som overpronerer. Løpere som underpronerer (supinerer)
 // eller har nøytralt steg bruker nøytrale sko. Modeller vi ikke kjenner får ingen merking,
@@ -116,7 +116,10 @@ export function passformFor(tittel = '') {
   const kjonn = / dame /.test(t) ? 'dame' : / herre /.test(t) ? 'herre' : '';
   const r = MODELLPASSFORM.filter((x) => (!x.kjonn || x.kjonn === kjonn) && new RegExp(` ${norm(`${x.merke} ${x.modell}`).trim()}(?![0-9a-z])(?! [0-9])`).test(t))
     .sort((a, b) => b.modell.length - a.modell.length)[0];
-  if (!r) return null;
+  if (!r) {
+    const m = MERKEPASSFORM.find((x) => t.startsWith(norm(x.merke)) && (!x.kjonn || x.kjonn === kjonn));
+    return m ? { halv: null, tekst: m.merknad, sitat: m.sitat, kilde: m.kilde, generelt: true } : null;
+  }
   const tekst = r.merknad ? r.merknad : r.halv > 0 ? `${r.merke} anbefaler en halv størrelse opp på denne modellen`
     : r.halv < 0 ? `${r.merke} anbefaler en halv størrelse ned på denne modellen`
     : r.halv === 0 ? `${r.merke} sier at modellen er normal i størrelsen` : r.merknad;

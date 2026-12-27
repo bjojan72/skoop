@@ -62,3 +62,9 @@ export const MODELLPASSFORM = [
   { merke: 'On', modell: 'Cloudboom Max', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-us/products/cloudboom-max-m-3mf3031/mens' },
   { merke: 'On', modell: 'Cloudflow 5', halv: 0, sitat: 'Regular. True to size.', kilde: 'https://www.on.com/en-us/products/cloudflow-5-m-3mf1011/mens' },
 ];
+
+// Råd merket gir for alle sine sko, ikke for én modell. Vises når modellen ikke har et eget råd.
+// Brooks: lest av Jan Rune i damenes størrelsesguide 27. desember 2026. Herreguiden er ikke lest, så rådet vises bare på damesko.
+export const MERKEPASSFORM = [
+  { merke: 'Brooks', kjonn: 'dame', merknad: 'Brooks anbefaler generelt en tommelbredde foran lengste tå, og å vurdere en halv størrelse opp fra målt størrelse', sitat: "We recommend a thumb's width of space between your longest toe and the tip of your shoe. Consider buying a shoe that is a half size up from your measured size.", kilde: 'https://www.brooksrunning.com/en_us/main-size-guide/' },
+];
