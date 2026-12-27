@@ -4,7 +4,8 @@
 
 export const STORRELSESTABELLER = {
   craft: {
-    system: 'US',
+    // Ingen feed er sett ennå, så vi vet ikke om en bar «8» er UK eller US. Da gjetter vi ikke.
+    system: null,
     // Kilde: Crafts egen størrelsesguide på produktsidene (craftsportswear.com/no, Pacer 2 M og Endurance 3 W), kolonnene US og EUR,
     // lest 27.12.2026 av en annen assistent med nettleser. Dametabellen har en trykkfeil: EUR 29 ½ ved UK 6. Herretabellen
     // har 39 ½ ved UK 6, og det brukes her. Dame-US er herre-US pluss 1.

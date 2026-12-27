@@ -102,6 +102,28 @@ export const FOTLENGDE = {
     mm: fraUs(STORRELSESTABELLER.craft.tilEu, 0),
     dame: fraUs(STORRELSESTABELLER.craft.tilEuDame, 1),
   },
+  'la sportiva': {
+    // La Sportiva oppgir ikke fotlengde (lasportiva.com/no/footwear-size-guide, lest 27.12.2026). ANSLAG fra merkets egen US-størrelse
+    // for herre (se fraUs). Tabellen har mellomtrinn skrevet «6,5+». De er lagt midt mellom naboene (6,75). Samme EU for herre og dame.
+    kilde: 'La Sportiva sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    mm: fraUs({ 4.5: 36, 4.75: 36.5, 5: 37, 5.5: 37.5, 6: 38, 6.5: 38.5, 6.75: 39, 7: 39.5, 7.5: 40, 8: 40.5, 8.5: 41, 8.75: 41.5, 9: 42, 9.5: 42.5, 10: 43, 10.5: 43.5, 10.75: 44, 11: 44.5, 11.5: 45, 12: 45.5, 12.5: 46, 12.75: 46.5, 13: 47, 13.5: 47.5, 14: 48, 14.5: 48.5, 15: 49, 15.5: 49.5, 16: 50 }, 0),
+  },
+  inov8: {
+    // Kilde: inov8.com/no/size-guide, kolonnen «Foot Length (mm)», lest 27.12.2026. Samme UK, EU og fotlengde for herre og dame.
+    // UK 14 / EU 50 står med 305 mm hos inov8, bare 4 mm over UK 13. Gjengitt slik merket skriver det.
+    kilde: 'inov8 sin offisielle størrelsestabell',
+    raad: { tekst: 'inov8 anbefaler å måle begge føttene og velge størrelse etter den lengste.', kilde: 'https://www.inov8.com/no/size-guide' },
+    mm: { 35.5: 216, 36: 220, 37: 225, 37.5: 229, 38: 233, 38.5: 237, 39.5: 242, 40: 246, 40.5: 250, 41.5: 254, 42: 259, 42.5: 263, 43: 267, 44: 271, 44.5: 275, 45: 279, 45.5: 284, 46.5: 288, 47: 292, 48: 301, 50: 305 },
+    // Fotbredde i mm for Standard og Wide, fra breddeguiden på samme side. Precision ligger 5 mm under Standard.
+    bredde: { 35.5: [85, 90], 36: [85, 90], 37: [87, 92], 37.5: [87, 92], 38: [89, 94], 38.5: [91, 96], 39.5: [91, 96], 40: [93, 98], 40.5: [93, 98], 41.5: [95, 100], 42: [95, 100], 42.5: [98, 103], 43: [98, 103], 44: [100, 105], 44.5: [100, 105], 45: [102, 107], 45.5: [102, 107], 46.5: [104, 109], 47: [104, 109], 48: [107, 112], 50: [107, 112] },
+  },
+  nnormal: {
+    // Kilde: nnormal.com, størrelsesguiden på Kjerag 02, kolonnen «Foot (cm)», lest 27.12.2026. Samme EU og fotlengde for herre og dame.
+    kilde: 'NNormals offisielle størrelsestabell',
+    raad: { tekst: 'Er du mellom to størrelser, anbefaler NNormal å gå ned hvis du har smal fot eller vil ha tett passform, og opp hvis du har bred fot eller vil ha løsere passform.', kilde: 'https://www.nnormal.com/en_NO/men/shoes/kjerag/nnormal-kjerag_02_shoe_burgundy-N1ZKGM2-002' },
+    mm: { [36 + 2 / 3]: 229, [37 + 1 / 3]: 233, 38: 237, [38 + 2 / 3]: 241, [39 + 1 / 3]: 245, 40: 250, [40 + 2 / 3]: 254, [41 + 1 / 3]: 258, 42: 262, [42 + 2 / 3]: 267, [43 + 1 / 3]: 271, 44: 275, [44 + 2 / 3]: 279, [45 + 1 / 3]: 284, 46: 288, [46 + 2 / 3]: 292, [47 + 1 / 3]: 296, [48 + 2 / 3]: 305 },
+  },
   icebug: {
     // Icebug oppgir CM, men skriver «The cm and inches length is the length of the innersole». Det er innersålen, ikke foten.
     // Fotlengden er derfor et ANSLAG fra merkets egen US-størrelse (se fraUs). Dame-US ligger 1,5 over herre-US (EU 40: 8,5 og 7).

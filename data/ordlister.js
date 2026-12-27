@@ -34,6 +34,7 @@ export const KJONN_ORD = {
 };
 
 export const MERKE_ALIAS = {
+  'inov-8': 'inov8', 'inov 8': 'inov8', inov8: 'inov8', nnormal: 'NNormal', 'la sportiva': 'La Sportiva', la: 'La Sportiva', craft: 'Craft', 'craft sportswear': 'Craft',
   asics: 'ASICS',
   hoka: 'HOKA',
   'hoka one one': 'HOKA',

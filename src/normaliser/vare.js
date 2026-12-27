@@ -45,7 +45,7 @@ export function normaliserVare(raa, butikk) {
 // Damesko bruker damerekken. Har merket ingen damerekke, gjetter vi ikke.
 export function fraMerketsTabell(merke, storrelse, system, kjonn) {
   const tabell = STORRELSESTABELLER[String(merke ?? '').toLowerCase()];
-  if (!tabell) return null;
+  if (!tabell?.system) return null;
   if (system && system.trim().toUpperCase() !== tabell.system) return null;
   const s = String(storrelse ?? '').trim().replace(',', '.').replace(new RegExp(`^${tabell.system}\\s*`, 'i'), '');
   if (!/^\d{1,2}(\.5)?$/.test(s)) return null;

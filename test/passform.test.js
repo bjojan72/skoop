@@ -223,6 +223,23 @@ test('Craft: fotlengde fra US-størrelsen, og riktig modell når navnene ligner'
   assert.match(passformFor('Craft OL Norway Endurance 2 herre').tekst, /romslig forfot/);
 });
 
+test('La Sportiva, inov8 og NNormal: fotlengde, bredde og riktig modell og kjønn', async () => {
+  const { katalograd, passformFor } = await import('../src/data/modeller.js');
+  assert.equal(fotlengde('inov8', 42.5, 'dame'), 263);
+  assert.equal(fotlengde('NNormal', 42 + 2 / 3, 'herre'), 267);
+  assert.equal(fotlengde('La Sportiva', 42, 'herre'), 262.5);
+  assert.equal(breddeForFot('inov8', 42.5, 103).bredde, 'bred');
+  const k = (t) => katalograd(t)?.modell;
+  assert.equal(k('La Sportiva Prodigio 2 Woman GTX'), 'Prodigio 2 GTX');
+  assert.equal(k('La Sportiva Bushido III Wide Woman Gtx'), 'Bushido III');
+  assert.equal(k('inov-8 TRAILFLY™ MAX V2 Womens'), 'Trailfly Max V2');
+  assert.equal(k('NNormal Cadi Gore-Tex'), 'Cadí GTX');
+  assert.equal(k('Craft Atmosfære 1 W'), 'Atmosfär 1');
+  assert.equal(passformFor('inov8 Trailtalon herre').halv, 0.5);
+  assert.equal(passformFor('inov8 Trailtalon Max dame').halv, 0.5);
+  assert.equal(passformFor('inov8 Trailtalon Max herre'), null);
+});
+
 test('VJ: egen tabell og egne råd, men aldri omregning til eller fra andre merker', async () => {
   const { storrelseIMerke, storrelseForFot, storrelserFor, MERKER_MED_TABELL } = await import('../src/passform.js');
   const { passformFor } = await import('../src/data/modeller.js');
@@ -342,7 +359,7 @@ test('spesifikasjonene er plausible, har merkets egen kilde og treffer en modell
   const { SPESIFIKASJONER } = await import('../data/spesifikasjoner.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`));
-  const VERTER = { Asics: 'asics.com', adidas: /^www\.adidas\.(com|no)$/, Altra: 'altrarunning.com', Craft: 'craftsportswear.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: 'salomon.com', Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk)$/, VJ: /vj(shoes|sport)\./ };
+  const VERTER = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', NNormal: 'nnormal.com', Asics: 'asics.com', adidas: /^www\.adidas\.(com|no)$/, Altra: 'altrarunning.com', Craft: 'craftsportswear.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: 'salomon.com', Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk)$/, VJ: /vj(shoes|sport)\./ };
   const sett = new Set();
   for (const s of SPESIFIKASJONER) {
     const id = `${s.merke}|${s.modell}|${s.kjonn}`;
@@ -379,7 +396,7 @@ test('Bredder: kjente modeller, gyldige bredder, merkets egen side og ingen dobb
   const { BREDDER } = await import('../data/bredder.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`)), sett = new Set();
-  const VERT = { Asics: 'asics.com', Brooks: 'brooksrunning.com', Hoka: 'hoka.com', 'New Balance': /newbalance\.(com|co\.uk)$/, On: 'on.com', Salomon: 'salomon.com', Saucony: 'saucony.com' };
+  const VERT = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', Asics: 'asics.com', Brooks: 'brooksrunning.com', Hoka: 'hoka.com', 'New Balance': /newbalance\.(com|co\.uk)$/, On: 'on.com', Salomon: 'salomon.com', Saucony: 'saucony.com' };
   for (const x of BREDDER) {
     const id = `${x.merke}|${x.modell}|${x.kjonn}`;
     assert.ok(kjente.has(`${x.merke}|${x.modell}`), `ukjent modell: ${id}`);
