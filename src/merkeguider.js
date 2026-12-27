@@ -282,6 +282,9 @@ for (const r of MODELLER) {
   await mkdir(new URL(`guide/storrelse/${sti}`, ROT), { recursive: true });
   await writeFile(new URL(`guide/storrelse/${sti}index.html`, ROT), modellside(r));
 }
+// Søkeindeks for guideoversikten: én linje per merke og modell.
+const indeks = [...MERKER_MED_TABELL.map((m) => ({ t: `${MERKENAVN[m]} størrelsesguide`, u: `/guide/storrelse/${slug(m)}/` })), ...MODELLER.map((r) => ({ t: `${MERKENAVN[nokkel(r.merke)]} ${r.modell}: størrelse og passform`, u: `/guide/storrelse/${modellsti(r)}` }))];
+await writeFile(new URL('guide/sokeindeks.json', ROT), JSON.stringify(indeks));
 // Sidekartet: alle sider under guide/storrelse skrives på nytt, resten står urørt.
 const kart = await readFile(new URL('sitemap.xml', ROT), 'utf8');
 const linjer = kart.split('\n').filter((l) => !l.includes('/guide/storrelse/'));

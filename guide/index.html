@@ -23,6 +23,15 @@
 <meta property="og:url" content="https://skooper.no/guide/">
 <meta property="og:image" content="https://skooper.no/delebilde.png">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+.gsok { display: block; margin: 0 0 8px; }
+.gsok span { display: block; font-weight: 600; font-size: 15px; color: var(--soft); margin-bottom: 4px; }
+.gsok input { width: 100%; min-height: 52px; padding: 0 14px; border: 1.5px solid var(--linje); border-radius: 12px; background: var(--kort); color: var(--ink); font: 500 17px Barlow, sans-serif; }
+.gsok input:focus { outline: 2px solid var(--bane); outline-offset: 1px; }
+.gkat h2 { margin: 28px 0 0; }
+.gkat .kort { margin: 10px 0 0; }
+[hidden] { display: none !important; }
+</style>
 </head>
 <body>
 <div class="toppbar kompakt"><div class="inn">
@@ -38,17 +47,60 @@
 <main class="inn">
 <h1>Løpeguider</h1>
 <p class="ingress">Riktig sko betyr mer enn laveste pris. Her er det vi selv skulle ønske vi visste før vi kjøpte vårt første par.</p>
+<label class="gsok"><span>Søk i guider og modeller</span><input id="gsok" type="search" placeholder="piggsko, bred fot, Clifton" autocomplete="off" enterkeyhint="search"></label>
+<p id="gtom" hidden>Ingen treff. Prøv et annet ord, eller se alle guidene under.</p>
+<div id="gmod" class="kort" hidden></div>
+<section class="gkat"><h2>Størrelse og passform</h2>
 <div class="kort">
-  <a href="storrelse/"><b>Størrelsesguider, merke for merke</b><span>Ti merker: hvilken fot hver størrelse er laget for, og størrelsen din i andre merker.</span></a>
-  <a href="passform/"><b>Slik skal en løpesko sitte</b><span>Sjekkliste på to minutter når skoene kommer i posten.</span></a>
-  <a href="haellas/"><b>Hællås: slik knyter du</b><span>Holder hælen på plass og hindrer at foten glir frem. Fire steg med tegninger.</span></a>
-  <a href="mal-foten/"><b>Slik måler du foten</b><span>Fem minutter med papir og linjal, og du vet størrelsen din i alle merker.</span></a>
-  <a href="pronasjon/"><b>Nøytral, overpronasjon eller supinasjon?</b><span>Tre typer steg, slitasjen under skoen, og hvilken sko som passer.</span></a>
-  <a href="bred-fot/"><b>Løpesko for bred fot</b><span>Breddekodene forklart, og hvordan du finner sko som ikke klemmer.</span></a>
-  <a href="velg-lopesko/"><b>Slik velger du riktig løpesko</b><span>Demping, dropp, passform og størrelse, forklart enkelt.</span></a>
-  <a href="vinterlop/"><b>Løpesko for vinteren</b><span>Is, snø og slaps: piggsko, grovt mønster eller vanntett?</span></a>
-  <a href="bytte-lopesko/"><b>Når bør du bytte løpesko?</b><span>Tegnene på at skoene er slitt ut, og hvordan de varer lenger.</span></a>
-</div>
+  <a href="storrelse/" data-sok="storrelse størrelse merke modell omregning tabell"><b>Størrelsesguider, merke for merke</b><span>Elleve merker og over 300 modeller: hva merket selv sier om størrelsen, og størrelsen din i andre merker.</span></a>
+  <a href="mal-foten/" data-sok="måle fotlengde cm"><b>Slik måler du foten</b><span>Fem minutter med papir og linjal, og du vet størrelsen din i alle merker.</span></a>
+  <a href="passform/" data-sok="passform sitte tommelbredde for stor for liten retur"><b>Slik skal en løpesko sitte</b><span>Sjekkliste på to minutter når skoene kommer i posten.</span></a>
+  <a href="bred-fot/" data-sok="bred vrist høy wide 2e 4e tåboks"><b>Løpesko for bred fot</b><span>Breddekodene forklart, og hvordan du finner sko som ikke klemmer.</span></a>
+  <a href="smal-fot/" data-sok="smal narrow 2a glir hæl"><b>Løpesko for smal fot</b><span>Når foten glir i skoen: smale utgaver, knyting og hva du bør unngå.</span></a>
+</div></section>
+<section class="gkat"><h2>Velg riktig sko</h2>
+<div class="kort">
+  <a href="velg-lopesko/" data-sok="velge demping dropp første løpesko nybegynner"><b>Slik velger du riktig løpesko</b><span>Demping, dropp, passform og størrelse, forklart enkelt.</span></a>
+  <a href="pronasjon/" data-sok="pronasjon nøytral stabil støtte overpronerer supinerer"><b>Nøytral, overpronasjon eller supinasjon?</b><span>Tre typer steg, slitasjen under skoen, og hvilken sko som passer.</span></a>
+</div></section>
+<section class="gkat"><h2>Vinter</h2>
+<div class="kort">
+  <a href="vinterlop/" data-sok="vinter is snø slaps gtx gore-tex vanntett refleks"><b>Løpesko for vinteren</b><span>Is, snø og slaps: piggsko, grovt mønster eller vanntett?</span></a>
+  <a href="piggsko/" data-sok="piggsko brodder pigge pigger is glatt icebug"><b>Piggsko, brodder eller pigge skoene selv?</b><span>Tre måter å få feste på is, og hvilken som passer deg.</span></a>
+  <a href="vinterstorrelse/" data-sok="vinter størrelse ullsokker kalde tær fryser piggsko halv størrelse"><b>Hvilken størrelse i vintersko?</b><span>Plass til ullsokker uten at skoen blir for stor, og råd mot kalde tær.</span></a>
+</div></section>
+<section class="gkat"><h2>Knyting og stell</h2>
+<div class="kort">
+  <a href="haellas/" data-sok="hællås knyte lisser hæl glir blå tå"><b>Hællås: slik knyter du</b><span>Holder hælen på plass og hindrer at foten glir frem. Fire steg med tegninger.</span></a>
+  <a href="bytte-lopesko/" data-sok="bytte slitt kilometer levetid"><b>Når bør du bytte løpesko?</b><span>Tegnene på at skoene er slitt ut, og hvordan de varer lenger.</span></a>
+</div></section>
+<script>
+(() => {
+  const felt = document.getElementById('gsok'), tom = document.getElementById('gtom'), mod = document.getElementById('gmod');
+  const kort = [...document.querySelectorAll('.gkat .kort a')], kat = [...document.querySelectorAll('.gkat')];
+  let indeks = null;
+  const enkel = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const vis = () => {
+    const ord = enkel(felt.value).split(/\s+/).filter(Boolean);
+    let treff = 0;
+    for (const a of kort) {
+      const tekst = enkel(a.textContent + ' ' + a.dataset.sok), ok = ord.every((o) => tekst.includes(o));
+      a.hidden = !ok; if (ok) treff++;
+    }
+    for (const k of kat) k.hidden = ![...k.querySelectorAll('a')].some((a) => !a.hidden);
+    mod.replaceChildren();
+    if (ord.length && indeks) {
+      for (const m of indeks.filter((m) => ord.every((o) => enkel(m.t).includes(o))).slice(0, 8)) {
+        const a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span');
+        a.href = m.u; b.textContent = m.t.split(':')[0]; s.textContent = 'Størrelse og passform for modellen'; a.append(b, s); mod.append(a); treff++;
+      }
+    }
+    mod.hidden = !mod.children.length; tom.hidden = treff > 0;
+  };
+  felt.addEventListener('focus', async () => { if (!indeks) { try { indeks = await (await fetch('sokeindeks.json')).json(); } catch { indeks = []; } vis(); } }, { once: true });
+  felt.addEventListener('input', vis);
+})();
+</script>
 <footer>Guidene er skrevet av Skoop og er generelle råd, ikke medisinske. Har du vondt når du løper, snakk med en fysioterapeut. <a href="../om/">Om Skoop</a> · <a href="../personvern/">Personvern</a><div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
 </main>
 </body>
