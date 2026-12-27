@@ -230,7 +230,7 @@ export const MODELLKATALOG = [
   {"merke": "Mizuno", "modell": "Wave Rider 30", "underlag": ["vei"], "bruk": ["daglig"], "stotte": "noytral", "kilde": "https://nzl.mizuno.com/products/wave-rider-30"},
   {"merke": "Mizuno", "modell": "Wave Rider GTX 4", "underlag": ["sti"], "bruk": [], "stotte": "noytral", "kilde": "https://nzl.mizuno.com/products/wave-rider-gtx-4-0"},
   {"merke": "Mizuno", "modell": "Wave Sky 9", "underlag": ["vei"], "bruk": ["rolig", "lang"], "stotte": null, "kilde": "https://nzl.mizuno.com/products/wave-sky-9-tsukiakari"},
-  {"merke": "Nike", "modell": "ACG Pegasus Trail", "underlag": ["sti"], "bruk": ["lang"], "stotte": null, "kilde": "https://www.nike.com/no/t/acg-pegasus-trail-terrenglopesko-til-herre-aSvTDKgn/HV8116-310"},
+  {"merke": "Nike", "modell": "ACG Pegasus Trail", "underlag": ["sti"], "bruk": [], "stotte": null, "kilde": "https://www.nike.com/no/t/acg-pegasus-trail-terrenglopesko-til-herre-aSvTDKgn/HV8116-310"},
   {"merke": "Nike", "modell": "Juniper Trail 3", "underlag": ["sti"], "bruk": [], "stotte": null, "kilde": "https://www.nike.com/no/t/juniper-trail-3-terrenglopesko-til-herre-Xq38ld/FQ0904-001"},
   {"merke": "Nike", "modell": "ACG Pegasus Trail GORE-TEX", "underlag": ["sti"], "bruk": [], "stotte": null, "kilde": "https://www.nike.com/t/acg-pegasus-trail-gore-tex-mens-waterproof-trail-running-shoes-T29yijhw/IQ1084-001"},
   {"merke": "Nike", "modell": "ACG Ultrafly Trail", "underlag": ["sti", "fjell"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.nike.com/t/acg-ultrafly-trail-trail-racing-shoes-uNHxL3GA/HF5668-003"},
