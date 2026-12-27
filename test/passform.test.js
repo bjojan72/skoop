@@ -332,7 +332,7 @@ test('spesifikasjonene er plausible, har merkets egen kilde og treffer en modell
   const { SPESIFIKASJONER } = await import('../data/spesifikasjoner.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`));
-  const VERTER = { Altra: 'altrarunning.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: 'salomon.com', Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk)$/, VJ: /vj(shoes|sport)\./ };
+  const VERTER = { Asics: 'asics.com', adidas: /^www\.adidas\.(com|no)$/, Altra: 'altrarunning.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: 'salomon.com', Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk)$/, VJ: /vj(shoes|sport)\./ };
   const sett = new Set();
   for (const s of SPESIFIKASJONER) {
     const id = `${s.merke}|${s.modell}|${s.kjonn}`;
@@ -369,7 +369,7 @@ test('Bredder: kjente modeller, gyldige bredder, merkets egen side og ingen dobb
   const { BREDDER } = await import('../data/bredder.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`)), sett = new Set();
-  const VERT = { Brooks: 'brooksrunning.com', Hoka: 'hoka.com', 'New Balance': /newbalance\.(com|co\.uk)$/, On: 'on.com', Salomon: 'salomon.com', Saucony: 'saucony.com' };
+  const VERT = { Asics: 'asics.com', Brooks: 'brooksrunning.com', Hoka: 'hoka.com', 'New Balance': /newbalance\.(com|co\.uk)$/, On: 'on.com', Salomon: 'salomon.com', Saucony: 'saucony.com' };
   for (const x of BREDDER) {
     const id = `${x.merke}|${x.modell}|${x.kjonn}`;
     assert.ok(kjente.has(`${x.merke}|${x.modell}`), `ukjent modell: ${id}`);

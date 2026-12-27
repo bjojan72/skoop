@@ -337,7 +337,7 @@ function spesseksjon(r, navn) {
   const noter = [
     linjer.some(([l]) => l === 'Dropp') ? 'Dropp er hvor mye høyere hælen ligger enn forfoten.' : '',
     k.some((x) => x.utregnet) ? `* Regnet ut som hæl minus forfot, fordi ${navn} ikke oppgir droppen selv.` : '',
-    k.some((x) => x.vekt !== null && !x.str) ? (['Hoka', 'New Balance'].includes(r.merke) ? 'Der størrelsen mangler, har vi ikke lest hvilken størrelse vekten gjelder.' : `${navn} oppgir ikke hvilken størrelse vekten gjelder.`) : '',
+    k.some((x) => x.vekt !== null && !x.str && !/uten størrelse/.test(x.merknad)) ? (['Hoka', 'New Balance', 'Asics', 'adidas'].includes(r.merke) ? 'Der størrelsen mangler, har vi ikke lest hvilken størrelse vekten gjelder.' : `${navn} oppgir ikke hvilken størrelse vekten gjelder.`) : '',
     k.find((x) => x.merknad)?.merknad || '',
     linjer.some(([, v]) => v.some((y) => !y)) ? `Strek betyr at vi ikke har et sikkert tall fra ${navn}.` : '',
   ].filter(Boolean);

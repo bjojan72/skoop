@@ -122,4 +122,9 @@ export const BREDDER = [
   {"merke":"Saucony","modell":"Ride 19","kjonn":"herre","bredder":{"normal":"","bred":""},"kilde":"https://www.saucony.com/en/ride-19/60823M.html"},
   {"merke":"Saucony","modell":"Triumph 24","kjonn":"dame","bredder":{"normal":"","bred":""},"kilde":"https://www.saucony.com/en/triumph-24/61241W.html"},
   {"merke":"Saucony","modell":"Triumph 24","kjonn":"herre","bredder":{"normal":"","bred":""},"kilde":"https://www.saucony.com/en/triumph-24/61229M.html"},
+  {"merke":"Asics","modell":"Gel-Kayano 33","kjonn":"herre","bredder":{"normal":"","bred":"","ekstra":""},"kilde":"https://www.asics.com/no/en-no/gel-kayano-33-wide/p/1011C227-001.html"},
+  {"merke":"Asics","modell":"Gel-Nimbus 28","kjonn":"herre","bredder":{"normal":"","bred":""},"kilde":"https://www.asics.com/no/en-no/gel-nimbus--28-wide/p/1011C144-002.html"},
+  {"merke":"Asics","modell":"Gel-Nimbus 29","kjonn":"herre","bredder":{"normal":"","bred":""},"kilde":"https://www.asics.com/no/en-no/gel-nimbus-29-wide/p/1011C335-002.html"},
+  {"merke":"Asics","modell":"GT-2000 15","kjonn":"dame","bredder":{"smal":"","normal":""},"kilde":"https://www.asics.com/no/en-no/gt-2000-15-narrow/p/1012B999-001.html"},
+  {"merke":"Asics","modell":"GT-2000 15","kjonn":"herre","bredder":{"normal":"","bred":"2E"},"kilde":"https://www.asics.com/au/en-au/gt-2000-15-2e-wide/p/AOP_1011C236-003.html"},
 ];
