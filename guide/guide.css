@@ -37,3 +37,6 @@ footer a { color: var(--ink); font-weight: 600; }
 .teaser .tknapp { display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border-radius: 14px; background: #fff; color: #A93420; font: 800 20px var(--tall, "Barlow Condensed", sans-serif); text-decoration: none; }
 .teaser .tlenke { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
 @media (min-width: 700px) { .teaser.stor { grid-template-columns: 1fr auto; align-items: center; padding: 28px; } }
+.foto { margin: 0 0 24px; }
+.foto img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--linje); }
+.foto figcaption { margin-top: 6px; font-size: 14px; color: var(--soft); }
