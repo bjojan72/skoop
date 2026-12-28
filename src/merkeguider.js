@@ -465,7 +465,7 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
 ${egne.length ? raadblokk(egne, like) : hokaDame ? `<div class="raad"><p><b>Dame: Hoka har endret EU-størrelsene på denne modellen. Bruker du Hoka fra før, anbefaler Hoka en halv størrelse ned. Er du ny hos Hoka, velger du vanlig størrelse.</b></p><p class="kildelinje"><a href="https://www.hoka.com/en/al/sizing-information.html" rel="nofollow noopener">Kilde: Hokas størrelsesside</a></p></div>\n<p class="kildelinje">For herre har vi ikke funnet noe eget råd.</p>` : `<p>${r.treff ? `Vi har ikke funnet noe eget størrelsesråd fra ${esc(navn)} for ${esc(r.modell)}.` : `${esc(navn)} gir ikke noe eget størrelsesråd for ${esc(r.modell)} på produktsiden sin.`}${bar ? ` ${esc(bar.merknad[r.modell] || '')}</p>` : ` Da gjelder ${esc(genitiv(navn))} vanlige størrelsestabell, som ${egen ? 'står lenger ned på siden.' : `du finner i <a href="/guide/storrelse/${slug(m)}/">${esc(navn)} størrelsesguide</a>.`}</p>`}`}
 ${generelle.length ? raadblokk(generelle, generelle.length === kjonnene.length) : ''}
 ${egne.length && egne.length < kjonnene.length ? `<p class="kildelinje">Rådet gjelder ${esc(egne[0][0])}modellen. For ${esc(kjonnene.find((k) => !egne.some(([x]) => x === k)))} har vi ikke funnet noe eget råd.</p>` : ''}
-${prisblokk(PRISER, `${r.merke} ${r.modell}`)}
+
 ${altraform(r)}${skala ? `<h2>Er ${esc(r.modell)} smal eller bred?</h2>\n<p><b>${esc(skala)}.</b> 1 er smalest og 5 er bredest.</p>\n<p class="kildelinje"><a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a></p>\n\n` : ''}${bar ? bareStorrelser(r, m) : egen ? `<h2>${esc(genitiv(navn))} egen størrelsestabell</h2>\n${egne.length ? `<p>Rådet over går foran tabellen.</p>\n` : ''}${egenTabell(m)}\n<p>${esc(ikkeOmregning(navn))}</p>` : `<h2>Din størrelse i ${esc(r.modell)}</h2>
 <p>Velg merket og størrelsen på en løpesko som passer deg i dag.</p>
 <form class="kalk" id="kalk" data-merke="${esc(m)}" data-modell="${esc(r.modell)}" onsubmit="return false">
@@ -492,7 +492,7 @@ f.addEventListener('change', regn); regn();
 ${kjonnene.map((k) => `<h3>${k === 'herre' ? 'Herre' : 'Dame'}: fra andre merker til ${esc(r.modell)}</h3>\n${tabell(k)}`).join('\n')}
 <p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at merket ikke lager den størrelsen.</p>`}
 
-${lapper.length ? `<h2>Hva er ${esc(r.modell)} laget for?</h2>
+${prisblokk(PRISER, `${r.merke} ${r.modell}`)}${lapper.length ? `<h2>Hva er ${esc(r.modell)} laget for?</h2>
 <ul class="merkelapper">${lapper.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
 <p class="kildelinje">Hentet fra ${esc(genitiv(navn))} egen omtale av modellen. <a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a>${r.stotte ? '. <a href="/guide/pronasjon/">Hva betyr nøytral og stabil?</a>' : ''}${r.stotte === 'stabil' ? ' <a href="/guide/stabile-lopesko/">Se alle stabile løpesko</a>' : ''}</p>` : ''}
 
@@ -567,16 +567,27 @@ function avvikliste(liste) {
 }
 // Alle løpeskoene butikken fører, også de vi ikke har egen modellside for.
 function prisside() {
-  const lenke = (m) => { const r = m.egen && MODELLER.find((x) => `${x.merke} ${x.modell}` === m.navn); return r ? `/guide/storrelse/${modellsti(r)}` : null; };
-  const { html, inne } = prisliste(PRISER, lenke);
+  const info = (m) => {
+    const r = m.egen && MODELLER.find((x) => `${x.merke} ${x.modell}` === m.navn), merke = MERKER_MED_TABELL.find((x) => m.navn.toLowerCase().startsWith(`${x} `)) || '';
+    const e = r ? egenskaperFor(m.navn) || {} : {};
+    const fakta = r ? [...(e.underlag || []).map((v) => etikett(UNDERLAG, v)), ...(e.bruk || []).map((v) => etikett(BRUK, v)), ...(r.stotte ? [STOTTE[r.stotte]] : [])].join(' · ') : '';
+    return { lenke: r ? `/guide/storrelse/${modellsti(r)}` : null, merke, modell: m.navn.slice(merke.length).trim(), fakta };
+  };
+  const { html, inne } = prisliste(PRISER, info);
   const beskrivelse = `Se pris og størrelser på lager for ${PRISER.modeller.length} løpesko hos ${PRISER.butikk}. Velg din størrelse, og se bare skoene som finnes i den.`;
   return `${hode({ tittel: 'Løpesko på lager i din størrelse, med pris', beskrivelse, mappe: 'guide/', sti: 'priser/', brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Løpesko med pris', `${ADRESSE}/guide/priser/`]] })}
 <main class="inn">
 <h1>Løpesko på lager i din størrelse</h1>
 <p class="ingress">Alle løpesko for voksne vi har funnet hos ${esc(PRISER.butikk)}: ${PRISER.modeller.length} modeller, ${inne} på lager ${norskDato(PRISER.hentet)}.</p>
-<p>Dette er én butikk, så vi vet ikke om prisen er den laveste. Vi legger til flere butikker når avtalene er klare. Usikker på størrelsen? <a href="/">Regn den ut først</a>.</p>
+<p>Start med skoen du har, så ser du hvilke som finnes i din størrelse. Dette er én butikk, så vi vet ikke om prisen er den laveste. Vi legger til flere når avtalene er klare.</p>
 <style>${PRISSTIL}
-.prissko { border-bottom: 0; margin: 0; } .prissko[hidden] { display: none; } .prissko .kjrad:last-child { border-bottom: 0; } .skonavn { margin: 0; font-size: 23px; }</style>
+.dinsko { background: #1B4634; color: #fff; padding: 22px 20px 24px; margin: 0 0 18px; } .dinsko h2 { margin: 0 0 6px; color: #fff; }
+.setn { font-size: 21px; line-height: 1.9; margin: 0; } .dinsko .setn select { font: inherit; font-weight: 700; color: #fff; background: transparent; border: 0; border-bottom: 3px solid #fff !important; border-radius: 0; padding: 0 2px; height: 44px; appearance: none; cursor: pointer; field-sizing: content; max-width: 100%; } .setn option { color: #17181A; background: #fff; }
+#prisliste { display: flex; flex-direction: column; } #v-svar { font-size: 18px; }
+.prissko { border-top: 3px solid var(--ink); padding: 18px 0 20px; } .prissko[hidden] { display: none; } .skonavn { margin: 0; font-size: 23px; } .fakta, .ikkestr { margin: 4px 0 8px; color: var(--soft); font-size: 15.5px; } .ikkestr[hidden] { display: none; }
+.etter { margin: 4px 0 8px; font-size: 16px; } .etter[hidden], .passknapp[hidden] { display: none; } .passknapp { font: inherit; border: 0; cursor: pointer; display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; margin: 6px 0 10px; background: #1B4634; color: #fff !important; font-weight: 750; text-decoration: none; }
+.prissko summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 650; border-bottom: 1px solid var(--linje); } .prissko summary::-webkit-details-marker { display: none; } .prissko summary span { margin-left: auto; } .prissko summary::after { content: ''; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-2px, -2px); } .prissko details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); } .prissko .kjrad:last-child { border-bottom: 0; }
+.tekstknapp { font: inherit; font-weight: 650; background: none; border: 0; padding: 0; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }</style>
 ${html}
 ${bunn}
 </main>
