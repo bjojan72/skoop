@@ -27,7 +27,7 @@ Når noe større er ferdig, oppdaterer du `docs/OVERLEVERING.md` uten å bli bed
 - Planen ligger i `docs/PLAN.md`. Hold fase 1 smal.
 
 ## Design
-- Eget uttrykk fra løpebanen: banerød #C9432A, hvite banelinjer, Barlow Condensed til tall og titler, Barlow til tekst.
+- Eget uttrykk: rødt felt #BE4229 øverst, bred Archivo i titler, Archivo til tekst, Barlow Condensed bare i logoen. Rette kanter og streker. Ingen kort, skygger, avrunding eller pynteikoner. Egne bilder. Felles stil i `topp.css`, forsiden har sin i `index.html`.
 - Størrelser vises som startnummer, treff som en resultatliste med plassering.
 - Kopier aldri utseendet til andre tjenester (for eksempel Ånden på norwaydeals.no). Like enkelt, men vårt eget.
 - Lys og mørk modus, test på 390 px bredde før publisering.

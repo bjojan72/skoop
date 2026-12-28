@@ -43,7 +43,7 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 5. Ingen butikk navngis på siden før det er avtalt med butikken. Merkenavn skrives som tekst, logoer brukes ikke.
 6. Tegninger lages selv. Data kopieres ikke fra andre nettsteder. Respekter robots.txt.
 7. Linjen `google-site-verification` på forsiden skal aldri fjernes. En test vokter den.
-8. Farger: rød `#C9432A` er handling, blågrønn `#1F7A6B` er valgt og tillit. Radius 12 på kontroller, 14 på hovedknapp, 20 på kort.
+8. Farger: rød `#BE4229` øverst, mørkegrønn `#1B4634` nederst, svart er valgt. Rette kanter, streker i stedet for kort.
 9. Hjelpesider (guider, Om, Personvern) åpnes som vindu man lukker. Søk, Alle sko og skosider er vanlige sider.
 10. Endringer vises som skjermbilde på mobilbredde og godkjennes av eieren før de publiseres.
 

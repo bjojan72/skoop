@@ -1,23 +1,54 @@
-/* Felles topplinje: rød med løpebaner, hvit meny og røde ikoner. Forsiden har en høyere utgave i index.html. */
-.toppbar { position: sticky; top: 0; z-index: 30; color: #fff; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3000' height='110' viewBox='0 0 3000 110'%3E%3Cg fill='none' stroke='%23fff'%3E%3Cpath d='M0 22H2720A260 260 0 0 1 2980 282' stroke-width='20' stroke-opacity='.055'/%3E%3Cpath d='M0 12H2720A270 270 0 0 1 2990 282' stroke-width='1.4' stroke-opacity='.24'/%3E%3Cpath d='M0 32H2720A250 250 0 0 1 2970 282' stroke-width='1.4' stroke-opacity='.24'/%3E%3Cpath d='M0 62H2720A220 220 0 0 1 2940 282' stroke-width='20' stroke-opacity='.055'/%3E%3Cpath d='M0 52H2720A230 230 0 0 1 2950 282' stroke-width='1.4' stroke-opacity='.24'/%3E%3Cpath d='M0 72H2720A210 210 0 0 1 2930 282' stroke-width='1.4' stroke-opacity='.24'/%3E%3C/g%3E%3C/svg%3E") right top / 3000px 110px no-repeat, linear-gradient(90deg, light-dark(#CD462C, #A83320) 45%, light-dark(#DC5A38, #B5432A)); }
-.toppbar .inn { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 16px; }
-.toppbar .logo { font: 800 42px/1 var(--tall, "Barlow Condensed", sans-serif); color: #fff; text-decoration: none; letter-spacing: .3px; margin: 0; }
+/* Felles uttrykk for alle undersider: rød topp med enkel tekstmeny, bred Archivo i titlene, rette kanter og streker i stedet for kort.
+   Lastes sist, så reglene her gjelder foran sidens egne. Forsiden har samme uttrykk i index.html. */
+.toppbar { color: #fff; background: light-dark(#BE4229, #8F2F1C); }
+.toppbar .inn { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; }
+.toppbar .logo { font: 800 40px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; color: #fff; text-decoration: none; margin: 0; }
 .toppbar .logo .o1 { color: #FFD9A8; } .toppbar .logo .o2 { color: #A5EBD9; }
-.toppbar .meny { display: flex; gap: 2px; flex: 1 1 auto; max-width: 520px; margin: 0; padding: 4px; border-radius: 20px; background: light-dark(#fff, #1C1E21); box-shadow: 0 8px 22px -8px rgba(70,16,6,.5); }
-.toppbar .meny a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 50px; padding: 0 2px;
-  border: 0; border-radius: 16px; background: none; color: light-dark(#16181D, #F1F0EC); text-decoration: none;
-  font: 600 13px/1 Barlow, system-ui, sans-serif; white-space: nowrap; opacity: 1; transition: background .15s; }
-.toppbar .meny a:hover, .toppbar .meny a:focus-visible, .toppbar .meny a[aria-current="page"] { background: light-dark(#FBE9E4, #3A2420); }
-.toppbar .meny svg, .tillitsstripe svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; position: static; }
-.toppbar .meny svg { color: light-dark(#C9432A, #F0765A); }
-@media (max-width: 374px) { .toppbar .logo { font-size: 36px; } .toppbar .meny a { font-size: 12px; } .toppbar .inn { gap: 10px; } }
-@media (min-width: 700px) { .toppbar .inn { padding: 14px 16px; } .toppbar .logo { font-size: 52px; } .toppbar .meny { border-radius: 22px; } .toppbar .meny a { min-height: 56px; border-radius: 18px; font-size: 16px; } .toppbar .meny svg { width: 24px; height: 24px; } }
-.tillitsstripe { background: #16181D; color: #fff; }
-.tillitsstripe .inn { max-width: 1100px; margin: 0 auto; padding: 8px 16px; }
-.tillitsstripe .tillit { display: flex; align-items: flex-start; gap: 8px; line-height: 1.35; font-size: 14px; margin: 0; opacity: 1; }
-.tillitsstripe .tillit svg { width: 18px; height: 18px; margin-top: 1px; color: #3DB39C; }
-/* Sider med rød overskrift under toppen: alt blir ett rødt felt, uten svart stripe og uten streker bak teksten. */
-.tillitsstripe:has(+ .bane) { background: linear-gradient(90deg, light-dark(#C9432A, #A53220) 45%, light-dark(#D05032, #AC3C26)); border-top: 1px solid rgba(255,255,255,.18); }
-.tillitsstripe:has(+ .bane) .tillit svg { color: #FFD9A8; }
-.tillitsstripe + .bane, .toppbar.kompakt + .bane { background: linear-gradient(90deg, light-dark(#C9432A, #A53220) 45%, light-dark(#D05032, #AC3C26)); }
-.tillitsstripe + .bane > svg, .toppbar.kompakt + .bane > svg { display: none; }
+.toppbar .meny { display: flex; gap: clamp(9px, 3.3vw, 18px); }
+.toppbar .meny a { color: #fff; font: 600 clamp(14px, 3.9vw, 16px)/1.5 Archivo, system-ui, sans-serif; text-decoration: none; padding: 12px 0; white-space: nowrap; }
+.toppbar .meny a:hover, .toppbar .meny a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.toppbar :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+h1, h2 { font-stretch: 120%; font-weight: 850; letter-spacing: -.02em; text-wrap: balance; }
+.inn > h1:first-child, .bane h1 { font-size: clamp(31px, 8.6vw, 64px); line-height: 1.03; overflow-wrap: break-word; }
+/* Tittel og ingress ligger på det røde feltet i full bredde, rett under menyen. */
+main.inn > h1:first-child, main.inn > h1:first-child + .ingress { background: light-dark(#BE4229, #8F2F1C); color: #fff; margin: 0; box-shadow: 0 0 0 100vmax light-dark(#BE4229, #8F2F1C); clip-path: inset(0 -100vmax); }
+main.inn > h1:first-child { padding: 22px 0 18px; }
+main.inn > h1:first-child + .ingress { padding: 0 0 30px; margin-bottom: 28px; }
+main.inn > h1:first-child + :not(.ingress) { margin-top: 28px; }
+.bane { background: light-dark(#BE4229, #8F2F1C) !important; } .bane > svg { display: none; }
+@media (min-width: 700px) { .toppbar .inn { padding: 18px 20px 14px; } .toppbar .logo { font-size: 52px; } .toppbar .meny { gap: 32px; } .toppbar .meny a { font-size: 18px; } main.inn > h1:first-child { padding-top: 38px; } main.inn > h1:first-child + .ingress { padding-bottom: 42px; } }
+h1, h2 { font-stretch: 120% !important; font-weight: 850 !important; }
+main.inn > h1:first-child + .ingress { margin-top: -1px; }
+.inn, .inn2 { padding-left: 20px; padding-right: 20px; }
+/* Streker i stedet for kort. */
+.kort a, .boks, .minsko, .teaser { background: none; border: 0; border-top: 3px solid var(--ink); }
+.kort { gap: 0; }
+.kort a { padding: 14px 0 16px; border-top-width: 2px; } .kort a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.boks { padding: 18px 0; border-bottom: 3px solid var(--ink); }
+.teaser { color: var(--ink); padding: 13px 0; border-bottom: 3px solid var(--ink); font-size: 16.5px; }
+.teaser.stor { background: #1B4634; border: 0; padding: 26px 22px; } .teaser .tknapp { color: #17181A; border-top: 5px solid #17181A; font-size: 18px; }
+main select, main input:not([type=checkbox]):not([type=radio]) { border: 0 !important; border-bottom: 3px solid var(--ink) !important; background-color: transparent !important; padding-left: 2px !important; }
+main option { background: light-dark(#fff, #1F2124); color: var(--ink); }
+main button[aria-pressed="true"] { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--bg) !important; } main button[aria-pressed="true"] small { color: inherit !important; }
+.foto img { border-radius: 0; }
+/* Eget bilde rett under det røde feltet: helt ut i kanten på mobil. */
+main.inn > .ingress:has(+ .topp-foto) { margin-bottom: 0 !important; padding-bottom: 24px !important; }
+.topp-foto { margin: 0 -20px 26px; } .topp-foto img { max-height: 460px; object-fit: cover; }
+@media (min-width: 800px) { .topp-foto { margin: 0 0 32px; position: relative; } .topp-foto::before { content: ""; position: absolute; inset: -1px 0 45%; background: light-dark(#BE4229, #8F2F1C); box-shadow: 0 0 0 100vmax light-dark(#BE4229, #8F2F1C); clip-path: inset(0 -100vmax); z-index: -1; } main.inn { position: relative; z-index: 0; } }
+/* Størrelsessiden og listene: en resultatliste, ikke en rekke kort. */
+.inn2 .minsko { padding: 20px 0; border-bottom: 3px solid var(--ink); margin-top: 28px; }
+.inn2 .profil { margin-top: 24px; background: #1B4634; padding: 16px; } .profil .ikon circle { fill: #1B4634; }
+.grid { gap: 0 48px; } .grid .kort { background: none; border: 0; border-top: 2px solid var(--linje); padding: 15px 0 !important; }
+.modellrad { background: none; color: var(--ink); padding: 0; font-size: 15px; }
+.filterknapp { background: none !important; border: 0 !important; border-top: 3px solid var(--ink) !important; border-bottom: 3px solid var(--ink) !important; padding: 12px 0 !important; }
+.resultat h2 { font-size: 28px; }
+.fane, .nullstill { background: none; border: 2px solid var(--ink); }
+.velger { background: var(--bg); } @media (min-width: 700px) { .velger { padding: 20px 0; } }
+.arktopp { background: var(--bg); }
+:root { --kort: var(--bg) !important; }
+.grid .kort a { border: 0; padding: 0; } .grid .kort { border-top-color: var(--ink); } .grid .kort:hover .modell { text-decoration-color: currentColor; }
+.bane .inn { max-width: 1160px; padding: 12px 20px 26px; } .inn2 { max-width: 1160px; }
+.minsko:not(.start):not([open]) + .filterknapp, .minsko.start + .filterknapp { border-top: 0 !important; }
+main.inn > h1:first-child { margin-top: -1px; }
+/* På PC står teksten i linje med logoen, i en smal spalte som er lett å lese. */
+@media (min-width: 800px) { main.inn { max-width: 1160px; } main.inn > :not(h1:first-child) { max-width: 760px; } }

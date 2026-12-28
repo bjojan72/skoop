@@ -8,39 +8,39 @@
 <meta name="description" content="Se hvilken størrelse du skal ha i Brooks Ghost Max 3 ut fra skoen du bruker i dag, og hva modellen er laget for.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/guide/guide.css">
 <style>
 .rull { overflow-x: auto; margin: 8px 0 20px; }
 .tabell { border-collapse: collapse; width: 100%; max-width: 520px; font-variant-numeric: tabular-nums; }
 .tabell th, .tabell td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--linje); white-space: nowrap; }
 .tabell th { font-weight: 600; color: var(--soft); font-size: 15px; }
-.tabell td:first-child { font: 800 20px/1 var(--tall); }
+.tabell td:first-child { font: 800 15.6px/1 var(--tall); }
 .merkevalg { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 24px; padding: 0; list-style: none; }
-.merkevalg a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--kort); border: 1.5px solid var(--linje); color: var(--ink); font-weight: 600; text-decoration: none; }
-.merkevalg a[aria-current] { background: light-dark(#E4F1EE, #17352F); border: 2px solid light-dark(#1F7A6B, #4CC3AC); color: light-dark(#155C50, #7FDCC8); }
+.merkevalg a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 0; background: var(--kort); border: 1.5px solid var(--linje); color: var(--ink); font-weight: 600; text-decoration: none; }
+.merkevalg a[aria-current] { background: light-dark(#E6EFE9, #17352F); border: 2px solid light-dark(#1B4634, #4CC3AC); color: light-dark(#1B4634, #7FDCC8); }
 .kildelinje { color: var(--soft); font-size: 15px; }
 .tabell.tett th, .tabell.tett td { padding: 9px 8px; }
 .tabell.tett td:first-child { white-space: normal; }
 .tabell.tett td { font-size: 16px; }
-.spes { width: auto; min-width: min(100%, 340px); } .spes th[scope=row] { font-size: 16px; } .tabell.spes td, .tabell.spes td:first-child { font: 600 17px Barlow, sans-serif; white-space: normal; vertical-align: top; } .spes small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); white-space: nowrap; }
+.spes { width: auto; min-width: min(100%, 340px); } .spes th[scope=row] { font-size: 16px; } .tabell.spes td, .tabell.spes td:first-child { font: 600 17px Archivo, sans-serif; white-space: normal; vertical-align: top; } .spes small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); white-space: nowrap; }
 .merkelapper { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; padding: 0; list-style: none; }
-.merkelapper li { padding: 7px 12px; border-radius: 10px; background: var(--kort); border: 1.5px solid var(--linje); font-weight: 600; font-size: 15px; }
-.raad { border-left: 4px solid light-dark(#1F7A6B, #4CC3AC); background: light-dark(#E4F1EE, #17352F); padding: 14px 16px; border-radius: 0 12px 12px 0; margin: 12px 0; }
+.merkelapper li { padding: 7px 12px; border-radius: 0; background: var(--kort); border: 1.5px solid var(--linje); font-weight: 600; font-size: 15px; }
+.raad { border-left: 4px solid light-dark(#1B4634, #4CC3AC); background: light-dark(#E6EFE9, #17352F); padding: 14px 16px; border-radius: 0; margin: 12px 0; }
 .raad p { margin: 0 0 6px; } .raad p:last-child { margin: 0; }
 .modelliste { columns: 2; column-gap: 18px; padding: 0; list-style: none; margin: 10px 0 22px; }
 .modelliste li { margin: 0 0 8px; break-inside: avoid; }
-.kalk { background: var(--kort); border: 1.5px solid var(--linje); border-radius: 16px; padding: 16px; margin: 12px 0 22px; }
+.kalk { background: var(--kort); border: 1.5px solid var(--linje); border-radius: 0; padding: 16px; margin: 12px 0 22px; }
 .kalk .felt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .kalk label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); }
-.kalk select { width: 100%; min-height: 48px; margin-top: 4px; border: 1.5px solid var(--linje); border-radius: 12px; background: var(--bg, #fff); color: var(--ink); font: 600 17px Barlow, sans-serif; padding: 0 10px; }
-.kalk output { display: block; margin-top: 14px; font-size: 17px; } .kalk output b { font: 800 30px/1 var(--tall); }
+.kalk select { width: 100%; min-height: 48px; margin-top: 4px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--bg, #fff); color: var(--ink); font: 600 17px Archivo, sans-serif; padding: 0 10px; }
+.kalk output { display: block; margin-top: 14px; font-size: 17px; } .kalk output b { font: 800 23.4px/1 var(--tall); }
 </style>
 <script src="/popup.js"></script>
 <link rel="stylesheet" href="/topp.css">
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
-<meta name="theme-color" content="#C9432A">
+<meta name="theme-color" content="#BE4229">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Skoop">
 <meta property="og:locale" content="nb_NO">
@@ -55,10 +55,10 @@
 <div class="toppbar kompakt"><div class="inn">
   <a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a>
   <nav class="meny" aria-label="Hovedmeny">
-    <a href="/sok/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Størrelse</a>
-    <a href="/guide/finn-lopesko/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>Alle sko</a>
-    <a href="/guide/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V19.5"/></svg>Guider</a>
-    <a href="/om/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Om</a>
+    <a href="/sok/">Størrelse</a>
+    <a href="/guide/finn-lopesko/">Alle sko</a>
+    <a href="/guide/" aria-current="page">Guider</a>
+    <a href="/om/">Om</a>
   </nav>
 </div></div>
 
@@ -96,39 +96,39 @@ f.addEventListener('change', regn); regn();
 
 <h3>Herre: fra andre merker til Ghost Max 3</h3>
 <div class="rull"><table class="tabell tett"><tr><th>Du bruker</th><th>42</th><th>43</th><th>44</th></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">adidas</td><td>ca. 42</td><td>ca. 42,5</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Altra</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Asics</td><td>ca. 42</td><td>–</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Craft</td><td>ca. 42,5</td><td>ca. 43</td><td>ca. 44,5</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Hoka</td><td>ca. 42</td><td>ca. 42,5</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Icebug</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 44,5</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">inov8</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">La Sportiva</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 45</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Mizuno</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 44,5</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">New Balance</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Nike</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">NNormal</td><td>ca. 42,5</td><td>ca. 43</td><td>ca. 44,5</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">On</td><td>ca. 41</td><td>ca. 43</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Puma</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 44,5</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Salomon</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44,5</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Saucony</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr></table></div>
+<tr><td style="font:600 16px Archivo,sans-serif">adidas</td><td>ca. 42</td><td>ca. 42,5</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Altra</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Asics</td><td>ca. 42</td><td>–</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Craft</td><td>ca. 42,5</td><td>ca. 43</td><td>ca. 44,5</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Hoka</td><td>ca. 42</td><td>ca. 42,5</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Icebug</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 44,5</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">inov8</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">La Sportiva</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 45</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Mizuno</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 44,5</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">New Balance</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Nike</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">NNormal</td><td>ca. 42,5</td><td>ca. 43</td><td>ca. 44,5</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">On</td><td>ca. 41</td><td>ca. 43</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Puma</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 44,5</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Salomon</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44,5</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Saucony</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr></table></div>
 <h3>Dame: fra andre merker til Ghost Max 3</h3>
 <div class="rull"><table class="tabell tett"><tr><th>Du bruker</th><th>38</th><th>39</th><th>40</th></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">adidas</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Altra</td><td>ca. 38</td><td>ca. 39</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Craft</td><td>ca. 38,5</td><td>–</td><td>ca. 40,5</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Hoka</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Icebug</td><td>ca. 38,5</td><td>ca. 39</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">inov8</td><td>ca. 38</td><td>–</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">La Sportiva</td><td>ca. 38,5</td><td>ca. 39</td><td>ca. 40,5</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Mizuno</td><td>ca. 38,5</td><td>ca. 40</td><td>ca. 40,5</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">New Balance</td><td>ca. 38,5</td><td>ca. 39</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Nike</td><td>ca. 38</td><td>ca. 39</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">NNormal</td><td>ca. 38,5</td><td>ca. 39</td><td>ca. 40,5</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">On</td><td>ca. 37,5</td><td>ca. 39</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Puma</td><td>ca. 38,5</td><td>ca. 40</td><td>ca. 40,5</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Salomon</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Barlow,sans-serif">Saucony</td><td>ca. 38</td><td>ca. 39</td><td>ca. 40</td></tr></table></div>
+<tr><td style="font:600 16px Archivo,sans-serif">adidas</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Altra</td><td>ca. 38</td><td>ca. 39</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Craft</td><td>ca. 38,5</td><td>–</td><td>ca. 40,5</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Hoka</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Icebug</td><td>ca. 38,5</td><td>ca. 39</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">inov8</td><td>ca. 38</td><td>–</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">La Sportiva</td><td>ca. 38,5</td><td>ca. 39</td><td>ca. 40,5</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Mizuno</td><td>ca. 38,5</td><td>ca. 40</td><td>ca. 40,5</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">New Balance</td><td>ca. 38,5</td><td>ca. 39</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Nike</td><td>ca. 38</td><td>ca. 39</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">NNormal</td><td>ca. 38,5</td><td>ca. 39</td><td>ca. 40,5</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">On</td><td>ca. 37,5</td><td>ca. 39</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Puma</td><td>ca. 38,5</td><td>ca. 40</td><td>ca. 40,5</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Salomon</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Archivo,sans-serif">Saucony</td><td>ca. 38</td><td>ca. 39</td><td>ca. 40</td></tr></table></div>
 <p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at merket ikke lager den størrelsen.</p>
 
 <h2>Hva er Ghost Max 3 laget for?</h2>

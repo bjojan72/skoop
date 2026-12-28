@@ -8,13 +8,13 @@
 <meta name="description" content="Korte og ærlige guider om løpesko: hvordan du velger riktig sko, løping på vinterføre og når det er tid for nye sko.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="guide.css">
 <script src="/popup.js"></script>
 <link rel="stylesheet" href="/topp.css">
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
-<meta name="theme-color" content="#C9432A">
+<meta name="theme-color" content="#BE4229">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skoop">
 <meta property="og:locale" content="nb_NO">
@@ -26,7 +26,7 @@
 <style>
 .gsok { display: block; margin: 0 0 8px; }
 .gsok span { display: block; font-weight: 600; font-size: 15px; color: var(--soft); margin-bottom: 4px; }
-.gsok input { width: 100%; min-height: 52px; padding: 0 14px; border: 1.5px solid var(--linje); border-radius: 12px; background: var(--kort); color: var(--ink); font: 500 17px Barlow, sans-serif; }
+.gsok input { width: 100%; min-height: 52px; padding: 0 14px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--kort); color: var(--ink); font: 500 17px Archivo, sans-serif; }
 .gsok input:focus { outline: 2px solid var(--bane); outline-offset: 1px; }
 .gkat h2 { margin: 28px 0 0; }
 .gkat .kort { margin: 10px 0 0; }
@@ -37,15 +37,16 @@
 <div class="toppbar kompakt"><div class="inn">
   <a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a>
   <nav class="meny" aria-label="Hovedmeny">
-    <a href="/sok/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Størrelse</a>
-    <a href="/guide/finn-lopesko/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>Alle sko</a>
-    <a href="/guide/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V19.5"/></svg>Guider</a>
-    <a href="/om/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Om</a>
+    <a href="/sok/">Størrelse</a>
+    <a href="/guide/finn-lopesko/">Alle sko</a>
+    <a href="/guide/" aria-current="page">Guider</a>
+    <a href="/om/">Om</a>
   </nav>
 </div></div>
 <main class="inn">
 <h1>Løpeguider</h1>
 <p class="ingress">Slik finner du sko som passer foten din, og får dem til å vare.</p>
+<figure class="foto topp-foto"><img src="/grafikk/sko-pa-benk.webp" width="1100" height="558" alt="To ulike par løpesko på en trebenk"></figure>
 <label class="gsok"><span>Søk i guider og modeller</span><input id="gsok" type="search" placeholder="piggsko, bred fot, Clifton" autocomplete="off" enterkeyhint="search"></label>
 <p id="gtom" hidden>Ingen treff. Prøv et annet ord, eller se alle guidene under.</p>
 <div id="gmod" class="kort" hidden></div>
