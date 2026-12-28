@@ -22,3 +22,4 @@ Hver linje er en commit vi kan gå tilbake til. Angre alt etter et punkt: `git r
 - 2026-12-28 uten-eksempelpriser: `23fbe48`
 - 2026-12-28 ny-forside: `674f43c`
 - 2026-12-28 farger: `2c752d3`
+- 2026-12-28 forside-gul: `6b98c801`
