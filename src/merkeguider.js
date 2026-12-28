@@ -10,6 +10,7 @@ import { BREDDER } from '../data/bredder.js';
 import { passformFor, egenskaperFor, UNDERLAG, BRUK } from './data/modeller.js';
 import { VEKT, DROPP, PLATE, SAALE, BREDDE, SORTER } from './filter.js';
 import { raderFor, kortFortalt, vektLik, storrelser, storrelseI, navnFor, MANGLER } from './sammenlign.js';
+import { prisblokk, prisliste, PRISSTIL, norskDato } from './prisblokk.js';
 import { DUELLER } from '../data/dueller.js';
 import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, visEu, modellAvvik } from './passform.js';
 
@@ -19,6 +20,8 @@ const ROT = new URL('../', import.meta.url);
 const ADRESSE = 'https://skooper.no';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cm = (mm) => (mm / 10).toLocaleString('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+// Pris og lager hentes om natten av src/butikkpriser.js.
+const PRISER = JSON.parse(await readFile(new URL('data/butikkpriser.json', ROT), 'utf8'));
 const slug = (m) => m.replace(/ /g, '-');
 const rader = (tabell) => Object.entries(tabell).map(([eu, mm]) => [Number(eu), mm]).sort((a, b) => a[0] - b[0]);
 const genitiv = (navn) => (/s$/i.test(navn) ? `${navn}'` : `${navn}s`);
@@ -462,7 +465,7 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
 ${egne.length ? raadblokk(egne, like) : hokaDame ? `<div class="raad"><p><b>Dame: Hoka har endret EU-størrelsene på denne modellen. Bruker du Hoka fra før, anbefaler Hoka en halv størrelse ned. Er du ny hos Hoka, velger du vanlig størrelse.</b></p><p class="kildelinje"><a href="https://www.hoka.com/en/al/sizing-information.html" rel="nofollow noopener">Kilde: Hokas størrelsesside</a></p></div>\n<p class="kildelinje">For herre har vi ikke funnet noe eget råd.</p>` : `<p>${r.treff ? `Vi har ikke funnet noe eget størrelsesråd fra ${esc(navn)} for ${esc(r.modell)}.` : `${esc(navn)} gir ikke noe eget størrelsesråd for ${esc(r.modell)} på produktsiden sin.`}${bar ? ` ${esc(bar.merknad[r.modell] || '')}</p>` : ` Da gjelder ${esc(genitiv(navn))} vanlige størrelsestabell, som ${egen ? 'står lenger ned på siden.' : `du finner i <a href="/guide/storrelse/${slug(m)}/">${esc(navn)} størrelsesguide</a>.`}</p>`}`}
 ${generelle.length ? raadblokk(generelle, generelle.length === kjonnene.length) : ''}
 ${egne.length && egne.length < kjonnene.length ? `<p class="kildelinje">Rådet gjelder ${esc(egne[0][0])}modellen. For ${esc(kjonnene.find((k) => !egne.some(([x]) => x === k)))} har vi ikke funnet noe eget råd.</p>` : ''}
-
+${prisblokk(PRISER, `${r.merke} ${r.modell}`)}
 ${altraform(r)}${skala ? `<h2>Er ${esc(r.modell)} smal eller bred?</h2>\n<p><b>${esc(skala)}.</b> 1 er smalest og 5 er bredest.</p>\n<p class="kildelinje"><a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a></p>\n\n` : ''}${bar ? bareStorrelser(r, m) : egen ? `<h2>${esc(genitiv(navn))} egen størrelsestabell</h2>\n${egne.length ? `<p>Rådet over går foran tabellen.</p>\n` : ''}${egenTabell(m)}\n<p>${esc(ikkeOmregning(navn))}</p>` : `<h2>Din størrelse i ${esc(r.modell)}</h2>
 <p>Velg merket og størrelsen på en løpesko som passer deg i dag.</p>
 <form class="kalk" id="kalk" data-merke="${esc(m)}" data-modell="${esc(r.modell)}" onsubmit="return false">
@@ -561,6 +564,25 @@ function avvikliste(liste) {
     const tekst = (like ? [l[0]] : l).map(([k, x]) => `${like ? 'Herre og dame' : k === 'dame' ? 'Dame' : 'Herre'}: ${x.tekst.replace(/ på denne modellen$/, '')}.`).join(' ');
     return `<li><b>${modellnavn(r)}</b><span>${esc(tekst)}</span></li>`;
   }).join('')}</ul></section>`).join('\n');
+}
+// Alle løpeskoene butikken fører, også de vi ikke har egen modellside for.
+function prisside() {
+  const lenke = (m) => { const r = m.egen && MODELLER.find((x) => `${x.merke} ${x.modell}` === m.navn); return r ? `/guide/storrelse/${modellsti(r)}` : null; };
+  const { html, inne } = prisliste(PRISER, lenke);
+  const beskrivelse = `Se pris og størrelser på lager for ${PRISER.modeller.length} løpesko hos ${PRISER.butikk}. Velg din størrelse, og se bare skoene som finnes i den.`;
+  return `${hode({ tittel: 'Løpesko på lager i din størrelse, med pris', beskrivelse, mappe: 'guide/', sti: 'priser/', brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Løpesko med pris', `${ADRESSE}/guide/priser/`]] })}
+<main class="inn">
+<h1>Løpesko på lager i din størrelse</h1>
+<p class="ingress">Alle løpesko for voksne vi har funnet hos ${esc(PRISER.butikk)}: ${PRISER.modeller.length} modeller, ${inne} på lager ${norskDato(PRISER.hentet)}.</p>
+<p>Dette er én butikk, så vi vet ikke om prisen er den laveste. Vi legger til flere butikker når avtalene er klare. Usikker på størrelsen? <a href="/">Regn den ut først</a>.</p>
+<style>${PRISSTIL}
+.prissko { border-bottom: 0; margin: 0; } .prissko[hidden] { display: none; } .prissko .kjrad:last-child { border-bottom: 0; } .skonavn { margin: 0; font-size: 23px; }</style>
+${html}
+${bunn}
+</main>
+</body>
+</html>
+`;
 }
 function smaside() {
   const merker = [...new Set(SMA.map(([r]) => merkenavn(r)))], teller = (m) => SMA.filter(([r]) => merkenavn(r) === m).length;
@@ -965,6 +987,8 @@ await writeFile(new URL('guide/finn-lopesko/index.html', ROT), finnside(smldata)
 
 await mkdir(new URL('guide/stabile-lopesko/', ROT), { recursive: true });
 await writeFile(new URL('guide/stabile-lopesko/index.html', ROT), stabilside());
+await mkdir(new URL('guide/priser/', ROT), { recursive: true });
+await writeFile(new URL('guide/priser/index.html', ROT), prisside());
 await mkdir(new URL('guide/sma-i-storrelsen/', ROT), { recursive: true });
 await writeFile(new URL('guide/sma-i-storrelsen/index.html', ROT), smaside());
 await settInnBreddeliste('guide/bred-fot/index.html', ['bred', 'ekstra']);
