@@ -14,12 +14,14 @@ fra="$(git rev-parse origin/main)"; til="$(git rev-parse HEAD)"
 git merge-base --is-ancestor "$fra" "$til" || stopp "main har fått nye commits. Kjør git rebase origin/main og npm run merkeguider først."
 echo "1/4 Tester"; npm test --silent >/dev/null 2>&1 || stopp "testene feiler. Ingenting er sendt ut."
 echo "2/4 Sender ut $(git rev-list --count "$fra..$til") commit(s) fra $gren"
+sendt="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 git push -q origin "$til:refs/heads/main"
 git switch -q main && git merge -q --ff-only "$til"
 echo "3/4 Venter på GitHub"
 status=""
 for _ in $(seq 60); do
-  status="$(gh run list -R bjojan72/skoop --workflow pages-build-deployment --commit "$til" -L 1 --json status,conclusion -q '.[0] | .status + " " + (.conclusion // "")' 2>/dev/null || true)"
+  # Byggingen kjennes igjen på tidspunktet. GitHub oppgir av og til forrige commit på en ny bygging.
+  status="$(gh run list -R bjojan72/skoop --workflow pages-build-deployment -L 5 --json status,conclusion,createdAt -q "[.[] | select(.createdAt >= \"$sendt\")][0] | if . then .status + \" \" + (.conclusion // \"\") else \"\" end" 2>/dev/null || true)"
   case "$status" in "completed success") break ;; completed*) stopp "GitHub klarte ikke å bygge siden ($status). Den gamle siden ligger ute." ;; esac
   sleep 5
 done
