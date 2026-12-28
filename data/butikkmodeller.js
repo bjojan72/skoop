@@ -1,5 +1,5 @@
 // Løpesko i butikkfeeden som ikke finnes i vår egen katalog, eller som er en annen utgave enn vår (for eksempel GTX).
-// De får pris og lager på guide/priser/, men ingen egen modellside før vi har lest merkets egne tall.
+// De får pris og lager på guide/priser/, men egen modellside først når navnet også står i data/modellkatalog.js.
 // [mønster i butikkens navn, navnet vi viser]. Første treff gjelder, og listen går foran treff i katalogen.
 export const BUTIKKMODELLER = [
   [/adidas pureboost 5/i, 'adidas Pureboost 5'],
@@ -33,7 +33,7 @@ export const BUTIKKMODELLER = [
   [/mizuno wave daichi 8 gtx/i, 'Mizuno Wave Daichi 8 GTX'],
   [/mizuno wave equate 6/i, 'Mizuno Wave Equate 6'],
   [/mizuno wave inspire 20/i, 'Mizuno Wave Inspire 20'],
-  [/mizuno wave neo wind/i, 'Mizuno Neo Wind'],
+  [/mizuno wave neo wind/i, 'Mizuno Wave Neo Wind'],
   [/mizuno wave sky 8/i, 'Mizuno Wave Sky 8'],
   [/mizuno wave skyrise 4/i, 'Mizuno Wave Skyrise 4'],
   [/mizuno wave skyrise 5/i, 'Mizuno Wave Skyrise 5'],
@@ -44,7 +44,7 @@ export const BUTIKKMODELLER = [
   [/salming trail hydro/i, 'Salming Trail Hydro'],
   [/salomon alphaglide gtx/i, 'Salomon Alphaglide GTX'],
   [/salomon ultra flow (2 gtx|gtx 2)/i, 'Salomon Ultra Flow 2 GTX'],
-  [/salomon xa pro v9 gtx/i, 'Salomon XA Pro V9 GTX'],
+  [/salomon xa pro v9 gtx/i, 'Salomon XA Pro 3D V9 GTX'],
   [/scott pursuit/i, 'Scott Pursuit'],
   [/under armour w charged breeze/i, 'Under Armour Charged Breeze'],
   [/under armour w mojo 2/i, 'Under Armour Mojo 2'],

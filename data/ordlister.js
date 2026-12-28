@@ -48,4 +48,5 @@ export const MERKE_ALIAS = {
   on: 'On',
   'on running': 'On',
   salomon: 'Salomon',
+  diadora: 'Diadora', merrell: 'Merrell', salming: 'Salming', 'under armour': 'Under Armour', cmp: 'CMP',
 };

@@ -35,7 +35,7 @@ test('fotlengde fra offisielle tabeller', () => {
   assert.equal(fotlengde('Hoka', 44), 272);
   assert.equal(fotlengde('Hoka', 42 + 2 / 3), 264);
   assert.equal(fotlengde('Nike', 42.5), 261.9);
-  assert.equal(fotlengde('Salming', 44), null);
+  assert.equal(fotlengde('Endurance', 44), null);
 });
 
 test('Hoka 44 blir Nike 44, og Nike 44 blir Hoka 44', () => {
@@ -66,7 +66,7 @@ test('Saucony regnes fra merkets US-størrelse og vises som anslag', () => {
 });
 
 test('ukjent merke gir ikke noe svar', () => {
-  assert.equal(storrelseIMerke({ merke: 'Salming', str: 44, passform: 'passe' }, 'Hoka'), null);
+  assert.equal(storrelseIMerke({ merke: 'Endurance', str: 44, passform: 'passe' }, 'Hoka'), null);
 });
 
 test('tredjedeler vises som brøk', () => {
@@ -403,7 +403,7 @@ test('spesifikasjonene er plausible, har merkets egen kilde og treffer en modell
   const { SPESIFIKASJONER } = await import('../data/spesifikasjoner.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`));
-  const VERTER = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', NNormal: 'nnormal.com', Asics: 'asics.com', adidas: /^www\.adidas\.(com|no|co\.uk)$/, Altra: 'altrarunning.com', Craft: 'craftsportswear.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: /salomon\.(com|jp)$/, Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk|no|com\.hk|com\.sg)$/, VJ: /vj(shoes|sport)\./ };
+  const VERTER = { Diadora: 'diadora.com', Merrell: 'merrell.com', 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', NNormal: 'nnormal.com', Asics: 'asics.com', adidas: /^www\.adidas\.(com|no|co\.uk)$/, Altra: 'altrarunning.com', Craft: 'craftsportswear.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: /salomon\.(com|jp)$/, Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk|no|com\.hk|com\.sg)$/, VJ: /vj(shoes|sport)\./ };
   const sett = new Set();
   for (const s of SPESIFIKASJONER) {
     const id = `${s.merke}|${s.modell}|${s.kjonn}`;
@@ -591,4 +591,21 @@ test('ingen oppdiktede priser er publisert, og guidesiden har riktige tall', asy
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const antall = new Set(MODELLKATALOG.map((r) => `${r.merke} ${r.modell}`)).size;
   for (const [, n] of (await les('guide/index.html')).matchAll(/over (\d+) modeller/g)) assert.ok(antall > Number(n) && antall - n < 100, `${antall} modeller`);
+});
+
+test('Butikkmodellene: nye merker, riktig modell og egen side fra prislisten', async () => {
+  const { katalograd } = await import('../src/data/modeller.js');
+  const { finnModell } = await import('../src/butikkpriser.js');
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  const { readFile } = await import('node:fs/promises');
+  assert.equal(fotlengde('Diadora', 42, 'dame'), 265);
+  assert.equal(fotlengde('Merrell', 42, 'dame'), fotlengde('Merrell', 42, 'herre'));
+  // Samme EU skal gi samme fot for herre og dame hos merkene vi anslår, innenfor en halv størrelse.
+  for (const m of ['Merrell', 'Salming', 'Under Armour', 'CMP']) assert.ok(Math.abs(fotlengde(m, 42, 'dame') - fotlengde(m, 42, 'herre')) < 4.3, m);
+  assert.equal(katalograd('Brooks Ghost Trail 2 herre').modell, 'Ghost Trail 2');
+  assert.equal(katalograd('Brooks Cascadia 19 herre').modell, 'Cascadia 19');
+  assert.deepEqual(finnModell({ merke: 'Salomon', navn: 'Salomon XA Pro V9 GTX Herre', kategori: '' }), { egen: true, navn: 'Salomon XA Pro 3D V9 GTX' });
+  assert.deepEqual(finnModell({ merke: 'Salming', navn: 'Salming Greyhound Herre', kategori: '' }), { egen: false, navn: 'Salming Greyhound' });
+  const navn = new Set(MODELLKATALOG.map((r) => `${r.merke} ${r.modell}`));
+  for (const m of JSON.parse(await readFile(new URL('../data/butikkpriser.json', import.meta.url), 'utf8')).modeller) assert.equal(m.egen, navn.has(m.navn), m.navn);
 });

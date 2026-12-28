@@ -38,12 +38,15 @@
   <url><loc>https://skooper.no/guide/storrelse/altra/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/asics/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/brooks/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/cmp/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/craft/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/diadora/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/ezinne/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/hoka/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/icebug/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/inov8/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/la-sportiva/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/merrell/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/new-balance/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/nike/</loc></url>
@@ -51,8 +54,10 @@
   <url><loc>https://skooper.no/guide/storrelse/northug/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/on/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/puma/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/salming/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/saucony/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/under-armour/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/vj/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/adistar-4/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/adistar-5/</loc></url>
@@ -76,11 +81,14 @@
   <url><loc>https://skooper.no/guide/storrelse/adidas/adizero-sl2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/adizero-takumi-sen-10/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/adizero-takumi-sen-11/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/adidas/pureboost-5/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/adidas/questar-3/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/supernova-prima-2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/supernova-prima-3/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/supernova-rise-2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/supernova-rise-3/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/supernova-solution-2/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/adidas/supernova-stride-2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/terrex-agravic-gtx-2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/terrex-agravic-speed-ultra-2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/terrex-agravic-speed/</loc></url>
@@ -137,6 +145,7 @@
   <url><loc>https://skooper.no/guide/storrelse/asics/gel-cumulus-27/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/asics/gel-cumulus-28/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/asics/gel-cumulus-29/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/asics/gel-fujisetsu-3-gtx/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/asics/gel-kayano-32/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/asics/gel-kayano-33/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/asics/gel-nimbus-27/</loc></url>
@@ -188,6 +197,7 @@
   <url><loc>https://skooper.no/guide/storrelse/brooks/caldera-7/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/brooks/caldera-8/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/brooks/cascadia-18/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/brooks/cascadia-19-gtx/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/brooks/cascadia-19/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/brooks/cascadia-20/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/brooks/cascadia-elite/</loc></url>
@@ -206,6 +216,7 @@
   <url><loc>https://skooper.no/guide/storrelse/brooks/ghost-max-3/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/brooks/ghost-max-4/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/brooks/ghost-trail-2/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/brooks/ghost-trail/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/brooks/glycerin-22/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/brooks/glycerin-23/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/brooks/glycerin-24/</loc></url>
@@ -265,6 +276,7 @@
   <url><loc>https://skooper.no/guide/storrelse/craft/xplor-2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/craft/xplor-pro-matryx/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/craft/xplor-pro/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/diadora/cellula-2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/ezinne/taichi-7-0-pro/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/ezinne/up-30-4-0/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/ezinne/up-30-elite-4-0/</loc></url>
@@ -365,6 +377,7 @@
   <url><loc>https://skooper.no/guide/storrelse/la-sportiva/prodigio-pro/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/la-sportiva/tempesta-gtx/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/la-sportiva/uragano-gtx/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/merrell/promorph/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/enerzy-runnerz-2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/fortrush/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/hyperwarp-elite-2/</loc></url>
@@ -387,18 +400,24 @@
   <url><loc>https://skooper.no/guide/storrelse/mizuno/revolt-4/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/sky-prime/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/skyrise-8/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-daichi-6-gtx/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-daichi-7-gtx/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-daichi-8-gtx/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-daichi-9-gtx/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-daichi-9/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-duel-pro/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-equate-6/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-equate-8/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-equate-9/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-horizon-9/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-ibuki-4/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-ibuki-5/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-inspire-20/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-inspire-22/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-inspire-23/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-mujin-11/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-neo-daichi-10/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-neo-wind/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-prophecy-15/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-rebellion-flash-3/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-rebellion-pro-2/</loc></url>
@@ -416,7 +435,10 @@
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-serene-2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-serene-3-gtx/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-serene-3/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-sky-8/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-sky-9/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-skyrise-4/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-skyrise-5/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-skyrise-6/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-skyrise-7/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/mizuno/wave-ultima-17/</loc></url>
@@ -602,6 +624,7 @@
   <url><loc>https://skooper.no/guide/storrelse/salomon/aero-glide-3/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/aero-glide-4-grvl/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/aero-glide-4/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/salomon/alphaglide-gtx/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/drx-bliss-2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/drx-defy-grvl/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/genesis-2-gtx-spike/</loc></url>
@@ -625,10 +648,12 @@
   <url><loc>https://skooper.no/guide/storrelse/salomon/spikecross-6-gtx/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/supercross-4/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/temper/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/salomon/ultra-flow-2-gtx/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/ultra-flow-2/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/ultra-glide-3/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/ultra-glide-4/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/winter-cross-spike/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/salomon/xa-pro-3d-v9-gtx/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/salomon/xa-pro-3d-v9/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/saucony/cohesion-19/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/saucony/echelon-11/</loc></url>

@@ -38,7 +38,8 @@ export function finnModell(p, katalog = MODELLKATALOG) {
   const navn = ryddNavn(p);
   if (BARN.test(navn) || /> Barn/.test(p.kategori)) return null;
   const egen = BUTIKKMODELLER.find(([re]) => re.test(navn));
-  if (egen) return { egen: false, navn: egen[1] };
+  // Navnet er likt vårt når modellen har fått egen side. Butikken skriver det av og til annerledes («XA Pro V9» for «XA Pro 3D V9»).
+  if (egen) return { egen: katalog.some((r) => `${r.merke} ${r.modell}` === egen[1]), navn: egen[1] };
   const merke = p.merke.toLowerCase(), n = flat(navn);
   const treff = katalog.filter((r) => r.merke.toLowerCase() === merke && n.includes(flat(r.modell)))
     .sort((a, b) => b.modell.length - a.modell.length)[0];

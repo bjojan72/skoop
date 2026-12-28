@@ -118,6 +118,49 @@ export const FOTLENGDE = {
     // Fotbredde i mm for Standard og Wide, fra breddeguiden på samme side. Precision ligger 5 mm under Standard.
     bredde: { 35.5: [85, 90], 36: [85, 90], 37: [87, 92], 37.5: [87, 92], 38: [89, 94], 38.5: [91, 96], 39.5: [91, 96], 40: [93, 98], 40.5: [93, 98], 41.5: [95, 100], 42: [95, 100], 42.5: [98, 103], 43: [98, 103], 44: [100, 105], 44.5: [100, 105], 45: [102, 107], 45.5: [102, 107], 46.5: [104, 109], 47: [104, 109], 48: [107, 112], 50: [107, 112] },
   },
+  diadora: {
+    // Kilde: diadora.com/en/no/sizechart, kolonnen «Foot length (mm)», lest 28.12.2026. Samme EU og fotlengde for herre og dame.
+    kilde: 'Diadoras offisielle størrelsestabell',
+    raad: { tekst: 'Er du mellom to størrelser, anbefaler Diadora den minste for tettere passform og den største for romsligere passform.', kilde: 'https://www.diadora.com/en/no/sizechart' },
+    mm: { 35: 210, 35.5: 215, 36: 220, 36.5: 225, 37: 230, 38: 235, 38.5: 240, 39: 245, 40: 250, 40.5: 255, 41: 260, 42: 265, 42.5: 270, 43: 275, 44: 280, 44.5: 285, 45: 290, 45.5: 295, 46: 300, 47: 305, 47.5: 310, 48: 315, 49: 320, 49.5: 325 },
+  },
+  merrell: {
+    // Merrell oppgir bare JPN uten forklaring (merrell.com/NO, All Size Charts, lest 28.12.2026). ANSLAG fra merkets egen US-størrelse
+    // (se fraUs). Dame-US ligger 2 over herre-US (EU 40: 9 og 7).
+    kilde: 'Merrell sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    mm: fraUs({ 7: 40, 7.5: 41, 8: 41.5, 8.5: 42, 9: 43, 9.5: 43.5, 10: 44, 10.5: 44.5, 11: 45, 11.5: 46, 12: 46.5, 12.5: 47, 13: 48, 14: 49, 15: 50, 16: 51 }, 0),
+    dame: fraUs({ 5: 35, 5.5: 35.5, 6: 36, 6.5: 37, 7: 37.5, 7.5: 38, 8: 38.5, 8.5: 39, 9: 40, 9.5: 40.5, 10: 41, 10.5: 42, 11: 42.5, 11.5: 43 }, 2),
+  },
+  salming: {
+    // Salming oppgir CM og ber deg legge 5 til 10 mm til fotlengden. CM er altså ikke foten (salming.com, Storleksguide Skor, lest 28.12.2026).
+    // ANSLAG fra merkets egen US-størrelse (se fraUs), som treffer midt i det spennet. Dame-US ligger 1,5 over herre-US (EU 42: 10 og 8,5).
+    kilde: 'Salming sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    anslagTekst: 'Salming oppgir centimeter i størrelsesguiden sin, og ber deg legge til 5 til 10 mm på fotlengden for å finne størrelsen. Tallene under er vårt anslag på selve foten, regnet fra Salmings egne amerikanske størrelser. De kan avvike med en halv størrelse.',
+    mm: fraUs({ 7.5: 40 + 2 / 3, 8: 41 + 1 / 3, 8.5: 42, 9: 42 + 2 / 3, 9.5: 43 + 1 / 3, 10: 44, 10.5: 44 + 2 / 3, 11: 45 + 1 / 3, 11.5: 46, 12: 46 + 2 / 3, 12.5: 47 + 1 / 3, 13: 48, 13.5: 48 + 2 / 3, 14: 49 + 1 / 3 }, 0),
+    dame: fraUs({ 5.5: 36, 6: 36 + 2 / 3, 6.5: 37 + 1 / 3, 7: 38, 7.5: 38 + 2 / 3, 8: 39 + 1 / 3, 8.5: 40, 9: 40 + 2 / 3, 9.5: 41 + 1 / 3, 10: 42, 10.5: 42 + 2 / 3 }, 1.5),
+  },
+  'under armour': {
+    // Under Armour skriver at CM er målt fra hæl til tå, men tommene på samme rad er kortere (US 9: 27 cm og 10 1/4 tommer = 26 cm),
+    // og flere damestørrelser deler samme CM. Tallene motsier hverandre, så fotlengden er et ANSLAG fra merkets egen US-størrelse (se fraUs).
+    // Dame-US ligger 1,5 over herre-US (EU 40: 8,5 og 7). Kilde: underarmour.no, size-guide, lest 28.12.2026.
+    kilde: 'Under Armour sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    anslagTekst: 'Under Armour oppgir både centimeter og tommer i størrelsesguiden sin, men de to stemmer ikke med hverandre. Tallene under er derfor vårt anslag, regnet fra Under Armours egne amerikanske størrelser. De kan avvike med en halv størrelse.',
+    raad: { tekst: 'Er du mellom to størrelser, anbefaler Under Armour å gå opp.', kilde: 'https://www.underarmour.no/en-no/t/size-guide/mens-footwear/' },
+    mm: fraUs({ 7: 40, 7.5: 40.5, 8: 41, 8.5: 42, 9: 42.5, 9.5: 43, 10: 44, 10.5: 44.5, 11: 45, 11.5: 45.5, 12: 46, 12.5: 47, 13: 47.5, 13.5: 48, 14: 48.5, 14.5: 49, 15: 49.5, 15.5: 50, 16: 50.5 }, 0),
+    dame: fraUs({ 5: 35.5, 5.5: 36, 6: 36.5, 6.5: 37.5, 7: 38, 7.5: 38.5, 8: 39, 8.5: 40, 9: 40.5, 9.5: 41, 10: 42, 10.5: 42.5, 11: 43, 11.5: 44, 12: 44.5 }, 1.5),
+  },
+  cmp: {
+    // CMP oppgir CM uten forklaring, og kaller størrelsen IT (cmpsport.com, «Table guide» på Altak, lest 28.12.2026). ANSLAG fra merkets
+    // egen US-størrelse (se fraUs). Dame-US ligger 1 over herre-US (42: 10 og 9). Bare hele størrelser.
+    kilde: 'CMP sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    anslagTekst: 'CMP oppgir centimeter i størrelsesguiden sin, men forklarer ikke hva som er målt. Tallene under er derfor vårt anslag, regnet fra CMPs egne amerikanske størrelser. CMP lager bare hele størrelser, så de kan avvike mer enn hos andre merker.',
+    mm: fraUs({ 6.5: 39, 7.5: 40, 8: 41, 9: 42, 10: 43, 10.5: 44, 11.5: 45, 12: 46, 13: 47 }, 0),
+    dame: fraUs({ 5.5: 36, 6: 37, 7: 38, 7.5: 39, 8.5: 40, 9: 41, 10: 42 }, 1),
+  },
   nnormal: {
     // Kilde: nnormal.com, størrelsesguiden på Kjerag 02, kolonnen «Foot (cm)», lest 27.12.2026. Samme EU og fotlengde for herre og dame.
     kilde: 'NNormals offisielle størrelsestabell',

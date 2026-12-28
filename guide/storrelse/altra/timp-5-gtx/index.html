@@ -80,7 +80,7 @@
 <form class="kalk" id="kalk" data-merke="altra" data-modell="Timp 5 GTX" onsubmit="return false">
   <div class="felt">
     <label>Sko for<select id="k-kjonn"><option value="herre">Herre</option><option value="dame">Dame</option></select></label>
-    <label>Merket du har<select id="k-merke"><option value="adidas">adidas</option><option value="asics">Asics</option><option value="brooks">Brooks</option><option value="craft">Craft</option><option value="hoka">Hoka</option><option value="icebug">Icebug</option><option value="inov8">inov8</option><option value="la sportiva">La Sportiva</option><option value="mizuno">Mizuno</option><option value="new balance">New Balance</option><option value="nike">Nike</option><option value="nnormal">NNormal</option><option value="on">On</option><option value="puma">Puma</option><option value="salomon">Salomon</option><option value="saucony">Saucony</option><option value="altra">Altra (annen modell)</option></select></label>
+    <label>Merket du har<select id="k-merke"><option value="adidas">adidas</option><option value="asics">Asics</option><option value="brooks">Brooks</option><option value="cmp">CMP</option><option value="craft">Craft</option><option value="diadora">Diadora</option><option value="hoka">Hoka</option><option value="icebug">Icebug</option><option value="inov8">inov8</option><option value="la sportiva">La Sportiva</option><option value="merrell">Merrell</option><option value="mizuno">Mizuno</option><option value="new balance">New Balance</option><option value="nike">Nike</option><option value="nnormal">NNormal</option><option value="on">On</option><option value="puma">Puma</option><option value="salming">Salming</option><option value="salomon">Salomon</option><option value="saucony">Saucony</option><option value="under armour">Under Armour</option><option value="altra">Altra (annen modell)</option></select></label>
   </div>
   <label style="margin-top:10px">Størrelsen din<select id="k-str"></select></label>
   <output id="k-svar" aria-live="polite"></output>
@@ -103,38 +103,66 @@ f.addEventListener('change', regn); regn();
 <tr><td style="font:600 16px Sora,sans-serif">adidas</td><td>ca. 42</td><td>ca. 42,5</td><td>ca. 44</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Asics</td><td>ca. 42</td><td>–</td><td>ca. 44</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Brooks</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">CMP</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 44,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Craft</td><td>ca. 42,5</td><td>ca. 43</td><td>ca. 44,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Diadora</td><td>ca. 43</td><td>ca. 44,5</td><td>ca. 45</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Hoka</td><td>ca. 42</td><td>ca. 42,5</td><td>ca. 44</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Icebug</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 44,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">inov8</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">La Sportiva</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 45</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Merrell</td><td>ca. 42</td><td>ca. 42,5</td><td>ca. 44</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Mizuno</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 44,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">New Balance</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Nike</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">NNormal</td><td>ca. 42,5</td><td>ca. 43</td><td>ca. 44,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">On</td><td>ca. 41</td><td>ca. 43</td><td>ca. 44</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Puma</td><td>ca. 42,5</td><td>ca. 44</td><td>ca. 44,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Salming</td><td>ca. 42</td><td>ca. 42,5</td><td>ca. 44</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Salomon</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Saucony</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr></table></div>
+<tr><td style="font:600 16px Sora,sans-serif">Saucony</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Under Armour</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr></table></div>
 <h3>Dame: fra andre merker til Timp 5 GTX</h3>
 <div class="rull"><table class="tabell tett"><tr><th>Du bruker</th><th>38</th><th>39</th><th>40</th></tr>
 <tr><td style="font:600 16px Sora,sans-serif">adidas</td><td>ca. 38,5</td><td>ca. 39</td><td>ca. 40,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Brooks</td><td>ca. 38,5</td><td>ca. 40</td><td>ca. 40,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">CMP</td><td>ca. 39</td><td>ca. 40</td><td>ca. 41</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Craft</td><td>ca. 39</td><td>–</td><td>ca. 41</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Diadora</td><td>ca. 39</td><td>ca. 40,5</td><td>ca. 41</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Hoka</td><td>ca. 38,5</td><td>ca. 39</td><td>ca. 40,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Icebug</td><td>ca. 39</td><td>ca. 40</td><td>ca. 40,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">inov8</td><td>ca. 38,5</td><td>–</td><td>ca. 40,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">La Sportiva</td><td>ca. 39</td><td>ca. 40</td><td>ca. 41</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Merrell</td><td>ca. 38,5</td><td>ca. 40</td><td>ca. 40,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Mizuno</td><td>ca. 39</td><td>ca. 40,5</td><td>ca. 41</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">New Balance</td><td>ca. 39</td><td>ca. 40</td><td>ca. 40,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Nike</td><td>ca. 38,5</td><td>ca. 40</td><td>ca. 40,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">NNormal</td><td>ca. 39</td><td>ca. 40</td><td>ca. 41</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">On</td><td>ca. 38</td><td>ca. 40</td><td>ca. 40,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Puma</td><td>ca. 39</td><td>ca. 40,5</td><td>ca. 41</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Salming</td><td>ca. 38,5</td><td>ca. 40</td><td>ca. 40,5</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Salomon</td><td>ca. 38</td><td>ca. 39</td><td>ca. 40,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Saucony</td><td>ca. 38,5</td><td>ca. 40</td><td>ca. 40,5</td></tr></table></div>
+<tr><td style="font:600 16px Sora,sans-serif">Saucony</td><td>ca. 38,5</td><td>ca. 40</td><td>ca. 40,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Under Armour</td><td>ca. 38,5</td><td>ca. 40</td><td>ca. 40,5</td></tr></table></div>
 <p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at merket ikke lager den størrelsen.</p>
 
+<style>
+.kjop { border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); margin: 34px 0 30px; padding: 18px 0 16px; } .kjop[hidden] { display: none; }
+.kjop h2 { margin: 0 0 4px; } .kjrad { display: grid; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--linje); } .kjrad[hidden] { display: none; }
+.kjrad h3, .kjrad h4 { margin: 0; font-size: 18px; } .kjrad .pris { font-size: 30px; font-weight: 850; font-stretch: 120%; margin: 2px 0 0; line-height: 1.1; }
+.lager { margin: 0 0 6px; font-size: 15px; color: var(--soft); } .strl { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; } .strl li { margin: 0; padding: 0; }
+.strl a { display: grid; place-items: center; min-width: 48px; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 700; font-size: 16px; text-decoration: none; } .strl a.valgt, .strl a:hover { background: var(--ink); color: var(--bg, #fff); }
+.kjknapp { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 4px 18px; background: #1C44A8; color: #fff !important; font-weight: 750; text-decoration: none; } .kjknapp small { font-weight: 500; font-size: 14px; white-space: nowrap; }
+.usjekket .kjknapp { background: none; color: var(--ink) !important; border: 1.5px solid var(--linje); font-weight: 600; }
+.utsolgt { margin: 14px 0 0; color: var(--soft); }
+.passer { margin: 10px 0 12px; padding: 12px 14px; border-left: 5px solid var(--ink); background: light-dark(#F3F1EC, #26282A); font-size: 17px; } .passer[hidden] { display: none; } .passer[data-svar="ja"] { border-color: #1C44A8; background: light-dark(#E7ECF8, #1E2A44); }
+@media (min-width: 700px) { .kjrad { grid-template-columns: 170px 1fr; } .kjknapp { grid-column: 1 / -1; } }</style>
+<section class="kjop" data-hentet="2026-12-28"><h2>Hvor får du tak i den?</h2>
+<p class="passer" aria-live="polite" hidden></p>
+<p>Vi har pris fra én butikk så langt, så sjekk gjerne flere steder.</p>
+<p class="utsolgt"><b>Herre:</b> utsolgt da vi sjekket. Prisen var 2199&nbsp;kr.</p>
+<p class="kildelinje">Pris og lager hentet 28. desember 2026, og kan ha endret seg siden. Frakt er ikke regnet med. Størrelsene og knappene er annonselenker. Kjøper du etter å ha trykket på en, får Skoop provisjon. <a href="/guide/priser/">Alle løpesko med pris</a></p></section>
+<script>for (const e of document.querySelectorAll('[data-hentet]')) if (Date.now() - Date.parse(e.dataset.hentet) > 4 * 864e5) { e.hidden = true; const g = document.getElementById('gamle-priser'); if (g) g.hidden = false; }</script>
+<script type="module">import { startModell } from '/src/prisvelger.js'; startModell();</script>
 <h2>Hva er Timp 5 GTX laget for?</h2>
 <ul class="merkelapper"><li>Sti og lett terreng</li><li>Lange turer og maraton</li><li>Nøytral (uten pronasjonsstøtte)</li></ul>
 <p class="kildelinje">Hentet fra Altras egen omtale av modellen. <a href="https://eu.altrarunning.com/en-gb/products/mens-timp-5-gtx-al0a85q1315" rel="nofollow noopener">Kilde: eu.altrarunning.com</a>. <a href="/guide/pronasjon/">Hva betyr nøytral og stabil?</a></p>

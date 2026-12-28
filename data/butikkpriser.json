@@ -74,7 +74,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "adidas Pureboost 5",
    "varianter": [
     {
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "adidas Questar 3",
    "varianter": [
     {
@@ -175,7 +175,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "adidas Supernova Stride 2",
    "varianter": [
     {
@@ -576,7 +576,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Altra Timp 5 GTX",
    "varianter": [
     {
@@ -650,7 +650,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Asics Gel-Fujisetsu 3 GTX",
    "varianter": [
     {
@@ -695,7 +695,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Brooks Cascadia 19 GTX",
    "varianter": [
     {
@@ -781,7 +781,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Brooks Ghost Trail",
    "varianter": [
     {
@@ -881,7 +881,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Diadora Cellula 2",
    "varianter": [
     {
@@ -1730,7 +1730,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Merrell ProMorph",
    "varianter": [
     {
@@ -1985,67 +1985,7 @@
    ]
   },
   {
-   "egen": false,
-   "navn": "Mizuno Neo Wind",
-   "varianter": [
-    {
-     "kjonn": "dame",
-     "farge": "",
-     "lager": true,
-     "pris": 2400,
-     "fra": false,
-     "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-dame-11-600892%3Fsm_farge%3D2965",
-     "ukjentStr": false,
-     "str": [
-      {
-       "eu": 38,
-       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-dame-11-600892%3Fsm_farge%3D2965"
-      },
-      {
-       "eu": 38.5,
-       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-dame-11-600892%3Fsm_farge%3D2965"
-      },
-      {
-       "eu": 39,
-       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-dame-11-600892%3Fsm_farge%3D2965"
-      },
-      {
-       "eu": 41,
-       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-dame-11-600892%3Fsm_farge%3D2965"
-      }
-     ]
-    },
-    {
-     "kjonn": "herre",
-     "farge": "",
-     "lager": true,
-     "pris": 2400,
-     "fra": false,
-     "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-herre-11-600891%3Fsm_farge%3D2965",
-     "ukjentStr": false,
-     "str": [
-      {
-       "eu": 40,
-       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-herre-11-600891%3Fsm_farge%3D2965"
-      },
-      {
-       "eu": 46,
-       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-herre-11-600891%3Fsm_farge%3D2965"
-      },
-      {
-       "eu": 46.5,
-       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-herre-11-600891%3Fsm_farge%3D2965"
-      },
-      {
-       "eu": 47,
-       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-herre-11-600891%3Fsm_farge%3D2965"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "egen": false,
+   "egen": true,
    "navn": "Mizuno Wave Daichi 6 GTX",
    "varianter": [
     {
@@ -2061,7 +2001,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Mizuno Wave Daichi 7 GTX",
    "varianter": [
     {
@@ -2082,7 +2022,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Mizuno Wave Daichi 8 GTX",
    "varianter": [
     {
@@ -2170,7 +2110,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Mizuno Wave Equate 6",
    "varianter": [
     {
@@ -2191,7 +2131,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Mizuno Wave Inspire 20",
    "varianter": [
     {
@@ -2225,6 +2165,66 @@
       {
        "eu": 44.5,
        "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-inspire-20-herre-11-600751%3Fsm_farge%3D2965"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "egen": true,
+   "navn": "Mizuno Wave Neo Wind",
+   "varianter": [
+    {
+     "kjonn": "dame",
+     "farge": "",
+     "lager": true,
+     "pris": 2400,
+     "fra": false,
+     "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-dame-11-600892%3Fsm_farge%3D2965",
+     "ukjentStr": false,
+     "str": [
+      {
+       "eu": 38,
+       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-dame-11-600892%3Fsm_farge%3D2965"
+      },
+      {
+       "eu": 38.5,
+       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-dame-11-600892%3Fsm_farge%3D2965"
+      },
+      {
+       "eu": 39,
+       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-dame-11-600892%3Fsm_farge%3D2965"
+      },
+      {
+       "eu": 41,
+       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-dame-11-600892%3Fsm_farge%3D2965"
+      }
+     ]
+    },
+    {
+     "kjonn": "herre",
+     "farge": "",
+     "lager": true,
+     "pris": 2400,
+     "fra": false,
+     "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-herre-11-600891%3Fsm_farge%3D2965",
+     "ukjentStr": false,
+     "str": [
+      {
+       "eu": 40,
+       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-herre-11-600891%3Fsm_farge%3D2965"
+      },
+      {
+       "eu": 46,
+       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-herre-11-600891%3Fsm_farge%3D2965"
+      },
+      {
+       "eu": 46.5,
+       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-herre-11-600891%3Fsm_farge%3D2965"
+      },
+      {
+       "eu": 47,
+       "lenke": "https://c.trackmytarget.com/?a=r97361&i=lde2a4&r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-neo-wind-herre-11-600891%3Fsm_farge%3D2965"
       }
      ]
     }
@@ -2275,7 +2275,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Mizuno Wave Sky 8",
    "varianter": [
     {
@@ -2301,7 +2301,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Mizuno Wave Skyrise 4",
    "varianter": [
     {
@@ -2345,7 +2345,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Mizuno Wave Skyrise 5",
    "varianter": [
     {
@@ -2608,7 +2608,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Salomon Alphaglide GTX",
    "varianter": [
     {
@@ -2634,7 +2634,7 @@
    ]
   },
   {
-   "egen": false,
+   "egen": true,
    "navn": "Salomon Ultra Flow 2 GTX",
    "varianter": [
     {
@@ -2718,8 +2718,8 @@
    ]
   },
   {
-   "egen": false,
-   "navn": "Salomon XA Pro V9 GTX",
+   "egen": true,
+   "navn": "Salomon XA Pro 3D V9 GTX",
    "varianter": [
     {
      "kjonn": "herre",

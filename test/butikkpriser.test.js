@@ -20,7 +20,7 @@ test('utsolgte sko er med, men merket som utsolgt', () => {
 test('en annen utgave havner aldri på siden til modellen vår', () => {
   const b = { brand: 'Brooks', name: 'Brooks Brooks Cascadia 19 Gtx Dame Svart 6,5', size: '6\\,5' };
   const [m] = lag(b);
-  assert.deepEqual([m.navn, m.egen, m.varianter[0].ukjentStr, m.varianter[0].str], ['Brooks Cascadia 19 GTX', false, true, []]);
+  assert.deepEqual([m.navn, m.egen, m.varianter[0].ukjentStr, m.varianter[0].str], ['Brooks Cascadia 19 GTX', true, true, []]);
   assert.equal(lag({ name: 'Hoka Hoka M Clifton 10 Wide 45' }).length, 0);
 });
 test('barnesko, andre varer og fremmede lenker slippes ikke inn', () => {
