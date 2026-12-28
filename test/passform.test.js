@@ -537,3 +537,13 @@ test('forrige utgave treffer sin egen rad, ikke årets', async () => {
   const { katalograd } = await import('../src/data/modeller.js');
   for (const [tittel, modell] of [['Nike Pegasus 41', 'Pegasus 41'], ['Nike Pegasus Trail 5', 'Pegasus Trail 5'], ['Hoka Mach 6', 'Mach 6'], ['Hoka Mach X 2', 'Mach X 2'], ['Hoka Skyward X 2', 'Skyward X 2'], ['Hoka Skyward X', 'Skyward X'], ['ASICS Gel-Kayano 32', 'Gel-Kayano 32'], ['Saucony Endorphin Speed 5', 'Endorphin Speed 5'], ['Salomon Genesis 2', 'Genesis 2'], ['Nike Pegasus Plus 2', 'Pegasus Plus 2'], ['Asics Gel-Trabuco 13 GTX', 'Gel-Trabuco 13 GTX']]) assert.equal(katalograd(tittel).modell, modell, tittel);
 });
+
+test('ingen oppdiktede priser er publisert, og guidesiden har riktige tall', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const les = (f) => readFile(new URL(`../${f}`, import.meta.url), 'utf8');
+  assert.notEqual(JSON.parse(await les('sok/tilbud.json')).demo, true, 'npm run demo er bare for prøving lokalt: kjør git checkout sok sko etterpå');
+  for (const f of ['index.html', 'om/index.html', 'guide/index.html', 'sko/index.html']) assert.doesNotMatch(await les(f), /eksempelbutikk|eksempelpris|laveste pris/i, f);
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  const antall = new Set(MODELLKATALOG.map((r) => `${r.merke} ${r.modell}`)).size;
+  for (const [, n] of (await les('guide/index.html')).matchAll(/over (\d+) modeller/g)) assert.ok(antall > Number(n) && antall - n < 100, `${antall} modeller`);
+});

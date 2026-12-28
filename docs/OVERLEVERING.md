@@ -12,7 +12,7 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 ## Teknikk
 
 - Node 22 med `node:sqlite`, ESM, ingen avhengigheter. `npm test` skal være grønn før alt som publiseres (69 tester).
-- `npm run demo` bygger `sok/tilbud.json` og modellsidene i `sko/` fra eksempeldata i `test/fixtures`.
+- `npm run demo` bygger `sok/tilbud.json` og modellsidene i `sko/` fra eksempeldata i `test/fixtures`. Bare lokalt, aldri publisert (se CLAUDE.md).
   Rediger aldri filene i `sko/` for hånd. Malene ligger i `src/modellsider.js`.
 - Publisering: GitHub Pages fra `main`, med `CNAME` skooper.no. Et push er ute etter ett til tre minutter.
 - Feed-adresser med nøkler skal bare ligge i GitHub secrets. Aldri i kode.
@@ -27,7 +27,6 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 | `sko/` | Bygde modellsider og oversikten Alle sko |
 | `guide/` | Tolv guider, størrelsesguider per merke og modell, felles `guide.css` og teasere til verktøyet |
 | `butikker/`, `om/`, `personvern/` | Faste sider |
-| `eksempelbutikk/` | Dit «Til butikk» fører så lenge prisene er eksempler |
 | `topp.css`, `popup.js` | Felles topplinje, og hjelpesider som åpnes i vindu |
 | `src/passform.js` | Størrelsesmotoren |
 | `src/data/modeller.js` | Hvilke modeller som er stabile og nøytrale |

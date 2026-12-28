@@ -19,5 +19,5 @@
 /* Sider med rød overskrift under toppen: alt blir ett rødt felt, uten svart stripe og uten streker bak teksten. */
 .tillitsstripe:has(+ .bane) { background: linear-gradient(90deg, light-dark(#C9432A, #A53220) 45%, light-dark(#D05032, #AC3C26)); border-top: 1px solid rgba(255,255,255,.18); }
 .tillitsstripe:has(+ .bane) .tillit svg { color: #FFD9A8; }
-.tillitsstripe + .bane { background: linear-gradient(90deg, light-dark(#C9432A, #A53220) 45%, light-dark(#D05032, #AC3C26)); }
-.tillitsstripe + .bane > svg { display: none; }
+.tillitsstripe + .bane, .toppbar.kompakt + .bane { background: linear-gradient(90deg, light-dark(#C9432A, #A53220) 45%, light-dark(#D05032, #AC3C26)); }
+.tillitsstripe + .bane > svg, .toppbar.kompakt + .bane > svg { display: none; }

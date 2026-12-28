@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Finn løpesko i din størrelse til laveste pris · Skoop</title>
-<meta name="description" content="Løpesko som passer foten din, til laveste pris i norske nettbutikker.">
+<title>Løpesko i din størrelse · Skoop</title>
+<meta name="description" content="Finn løpesko som passer foten din, i riktig størrelse hos hvert merke.">
 <link rel="canonical" href="https://skooper.no/sok/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,6 +224,11 @@
     .velger { border-radius: 20px 20px 0 0; }
     .arkvis { border-radius: 14px; background: var(--bane); color: #fff; box-shadow: 0 -12px 14px var(--kort), 0 18px 0 var(--kort); }
   }
+  /* Til butikkene er med, viser siden modellene i katalogen uten pris. */
+  .utenpris .barepris { display: none; }
+  .utenpris .kort { grid-template-columns: 1fr; padding: 16px; }
+  .utenpris #flere { margin: 0 auto 32px; } #flere[hidden] { display: none; }
+  .fakta { color: var(--soft); font-size: 14.5px; margin-top: 3px; }
 </style>
 <script src="/popup.js"></script>
 <link rel="stylesheet" href="/topp.css">
@@ -233,23 +238,22 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skoop">
 <meta property="og:locale" content="nb_NO">
-<meta property="og:title" content="Finn løpesko i din størrelse til laveste pris · Skoop">
-<meta property="og:description" content="Løpesko som passer foten din, til laveste pris i norske nettbutikker.">
+<meta property="og:title" content="Løpesko i din størrelse · Skoop">
+<meta property="og:description" content="Finn løpesko som passer foten din, i riktig størrelse hos hvert merke.">
 <meta property="og:url" content="https://skooper.no/sok/">
 <meta property="og:image" content="https://skooper.no/delebilde.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="utenpris">
 <div class="toppbar kompakt"><div class="inn">
   <a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a>
   <nav class="meny" aria-label="Hovedmeny">
-    <a href="/sok/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Søk</a>
-    <a href="/sko/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>Alle sko</a>
+    <a href="/sok/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Størrelse</a>
+    <a href="/guide/finn-lopesko/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>Alle sko</a>
     <a href="/guide/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V19.5"/></svg>Guider</a>
     <a href="/om/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Om</a>
   </nav>
 </div></div>
-<div class="tillitsstripe"><div class="inn"><p class="tillit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.500-5"/></svg><span><b>Laveste pris er faktisk laveste pris.</b> Ingen butikk kan betale seg til høyere plassering.</span></p></div></div>
 <header class="bane">
   <svg class="linjer" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
     <g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6">
@@ -259,8 +263,8 @@
   </svg>
   <div class="inn">
     <div class="topplinje"><span class="demo" id="demo" hidden>Eksempelpriser</span></div>
-    <h1 id="tittel">Laveste pris i din størrelse</h1>
-    <p id="antall">Velg størrelse, så finner vi de beste prisene.</p>
+    <h1 id="tittel">Løpesko i din størrelse</h1>
+    <p id="antall">Si hvilken sko du har, så regner vi ut størrelsen din i hvert merke.</p>
   </div>
 </header>
 
@@ -298,8 +302,8 @@
     <div class="arktopp"><b><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/></svg>Filtre</b><button type="button" id="ark-lukk" aria-label="Lukk filtre"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Lukk</button></div>
     <div class="lbl">Sko for</div>
     <div class="rad" id="kjonn"></div>
-    <div class="lbl">Størrelse, velg én eller flere</div>
-    <div class="rad" id="storrelser"></div>
+    <div class="lbl barepris">Størrelse, velg én eller flere</div>
+    <div class="rad barepris" id="storrelser"></div>
     <div class="lbl" id="merke-lbl">Merke, velg ett eller flere</div>
     <details class="merkevelger" id="merkevelger">
       <summary><span id="merke-valgt">Alle merker</span><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -314,19 +318,20 @@
     <div class="rad" id="underlag"></div>
     <div class="lbl">Hva skal du bruke dem til?</div>
     <div class="rad" id="bruk"></div>
-    <div class="lbl">Pris</div>
-    <div class="rad" id="frakt"></div>
+    <div class="lbl barepris">Pris</div>
+    <div class="rad barepris" id="frakt"></div>
     <button type="button" class="nullstill" id="nullstill" hidden>Nullstill filtre</button>
     <button type="button" class="arkvis" id="ark-vis">Vis sko</button>
   </section>
 
-  <div class="resultat"><h2 id="overskrift">Resultater</h2><label class="sorter"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3.5-3.5M7 20l3.5-3.5M17 20V4M17 4l-3.5 3.5M17 4l3.5 3.5"/></svg><span class="sr">Sorter etter</span><select id="sorter"></select></label></div>
+  <div class="resultat"><h2 id="overskrift">Resultater</h2><label class="sorter barepris"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3.5-3.5M7 20l3.5-3.5M17 20V4M17 4l-3.5 3.5M17 4l3.5 3.5"/></svg><span class="sr">Sorter etter</span><select id="sorter"></select></label></div>
   <p class="oppdatert" id="oppdatert"></p>
   <p class="skjulte" id="skjulte" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
+  <button type="button" class="nullstill" id="flere" hidden></button>
 
   <footer>
-    Lenkene kan være affiliatelenker. Kjøper du noe, kan Skoop få en liten provisjon. Det koster deg ingenting og påvirker aldri rekkefølgen.
+    <span class="barepris">Lenkene kan være affiliatelenker. Kjøper du noe, kan Skoop få en liten provisjon. Det koster deg ingenting og påvirker aldri rekkefølgen.</span>
     Valgene dine lagres bare i denne nettleseren.
   <div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
 </main>
@@ -360,6 +365,31 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   try { valg = { ...valg, ...JSON.parse(localStorage.getItem(LAGRING)) }; } catch {}
   if (!Array.isArray(valg.merker)) valg.merker = [];
   let data = { tilbud: [] };
+  // Ingen butikker ennå: da viser vi modellene i katalogen med størrelsen din, aldri oppdiktede priser.
+  let modeller = null, antallVist = 30;
+  const etikett = (liste, v) => liste.find(([k]) => k === v)?.[1];
+  const bred = (x) => Boolean(x.bredder?.some((b) => b === 'bred' || b === 'ekstra'));
+  function treffModeller() {
+    const k = valg.kjonn === 'dame' ? 'dame' : 'herre';
+    return modeller
+      .filter((s) => !valg.merker.length || valg.merker.includes(s.merke))
+      .filter((s) => valg.bredde !== 'bred' || bred(s[k]))
+      .filter((s) => !valg.steg || s.stotte === STOTTE_FOR_STEG[valg.steg])
+      .filter((s) => !valg.underlag || s.underlag.includes(etikett(UNDERLAG, valg.underlag)))
+      .filter((s) => !valg.bruk || s.bruk.includes(etikett(BRUK, valg.bruk)))
+      .map((s) => ({ ...s, tittel: `${s.navn} ${s.modell}`, bredde: bred(s[k]) ? 'bred' : '', x: s[k] }))
+      .sort((a, b) => a.tittel.localeCompare(b.tittel, 'nb', { numeric: true }));
+  }
+  function modellkort(t) {
+    const x = t.x, type = t.stotte === 'stabil' ? 'Stabil' : t.stotte === 'noytral' ? 'Nøytral' : '';
+    const fakta = [x.vekt != null && `${String(x.vekt).replace('.', ',')} g`, x.dropp != null && `${x.dropp.toLocaleString('nb-NO')} mm dropp`, x.plate, type, t.bredde && 'finnes i bred utgave'].filter(Boolean);
+    return `<div class="kort"><div>
+        <a class="modell" href="/guide/storrelse/${esc(t.id)}/">${esc(t.tittel)}</a>
+        ${fakta.length ? `<div class="fakta">${esc(fakta.join(' · '))}</div>` : ''}
+        ${dinStr(t)}
+        ${x.raad ? `<div class="modellrad">${esc(x.raad)}</div>` : ''}
+      </div></div>`;
+  }
   const lagre = () => { try { localStorage.setItem(LAGRING, JSON.stringify(valg)); } catch {} };
 
   function knapper(el, klasse, liste, erPa, klikk) {
@@ -411,6 +441,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   }
 
   function treff() {
+    if (modeller) return treffModeller();
     return data.tilbud
       .filter((t) => !valg.merker.length || valg.merker.includes(merkeAv(t)))
       .filter((t) => !valg.kjonn || [valg.kjonn, 'unisex', 'ukjent'].includes(t.kjonn))
@@ -504,7 +535,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     if (fokus) [...$('merker').querySelectorAll('input')].find((x) => x.value === fokus)?.focus({ preventScroll: true });
     $('merkevelger').classList.toggle('valgt', valg.merker.length > 0);
     $('merke-valgt').textContent = !valg.merker.length ? 'Alle merker' : valg.merker.length > 3 ? `${valg.merker.length} merker valgt` : valg.merker.map(merkenavn).join(', ');
-    knapper($('bredde'), 'fane', BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
+    knapper($('bredde'), 'fane', modeller ? BREDDE.filter(([v]) => v !== 'normal') : BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
     knapper($('steg'), 'fane', STEG, (v) => (valg.steg || '') === v, (v) => { valg.steg = v; });
     $('stegtekst').textContent = STEGTEKST[valg.steg] || '';
     // Viser bare valg som faktisk har sko, med antall. Da vokser listen av seg selv når butikkene kommer på.
@@ -519,27 +550,29 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
 
     let liste = treff(), utvidet = false;
     // Ingen i bred passform i størrelsen? Vis alle i størrelsen i stedet for en tom side.
-    if (!liste.length && valg.bredde && valg.str.length) {
+    if (!liste.length && valg.bredde && (valg.str.length || modeller)) {
       const b = valg.bredde; valg.bredde = ''; liste = treff(); valg.bredde = b; utvidet = liste.length > 0;
     }
-    $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
-    $('antall').textContent = !valg.str.length ? 'Velg størrelse, så skooper vi inn de beste prisene.'
+    const harFot = Boolean(valg.minSko || valg.fotCm);
+    $('tittel').textContent = modeller ? 'Løpesko i din størrelse' : valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
+    $('antall').textContent = modeller ? (harFot ? `${liste.length} løpesko, med størrelsen din regnet ut for hvert merke.` : 'Si hvilken sko du har, så regner vi ut størrelsen din i hvert merke.')
+      : !valg.str.length ? 'Velg størrelse, så skooper vi inn de beste prisene.'
       : liste.length ? `Vi har skoopet inn ${liste.length} løpesko ${malStr({ merke: 'hoka' }) !== valg.str ? 'i din størrelse, regnet ut for hvert merke' : `i størrelse ${valg.str.map(visStr).join(' og ')}`}`
       : valg.merker.length ? 'Ingen løpesko fra merkene du har valgt akkurat nå.' : 'Ingen løpesko i størrelsen din akkurat nå.';
     $('filter-opps').textContent = [KJONN.find(([v]) => v === valg.kjonn)?.[1],
-      valg.str.length ? `str. ${valg.str.map(visStr).join(' og ')}` : 'alle størrelser',
+      modeller ? '' : valg.str.length ? `str. ${valg.str.map(visStr).join(' og ')}` : 'alle størrelser',
       valg.merker.length > 2 ? `${valg.merker.length} merker` : valg.merker.map(merkenavn).join(' og '),
-      valg.bredde ? BREDDE.find(([v]) => v === valg.bredde)[1].toLowerCase() + ' passform' : '', valg.frakt ? 'med frakt' : ''].filter(Boolean).join(' · ');
+      valg.bredde ? BREDDE.find(([v]) => v === valg.bredde)[1].toLowerCase() + ' passform' : '', valg.frakt && !modeller ? 'med frakt' : ''].filter(Boolean).join(' · ');
     const brikker = [
-      ...valg.str.map((v) => [`Str. ${visStr(v)}`, () => { valg.str = valg.str.filter((x) => x !== v); }]),
+      ...(modeller ? [] : valg.str).map((v) => [`Str. ${visStr(v)}`, () => { valg.str = valg.str.filter((x) => x !== v); }]),
       ...valg.merker.map((m) => [merkenavn(m), () => { valg.merker = valg.merker.filter((x) => x !== m); }]),
-      ...(valg.bredde ? [[`${BREDDE.find(([v]) => v === valg.bredde)[1]} passform`, () => { valg.bredde = ''; }]] : []),
+      ...(valg.bredde && !(modeller && valg.bredde === 'normal') ? [[`${BREDDE.find(([v]) => v === valg.bredde)[1]} passform`, () => { valg.bredde = ''; }]] : []),
       ...(valg.steg ? [[STEG.find(([v]) => v === valg.steg)[1], () => { valg.steg = ''; }]] : []),
       ...(valg.underlag ? [[UNDERLAG.find(([v]) => v === valg.underlag)[1], () => { valg.underlag = ''; }]] : []),
       ...(valg.bruk ? [[BRUK.find(([v]) => v === valg.bruk)[1], () => { valg.bruk = ''; }]] : []),
-      ...(valg.frakt ? [['Med frakt', () => { valg.frakt = false; }]] : []),
+      ...(valg.frakt && !modeller ? [['Med frakt', () => { valg.frakt = false; }]] : []),
     ];
-    const nullstill = () => { valg.str = []; valg.merker = []; valg.bredde = ''; valg.steg = ''; valg.underlag = ''; valg.bruk = ''; valg.frakt = false; };
+    const nullstill = () => { if (!modeller) valg.str = []; valg.merker = []; valg.bredde = ''; valg.steg = ''; valg.underlag = ''; valg.bruk = ''; valg.frakt = false; };
     if (brikker.length > 1) brikker.push(['Nullstill alle', nullstill]);
     $('nullstill').hidden = !brikker.length;
     $('nullstill').onclick = () => { nullstill(); lagre(); tegn(); };
@@ -551,12 +584,14 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     $('oppdatert').innerHTML = !d || isNaN(d) ? '' : KLOKKE + (data.demo
       ? 'Eksempelpriser. Ekte priser kommer når butikkene er koblet til.'
       : `Prisene er oppdatert ${d.toLocaleDateString('nb-NO', { day: 'numeric', month: 'long' })}. Vi henter nye priser hver natt.`);
-    $('skjulte').innerHTML = valg.skjult.length
+    $('skjulte').innerHTML = valg.skjult.length && !modeller
       ? `Skjult: ${valg.skjult.map(esc).join(', ')} · <button type="button" id="visalle">Vis alle butikker</button>` : '';
-    if (valg.skjult.length) $('visalle').onclick = () => { valg.skjult = []; lagre(); tegn(); };
-    $('grid').innerHTML = (utvidet ? `<div class="tom">Ingen modeller i bred passform i ${valg.str.map(visStr).join(' og ')} akkurat nå. Her er alle i størrelsen din. Se etter modeller med romslig tåboks, og sjekk om butikken har en Wide-utgave.</div>` : '')
-      + (liste.length ? liste.map(kort).join('')
+    if ($('visalle')) $('visalle').onclick = () => { valg.skjult = []; lagre(); tegn(); };
+    $('grid').innerHTML = (utvidet ? `<div class="tom">Ingen modeller i bred passform${modeller ? ' med disse valgene' : ` i ${valg.str.map(visStr).join(' og ')} akkurat nå`}. Her er alle${modeller ? '' : ' i størrelsen din'}. Se etter modeller med romslig tåboks, og sjekk om butikken har en Wide-utgave.</div>` : '')
+      + (liste.length ? modeller ? liste.slice(0, antallVist).map(modellkort).join('') : liste.map(kort).join('')
       : `<div class="tom">Vi fant ingenting å skoope inn i dine valg akkurat nå. ${valg.merker.length ? 'Prøv et merke til, eller en annen størrelse.' : 'Prøv en størrelse til, eller velg «Alle» under passform.'}</div>`);
+    $('flere').hidden = !modeller || liste.length <= antallVist;
+    $('flere').textContent = `Vis ${Math.min(30, liste.length - antallVist)} til`;
   }
 
   $('merker').onchange = (e) => {
@@ -564,6 +599,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     valg.merker = e.target.checked ? [...valg.merker, m] : valg.merker.filter((x) => x !== m);
     lagre(); tegn();
   };
+  $('flere').onclick = () => { const fra = antallVist; antallVist += 30; tegn(); $('grid').querySelectorAll('.modell')[fra]?.focus({ preventScroll: true }); };
   $('sorter').onchange = (e) => { valg.sorter = e.target.value; lagre(); tegn(); };
 
   // Filterarket på mobil. Fokus flyttes inn når det åpnes og tilbake til knappen når det lukkes.
@@ -658,8 +694,12 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   $('ms-merke').onchange = (e) => { ms.merke = e.target.value; ms.flere = []; if (ms.passform) { bruk(); lagre(); tegn(); } };
   $('ms-str').onchange = (e) => { ms.str = Number(e.target.value); ms.flere = []; if (ms.passform) { bruk(); lagre(); tegn(); } };
 
-  fetch('tilbud.json').then((r) => r.json()).then((d) => { data = d; $('demo').hidden = !d.demo; tegn(); })
-    .catch(() => { $('grid').innerHTML = '<div class="tom">Klarte ikke å hente tilbudene. Prøv igjen litt senere.</div>'; });
+  fetch('tilbud.json').then((r) => r.json()).then(async (d) => {
+    data = d; $('demo').hidden = !d.demo;
+    if (!d.tilbud.length) { modeller = await (await fetch('/guide/sammenlign/data.json')).json(); }
+    document.body.classList.toggle('utenpris', Boolean(modeller));
+    tegn();
+  }).catch(() => { $('grid').innerHTML = '<div class="tom">Klarte ikke å hente skoene. Prøv igjen litt senere.</div>'; });
   tegn();
 }
 </script>

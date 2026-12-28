@@ -105,7 +105,7 @@ ${topp}`;
 }
 
 const merkevalg = (aktiv) => `<ul class="merkevalg" aria-label="Velg merke">${GUIDER.map((m) => `<li><a href="/guide/storrelse/${slug(m)}/"${m === aktiv ? ' aria-current="page"' : ''}>${esc(MERKENAVN[m])}</a></li>`).join('')}</ul>`;
-const teaser = (h, t) => `<aside class="teaser stor skjul-innebygd"><div><h2>${h}</h2><p>${t}</p></div><div class="tk"><a class="tknapp" href="/">Finn størrelsen min</a><a class="tlenke" href="/sok/">Se priser i søket</a></div></aside>`;
+const teaser = (h, t, lenke = '/guide/finn-lopesko/', navn = 'Se alle løpesko') => `<aside class="teaser stor skjul-innebygd"><div><h2>${h}</h2><p>${t}</p></div><div class="tk"><a class="tknapp" href="/">Finn størrelsen min</a><a class="tlenke" href="${lenke}">${navn}</a></div></aside>`;
 
 // Rådene merket selv gir: først det som gjelder alle skoene, så modellene med eget råd.
 function merkerad(navn) {
@@ -119,7 +119,7 @@ function merkerad(navn) {
   return `<h2>Rådene ${esc(navn)} selv gir</h2>
 ${gen}
 ${modeller.length ? `<p>${generelt.length ? 'Disse modellene har i tillegg et eget råd' : `Disse modellene har et eget størrelsesråd fra ${esc(navn)}`}. Modeller som ikke står her, har vi ikke funnet noe eget råd for.</p>\n<ul>\n${liste}\n</ul>` : ''}
-<p class="kildelinje">Rådene er hentet fra ${esc(genitiv(navn))} egne sider og vises også på hver sko i søket.</p>
+<p class="kildelinje">Rådene er hentet fra ${esc(genitiv(navn))} egne sider og vises også på siden til hver modell.</p>
 `;
 }
 
@@ -188,7 +188,7 @@ ${egenTabell(m)}
 <ul class="modelliste">${modellerFor(m).map((x) => `<li><a href="/guide/storrelse/${modellsti(x)}">${esc(x.modell)}</a></li>`).join('')}</ul>
 <h2>Andre merker</h2>
 ${merkevalg(m)}
-${teaser('Finn størrelsen din i andre merker', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser laveste pris i din størrelse.')}
+${teaser('Finn størrelsen din i andre merker', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.')}
 ${bunn}
 </main>
 </body>
@@ -222,7 +222,7 @@ ${merkerad(navn)}
 
 <h2>Andre merker</h2>
 ${merkevalg(m)}
-${teaser('Finn størrelsen din i andre merker', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser laveste pris i din størrelse.')}
+${teaser('Finn størrelsen din i andre merker', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.')}
 ${bunn}
 </main>
 </body>
@@ -254,7 +254,7 @@ function merkeside(m) {
   return `${hode({ tittel, beskrivelse, sti: `${slug(m)}/`, brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`]] })}
 <main class="inn">
 <h1>${esc(navn)} størrelsesguide</h1>
-<p class="ingress">En 44 er ikke en 44 i alle merker. Her ser du hvilken fot hver ${esc(navn)}-størrelse er laget for, og hva størrelsen din tilsvarer i andre merker.</p>
+<p class="ingress">Her ser du hvilken fot hver ${esc(navn)}-størrelse er laget for, og hva størrelsen din tilsvarer i andre merker.</p>
 <a class="teaser skjul-innebygd" href="/"><span><b>Har du en sko som passer?</b> Si hvilken, så regner vi ut størrelsen din i ${esc(navn)}.</span><i>→</i></a>
 
 <h2>${esc(genitiv(navn))} størrelser og fotlengde${t.bareHerre ? ', herre' : ''}</h2>
@@ -284,7 +284,7 @@ ${sammenlign.map(([x, r]) => `<tr><td style="font:600 16px Barlow,sans-serif">${
 ${modellerFor(m).length ? `<h2>Størrelse og passform per modell</h2>\n<p>Velg modellen din og se hva ${esc(navn)} selv sier om størrelsen.</p>\n<ul class="modelliste">${modellerFor(m).map((x) => `<li><a href="/guide/storrelse/${modellsti(x)}">${esc(x.modell)}</a></li>`).join('')}</ul>` : ''}
 <h2>Andre merker</h2>
 ${merkevalg(m)}
-${teaser(`Finn størrelsen din i ${esc(navn)}`, 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser laveste pris i din størrelse.')}
+${teaser(`Finn størrelsen din i ${esc(navn)}`, 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.')}
 ${bunn}
 </main>
 </body>
@@ -498,7 +498,7 @@ ${breddeseksjon(r, navn)}${spesseksjon(r, navn)}
 </ul>
 
 ${naboer.length ? `<h2>Andre modeller fra ${esc(navn)}</h2>\n<ul class="modelliste">${naboer.map((x) => `<li><a href="/guide/storrelse/${modellsti(x)}">${esc(x.modell)}</a></li>`).join('')}</ul>` : ''}
-${teaser('Finn sko som passer foten din', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser laveste pris i din størrelse.')}
+${teaser('Finn sko som passer foten din', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.')}
 ${bunn}
 </main>
 </body>
@@ -517,7 +517,7 @@ function oversikt() {
 <div class="kort">
 ${GUIDER.map((m) => `  <a href="${slug(m)}/"><b>${esc(MERKENAVN[m])} størrelsesguide</b><span>${UTEN_TABELL[m] ? `Rådene ${esc(MERKENAVN[m])} selv gir, og størrelsene hver modell lages i.` : EGNE_TABELLER[m] ? `Rådene ${esc(MERKENAVN[m])} selv gir per modell, og merkets egen tabell.` : `${FOTLENGDE[m].anslag ? 'Anslått fotlengde per størrelse' : 'Offisiell fotlengde per størrelse'}, og størrelsen din i andre merker.`}</span></a>`).join('\n')}
 </div>
-${teaser('Finn størrelsen din', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser laveste pris i din størrelse.')}
+${teaser('Finn størrelsen din', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.')}
 ${bunn}
 </main>
 </body>
@@ -576,7 +576,7 @@ ${merker.map((m) => `<section class="stabil"><h3>${esc(m)}</h3><ul>${av(m).map((
   <li>Skoen skal kjennes behagelig fra første skritt. Trykker den under fotbuen, prøv en annen modell. Se <a href="/guide/gnagsar/">Hvor gnager det?</a></li>
   <li>Størrelsen varierer mellom merkene. Klikk på modellen for å se størrelsen din.</li>
 </ul>
-${teaser('Se pris på stabile sko', 'Velg «Overpronerer» i filteret i søket, så viser Skoop de stabile skoene i din størrelse.')}
+${teaser('Stabile sko i din størrelse', 'Si hvilken sko du har i dag. Velg så «Overpronerer» i filteret, og se størrelsen din i hver modell.', '/sok/', 'Åpne filteret')}
 ${bunn}
 </main>
 </body>
@@ -683,7 +683,7 @@ function vis() {
 }
 vis();
 </script>
-${teaser('Funnet favoritten?', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser laveste pris i din størrelse.')}
+${teaser('Funnet favoritten?', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.')}
 ${bunn}
 </main>
 </body>
@@ -697,7 +697,7 @@ function finnside(data) {
   const valg = (id, navn, alle, liste) => `<label>${navn}<select id="${id}">${alle ? `<option value="">${alle}</option>` : ''}${liste.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('')}</select></label>`;
   const bruk = BRUK.filter(([k, v]) => k && data.some((x) => x.bruk.includes(v))).map(([, v]) => [v, v]);
   const under = UNDERLAG.filter(([k, v]) => k && data.some((x) => x.underlag.includes(v))).map(([, v]) => [v, v]);
-  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'finn-lopesko/', brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Finn løpesko', `${ADRESSE}/guide/finn-lopesko/`]] })}
+  const side = `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'finn-lopesko/', brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Finn løpesko', `${ADRESSE}/guide/finn-lopesko/`]] })}
 <style>
 ${SKJEMASTIL}.finn .valgene { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
 @media (min-width: 640px) { .finn .valgene { grid-template-columns: 1fr 1fr 1fr; } }
@@ -817,12 +817,13 @@ $('nullstill').addEventListener('click', () => { for (const f of FELT) $(f).valu
 $('flere').addEventListener('click', () => { const forrige = antall; antall += STEG; vis(); $('liste').children[forrige]?.querySelector('a').focus({ preventScroll: true }); });
 vis();
 </script>
-${teaser('Funnet favoritten?', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser laveste pris i din størrelse.')}
+${teaser('Funnet favoritten?', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.', '/guide/sammenlign/', 'Sammenlign løpesko')}
 ${bunn}
 </main>
 </body>
 </html>
 `;
+  return side.replace('<a href="/guide/" aria-current="page">', '<a href="/guide/">').replace('<a href="/guide/finn-lopesko/"><svg', '<a href="/guide/finn-lopesko/" aria-current="page"><svg');
 }
 await mkdir(new URL('guide/sammenlign/', ROT), { recursive: true });
 const smldata = sammenligndata();

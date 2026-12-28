@@ -15,7 +15,8 @@ Når noe større er ferdig, oppdaterer du `docs/OVERLEVERING.md` uten å bli bed
 ## Arbeidsflyt
 - `npm test` etter hver endring. Ingen avhengigheter, bare Node 22.5 eller nyere.
 - `npm run hent` og `npm run sok -- 44 --kjonn herre` for å prøve hele flyten.
-- `npm run demo` bygger søkedata og sidene i `sko/` fra eksempeldata. Rediger aldri `sko/` for hånd.
+- `npm run demo` bygger søkedata og sidene i `sko/` fra eksempeldata, bare for prøving lokalt. Kjør `git checkout sok sko && git clean -fdq sko` etterpå. Eksempelpriser skal aldri publiseres, og en test stopper det.
+- Uten butikker viser `sok/` modellene i katalogen med størrelse. «Alle sko» i menyen går til `guide/finn-lopesko/`, og tillitslinjen om laveste pris er tatt ut. Når ekte priser kommer: hent linjen og menylenken til `sko/` tilbake fra commit 23fbe48.
 
 ## Regler
 - Feed URL med nøkler ligger i miljøvariabler, aldri i koden eller i git.
