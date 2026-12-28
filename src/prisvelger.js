@@ -49,11 +49,11 @@ export function startListe() {
   let fraFot = Boolean(valg.fotCm), vis = false, spurt = null;
   const liste = $('prisliste'), sko = [...liste.children];
   function tegn() {
-    $('v-merke').innerHTML = alt([['', 'velg merke'], ...MERKER_MED_TABELL.map((m) => [m, MERKENAVN[m]])], s.merke);
-    $('v-kjonn').innerHTML = alt([['herre', 'herre'], ['dame', 'dame']], s.kjonn);
+    $('v-merke').innerHTML = alt([...(s.merke ? [] : [['', 'Velg merke']]), ...MERKER_MED_TABELL.map((m) => [m, MERKENAVN[m]])], s.merke);
+    $('v-kjonn').innerHTML = alt([['herre', 'Herre'], ['dame', 'Dame']], s.kjonn);
     const l = storrelserFor(s.merke, s.kjonn).filter((x) => x >= 35 && x <= 50); s.str = naermest(l, s.str);
     $('v-str').innerHTML = alt(l.map((n) => [n, visEu(n)]), s.str);
-    $('v-pass').innerHTML = alt([['passe', 'passer akkurat'], ['liten', 'er litt for liten'], ['stor', 'er litt for stor']], s.passform);
+    $('v-pass').innerHTML = alt([['passe', 'Akkurat'], ['liten', 'Litt for liten'], ['stor', 'Litt for stor']], s.passform);
     const na = fraFot ? { ...valg, kjonn: s.kjonn } : { kjonn: s.kjonn, minSko: s.merke ? { ...s } : null };
     const klar = fraFot || Boolean(s.merke), tall = { ja: 0, nei: 0, annet: 0, ukjent: 0 };
     for (const el of sko) {

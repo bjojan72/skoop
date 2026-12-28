@@ -89,7 +89,7 @@
 .passer { margin: 10px 0 12px; padding: 12px 14px; border-left: 5px solid var(--ink); background: light-dark(#F3F1EC, #26282A); font-size: 17px; } .passer[hidden] { display: none; } .passer[data-svar="ja"] { border-color: #1B4634; background: light-dark(#E6EFE9, #17352F); }
 @media (min-width: 700px) { .kjrad { grid-template-columns: 170px 1fr; } .kjknapp { grid-column: 1 / -1; } }
 .dinsko { background: #1B4634; color: #fff; padding: 22px 20px 24px; margin: 0 0 18px; } .dinsko h2 { margin: 0 0 6px; color: #fff; }
-.setn { font-size: 21px; line-height: 1.9; margin: 0; } .dinsko .setn select { font: inherit; font-weight: 700; color: #fff; background: transparent; border: 0; border-bottom: 3px solid #fff !important; border-radius: 0; padding: 0 2px; height: 44px; appearance: none; cursor: pointer; field-sizing: content; max-width: 100%; } .setn option { color: #17181A; background: #fff; }
+.fire { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; max-width: 560px; margin-top: 14px; } .fire label { display: flex; flex-direction: column; justify-content: flex-end; margin: 0; font-weight: 600; font-size: 16px; line-height: 1.3; color: #fff; } .fire select { display: block; width: 100%; height: 54px; margin-top: 5px; font: 700 18px Archivo, sans-serif; color: #17181A !important; background-color: #fff !important; border-color: #fff !important; border-radius: 0; } .fire option { color: #17181A; background: #fff; }
 #prisliste { display: flex; flex-direction: column; } #v-svar { font-size: 18px; }
 .prissko { border-top: 3px solid var(--ink); padding: 18px 0 20px; } .prissko[hidden] { display: none; } .skonavn { margin: 0; font-size: 23px; } .fakta, .ikkestr { margin: 4px 0 8px; color: var(--soft); font-size: 15.5px; } .ikkestr[hidden] { display: none; }
 .etter { margin: 4px 0 8px; font-size: 16px; } .etter[hidden], .passknapp[hidden] { display: none; } .passknapp { font: inherit; border: 0; cursor: pointer; display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; margin: 6px 0 10px; background: #1B4634; color: #fff !important; font-weight: 750; text-decoration: none; }
@@ -97,7 +97,7 @@
 .tekstknapp { font: inherit; font-weight: 650; background: none; border: 0; padding: 0; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }</style>
 <section data-hentet="2026-12-28">
 <form class="dinsko" id="dinsko" onsubmit="return false"><h2>Hvilken løpesko har du i dag?</h2>
-<p class="setn">Jeg løper i <select id="v-merke" aria-label="Merke"></select> for <select id="v-kjonn" aria-label="Sko for"></select> i størrelse <select id="v-str" aria-label="Størrelse"></select>, og den <select id="v-pass" aria-label="Hvordan skoen passer"></select>.</p></form>
+<div class="fire"><label>Merke<select id="v-merke"></select></label><label>Størrelse på lappen<select id="v-str"></select></label><label>Dame eller herre<select id="v-kjonn"></select></label><label>Hvordan passer den?<select id="v-pass"></select></label></div></form>
 <p id="v-svar" aria-live="polite"></p>
 <div id="prisliste">
 <article class="prissko" data-merke="adidas" data-modell="Adistar 4" data-side="1"><h3 class="skonavn">adidas Adistar 4</h3>

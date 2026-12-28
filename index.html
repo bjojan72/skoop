@@ -20,7 +20,6 @@ a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 [hidden]{display:none!important}
 h1,h2{font-stretch:120%;font-weight:850;letter-spacing:-.022em;text-wrap:balance}
-.slagord{font-stretch:120%;font-weight:800;font-size:20px;line-height:1.2;margin:0 0 10px}
 h1{font-size:clamp(33px,9.6vw,54px);line-height:1;margin:30px 0 24px}
 h2{font-size:clamp(28px,3.7vw,44px);line-height:1.06;margin:0 0 10px}
 .bane{position:relative;color:#fff;background:var(--rod);overflow:hidden}
@@ -29,10 +28,13 @@ h2{font-size:clamp(28px,3.7vw,44px);line-height:1.06;margin:0 0 10px}
 .topp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px}
 .logo{font:800 40px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none}.logo span{color:#FFD9A8}.logo span+span{color:#A5EBD9}
 .topp nav{display:flex;gap:clamp(9px,3.3vw,18px);font-weight:600;font-size:clamp(14px,3.9vw,16px)}.topp nav a{text-decoration:none;padding:12px 0}.topp nav a:hover{text-decoration:underline}
-figure{margin:0 -20px 24px}figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 38%}
-.setn{font-size:clamp(21px,2.4vw,29px);line-height:1.85;margin:0;max-width:32em}
-.setn select,.setn input{font:inherit;font-weight:700;color:#fff;background:transparent;border:0;border-bottom:3px solid #fff;padding:0 2px;border-radius:0;appearance:none;cursor:pointer;line-height:1.3;height:44px;max-width:100%;field-sizing:content}
-.setn input{width:4.2em;field-sizing:fixed;cursor:text}.setn input::placeholder{color:#fff;opacity:.75;font-weight:500}
+figure{margin:0 -20px 24px}figure img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 38%}
+.sp{font-stretch:115%;font-weight:800;font-size:clamp(20px,2vw,25px);line-height:1.2;margin:0 0 14px}
+.fire{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;max-width:560px}.fire label{display:flex;flex-direction:column;justify-content:flex-end;font-weight:600;font-size:16px;line-height:1.3}
+.fire select,.fire input{display:block;width:100%;height:54px;margin-top:5px;padding:0 12px;font:700 18px Archivo,sans-serif;color:#17181A;background-color:#fff;border:0;border-radius:0;appearance:none}
+.fire input{border:0}.fire input::placeholder{color:#6A6D71;font-weight:500}
+.fire select,.felter select{padding-right:32px;cursor:pointer;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:8px 8px;background-position:right 20px center,right 12px center;background-repeat:no-repeat}
+.eks{background:#fff;color:#17181A;padding:12px 14px;margin:26px 0 0;max-width:560px}
 option{color:#17181A;background:#fff}
 .vei{margin:12px 0 0;font-size:16px;display:flex;flex-wrap:wrap;gap:0 22px}
 .tekstknapp{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
@@ -54,7 +56,7 @@ option{color:#17181A;background:#fff}
 .mer>p{margin:0 0 24px;max-width:36em}
 .felter{display:grid;gap:22px 48px}
 .felter label,.lbl{display:block;font-weight:700;font-size:16px;margin:0}
-.felter select,.felter input{display:block;width:100%;height:50px;margin-top:4px;font:500 18px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:0;border-bottom:3px solid var(--ink);border-radius:0;padding:0 2px}
+.felter select,.felter input{display:block;width:100%;height:54px;margin-top:5px;font:500 18px Archivo,sans-serif;color:var(--ink);background-color:var(--bg);border:2px solid var(--ink);border-radius:0;padding:0 12px}
 .felter option{color:var(--ink);background:var(--bg)}
 .ord{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .ord button{font:600 16px/1.2 Archivo,sans-serif;min-height:44px;padding:8px 13px;border:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);cursor:pointer}
@@ -75,7 +77,6 @@ th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:0}
 .gress ol{list-style:none;margin:22px 0 0;padding:0}.gress li{border-top:2px solid #ffffff55}.gress li a{display:block;padding:15px 0;text-decoration:none;font-size:clamp(20px,2.2vw,25px);font-weight:600;line-height:1.25}.gress li a:hover{text-decoration:underline}
 .apent{display:grid;gap:24px 56px;margin-top:52px;font-size:17px}.apent b{display:block;font-size:20px}.apent p{margin:4px 0 0}
 footer{margin-top:44px;font-size:15px}footer a{display:inline-block;padding:6px 0}
-@media(max-width:480px){.setn{font-size:22px}}
 @media(max-width:360px){.felt{--n:88px;--h:92px}.lop b{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){.nr{transition:left .6s cubic-bezier(.2,.8,.2,1)}}
 @media(min-width:820px){
@@ -107,10 +108,12 @@ footer{margin-top:44px;font-size:15px}footer a{display:inline-block;padding:6px 
     <h1>Finn løpesko som passer foten din</h1>
     <figure><img src="grafikk/mine-fotter.webp" srcset="grafikk/mine-fotter-liten.webp 800w, grafikk/mine-fotter.webp 1400w" sizes="(min-width:820px) 55vw, 100vw" width="1400" height="1050" fetchpriority="high" alt="To føtter på våt asfalt, med en Saucony på den ene og en adidas på den andre"></figure>
     <form class="inn" onsubmit="return false">
-      <p class="slagord">Størrelsen på lappen sier lite.</p>
-      <p class="setn" id="s-sko">Jeg løper i <select id="p-merke" aria-label="Merke"></select> for <select id="p-kjonn" aria-label="Sko for"></select> i størrelse <select id="p-str" aria-label="Størrelse"></select>, og den <select id="p-pass" aria-label="Hvordan skoen passer"></select>.</p>
-      <p class="setn" id="s-fot" hidden>Foten min er <input id="p-fotcm" type="text" inputmode="decimal" autocomplete="off" placeholder="27,1" aria-label="Fotlengde i centimeter"> cm, og jeg vil ha sko for <select id="p-kjonn2" aria-label="Sko for"></select>.</p>
-      <p class="setn" id="s-str" hidden>Jeg bruker størrelse <select id="p-dstr" aria-label="Størrelse"></select> for <select id="p-kjonn3" aria-label="Sko for"></select>.</p>
+      <div id="s-sko"><p class="sp">Hvilken løpesko har du i dag?</p>
+      <div class="fire"><label>Merke<select id="p-merke"></select></label><label>Størrelse på lappen<select id="p-str"></select></label><label>Dame eller herre<select id="p-kjonn"></select></label><label>Hvordan passer den?<select id="p-pass"></select></label></div></div>
+      <div id="s-fot" hidden><p class="sp">Hvor lang er foten din?</p>
+      <div class="fire"><label>Fotlengde i cm<input id="p-fotcm" type="text" inputmode="decimal" autocomplete="off" placeholder="For eksempel 27,1"></label><label>Dame eller herre<select id="p-kjonn2"></select></label></div></div>
+      <div id="s-str" hidden><p class="sp">Hvilken størrelse bruker du?</p>
+      <div class="fire"><label>Størrelse<select id="p-dstr"></select></label><label>Dame eller herre<select id="p-kjonn3"></select></label></div></div>
       <p class="vei" id="p-modus"></p>
     </form>
   </div>
@@ -185,15 +188,17 @@ if (!p.passform) p.passform = 'passe';
 const enStr = Array.isArray(valg.str) && valg.str.length === 1;
 p.dstr = enStr ? Number(valg.str[0]) : 44;
 p.modus = valg.fotCm ? 'fot' : !valg.minSko && enStr ? 'str' : 'sko';
-// Så lenge ingen har valgt noe, er setningen et eksempel. Eksempelet lagres aldri som brukerens sko.
+// Så lenge ingen har valgt merke, viser vi et eksempel. Eksempelet lagres aldri som brukerens sko.
 p.egen = Boolean(valg.minSko || valg.fotCm || enStr);
+p.harSko = Boolean(valg.minSko);
+const klarNa = () => (p.modus === 'sko' ? p.harSko : p.modus === 'fot' ? Boolean(p.fotCm) : true);
 const sko = () => ({ merke: p.merke, modell: (p.modell || '').trim().slice(0, 40), str: p.str, passform: p.passform, plager: p.plager, flere: p.flere.filter((x) => x.merke && x.passform) });
 const navn = (m) => MERKENAVN[m.toLowerCase()] || m;
 const modellerFor = (merke) => [...new Set(MODELLKATALOG.filter((r) => r.merke.toLowerCase() === merke.toLowerCase()).map((r) => r.modell))].sort();
 const strFor = (merke, na) => { const l = storrelserFor(merke, p.kjonn).filter((x) => x >= 35 && x <= 50); return l.some((x) => Math.abs(x - na) < 0.05) ? l : [...l, na].sort((a, b) => a - b); };
 const naermest = (l, v) => l.reduce((a, x) => (Math.abs(x - v) < Math.abs(a - v) ? x : a));
 const brok = (t) => esc(t).replace(/ (\d\/\d)/, ' <small>$1</small>');
-const PASS = { passe: 'passer akkurat', liten: 'er litt for liten', stor: 'er litt for stor' };
+const PASS = { passe: 'Akkurat', liten: 'Litt for liten', stor: 'Litt for stor' };
 const alt = (liste, valgt) => liste.map(([v, t]) => `<option value="${esc(v)}"${(typeof v === 'number' ? Math.abs(v - valgt) < 0.05 : v === valgt) ? ' selected' : ''}>${esc(t)}</option>`).join('');
 const fyll = (id, liste, valgt) => { $(id).innerHTML = alt(liste, valgt); };
 function knapper(id, liste, feltnavn) {
@@ -231,17 +236,17 @@ function baner() {
     if (fraSko && fraFot) kryss = Math.abs(fraSko.eu - fraFot.eu) <= 0.7 ? `<p><b>Målingen stemmer med skoen din.</b> Den gir ${esc(visEu(fraFot.eu))} i ${esc(navn(valg.minSko.merke))}.</p>`
       : `<p><b>Målingen og skoen din gir ulike svar.</b> Målingen gir ${esc(visEu(fraFot.eu))} i ${esc(navn(valg.minSko.merke))}, skoen du la inn tilsier ${esc(visEu(fraSko.eu))}. Mål gjerne en gang til.</p>`;
   }
-  return `<div class="felt"><div class="hode"><span></span><span class="m" aria-hidden="true"><span>← Liten</span><span>Stor →</span></span><b>Din størrelse</b></div><div role="table" aria-label="Din størrelse i hvert merke">${alleRader}</div></div>
+  return `${klarNa() ? '' : `<p class="eks"><b>Eksempel: ${esc(navn(p.merke))} ${esc(visEu(p.str))}.</b> Velg merket ditt over, så regner vi med skoen din.</p>`}<div class="felt"><div class="hode"><span></span><span class="m" aria-hidden="true"><span>← Liten</span><span>Stor →</span></span><b>Din størrelse</b></div><div role="table" aria-label="Din størrelse i hvert merke">${alleRader}</div></div>
     <button type="button" class="tekstknapp" id="p-alle">${p.alle ? 'Vis færre merker' : `Vis alle ${MERKER_MED_TABELL.length} merkene`}</button>
-    <div class="forklar">${p.egen ? '' : '<p><b>Dette er et eksempel.</b> Trykk på ordene med strek under og sett inn din egen sko.</p>'}
-    <p>Den hvite streken er ${p.egen ? 'foten din' : 'foten'}, ${cm} cm. ${fot ? 'Lappene viser hvor nær størrelsen din kommer hos hvert merke.' : `Lappene viser hvor størrelse ${esc(visEu(p.str))}, eller den nærmeste, havner hos hvert merke.`} <b>ca.</b> betyr anslag, fordi ikke alle merker oppgir fotlengde selv.</p>
+    <div class="forklar">
+    <p>Den hvite streken er ${klarNa() ? 'foten din' : 'foten'}, ${cm} cm. ${fot ? 'Lappene viser hvor nær størrelsen din kommer hos hvert merke.' : `Lappene viser hvor størrelse ${esc(visEu(p.str))}, eller den nærmeste, havner hos hvert merke.`} <b>ca.</b> betyr anslag, fordi ikke alle merker oppgir fotlengde selv.</p>
     ${sko().flere.length && !fot ? `<p>Regnet fra ${sko().flere.length + 1} sko. Merker med offisiell fotlengde teller mest.</p>` : ''}${a?.bredde ? '<p><b>Velg bred passform.</b> Vi viser brede modeller først.</p>' : ''}${kryss}</div>`;
 }
 
 function tegn() {
   $('s-sko').hidden = p.modus !== 'sko'; $('s-fot').hidden = p.modus !== 'fot'; $('s-str').hidden = p.modus !== 'str';
-  fyll('p-merke', [...MERKER.map((m) => [m, navn(m)]), ['annet', 'et annet merke']], p.merke);
-  for (const id of ['p-kjonn', 'p-kjonn2', 'p-kjonn3']) fyll(id, [['herre', 'herre'], ['dame', 'dame']], p.kjonn);
+  fyll('p-merke', [...(p.harSko ? [] : [['', 'Velg merke']]), ...MERKER.map((m) => [m, navn(m)]), ['annet', 'Et annet merke']], p.harSko ? p.merke : '');
+  for (const id of ['p-kjonn', 'p-kjonn2', 'p-kjonn3']) fyll(id, [['herre', 'Herre'], ['dame', 'Dame']], p.kjonn);
   fyll('p-str', strFor(p.merke, p.str).map((n) => [n, visEu(n)]), p.str);
   fyll('p-pass', LENGDE.map(([v]) => [v, PASS[v]]), p.passform);
   fyll('p-dstr', (STR.some((x) => x === p.dstr) ? STR : [...STR, p.dstr].sort((a, b) => a - b)).map((n) => [n, visEu(n)]), p.dstr);
@@ -254,7 +259,7 @@ function tegn() {
   document.querySelectorAll('.nr').forEach((e) => { const ny = e.style.left, gml = for_.get(e.dataset.m); if (gml && gml !== ny) { e.style.left = gml; e.getBoundingClientRect(); e.style.left = ny; } });
   if ($('p-alle')) $('p-alle').onclick = () => { p.alle = !p.alle; tegn(); $('p-alle').focus({ preventScroll: true }); };
   const paaSko = p.modus === 'sko';
-  $('p-modell-lbl').hidden = !paaSko || p.merke === 'annet'; $('p-flere').hidden = $('p-plagefelt').hidden = !paaSko; $('p-fotform-felt').hidden = p.modus !== 'fot';
+  $('p-modell-lbl').hidden = !paaSko || !p.harSko || p.merke === 'annet'; $('p-flere').hidden = $('p-plagefelt').hidden = !paaSko; $('p-fotform-felt').hidden = p.modus !== 'fot';
   $('p-modeller').innerHTML = modellerFor(p.merke).map((m) => `<option value="${esc(m)}">`).join('');
   $('p-modell').placeholder = `for eksempel ${EKSEMPEL[p.merke] || 'modellnavnet'}`;
   if (document.activeElement !== $('p-modell')) $('p-modell').value = p.modell || '';
@@ -268,7 +273,7 @@ function tegn() {
   $('p-flere').querySelectorAll('select').forEach((el) => el.onchange = () => { const x = p.flere[el.dataset.i]; x[el.dataset.felt] = el.dataset.felt === 'str' ? Number(el.value) : el.value; if (el.dataset.felt === 'merke') x.str = naermest(storrelserFor(x.merke, p.kjonn), x.str); p.egen = true; tegn(); $('p-flere').querySelector(`[data-i="${el.dataset.i}"][data-felt="${el.dataset.felt}"]`).focus(); });
   $('p-flere').querySelectorAll('[data-fjern]').forEach((el) => el.onclick = () => { p.flere.splice(Number(el.dataset.fjern), 1); tegn(); });
   if ($('p-leggtil')) $('p-leggtil').onclick = () => { p.flere.push({ merke: '', str: p.str, passform: 'passe' }); tegn(); };
-  const klar = p.egen && (p.modus !== 'fot' || p.fotCm);
+  const klar = klarNa();
   $('p-ga').textContent = klar ? 'Se skoene i din størrelse' : 'Se alle løpeskoene'; $('p-ga').href = klar ? 'sok/' : 'guide/finn-lopesko/';
   $('p-nullstill').hidden = !p.egen;
 }
@@ -277,18 +282,18 @@ fyll('p-underlag', UNDERLAG.map(([v, t]) => [v, v ? t : 'Alle underlag']), p.und
 fyll('p-bruk', BRUK.map(([v, t]) => [v, v ? t : 'All slags løping']), p.bruk);
 $('p-underlag').onchange = (e) => { p.underlag = e.target.value; };
 $('p-bruk').onchange = (e) => { p.bruk = e.target.value; };
-const endre = (f) => (e) => { p.egen = true; f(e.target.value); tegn(); e.target.focus({ preventScroll: true }); };
+const endre = (f) => (e) => { f(e.target.value); tegn(); e.target.focus({ preventScroll: true }); };
 const tilTabell = () => { p.str = naermest(storrelserFor(p.merke, p.kjonn), p.str); };
-$('p-merke').onchange = endre((v) => { p.merke = v; p.modell = ''; $('p-modell').value = ''; tilTabell(); });
+$('p-merke').onchange = endre((v) => { if (!v) return; p.egen = p.harSko = true; p.merke = v; p.modell = ''; $('p-modell').value = ''; tilTabell(); });
 for (const id of ['p-kjonn', 'p-kjonn2', 'p-kjonn3']) $(id).onchange = endre((v) => { p.kjonn = v; tilTabell(); tabell(); });
 $('p-str').onchange = endre((v) => { p.str = Number(v); });
 $('p-pass').onchange = endre((v) => { p.passform = v; });
 $('p-dstr').onchange = endre((v) => { p.dstr = Number(v); });
 $('p-modell').oninput = (e) => { p.modell = e.target.value; p.egen = true; tegn(); };
 $('p-fotcm').oninput = (e) => { const cm = Number(e.target.value.replace(',', '.')); p.fotCm = cm >= 18 && cm <= 34 ? Math.round(cm * 10) / 10 : null; p.egen = p.egen || Boolean(p.fotCm); tegn(); };
-$('p-nullstill').onclick = () => { Object.assign(p, START, { plager: [], flere: [], fotform: [], fotCm: null, modus: 'sko', underlag: '', bruk: '', egen: false }); tilTabell(); $('p-underlag').value = ''; $('p-bruk').value = ''; tegn(); };
+$('p-nullstill').onclick = () => { Object.assign(p, START, { plager: [], flere: [], fotform: [], fotCm: null, modus: 'sko', underlag: '', bruk: '', egen: false, harSko: false }); tilTabell(); $('p-underlag').value = ''; $('p-bruk').value = ''; tegn(); };
 $('p-ga').onclick = () => {
-  if (!p.egen || (p.modus === 'fot' && !p.fotCm)) return;
+  if (!klarNa()) return;
   // Legger til ved siden av det som er lagret fra før, sletter aldri gamle valg.
   const ut = { ...les(), underlag: p.underlag, bruk: p.bruk, kjonn: p.kjonn };
   if (p.modus === 'str') Object.assign(ut, { str: [p.dstr], minSko: null, fotCm: null, bredde: '' });
