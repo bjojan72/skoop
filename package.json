@@ -16,6 +16,8 @@
     "demo": "node --no-warnings src/eksport.js --demo",
     "sider": "node --no-warnings src/modellsider.js",
     "sikring": "bash scripts/sikring.sh",
+    "publiser": "bash scripts/publiser.sh",
+    "livesjekk": "node scripts/livesjekk.js",
     "butikkpriser": "node --no-warnings src/butikkpriser.js",
     "merkeguider": "node --no-warnings src/merkeguider.js"
   }

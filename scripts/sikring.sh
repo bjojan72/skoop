@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Sikringspunkt før store endringer: kjører testene og skriver ned commit-en
+# Sender ingenting til GitHub. Punktet følger med når endringen er godkjent og publiseres.
 # vi kan gå tilbake til, i docs/SIKRING.md. Bruk: npm run sikring -- forside-v2
 set -euo pipefail
 navn="${1:-endring}"
@@ -13,6 +14,5 @@ punkt="$(git rev-parse --short HEAD)"
 echo "- $(date +%Y-%m-%d) ${navn}: \`${punkt}\`" >> docs/SIKRING.md
 git add docs/SIKRING.md
 git commit -q -m "Sikringspunkt før: ${navn} (${punkt})"
-git push -q origin HEAD
 echo "Sikringspunkt: ${punkt} (${navn})"
-echo "Angre alt etterpå: git revert --no-edit ${punkt}..HEAD && git push"
+echo "Angre alt etterpå: git revert --no-edit ${punkt}..HEAD  (deretter npm run publiser)"

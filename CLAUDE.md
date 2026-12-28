@@ -44,7 +44,7 @@ Eksempel på hvorfor: Adtraction-kanalens navn og adresse kan ikke endres etter 
 Før store endringer på nettsiden (ny forside, ny navigasjon, flytting av sider, endret lagring i nettleseren):
 1. `npm run sikring -- <kort-navn>` skriver commit-en vi kan gå tilbake til i `docs/SIKRING.md`, og stopper hvis testene feiler.
 2. Bygg endringen, kjør `npm test`, ta skjermbilde på 390 px og vis Jan Rune før publisering.
-3. Publiser bare etter ja. Angres med `git revert --no-edit <commit>..HEAD` og push.
+3. Publiser bare etter ja, alltid med `npm run publiser` fra grenen. Skriptet tester, sender ut, venter på GitHub og sjekker hver fil på nettsiden. Den er ute først når skriptet sier «Ferdig». Angres med `git revert --no-edit <commit>..HEAD` på en gren, og `npm run publiser`.
 Lagrede valg i nettleseren (størrelse, passform) skal aldri slettes av en endring. Nye felter legges til ved siden av de gamle.
 
 Aldri lenker til skooper.no eller private prosjekter som Jan Rune kan komme til å åpne på jobben, uten tydelig merking «mobildata eller hjemme».

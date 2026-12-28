@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { erSynlig, adresse } from '../scripts/livesjekk.js';
+test('sikringspunktet sender aldri noe til GitHub', async () => {
+  assert.doesNotMatch(await readFile('scripts/sikring.sh', 'utf8'), /^\s*git push/m);
+});
+test('publisering tester først og sjekker nettsiden sist', async () => {
+  const s = await readFile('scripts/publiser.sh', 'utf8');
+  const i = ['npm test', 'git push', 'gh run list', 'exec node scripts/livesjekk.js'].map((x) => s.indexOf(x));
+  assert.ok(i.every((x, n) => x > 0 && (n === 0 || x > i[n - 1])));
+});
+test('livesjekken bruker riktige adresser og hopper over det som ikke vises', () => {
+  assert.equal(adresse('index.html'), 'https://skooper.no/');
+  assert.equal(adresse('guide/priser/index.html'), 'https://skooper.no/guide/priser/');
+  assert.equal(adresse('topp.css'), 'https://skooper.no/topp.css');
+  assert.deepEqual(['test/a.js', 'docs/PLAN.md', 'CLAUDE.md', 'scripts/x.js', 'index.html', 'src/passform.js'].filter(erSynlig), ['index.html', 'src/passform.js']);
+});
