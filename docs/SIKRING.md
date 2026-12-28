@@ -20,3 +20,4 @@ Hver linje er en commit vi kan gå tilbake til. Angre alt etter et punkt: `git r
 - 2026-12-27 for-modellguider: `39e6492`
 - 2026-12-27 for-nye-guider: `e26a293`
 - 2026-12-28 uten-eksempelpriser: `23fbe48`
+- 2026-12-28 ny-forside: `674f43c`
