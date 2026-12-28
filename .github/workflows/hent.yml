@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  pages: write              # for å be om at nettsiden bygges på nytt, se siste steg
 
 jobs:
   hent:
@@ -46,3 +47,8 @@ jobs:
           git add data/butikkpriser.json guide sitemap.xml
           git diff --cached --quiet || git commit -m "Priser $(date -u +%F)"
           git push
+      # GitHub bygger ikke nettsiden av seg selv når det er en jobb som har lagret endringene.
+      - name: Legg ut nettsiden på nytt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
