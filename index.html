@@ -20,6 +20,7 @@ a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 [hidden]{display:none!important}
 h1,h2{font-stretch:120%;font-weight:850;letter-spacing:-.022em;text-wrap:balance}
+.slagord{font-stretch:120%;font-weight:800;font-size:20px;line-height:1.2;margin:0 0 10px}
 h1{font-size:clamp(33px,9.6vw,54px);line-height:1;margin:30px 0 24px}
 h2{font-size:clamp(28px,3.7vw,44px);line-height:1.06;margin:0 0 10px}
 .bane{position:relative;color:#fff;background:var(--rod);overflow:hidden}
@@ -96,16 +97,17 @@ footer{margin-top:44px;font-size:15px}footer a{display:inline-block;padding:6px 
 <meta property="og:url" content="https://skooper.no/">
 <meta property="og:image" content="https://skooper.no/delebilde.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Skoop", "url": "https://skooper.no/", "inLanguage": "nb"}, {"@context": "https://schema.org", "@type": "Organization", "name": "Skoop", "url": "https://skooper.no/", "logo": "https://skooper.no/ikon-180.png", "email": "hei@skooper.no", "founder": {"@type": "Person", "name": "Jan Rune Bjørkeng"}}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Skoop", "alternateName": ["Skooper", "skooper.no"], "url": "https://skooper.no/", "inLanguage": "nb"}, {"@context": "https://schema.org", "@type": "Organization", "name": "Skoop", "url": "https://skooper.no/", "logo": "https://skooper.no/ikon-180.png", "email": "hei@skooper.no", "founder": {"@type": "Person", "name": "Jan Rune Bjørkeng"}}]</script>
 </head>
 <body>
 <header class="bane"><div class="w bunn">
   <div class="topp"><a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span>o</span><span>o</span>p</a>
   <nav aria-label="Hovedmeny"><a href="/sok/">Størrelse</a><a href="/guide/finn-lopesko/">Alle sko</a><a href="/guide/">Guider</a><a href="/om/">Om</a></nav></div>
   <div class="helt">
-    <h1>Størrelsen på lappen sier lite.</h1>
+    <h1>Finn løpesko som passer foten din</h1>
     <figure><img src="grafikk/mine-fotter.webp" srcset="grafikk/mine-fotter-liten.webp 800w, grafikk/mine-fotter.webp 1400w" sizes="(min-width:820px) 55vw, 100vw" width="1400" height="1050" fetchpriority="high" alt="To føtter på våt asfalt, med en Saucony på den ene og en adidas på den andre"></figure>
     <form class="inn" onsubmit="return false">
+      <p class="slagord">Størrelsen på lappen sier lite.</p>
       <p class="setn" id="s-sko">Jeg løper i <select id="p-merke" aria-label="Merke"></select> for <select id="p-kjonn" aria-label="Sko for"></select> i størrelse <select id="p-str" aria-label="Størrelse"></select>, og den <select id="p-pass" aria-label="Hvordan skoen passer"></select>.</p>
       <p class="setn" id="s-fot" hidden>Foten min er <input id="p-fotcm" type="text" inputmode="decimal" autocomplete="off" placeholder="27,1" aria-label="Fotlengde i centimeter"> cm, og jeg vil ha sko for <select id="p-kjonn2" aria-label="Sko for"></select>.</p>
       <p class="setn" id="s-str" hidden>Jeg bruker størrelse <select id="p-dstr" aria-label="Størrelse"></select> for <select id="p-kjonn3" aria-label="Sko for"></select>.</p>
