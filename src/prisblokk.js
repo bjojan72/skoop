@@ -13,10 +13,10 @@ export const PRISSTIL = `
 .kjrad h3, .kjrad h4 { margin: 0; font-size: 18px; } .kjrad .pris { font-size: 30px; font-weight: 850; font-stretch: 120%; margin: 2px 0 0; line-height: 1.1; }
 .lager { margin: 0 0 6px; font-size: 15px; color: var(--soft); } .strl { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; } .strl li { margin: 0; padding: 0; }
 .strl a { display: grid; place-items: center; min-width: 48px; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 700; font-size: 16px; text-decoration: none; } .strl a.valgt, .strl a:hover { background: var(--ink); color: var(--bg, #fff); }
-.kjknapp { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 4px 18px; background: #1B4634; color: #fff !important; font-weight: 750; text-decoration: none; } .kjknapp small { font-weight: 500; font-size: 14px; white-space: nowrap; }
+.kjknapp { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 4px 18px; background: #1C44A8; color: #fff !important; font-weight: 750; text-decoration: none; } .kjknapp small { font-weight: 500; font-size: 14px; white-space: nowrap; }
 .usjekket .kjknapp { background: none; color: var(--ink) !important; border: 1.5px solid var(--linje); font-weight: 600; }
 .utsolgt { margin: 14px 0 0; color: var(--soft); }
-.passer { margin: 10px 0 12px; padding: 12px 14px; border-left: 5px solid var(--ink); background: light-dark(#F3F1EC, #26282A); font-size: 17px; } .passer[hidden] { display: none; } .passer[data-svar="ja"] { border-color: #1B4634; background: light-dark(#E6EFE9, #17352F); }
+.passer { margin: 10px 0 12px; padding: 12px 14px; border-left: 5px solid var(--ink); background: light-dark(#F3F1EC, #26282A); font-size: 17px; } .passer[hidden] { display: none; } .passer[data-svar="ja"] { border-color: #1C44A8; background: light-dark(#E7ECF8, #1E2A44); }
 @media (min-width: 700px) { .kjrad { grid-template-columns: 170px 1fr; } .kjknapp { grid-column: 1 / -1; } }`;
 
 // Gamle priser er feil priser. Har den nattlige hentingen stått i mer enn fire dager, skjules de.

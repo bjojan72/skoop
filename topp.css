@@ -1,6 +1,6 @@
-/* Felles uttrykk for alle undersider: rød topp med enkel tekstmeny, bred Archivo i titlene, rette kanter og streker i stedet for kort.
+/* Felles uttrykk for alle undersider: blå topp med enkel tekstmeny, bred Archivo i titlene, rette kanter og streker i stedet for kort.
    Lastes sist, så reglene her gjelder foran sidens egne. Forsiden har samme uttrykk i index.html. */
-.toppbar { color: #fff; background: light-dark(#BE4229, #8F2F1C); }
+.toppbar { color: #fff; background: light-dark(#1C44A8, #17337A); }
 .toppbar .inn { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; }
 .toppbar .logo { font: 800 40px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; color: #fff; text-decoration: none; margin: 0; }
 .toppbar .logo .o1 { color: #FFD9A8; } .toppbar .logo .o2 { color: #A5EBD9; }
@@ -10,12 +10,12 @@
 .toppbar :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 h1, h2 { font-stretch: 120%; font-weight: 850; letter-spacing: -.02em; text-wrap: balance; }
 .inn > h1:first-child, .bane h1 { font-size: clamp(31px, 8.6vw, 64px); line-height: 1.03; overflow-wrap: break-word; }
-/* Tittel og ingress ligger på det røde feltet i full bredde, rett under menyen. */
-main.inn > h1:first-child, main.inn > h1:first-child + .ingress { background: light-dark(#BE4229, #8F2F1C); color: #fff; margin: 0; box-shadow: 0 0 0 100vmax light-dark(#BE4229, #8F2F1C); clip-path: inset(0 -100vmax); }
+/* Tittel og ingress ligger på det blå feltet i full bredde, rett under menyen. */
+main.inn > h1:first-child, main.inn > h1:first-child + .ingress { background: light-dark(#1C44A8, #17337A); color: #fff; margin: 0; box-shadow: 0 0 0 100vmax light-dark(#1C44A8, #17337A); clip-path: inset(0 -100vmax); }
 main.inn > h1:first-child { padding: 22px 0 18px; }
 main.inn > h1:first-child + .ingress { padding: 0 0 30px; margin-bottom: 28px; }
 main.inn > h1:first-child + :not(.ingress) { margin-top: 28px; }
-.bane { background: light-dark(#BE4229, #8F2F1C) !important; } .bane > svg { display: none; }
+.bane { background: light-dark(#1C44A8, #17337A) !important; } .bane > svg { display: none; }
 @media (min-width: 700px) { .toppbar .inn { padding: 18px 20px 14px; } .toppbar .logo { font-size: 52px; } .toppbar .meny { gap: 32px; } .toppbar .meny a { font-size: 18px; } main.inn > h1:first-child { padding-top: 38px; } main.inn > h1:first-child + .ingress { padding-bottom: 42px; } }
 h1, h2 { font-stretch: 120% !important; font-weight: 850 !important; }
 main.inn > h1:first-child + .ingress { margin-top: -1px; }
@@ -26,20 +26,20 @@ main.inn > h1:first-child + .ingress { margin-top: -1px; }
 .kort a { padding: 14px 0 16px; border-top-width: 2px; } .kort a:hover b { text-decoration: underline; text-underline-offset: 4px; }
 .boks { padding: 18px 0; border-bottom: 3px solid var(--ink); }
 .teaser { color: var(--ink); padding: 13px 0; border-bottom: 3px solid var(--ink); font-size: 16.5px; }
-.teaser.stor { background: #1B4634; border: 0; padding: 26px 22px; } .teaser .tknapp { color: #17181A; border-top: 5px solid #17181A; font-size: 18px; }
+.teaser.stor { background: light-dark(#1B1E24, #262B35); border: 0; padding: 26px 22px; } .teaser .tknapp { color: #17181A; border-top: 5px solid #17181A; font-size: 18px; }
 main select, main input:not([type=checkbox]):not([type=radio]) { border: 2px solid var(--ink) !important; background-color: var(--bg) !important; padding-left: 12px !important; }
 /* Et valgfelt skal se ut som noe man kan trykke på: hel ramme og pil. */
 main select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 32px !important; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%) !important; background-size: 8px 8px !important; background-position: right 20px center, right 12px center !important; background-repeat: no-repeat !important; }
 main option { background: light-dark(#fff, #1F2124); color: var(--ink); }
 main button[aria-pressed="true"] { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--bg) !important; } main button[aria-pressed="true"] small { color: inherit !important; }
 .foto img { border-radius: 0; }
-/* Eget bilde rett under det røde feltet: helt ut i kanten på mobil. */
+/* Eget bilde rett under det blå feltet: helt ut i kanten på mobil. */
 main.inn > .ingress:has(+ .topp-foto) { margin-bottom: 0 !important; padding-bottom: 24px !important; }
 .topp-foto { margin: 0 -20px 26px; } .topp-foto img { max-height: 460px; object-fit: cover; }
-@media (min-width: 800px) { .topp-foto { margin: 0 0 32px; position: relative; } .topp-foto::before { content: ""; position: absolute; inset: -1px 0 45%; background: light-dark(#BE4229, #8F2F1C); box-shadow: 0 0 0 100vmax light-dark(#BE4229, #8F2F1C); clip-path: inset(0 -100vmax); z-index: -1; } main.inn { position: relative; z-index: 0; } }
+@media (min-width: 800px) { .topp-foto { margin: 0 0 32px; position: relative; } .topp-foto::before { content: ""; position: absolute; inset: -1px 0 45%; background: light-dark(#1C44A8, #17337A); box-shadow: 0 0 0 100vmax light-dark(#1C44A8, #17337A); clip-path: inset(0 -100vmax); z-index: -1; } main.inn { position: relative; z-index: 0; } }
 /* Størrelsessiden og listene: en resultatliste, ikke en rekke kort. */
 .inn2 .minsko { padding: 20px 0; border-bottom: 3px solid var(--ink); margin-top: 28px; }
-.inn2 .profil { margin-top: 24px; background: #1B4634; padding: 16px; } .profil .ikon circle { fill: #1B4634; }
+.inn2 .profil { margin-top: 24px; background: light-dark(#1B1E24, #262B35); padding: 16px; } .profil .ikon circle { fill: #1C44A8; }
 .grid { gap: 0 48px; } .grid .kort { background: none; border: 0; border-top: 2px solid var(--linje); padding: 15px 0 !important; }
 .modellrad { background: none; color: var(--ink); padding: 0; font-size: 15px; }
 .filterknapp { background: none !important; border: 0 !important; border-top: 3px solid var(--ink) !important; border-bottom: 3px solid var(--ink) !important; padding: 12px 0 !important; }
@@ -54,3 +54,4 @@ main.inn > .ingress:has(+ .topp-foto) { margin-bottom: 0 !important; padding-bot
 main.inn > h1:first-child { margin-top: -1px; }
 /* På PC står teksten i linje med logoen, i en smal spalte som er lett å lese. */
 @media (min-width: 800px) { main.inn { max-width: 1160px; } main.inn > :not(h1:first-child) { max-width: 760px; } }
+@media (max-width: 340px) { .inn > h1:first-child { font-size: 28px; } .stegkort h2 { font-size: 19px; } }

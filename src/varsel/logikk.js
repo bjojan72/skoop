@@ -62,7 +62,7 @@ export function bekreftEpost({ tittel, storrelse, terskel, lenke }) {
     emne: `Bekreft prisvarselet for ${tittel}`,
     tekst: `Hei!\n\nDu har bedt Skoop si fra når ${tittel} i størrelse ${storrelse} koster ${kr(terskel)} eller mindre.\n\nBekreft varselet her:\n${lenke}\n\nHar du ikke bedt om dette, kan du se bort fra e-posten. Da sletter vi adressen etter sju dager.\n\nSkoop`,
     html: `<p>Hei!</p><p>Du har bedt Skoop si fra når <b>${esc(tittel)}</b> i størrelse ${esc(storrelse)} koster <b>${kr(terskel)}</b> eller mindre.</p>
-<p><a href="${esc(lenke)}" style="display:inline-block;background:#C9432A;color:#fff;padding:12px 18px;border-radius:4px;text-decoration:none;font-weight:600">Bekreft prisvarselet</a></p>
+<p><a href="${esc(lenke)}" style="display:inline-block;background:#1C44A8;color:#fff;padding:12px 18px;border-radius:4px;text-decoration:none;font-weight:600">Bekreft prisvarselet</a></p>
 <p style="color:#5B5F66;font-size:13px">Har du ikke bedt om dette, kan du se bort fra e-posten. Da sletter vi adressen etter sju dager.</p><p>Skoop</p>`,
   };
 }

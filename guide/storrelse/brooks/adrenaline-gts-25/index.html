@@ -18,7 +18,7 @@
 .tabell td:first-child { font: 800 15.6px/1 var(--tall); }
 .merkevalg { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 24px; padding: 0; list-style: none; }
 .merkevalg a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 0; background: var(--kort); border: 1.5px solid var(--linje); color: var(--ink); font-weight: 600; text-decoration: none; }
-.merkevalg a[aria-current] { background: light-dark(#E6EFE9, #17352F); border: 2px solid light-dark(#1B4634, #4CC3AC); color: light-dark(#1B4634, #7FDCC8); }
+.merkevalg a[aria-current] { background: light-dark(#E7ECF8, #1E2A44); border: 2px solid light-dark(#1C44A8, #7FA2FF); color: light-dark(#1C44A8, #A9C1FF); }
 .kildelinje { color: var(--soft); font-size: 15px; }
 .tabell.tett th, .tabell.tett td { padding: 9px 8px; }
 .tabell.tett td:first-child { white-space: normal; }
@@ -26,7 +26,7 @@
 .spes { width: auto; min-width: min(100%, 340px); } .spes th[scope=row] { font-size: 16px; } .tabell.spes td, .tabell.spes td:first-child { font: 600 17px Archivo, sans-serif; white-space: normal; vertical-align: top; } .spes small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); white-space: nowrap; }
 .merkelapper { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; padding: 0; list-style: none; }
 .merkelapper li { padding: 7px 12px; border-radius: 0; background: var(--kort); border: 1.5px solid var(--linje); font-weight: 600; font-size: 15px; }
-.raad { border-left: 4px solid light-dark(#1B4634, #4CC3AC); background: light-dark(#E6EFE9, #17352F); padding: 14px 16px; border-radius: 0; margin: 12px 0; }
+.raad { border-left: 4px solid light-dark(#1C44A8, #7FA2FF); background: light-dark(#E7ECF8, #1E2A44); padding: 14px 16px; border-radius: 0; margin: 12px 0; }
 .raad p { margin: 0 0 6px; } .raad p:last-child { margin: 0; }
 .modelliste { columns: 2; column-gap: 18px; padding: 0; list-style: none; margin: 10px 0 22px; }
 .modelliste li { margin: 0 0 8px; break-inside: avoid; }
@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="/topp.css">
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
-<meta name="theme-color" content="#BE4229">
+<meta name="theme-color" content="#1C44A8">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Skoop">
 <meta property="og:locale" content="nb_NO">
@@ -137,10 +137,10 @@ f.addEventListener('change', regn); regn();
 .kjrad h3, .kjrad h4 { margin: 0; font-size: 18px; } .kjrad .pris { font-size: 30px; font-weight: 850; font-stretch: 120%; margin: 2px 0 0; line-height: 1.1; }
 .lager { margin: 0 0 6px; font-size: 15px; color: var(--soft); } .strl { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; } .strl li { margin: 0; padding: 0; }
 .strl a { display: grid; place-items: center; min-width: 48px; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 700; font-size: 16px; text-decoration: none; } .strl a.valgt, .strl a:hover { background: var(--ink); color: var(--bg, #fff); }
-.kjknapp { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 4px 18px; background: #1B4634; color: #fff !important; font-weight: 750; text-decoration: none; } .kjknapp small { font-weight: 500; font-size: 14px; white-space: nowrap; }
+.kjknapp { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 4px 18px; background: #1C44A8; color: #fff !important; font-weight: 750; text-decoration: none; } .kjknapp small { font-weight: 500; font-size: 14px; white-space: nowrap; }
 .usjekket .kjknapp { background: none; color: var(--ink) !important; border: 1.5px solid var(--linje); font-weight: 600; }
 .utsolgt { margin: 14px 0 0; color: var(--soft); }
-.passer { margin: 10px 0 12px; padding: 12px 14px; border-left: 5px solid var(--ink); background: light-dark(#F3F1EC, #26282A); font-size: 17px; } .passer[hidden] { display: none; } .passer[data-svar="ja"] { border-color: #1B4634; background: light-dark(#E6EFE9, #17352F); }
+.passer { margin: 10px 0 12px; padding: 12px 14px; border-left: 5px solid var(--ink); background: light-dark(#F3F1EC, #26282A); font-size: 17px; } .passer[hidden] { display: none; } .passer[data-svar="ja"] { border-color: #1C44A8; background: light-dark(#E7ECF8, #1E2A44); }
 @media (min-width: 700px) { .kjrad { grid-template-columns: 170px 1fr; } .kjknapp { grid-column: 1 / -1; } }</style>
 <section class="kjop" data-hentet="2026-12-28"><h2>Hvor får du tak i den?</h2>
 <p class="passer" aria-live="polite" hidden></p>

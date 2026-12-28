@@ -42,7 +42,7 @@ const STABILSTIL = `
 .valg ul { margin: 0 0 12px; padding: 0; list-style: none; } .valg li { padding: 7px 0; border-top: 1px solid var(--linje); }
 .stabil h3 { margin: 22px 0 4px; } .stabil ul { margin: 0; padding: 0; list-style: none; }
 .stabil li { padding: 11px 0; border-bottom: 1px solid var(--linje); } .stabil li span { display: block; color: var(--soft); font-size: 15px; margin-top: 2px; }
-.stabil li .str { color: light-dark(#1B4634, #7FDCC8); }`;
+.stabil li .str { color: light-dark(#1C44A8, #A9C1FF); }`;
 function hode({ tittel, beskrivelse, sti, brod, faq, mappe = 'guide/storrelse/' }) {
   const url = `${ADRESSE}/${mappe}${sti}`;
   const ld = [
@@ -72,7 +72,7 @@ function hode({ tittel, beskrivelse, sti, brod, faq, mappe = 'guide/storrelse/' 
 .tabell td:first-child { font: 800 15.6px/1 var(--tall); }
 .merkevalg { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 24px; padding: 0; list-style: none; }
 .merkevalg a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 0; background: var(--kort); border: 1.5px solid var(--linje); color: var(--ink); font-weight: 600; text-decoration: none; }
-.merkevalg a[aria-current] { background: light-dark(#E6EFE9, #17352F); border: 2px solid light-dark(#1B4634, #4CC3AC); color: light-dark(#1B4634, #7FDCC8); }
+.merkevalg a[aria-current] { background: light-dark(#E7ECF8, #1E2A44); border: 2px solid light-dark(#1C44A8, #7FA2FF); color: light-dark(#1C44A8, #A9C1FF); }
 .kildelinje { color: var(--soft); font-size: 15px; }
 .tabell.tett th, .tabell.tett td { padding: 9px 8px; }
 .tabell.tett td:first-child { white-space: normal; }
@@ -80,7 +80,7 @@ function hode({ tittel, beskrivelse, sti, brod, faq, mappe = 'guide/storrelse/' 
 .spes { width: auto; min-width: min(100%, 340px); } .spes th[scope=row] { font-size: 16px; } .tabell.spes td, .tabell.spes td:first-child { font: 600 17px Archivo, sans-serif; white-space: normal; vertical-align: top; } .spes small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); white-space: nowrap; }
 .merkelapper { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; padding: 0; list-style: none; }
 .merkelapper li { padding: 7px 12px; border-radius: 0; background: var(--kort); border: 1.5px solid var(--linje); font-weight: 600; font-size: 15px; }
-.raad { border-left: 4px solid light-dark(#1B4634, #4CC3AC); background: light-dark(#E6EFE9, #17352F); padding: 14px 16px; border-radius: 0; margin: 12px 0; }
+.raad { border-left: 4px solid light-dark(#1C44A8, #7FA2FF); background: light-dark(#E7ECF8, #1E2A44); padding: 14px 16px; border-radius: 0; margin: 12px 0; }
 .raad p { margin: 0 0 6px; } .raad p:last-child { margin: 0; }
 .modelliste { columns: 2; column-gap: 18px; padding: 0; list-style: none; margin: 10px 0 22px; }
 .modelliste li { margin: 0 0 8px; break-inside: avoid; }
@@ -94,7 +94,7 @@ function hode({ tittel, beskrivelse, sti, brod, faq, mappe = 'guide/storrelse/' 
 <link rel="stylesheet" href="/topp.css">
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
-<meta name="theme-color" content="#BE4229">
+<meta name="theme-color" content="#1C44A8">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Skoop">
 <meta property="og:locale" content="nb_NO">
@@ -581,12 +581,12 @@ function prisside() {
 <p class="ingress">Alle løpesko for voksne vi har funnet hos ${esc(PRISER.butikk)}: ${PRISER.modeller.length} modeller, ${inne} på lager ${norskDato(PRISER.hentet)}.</p>
 <p>Start med skoen du har, så ser du hvilke som finnes i din størrelse. Dette er én butikk, så vi vet ikke om prisen er den laveste. Vi legger til flere når avtalene er klare.</p>
 <style>${PRISSTIL}
-.dinsko { background: #1B4634; color: #fff; padding: 22px 20px 24px; margin: 0 0 18px; } .dinsko h2 { margin: 0 0 6px; color: #fff; }
+.dinsko { background: light-dark(#1B1E24, #262B35); color: #fff; padding: 22px 20px 24px; margin: 0 0 18px; } .dinsko h2 { margin: 0 0 6px; color: #fff; }
 .fire { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; max-width: 560px; margin-top: 14px; } .fire label { display: flex; flex-direction: column; justify-content: flex-end; margin: 0; font-weight: 600; font-size: 16px; line-height: 1.3; color: #fff; } .fire select { display: block; width: 100%; height: 54px; margin-top: 5px; font: 700 18px Archivo, sans-serif; color: #17181A !important; background-color: #fff !important; border-color: #fff !important; border-radius: 0; } .fire option { color: #17181A; background: #fff; }
 #prisliste { display: flex; flex-direction: column; } #v-svar { font-size: 18px; }
 .prissko { border-top: 3px solid var(--ink); padding: 18px 0 20px; } .prissko[hidden] { display: none; } .skonavn { margin: 0; font-size: 23px; } .fakta, .ikkestr { margin: 4px 0 8px; color: var(--soft); font-size: 15.5px; } .ikkestr[hidden] { display: none; }
-.etter { margin: 4px 0 8px; font-size: 16px; } .etter[hidden], .passknapp[hidden] { display: none; } .passknapp { font: inherit; border: 0; cursor: pointer; display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; margin: 6px 0 10px; background: #1B4634; color: #fff !important; font-weight: 750; text-decoration: none; }
-.prissko summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 650; border-bottom: 1px solid var(--linje); } .sjekkforst { font: inherit; font-weight: 750; text-align: left; border: 0; cursor: pointer; width: 100%; min-height: 54px; padding: 8px 18px; margin: 14px 0 0; background: #1B4634; color: #fff; } .sjekkforst[hidden] { display: none; } .prissko summary::-webkit-details-marker { display: none; } .prissko summary span { margin-left: auto; } .prissko summary::after { content: ''; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-2px, -2px); } .prissko details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); } .prissko .kjrad:last-child { border-bottom: 0; }
+.etter { margin: 4px 0 8px; font-size: 16px; } .etter[hidden], .passknapp[hidden] { display: none; } .passknapp { font: inherit; border: 0; cursor: pointer; display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; margin: 6px 0 10px; background: #1C44A8; color: #fff !important; font-weight: 750; text-decoration: none; }
+.prissko summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 650; border-bottom: 1px solid var(--linje); } .sjekkforst { font: inherit; font-weight: 750; text-align: left; border: 0; cursor: pointer; width: 100%; min-height: 54px; padding: 8px 18px; margin: 14px 0 0; background: #1C44A8; color: #fff; } .sjekkforst[hidden] { display: none; } .prissko summary::-webkit-details-marker { display: none; } .prissko summary span { margin-left: auto; } .prissko summary::after { content: ''; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-2px, -2px); } .prissko details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); } .prissko .kjrad:last-child { border-bottom: 0; }
 .tekstknapp { font: inherit; font-weight: 650; background: none; border: 0; padding: 0; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }</style>
 ${html}
 ${bunn}
@@ -678,7 +678,7 @@ const SKJEMASTIL = `.sml label { display: block; font-weight: 600; font-size: 14
 .sml select { width: 100%; min-height: 48px; margin-top: 3px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--bg); color: var(--ink); font: 600 16px Archivo, sans-serif; padding: 0 8px; text-overflow: ellipsis; }
 .sml .kj { display: flex; gap: 8px; margin: 0 0 12px; }
 .sml button { min-height: 46px; padding: 0 18px; border-radius: 0; border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink); font: 600 16px Archivo, sans-serif; cursor: pointer; }
-.sml button[aria-pressed=true] { background: light-dark(#E6EFE9, #17352F); border: 2px solid light-dark(#1B4634, #4CC3AC); color: light-dark(#1B4634, #7FDCC8); }
+.sml button[aria-pressed=true] { background: light-dark(#E7ECF8, #1E2A44); border: 2px solid light-dark(#1C44A8, #7FA2FF); color: light-dark(#1C44A8, #A9C1FF); }
 `;
 const SMTSTIL = `.smt { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--kort); border-radius: 0; margin: 14px 0; font-variant-numeric: tabular-nums; }
 .smt th, .smt td { text-align: left; vertical-align: top; padding: 2px 12px 11px; overflow-wrap: anywhere; } .smt td { font-weight: 600; font-size: 16px; line-height: 1.4; }
@@ -865,11 +865,11 @@ ${SKJEMASTIL}.finn .valgene { display: grid; grid-template-columns: 1fr 1fr; gap
 .skoliste { list-style: none; margin: 8px 0 0; padding: 0; background: var(--kort); border-radius: 0; }
 .skoliste li { margin: 0; display: flex; align-items: center; } .skoliste a { flex: 1; min-width: 0; }
 .vs { flex: none; min-height: 44px; margin-right: 10px; padding: 0 12px; border: 1.5px solid var(--linje); border-radius: 0; background: none; color: var(--ink); font: 600 14px Archivo, sans-serif; cursor: pointer; }
-.vs[aria-pressed=true] { background: light-dark(#1B4634, #4CC3AC); border-color: transparent; color: light-dark(#fff, #10231F); }
-#vslinje { position: sticky; bottom: 10px; z-index: 5; margin-top: 12px; padding: 12px; border-radius: 0; background: var(--kort); border: 1.5px solid light-dark(#1B4634, #4CC3AC); }
+.vs[aria-pressed=true] { background: light-dark(#1C44A8, #7FA2FF); border-color: transparent; color: light-dark(#fff, #0E1730); }
+#vslinje { position: sticky; bottom: 10px; z-index: 5; margin-top: 12px; padding: 12px; border-radius: 0; background: var(--kort); border: 1.5px solid light-dark(#1C44A8, #7FA2FF); }
 #vslinje[hidden], #vslinje [hidden] { display: none !important; }
 #vsvalg { display: flex; gap: 6px; } #vsvalg button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 4px; border: 0; border-radius: 0; background: var(--bg); color: var(--ink); font: 600 13px/1.25 Archivo, sans-serif; text-align: left; cursor: pointer; } #vsvalg button { padding: 6px 8px; } #vsvalg span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-#vsga { display: block; margin-top: 8px; padding: 13px; border-radius: 0; background: light-dark(#1B4634, #4CC3AC); color: light-dark(#fff, #10231F); font-weight: 700; text-align: center; text-decoration: none; }
+#vsga { display: block; margin-top: 8px; padding: 13px; border-radius: 0; background: light-dark(#1C44A8, #7FA2FF); color: light-dark(#fff, #0E1730); font-weight: 700; text-align: center; text-decoration: none; }
 #vshint { margin: 8px 0 0; font-size: 15px; color: var(--soft); text-align: center; }
 .skoliste li + li { border-top: 1px solid var(--linje); }
 .skoliste a { display: block; padding: 12px 14px; color: var(--ink); text-decoration: none; }

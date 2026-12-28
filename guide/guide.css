@@ -1,6 +1,6 @@
 :root {
   color-scheme: light dark;
-  --bane: #BE4229; --bane-mork: #A63520;
+  --bane: #1C44A8; --bane-mork: light-dark(#1C44A8, #A9C1FF);
   --bg: light-dark(#FFFFFF, #141517); --kort: light-dark(#F4F3F0, #1F2124);
   --ink: light-dark(#17181A, #F2F1EE); --soft: light-dark(#5A5D61, #A9ACB1); --linje: light-dark(#C9CBCE, #3A3D41);
   --tall: Archivo, system-ui, sans-serif;
@@ -29,12 +29,12 @@ footer { margin-top: 56px; border-top: 1px solid var(--linje); padding: 20px 0 4
 footer a { color: var(--ink); font-weight: 600; }
 
 /* Teasere som fører leseren fra guiden til størrelsesverktøyet og søket. */
-.teaser { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 22px; padding: 12px 16px; border-radius: 0; background: light-dark(#E6EFE9, #17352F); border: 1.5px solid light-dark(#1B4634, #4CC3AC); color: light-dark(#1B4634, #7FDCC8); text-decoration: none; font-size: 15.5px; line-height: 1.35; }
+.teaser { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 22px; padding: 12px 16px; border-radius: 0; background: light-dark(#E7ECF8, #1E2A44); border: 1.5px solid light-dark(#1C44A8, #7FA2FF); color: light-dark(#1C44A8, #A9C1FF); text-decoration: none; font-size: 15.5px; line-height: 1.35; }
 .teaser i { font-style: normal; font-size: 20px; }
-.teaser.stor { display: grid; gap: 14px; margin: 36px 0 8px; padding: 22px 20px; border: 0; border-radius: 0; background: linear-gradient(170deg, #CF472C, #B4391F); color: #fff; }
+.teaser.stor { display: grid; gap: 14px; margin: 36px 0 8px; padding: 22px 20px; border: 0; border-radius: 0; background: linear-gradient(170deg, #2A56C6, #17398F); color: #fff; }
 .teaser.stor h2 { margin: 0 0 6px; color: #fff; } .teaser.stor p { margin: 0; color: #fff; opacity: .95; }
 .teaser .tk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
-.teaser .tknapp { display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border-radius: 0; background: #fff; color: #A93420; font: 800 15.6px var(--tall, "Barlow Condensed", sans-serif); text-decoration: none; }
+.teaser .tknapp { display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border-radius: 0; background: #fff; color: #1C44A8; font: 800 15.6px var(--tall, "Barlow Condensed", sans-serif); text-decoration: none; }
 .teaser .tlenke { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
 @media (min-width: 700px) { .teaser.stor { grid-template-columns: 1fr auto; align-items: center; padding: 28px; } }
 .foto { margin: 0 0 24px; }

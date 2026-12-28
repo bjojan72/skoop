@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--rod:light-dark(#BE4229,#8F2F1C);--gronn:light-dark(#1B4634,#14352A);--bg:light-dark(#fff,#141517);--ink:light-dark(#17181A,#F2F1EE);--soft:light-dark(#5A5D61,#A9ACB1);--strek:light-dark(#C9CBCE,#3A3D41)}
+:root{color-scheme:light dark;--blaa:light-dark(#1C44A8,#17337A);--asfalt:light-dark(#1B1E24,#262B35);--bg:light-dark(#fff,#141517);--ink:light-dark(#17181A,#F2F1EE);--soft:light-dark(#5A5D61,#A9ACB1);--strek:light-dark(#C9CBCE,#3A3D41)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:400 18px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
 .w{max-width:1160px;margin:0 auto;padding:0 20px}
@@ -22,8 +22,8 @@ a{color:inherit;text-underline-offset:4px}
 h1,h2{font-stretch:120%;font-weight:850;letter-spacing:-.022em;text-wrap:balance}
 h1{font-size:clamp(33px,9.6vw,54px);line-height:1;margin:30px 0 24px}
 h2{font-size:clamp(28px,3.7vw,44px);line-height:1.06;margin:0 0 10px}
-.bane{position:relative;color:#fff;background:var(--rod);overflow:hidden}
-.bane::before{content:"";position:absolute;inset:0;opacity:.34;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .04 0 0 0 0 .02 0 0 0 2.2 -1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bane{position:relative;color:#fff;background:var(--blaa);overflow:hidden}
+.bane::before{content:"";position:absolute;inset:0;opacity:.34;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .08 0 0 0 0 .3 0 0 0 2.2 -1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 .bane>*{position:relative}
 .topp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px}
 .logo{font:800 40px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none}.logo span{color:#FFD9A8}.logo span+span{color:#A5EBD9}
@@ -38,16 +38,10 @@ figure{margin:0 -20px 24px}figure img{display:block;width:100%;height:auto;aspec
 option{color:#17181A;background:#fff}
 .vei{margin:12px 0 0;font-size:16px;display:flex;flex-wrap:wrap;gap:0 22px}
 .tekstknapp{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
-.felt{--n:104px;--h:104px;margin-top:26px}
-.hode,.lop{display:grid;grid-template-columns:var(--n) 1fr var(--h);align-items:center}
-.hode{font-size:14px;font-weight:600;line-height:1.25;padding-bottom:8px;align-items:end}
-.hode .m{display:flex;justify-content:space-between}.hode b{text-align:right}
-.lop{height:52px;border-top:3px solid #fff}.lop:last-child{border-bottom:3px solid #fff}
-.lop b{font-weight:700;font-size:16px}
-.lop .m{position:relative;height:100%}
-.lop .m::before{content:"";position:absolute;left:50%;top:-3px;bottom:0;width:5px;margin-left:-2.5px;background:#fff}
-.nr{position:absolute;top:50%;transform:translate(-50%,-50%);background:#fff;color:#17181A;font-weight:800;font-size:16px;line-height:1;padding:7px 7px 6px;font-variant-numeric:tabular-nums;white-space:nowrap;border-top:4px solid #17181A}
-.du{text-align:right;font-stretch:110%;font-weight:850;font-size:24px;letter-spacing:-.02em;white-space:nowrap}.du small{font-size:.62em}.du i{font:500 13px Archivo,sans-serif;letter-spacing:0;margin-right:4px}
+.svar{margin-top:26px}.svar h2{font-size:21px;margin:0 0 6px}
+.svar ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.svar li{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-top:1px solid #ffffff66;padding:7px 0;font-size:16px;line-height:1.3;font-weight:500}
+.du{font-stretch:110%;font-weight:850;font-size:19px;white-space:nowrap}.du small{font-size:.68em}.du i{font:500 13px Archivo,sans-serif;margin-right:3px}
 .forklar{margin:14px 0 0;font-size:16px;max-width:46em}.forklar p{margin:0 0 10px}
 .bunn{padding-bottom:40px}
 .knapp{display:inline-block;background:#fff;color:#17181A;font-weight:800;font-stretch:110%;font-size:20px;line-height:1.2;text-decoration:none;padding:17px 24px 16px;margin:10px 0 6px;border-top:5px solid #17181A}
@@ -73,23 +67,22 @@ th{font-size:14px;text-align:right;font-weight:600;color:var(--soft);padding:6px
 td{padding:13px 0 13px 14px;border-bottom:1px solid var(--strek);text-align:right;white-space:nowrap}td small{display:block;font-size:14px;color:var(--soft)}
 th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:0}td:first-child{font-weight:600}
 .lenker{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:700}.lenker a{padding:10px 0}
-.gress{background:var(--gronn);color:#fff;padding:60px 0 44px}
+.gress{background:var(--asfalt);color:#fff;padding:60px 0 44px}
 .gress ol{list-style:none;margin:22px 0 0;padding:0}.gress li{border-top:2px solid #ffffff55}.gress li a{display:block;padding:15px 0;text-decoration:none;font-size:clamp(20px,2.2vw,25px);font-weight:600;line-height:1.25}.gress li a:hover{text-decoration:underline}
 .apent{display:grid;gap:24px 56px;margin-top:52px;font-size:17px}.apent b{display:block;font-size:20px}.apent p{margin:4px 0 0}
 footer{margin-top:44px;font-size:15px}footer a{display:inline-block;padding:6px 0}
-@media(max-width:360px){.felt{--n:88px;--h:92px}.lop b{font-size:15px}}
-@media(prefers-reduced-motion:no-preference){.nr{transition:left .6s cubic-bezier(.2,.8,.2,1)}}
+@media(max-width:350px){.svar ul{column-gap:14px}.svar li{font-size:14.5px}.du{font-size:17px}}
 @media(min-width:820px){
 .topp{padding-top:18px}.topp nav{gap:32px;font-size:18px}.logo{font-size:52px}
 .helt{display:grid;grid-template-columns:1fr minmax(0,1.02fr);grid-template-rows:auto 1fr;column-gap:48px;align-items:start}
 .helt h1{grid-area:1/1;margin:52px 0 24px;font-size:clamp(46px,5.5vw,76px)}.helt .inn{grid-area:2/1}.helt figure{grid-area:1/2/3/3;margin:24px calc(-1*max(20px,(100vw - 1160px)/2 + 20px)) 0 0}figure img{aspect-ratio:4/3}
-.felt{--n:200px;--h:170px;margin-top:40px}.lop{height:58px}.lop b{font-size:20px}.nr{font-size:21px;padding:8px 11px 7px}.du{font-size:32px}.du i{font-size:16px}.hode{font-size:16px}
+.svar{margin-top:36px}.svar h2{font-size:28px;margin-bottom:10px}.svar ul{grid-template-columns:repeat(4,1fr);gap:0 36px}.svar li{font-size:18px;padding:10px 0}.du{font-size:23px}.du i{font-size:15px}
 .bunn{padding-bottom:56px}.mer{padding-top:88px}.felter{grid-template-columns:1fr 1fr}
 .jeg{grid-template-columns:1.25fr .75fr;gap:64px;align-items:center;padding-top:88px;padding-bottom:88px}.gress ol{columns:2;column-gap:56px}.gress li{break-inside:avoid}.apent{grid-template-columns:1fr 1fr 1fr}}
 </style>
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
-<meta name="theme-color" content="#BE4229">
+<meta name="theme-color" content="#1C44A8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skoop">
 <meta property="og:locale" content="nb_NO">
@@ -168,7 +161,6 @@ footer{margin-top:44px;font-size:15px}footer a{display:inline-block;padding:6px 
 </main>
 <script type="module">
 import { MODELLKATALOG } from './data/modellkatalog.js';
-import { FOTLENGDE } from './data/fotlengde.js';
 import { UNDERLAG, BRUK } from './src/data/modeller.js';
 import { LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, fotFraSko, storrelseIMerke, storrelseForFot, storrelserFor, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
 const LAGRING = 'skoop:valg';
@@ -220,10 +212,7 @@ function baner() {
   const rad = (m) => {
     const r = fot ? storrelseForFot(mm, m, { kjonn: p.kjonn }) : m === m0 && p.passform === 'passe' && !sko().flere.length && !p.modell && storrelserFor(m, p.kjonn).some((x) => Math.abs(x - p.str) < 0.05) ? { eu: p.str, anslag: false } : storrelseIMerke(sko(), m, { kjonn: p.kjonn });
     if (!r) return '';
-    const t = (p.kjonn === 'dame' && FOTLENGDE[m].dame) || FOTLENGDE[m].mm;
-    const [eu, lappMm] = Object.entries(t).map(([k, v]) => [Number(k), v]).reduce((a, x) => (Math.abs(x[0] - (fot ? r.eu : p.str)) < Math.abs(a[0] - (fot ? r.eu : p.str)) ? x : a));
-    const x = 50 + Math.max(-1, Math.min(1, (lappMm - mm) / 11)) * 38;
-    return `<div class="lop" role="row"><b role="rowheader">${esc(navn(m))}</b><span class="m" aria-hidden="true"><span class="nr" data-m="${esc(m)}" style="left:${x}%">${esc(visEu(eu))}</span></span><span class="du" role="cell">${r.anslag ? '<i>ca.</i>' : ''}${brok(visEu(r.eu))}</span></div>`;
+    return `<li>${esc(navn(m))}<span class="du">${r.anslag ? '<i>ca.</i>' : ''}${brok(visEu(r.eu))}</span></li>`;
   };
   const rest = MERKER_MED_TABELL.filter((m) => !FORST.includes(m));
   const synlige = p.alle ? [...FORST, ...rest] : FORST.includes(m0) || fot || !rest.includes(m0) ? FORST : [m0, ...FORST];
@@ -236,10 +225,10 @@ function baner() {
     if (fraSko && fraFot) kryss = Math.abs(fraSko.eu - fraFot.eu) <= 0.7 ? `<p><b>Målingen stemmer med skoen din.</b> Den gir ${esc(visEu(fraFot.eu))} i ${esc(navn(valg.minSko.merke))}.</p>`
       : `<p><b>Målingen og skoen din gir ulike svar.</b> Målingen gir ${esc(visEu(fraFot.eu))} i ${esc(navn(valg.minSko.merke))}, skoen du la inn tilsier ${esc(visEu(fraSko.eu))}. Mål gjerne en gang til.</p>`;
   }
-  return `${klarNa() ? '' : `<p class="eks"><b>Eksempel: ${esc(navn(p.merke))} ${esc(visEu(p.str))}.</b> Velg merket ditt over, så regner vi med skoen din.</p>`}<div class="felt"><div class="hode"><span></span><span class="m" aria-hidden="true"><span>← Liten</span><span>Stor →</span></span><b>Din størrelse</b></div><div role="table" aria-label="Din størrelse i hvert merke">${alleRader}</div></div>
+  return `${klarNa() ? '' : `<p class="eks"><b>Eksempel: ${esc(navn(p.merke))} ${esc(visEu(p.str))}.</b> Velg merket ditt over, så regner vi med skoen din.</p>`}<div class="svar"><h2>${klarNa() ? 'Din størrelse' : 'Størrelsen i andre merker'}</h2><ul>${alleRader}</ul></div>
     <button type="button" class="tekstknapp" id="p-alle">${p.alle ? 'Vis færre merker' : `Vis alle ${MERKER_MED_TABELL.length} merkene`}</button>
     <div class="forklar">
-    <p>Den hvite streken er ${klarNa() ? 'foten din' : 'foten'}, ${cm} cm. ${fot ? 'Lappene viser hvor nær størrelsen din kommer hos hvert merke.' : `Lappene viser hvor størrelse ${esc(visEu(p.str))}, eller den nærmeste, havner hos hvert merke.`} <b>ca.</b> betyr anslag, fordi ikke alle merker oppgir fotlengde selv.</p>
+    <p>${klarNa() ? 'Foten din er' : 'Regnet for en fot på'} ${fot ? '' : 'omtrent '}${cm} cm. <b>ca.</b> betyr anslag, fordi ikke alle merker oppgir fotlengde selv.</p>
     ${sko().flere.length && !fot ? `<p>Regnet fra ${sko().flere.length + 1} sko. Merker med offisiell fotlengde teller mest.</p>` : ''}${a?.bredde ? '<p><b>Velg bred passform.</b> Vi viser brede modeller først.</p>' : ''}${kryss}</div>`;
 }
 
@@ -253,10 +242,7 @@ function tegn() {
   if (document.activeElement !== $('p-fotcm')) $('p-fotcm').value = p.fotCm ? String(p.fotCm).replace('.', ',') : '';
   $('p-modus').innerHTML = [['sko', 'Regn fra en sko jeg har'], ['fot', 'Jeg vil heller måle foten'], ['str', 'Jeg vet bare størrelsen']].filter(([v]) => v !== p.modus).map(([v, t]) => `<button type="button" class="tekstknapp" data-v="${v}">${t}</button>`).join('');
   $('p-modus').querySelectorAll('button').forEach((b) => b.onclick = () => { p.modus = b.dataset.v; if (p.modus === 'str') p.egen = true; tegn(); $(`s-${p.modus}`).querySelector('input,select').focus(); });
-  // Beholder lappene som står, så de glir til ny plass i stedet for å hoppe.
-  const for_ = new Map([...document.querySelectorAll('.nr')].map((e) => [e.dataset.m, e.style.left]));
   $('p-svar').innerHTML = baner();
-  document.querySelectorAll('.nr').forEach((e) => { const ny = e.style.left, gml = for_.get(e.dataset.m); if (gml && gml !== ny) { e.style.left = gml; e.getBoundingClientRect(); e.style.left = ny; } });
   if ($('p-alle')) $('p-alle').onclick = () => { p.alle = !p.alle; tegn(); $('p-alle').focus({ preventScroll: true }); };
   const paaSko = p.modus === 'sko';
   $('p-modell-lbl').hidden = !paaSko || !p.harSko || p.merke === 'annet'; $('p-flere').hidden = $('p-plagefelt').hidden = !paaSko; $('p-fotform-felt').hidden = p.modus !== 'fot';
