@@ -85,7 +85,14 @@
 .topplinje { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 4px; min-height: 46px; }
 .topplinje p { margin: 0; font: 800 24px/1.1 var(--tall); }
 .skoliste { list-style: none; margin: 8px 0 0; padding: 0; background: var(--kort); border-radius: 14px; }
-.skoliste li { margin: 0; }
+.skoliste li { margin: 0; display: flex; align-items: center; } .skoliste a { flex: 1; min-width: 0; }
+.vs { flex: none; min-height: 44px; margin-right: 10px; padding: 0 12px; border: 1.5px solid var(--linje); border-radius: 12px; background: none; color: var(--ink); font: 600 14px Barlow, sans-serif; cursor: pointer; }
+.vs[aria-pressed=true] { background: light-dark(#1F7A6B, #4CC3AC); border-color: transparent; color: light-dark(#fff, #10231F); }
+#vslinje { position: sticky; bottom: 10px; z-index: 5; margin-top: 12px; padding: 12px; border-radius: 16px; background: var(--kort); border: 1.5px solid light-dark(#1F7A6B, #4CC3AC); box-shadow: 0 6px 24px rgb(0 0 0 / .22); }
+#vslinje[hidden], #vslinje [hidden] { display: none !important; }
+#vsvalg { display: flex; gap: 6px; } #vsvalg button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 4px; border: 0; border-radius: 10px; background: var(--bg); color: var(--ink); font: 600 13px/1.25 Barlow, sans-serif; text-align: left; cursor: pointer; } #vsvalg button { padding: 6px 8px; } #vsvalg span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+#vsga { display: block; margin-top: 8px; padding: 13px; border-radius: 12px; background: light-dark(#1F7A6B, #4CC3AC); color: light-dark(#fff, #10231F); font-weight: 700; text-align: center; text-decoration: none; }
+#vshint { margin: 8px 0 0; font-size: 15px; color: var(--soft); text-align: center; }
 .skoliste li + li { border-top: 1px solid var(--linje); }
 .skoliste a { display: block; padding: 12px 14px; color: var(--ink); text-decoration: none; }
 .skoliste a:hover b { text-decoration: underline; }
@@ -98,7 +105,7 @@
 </style>
 <main class="inn">
 <h1>Finn løpesko etter vekt, dropp og plate</h1>
-<p class="ingress">Velg det som er viktig for deg. Vi viser bare tall merkene selv oppgir.</p>
+<p class="ingress">Velg det som er viktig for deg. Vi viser bare tall merkene selv oppgir. Trykk «Sammenlign» på to eller tre sko for å se dem side om side.</p>
 <form class="sml finn" onsubmit="return false">
 <div class="kj" role="group" aria-label="Sko for"><button type="button" data-k="herre" aria-pressed="true">Herre</button><button type="button" data-k="dame" aria-pressed="false">Dame</button></div>
 <div class="valgene">
@@ -116,6 +123,7 @@
 <div class="sml topplinje"><p id="antall" aria-live="polite"></p><button type="button" id="nullstill" hidden>Nullstill</button></div>
 <ul class="skoliste" id="liste"></ul>
 <div class="sml finn"><button type="button" id="flere" hidden></button></div>
+<div id="vslinje" role="region" aria-label="Sko du sammenligner" hidden><div id="vsvalg"></div><a id="vsga" hidden></a><p id="vshint" aria-live="polite"></p></div>
 <details class="valg" id="mangler" hidden><summary></summary><p>Disse kan passe, men vi har ikke alle tallene du filtrerer på.</p><ul></ul></details>
 <noscript><p>Filteret trenger JavaScript. Du finner de samme tallene på siden til hver modell under <a href="/guide/storrelse/">Størrelsesguider</a>.</p></noscript>
 <h2>Slik leser du tallene</h2>
@@ -144,8 +152,28 @@ const linje = (s) => {
   return '<li><a href="' + lenke(s) + '"><b>' + esc(s.navn + ' ' + s.modell) + '</b><span>' + [
     x.vekt == null ? 'Vekt mangler' : '<strong>' + String(x.vekt).replace('.', ',') + ' g</strong>' + (x.str ? ' (' + esc(x.str) + ')' : ''),
     x.dropp == null ? 'Dropp mangler' : '<strong>' + x.dropp.toLocaleString('nb-NO') + ' mm</strong> dropp',
-    $('saale').value && x.hael != null ? '<strong>' + x.hael.toLocaleString('nb-NO') + ' mm</strong> såle' : '', x.plate ? esc(x.plate) : '', bred.length ? 'Finnes også ' + bred.join(', ') : ''].filter(Boolean).join(' · ') + '</span></a></li>';
+    $('saale').value && x.hael != null ? '<strong>' + x.hael.toLocaleString('nb-NO') + ' mm</strong> såle' : '', x.plate ? esc(x.plate) : '', bred.length ? 'Finnes også ' + bred.join(', ') : ''].filter(Boolean).join(' · ') + '</span></a><button type="button" class="vs" data-id="' + s.id + '" aria-label="Sammenlign ' + esc(s.navn + ' ' + s.modell) + '" aria-pressed="' + valgte.includes(s.id) + '">' + (valgte.includes(s.id) ? 'Valgt' : 'Sammenlign') + '</button></li>';
 };
+// Skoene som er valgt til sammenligning. De blir stående når filteret endres.
+let valgte = [];
+function visValgte(hint = '') {
+  for (const b of document.querySelectorAll('.vs')) { const pa = valgte.includes(b.dataset.id); b.setAttribute('aria-pressed', pa); b.textContent = pa ? 'Valgt' : 'Sammenlign'; }
+  $('vslinje').hidden = !valgte.length;
+  $('vsvalg').innerHTML = valgte.map((id) => { const s = data.find((x) => x.id === id); return '<button type="button" data-id="' + id + '" aria-label="Fjern ' + esc(s.navn + ' ' + s.modell) + '"><span>' + esc(s.modell) + '</span>×</button>'; }).join('');
+  $('vsga').hidden = valgte.length < 2;
+  $('vsga').textContent = 'Sammenlign ' + valgte.length + ' sko';
+  if (valgte.length > 1) $('vsga').href = '/guide/sammenlign/?' + valgte.map((id, i) => 'abc'[i] + '=' + id).join('&') + (kjonn === 'dame' ? '&k=dame' : '');
+  $('vshint').textContent = hint || (valgte.length === 1 ? 'Velg en sko til.' : valgte.length === 2 ? 'Du kan velge én til.' : '');
+  $('vshint').hidden = !$('vshint').textContent;
+}
+const bytt = (id) => {
+  if (valgte.includes(id)) valgte = valgte.filter((x) => x !== id);
+  else if (valgte.length === 3) return visValgte('Du kan sammenligne tre om gangen. Fjern én først.');
+  else valgte.push(id);
+  visValgte();
+};
+$('liste').addEventListener('click', (e) => { const b = e.target.closest('.vs'); if (b) bytt(b.dataset.id); });
+$('vsvalg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) bytt(b.dataset.id); });
 function vis() {
   if (!data.length) { $('antall').textContent = 'Vi fikk ikke hentet skoene. Last siden på nytt.'; return; }
   for (const b of document.querySelectorAll('.kj button')) b.setAttribute('aria-pressed', b.dataset.k === kjonn);
@@ -165,7 +193,7 @@ function vis() {
 }
 const nytt = () => { antall = STEG; vis(); };
 for (const f of [...FELT, 'sorter']) $(f).addEventListener('change', nytt);
-for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; nytt(); });
+for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; nytt(); visValgte(); });
 $('nullstill').addEventListener('click', () => { for (const f of FELT) $(f).value = ''; nytt(); $('underlag').focus(); });
 $('flere').addEventListener('click', () => { const forrige = antall; antall += STEG; vis(); $('liste').children[forrige]?.querySelector('a').focus({ preventScroll: true }); });
 vis();

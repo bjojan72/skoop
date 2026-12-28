@@ -603,14 +603,17 @@ const sammenligndata = () => GUIDER.flatMap(modellerFor).map((r) => {
 const FORSLAG = [['hoka/clifton-11', 'brooks/ghost-18'], ['brooks/ghost-17', 'brooks/ghost-18'], ['hoka/bondi-9', 'brooks/glycerin-23'], ['nike/pegasus-42', 'saucony/ride-19']];
 function sammenlignside(data) {
   const finn = (id) => { const x = data.find((y) => y.id === id); if (!x) throw new Error(`Ukjent sko i FORSLAG: ${id}`); return x; };
-  const tittel = 'Sammenlign to løpesko side om side';
-  const beskrivelse = `Velg to av ${data.length} løpesko og se størrelse, bredde, vekt, dropp og bruk side om side. Tallene er hentet fra merkenes egne sider.`;
-  const velger = (x, n) => `<fieldset><legend>${n}</legend><label>Merke<select id="${x}-merke"></select></label><label>Modell<select id="${x}-modell"></select></label></fieldset>`;
-  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'sammenlign/', brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Sammenlign to sko', `${ADRESSE}/guide/sammenlign/`]] })}
+  const tittel = 'Sammenlign løpesko side om side';
+  const beskrivelse = `Velg to eller tre av ${data.length} løpesko og se størrelse, bredde, vekt, dropp og bruk side om side. Tallene er hentet fra merkenes egne sider.`;
+  const velger = (x, n) => `<fieldset id="${x}-felt"${x === 'c' ? ' class="lukket"' : ''}><legend>${n}</legend>${x === 'c' ? '<button type="button" id="leggtil">+ Legg til en tredje sko</button>' : ''}<label>Merke<select id="${x}-merke"></select></label><label>Modell<select id="${x}-modell"></select></label>${x === 'c' ? '<button type="button" id="fjern">Fjern sko 3</button>' : ''}</fieldset>`;
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'sammenlign/', brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Sammenlign løpesko', `${ADRESSE}/guide/sammenlign/`]] })}
 <style>
 .sml fieldset { border: 1.5px solid var(--linje); border-radius: 14px; background: var(--kort); padding: 6px 12px 12px; margin: 0; }
 .sml legend { font: 800 20px/1 var(--tall); padding: 0 6px; }
 .sml .par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#c-felt { grid-column: 1 / -1; } #c-felt.lukket { border: 0; background: none; padding: 0; } #c-felt.lukket > :not(#leggtil), #c-felt:not(.lukket) > #leggtil { display: none; } #leggtil { width: 100%; } #fjern { margin-top: 10px; }
+@media (min-width: 640px) { .sml .par.tre { grid-template-columns: 1fr 1fr 1fr; } .par.tre #c-felt { grid-column: auto; } }
+.smt.tre th, .smt.tre td { padding-left: 8px; padding-right: 8px; hyphens: auto; } .smt.tre td { font-size: 15px; } .smt.tre thead th { font-size: 19px; hyphens: manual; }
 ${SKJEMASTIL}.smt { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--kort); border-radius: 14px; margin: 14px 0; font-variant-numeric: tabular-nums; }
 .smt th, .smt td { text-align: left; vertical-align: top; padding: 2px 12px 11px; overflow-wrap: anywhere; } .smt td { font-weight: 600; font-size: 16px; line-height: 1.4; }
 .smt thead th { font: 800 21px/1.15 var(--tall); padding: 14px 12px; } .smt thead small { display: block; font: 600 14px Barlow, sans-serif; color: var(--soft); }
@@ -619,18 +622,18 @@ ${SKJEMASTIL}.smt { width: 100%; table-layout: fixed; border-collapse: collapse;
 .str { font-size: 17px; } .str b { font: 800 30px/1 var(--tall); }
 </style>
 <main class="inn">
-<h1>Sammenlign to løpesko</h1>
-<p class="ingress">Velg to sko og se størrelse, bredde, vekt og dropp side om side.</p>
+<h1>Sammenlign løpesko</h1>
+<p class="ingress">Velg to eller tre sko og se størrelse, bredde, vekt og dropp side om side.</p>
 <form class="sml" id="sml" onsubmit="return false">
 <div class="kj" role="group" aria-label="Sko for"><button type="button" data-k="herre" aria-pressed="true">Herre</button><button type="button" data-k="dame" aria-pressed="false">Dame</button></div>
-<div class="par">${velger('a', 'Sko 1')}${velger('b', 'Sko 2')}</div>
+<div class="par">${velger('a', 'Sko 1')}${velger('b', 'Sko 2')}${velger('c', 'Sko 3')}</div>
 </form>
 <div id="ut" aria-live="polite"></div>
 <noscript><p>Sammenligningen trenger JavaScript. Du finner de samme tallene på siden til hver modell under <a href="/guide/storrelse/">Størrelsesguider</a>.</p></noscript>
 <h2>Prøv en av disse</h2>
 <ul>${FORSLAG.map(([a, b]) => { const x = finn(a), y = finn(b); return `<li><a href="/guide/sammenlign/?a=${a}&amp;b=${b}">${esc(x.navn)} ${esc(x.modell)} mot ${esc(y.navn)} ${esc(y.modell)}</a></li>`; }).join('')}</ul>
 <script type="module">
-import { rader, kortFortalt, vektLik, kanRegnes, storrelser, storrelseI, navnPar, MANGLER } from '/src/sammenlign.js';
+import { raderFor, kortFortalt, kortFortaltTre, vektLik, kanRegnes, storrelser, storrelseI, navnFor, MANGLER } from '/src/sammenlign.js';
 import { visEu } from '/src/passform.js';
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -640,37 +643,42 @@ const data = svar?.ok ? await svar.json() : [];
 if (!data.length) $('ut').textContent = 'Vi fikk ikke hentet skoene. Last siden på nytt.';
 const finn = (id) => data.find((x) => x.id === id), merker = [...new Map(data.map((x) => [x.merke, x.navn])).entries()];
 const modeller = (s, valgt) => { $(s + '-modell').innerHTML = '<option value="">Velg modell</option>' + data.filter((x) => x.merke === $(s + '-merke').value).map((x) => '<option value="' + x.id + '"' + (x.id === valgt ? ' selected' : '') + '>' + esc(x.modell) + '</option>').join(''); };
-const start = { a: finn(q.get('a')) ?? (q.has('a') || q.has('b') ? null : finn('${FORSLAG[0][0]}')), b: finn(q.get('b')) ?? (q.has('a') || q.has('b') ? null : finn('${FORSLAG[0][1]}')) };
-for (const s of ['a', 'b']) {
+const start = { a: finn(q.get('a')) ?? (q.has('a') || q.has('b') ? null : finn('${FORSLAG[0][0]}')), b: finn(q.get('b')) ?? (q.has('a') || q.has('b') ? null : finn('${FORSLAG[0][1]}')), c: finn(q.get('c')) };
+for (const s of ['a', 'b', 'c']) {
   $(s + '-merke').innerHTML = '<option value="">Velg merke</option>' + merker.map(([m, n]) => '<option value="' + m + '"' + (m === start[s]?.merke ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
   modeller(s, start[s]?.id);
   $(s + '-merke').addEventListener('change', () => { modeller(s); vis(); });
   $(s + '-modell').addEventListener('change', vis);
 }
 for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; str = null; vis(); });
+const tredje = (pa) => { $('c-felt').classList.toggle('lukket', !pa); $('c-felt').parentElement.classList.toggle('tre', pa); };
+tredje(Boolean(start.c));
+$('leggtil').addEventListener('click', () => { tredje(true); $('c-merke').focus(); });
+$('fjern').addEventListener('click', () => { $('c-merke').value = ''; modeller('c'); tredje(false); vis(); $('leggtil').focus(); });
 function vis() {
   for (const b of document.querySelectorAll('.kj button')) b.setAttribute('aria-pressed', b.dataset.k === kjonn);
-  const a = finn($('a-modell').value), b = finn($('b-modell').value), ut = $('ut');
+  const a = finn($('a-modell').value), b = finn($('b-modell').value), c = finn($('c-modell').value), sko = [a, b, c].filter(Boolean), ut = $('ut');
   if (!data.length) return;
-  if (!a || !b) { ut.innerHTML = '<p class="boks">Velg merke og modell for begge skoene, så kommer sammenligningen her.</p>'; return; }
-  if (a === b) { ut.innerHTML = '<p class="boks">Du har valgt samme sko to ganger. Bytt den ene.</p>'; return; }
-  history.replaceState(null, '', '?a=' + a.id + '&b=' + b.id + (kjonn === 'dame' ? '&k=dame' : ''));
-  const [na, nb] = navnPar(a, b), kort = kortFortalt(a, b, kjonn), rad = rader(a, b, kjonn), x = a[kjonn], y = b[kjonn];
+  if (!a || !b) { ut.innerHTML = '<p class="boks">Velg merke og modell for sko 1 og sko 2, så kommer sammenligningen her.</p>'; return; }
+  if (new Set(sko).size < sko.length) { ut.innerHTML = '<p class="boks">Du har valgt samme sko to ganger. Bytt den ene.</p>'; return; }
+  history.replaceState(null, '', '?a=' + a.id + '&b=' + b.id + (c ? '&c=' + c.id : '') + (kjonn === 'dame' ? '&k=dame' : ''));
+  const navn = navnFor(sko), na = navn[0], andre = sko.slice(1), kort = c ? kortFortaltTre(sko, kjonn) : kortFortalt(a, b, kjonn), rad = raderFor(sko, kjonn);
+  const regnes = andre.some((s) => kanRegnes(a, s)), ulik = sko.some((s, i) => sko.some((t, j) => j > i && s[kjonn].vekt && t[kjonn].vekt && !vektLik(s, t, s[kjonn], t[kjonn])));
   const celle = (v) => '<td' + (v === MANGLER ? ' class="tom"' : '') + '>' + esc(v) + '</td>';
-  const note = [rad.some((r) => r.includes(MANGLER)) ? '«Ikke funnet» betyr at merket ikke oppgir det, eller at vi ikke har lest det ennå.' : '', x.vekt && y.vekt && !vektLik(a, b, x, y) ? 'Vektene kan gjelde ulike størrelser, så vi kårer ingen som lettest.' : ''].filter(Boolean).join(' ');
+  const note = [rad.some((r) => r.includes(MANGLER)) ? '«Ikke funnet» betyr at merket ikke oppgir det, eller at vi ikke har lest det ennå.' : '', ulik ? 'Vektene kan gjelde ulike størrelser, så vi kårer ingen som lettest.' : ''].filter(Boolean).join(' ');
   ut.innerHTML = (kort.length ? '<h2>Kort fortalt</h2><ul>' + kort.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
-    + '<h2>Størrelsen din</h2>' + (kanRegnes(a, b) ? '<div class="sml"><label>Størrelsen du bruker i ' + esc(na) + '<select id="str"></select></label></div><p class="str" id="strsvar" aria-live="polite"></p>' : '<p>Vi regner ikke om størrelsen mellom disse to, fordi ' + esc([a, b].filter((s) => !kanRegnes(s, s)).map((s) => s.navn).filter((n, i, l) => l.indexOf(n) === i).join(' og ')) + ' ikke har en tabell vi kan regne om fra eller til. Se rådet fra merket under.</p>')
-    + '<h2>Side om side</h2><table class="smt"><thead><tr>' + [a, b].map((s) => '<th scope="col"><small>' + esc(s.navn) + '</small><a href="/guide/storrelse/' + s.id + '/">' + esc(s.modell) + '</a></th>').join('') + '</tr></thead><tbody>'
-    + rad.map(([n, v, w]) => '<tr><th colspan="2" scope="rowgroup">' + n + '</th></tr><tr>' + celle(v) + celle(w) + '</tr>').join('') + '</tbody></table>'
+    + '<h2>Størrelsen din</h2>' + (regnes ? '<div class="sml"><label>Størrelsen du bruker i ' + esc(na) + '<select id="str"></select></label></div><p class="str" id="strsvar" aria-live="polite"></p>' : '<p>Vi regner ikke om størrelsen mellom disse, fordi ' + esc(sko.filter((s) => !kanRegnes(s, s)).map((s) => s.navn).filter((n, i, l) => l.indexOf(n) === i).join(' og ')) + ' ikke har en tabell vi kan regne om fra eller til. Se rådet fra merket under.</p>')
+    + '<h2>Side om side</h2><table class="smt' + (c ? ' tre' : '') + '"><thead><tr>' + sko.map((s) => '<th scope="col"><small>' + esc(s.navn) + '</small><a href="/guide/storrelse/' + s.id + '/">' + esc(s.modell) + '</a></th>').join('') + '</tr></thead><tbody>'
+    + rad.map(([n, ...v]) => '<tr><th colspan="' + sko.length + '" scope="rowgroup">' + n + '</th></tr><tr>' + v.map(celle).join('') + '</tr>').join('') + '</tbody></table>'
     + '<p class="kildelinje">' + note + ' Trykk på modellnavnet for kilder og detaljer.</p><div class="sml"><button type="button" id="del">Del sammenligningen</button></div>';
   $('del').addEventListener('click', async () => {
-    try { if (navigator.share) await navigator.share({ title: na + ' mot ' + nb, url: location.href }); else { await navigator.clipboard.writeText(location.href); $('del').textContent = 'Lenken er kopiert'; } } catch { /* avbrutt */ }
+    try { if (navigator.share) await navigator.share({ title: navn.join(' mot '), url: location.href }); else { await navigator.clipboard.writeText(location.href); $('del').textContent = 'Lenken er kopiert'; } } catch { /* avbrutt */ }
   });
-  if (!kanRegnes(a, b)) return;
+  if (!regnes) return;
   const alle = storrelser(a, kjonn), mal = str ?? (kjonn === 'dame' ? 39 : 43);
   const valgt = alle.reduce((p, n) => (Math.abs(n - mal) < Math.abs(p - mal) ? n : p));
   $('str').innerHTML = alle.map((n) => '<option value="' + n + '"' + (n === valgt ? ' selected' : '') + '>' + visEu(n) + '</option>').join('');
-  const regn = () => { const r = storrelseI(a, b, Number($('str').value), kjonn); $('strsvar').innerHTML = r ? 'Da er du nærmest <b>' + (r.anslag ? 'ca. ' : '') + visEu(r.eu) + '</b> i ' + esc(nb) + '.' : 'Vi har ingen ' + (kjonn === 'dame' ? 'dametabell' : 'tabell') + ' som dekker dette hos ' + esc(b.navn) + ' eller ' + esc(a.navn) + '.'; };
+  const regn = () => { $('strsvar').innerHTML = andre.map((s, i) => { const r = storrelseI(a, s, Number($('str').value), kjonn); return r ? 'Da er du nærmest <b>' + (r.anslag ? 'ca. ' : '') + visEu(r.eu) + '</b> i ' + esc(navn[i + 1]) + '.' : 'Vi har ingen ' + (kjonn === 'dame' ? 'dametabell' : 'tabell') + ' som dekker dette hos ' + esc(s.navn) + (kanRegnes(a, s) ? ' eller ' + esc(a.navn) : '') + '.'; }).join('<br>'); };
   $('str').addEventListener('change', () => { str = Number($('str').value); regn(); }); regn();
 }
 vis();
@@ -696,7 +704,14 @@ ${SKJEMASTIL}.finn .valgene { display: grid; grid-template-columns: 1fr 1fr; gap
 .topplinje { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 4px; min-height: 46px; }
 .topplinje p { margin: 0; font: 800 24px/1.1 var(--tall); }
 .skoliste { list-style: none; margin: 8px 0 0; padding: 0; background: var(--kort); border-radius: 14px; }
-.skoliste li { margin: 0; }
+.skoliste li { margin: 0; display: flex; align-items: center; } .skoliste a { flex: 1; min-width: 0; }
+.vs { flex: none; min-height: 44px; margin-right: 10px; padding: 0 12px; border: 1.5px solid var(--linje); border-radius: 12px; background: none; color: var(--ink); font: 600 14px Barlow, sans-serif; cursor: pointer; }
+.vs[aria-pressed=true] { background: light-dark(#1F7A6B, #4CC3AC); border-color: transparent; color: light-dark(#fff, #10231F); }
+#vslinje { position: sticky; bottom: 10px; z-index: 5; margin-top: 12px; padding: 12px; border-radius: 16px; background: var(--kort); border: 1.5px solid light-dark(#1F7A6B, #4CC3AC); box-shadow: 0 6px 24px rgb(0 0 0 / .22); }
+#vslinje[hidden], #vslinje [hidden] { display: none !important; }
+#vsvalg { display: flex; gap: 6px; } #vsvalg button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 4px; border: 0; border-radius: 10px; background: var(--bg); color: var(--ink); font: 600 13px/1.25 Barlow, sans-serif; text-align: left; cursor: pointer; } #vsvalg button { padding: 6px 8px; } #vsvalg span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+#vsga { display: block; margin-top: 8px; padding: 13px; border-radius: 12px; background: light-dark(#1F7A6B, #4CC3AC); color: light-dark(#fff, #10231F); font-weight: 700; text-align: center; text-decoration: none; }
+#vshint { margin: 8px 0 0; font-size: 15px; color: var(--soft); text-align: center; }
 .skoliste li + li { border-top: 1px solid var(--linje); }
 .skoliste a { display: block; padding: 12px 14px; color: var(--ink); text-decoration: none; }
 .skoliste a:hover b { text-decoration: underline; }
@@ -709,7 +724,7 @@ ${SKJEMASTIL}.finn .valgene { display: grid; grid-template-columns: 1fr 1fr; gap
 </style>
 <main class="inn">
 <h1>Finn løpesko etter vekt, dropp og plate</h1>
-<p class="ingress">Velg det som er viktig for deg. Vi viser bare tall merkene selv oppgir.</p>
+<p class="ingress">Velg det som er viktig for deg. Vi viser bare tall merkene selv oppgir. Trykk «Sammenlign» på to eller tre sko for å se dem side om side.</p>
 <form class="sml finn" onsubmit="return false">
 <div class="kj" role="group" aria-label="Sko for"><button type="button" data-k="herre" aria-pressed="true">Herre</button><button type="button" data-k="dame" aria-pressed="false">Dame</button></div>
 <div class="valgene">
@@ -727,6 +742,7 @@ ${valg('sorter', 'Sorter', '', SORTER)}
 <div class="sml topplinje"><p id="antall" aria-live="polite"></p><button type="button" id="nullstill" hidden>Nullstill</button></div>
 <ul class="skoliste" id="liste"></ul>
 <div class="sml finn"><button type="button" id="flere" hidden></button></div>
+<div id="vslinje" role="region" aria-label="Sko du sammenligner" hidden><div id="vsvalg"></div><a id="vsga" hidden></a><p id="vshint" aria-live="polite"></p></div>
 <details class="valg" id="mangler" hidden><summary></summary><p>Disse kan passe, men vi har ikke alle tallene du filtrerer på.</p><ul></ul></details>
 <noscript><p>Filteret trenger JavaScript. Du finner de samme tallene på siden til hver modell under <a href="/guide/storrelse/">Størrelsesguider</a>.</p></noscript>
 <h2>Slik leser du tallene</h2>
@@ -755,8 +771,28 @@ const linje = (s) => {
   return '<li><a href="' + lenke(s) + '"><b>' + esc(s.navn + ' ' + s.modell) + '</b><span>' + [
     x.vekt == null ? 'Vekt mangler' : '<strong>' + String(x.vekt).replace('.', ',') + ' g</strong>' + (x.str ? ' (' + esc(x.str) + ')' : ''),
     x.dropp == null ? 'Dropp mangler' : '<strong>' + x.dropp.toLocaleString('nb-NO') + ' mm</strong> dropp',
-    $('saale').value && x.hael != null ? '<strong>' + x.hael.toLocaleString('nb-NO') + ' mm</strong> såle' : '', x.plate ? esc(x.plate) : '', bred.length ? 'Finnes også ' + bred.join(', ') : ''].filter(Boolean).join(' · ') + '</span></a></li>';
+    $('saale').value && x.hael != null ? '<strong>' + x.hael.toLocaleString('nb-NO') + ' mm</strong> såle' : '', x.plate ? esc(x.plate) : '', bred.length ? 'Finnes også ' + bred.join(', ') : ''].filter(Boolean).join(' · ') + '</span></a><button type="button" class="vs" data-id="' + s.id + '" aria-label="Sammenlign ' + esc(s.navn + ' ' + s.modell) + '" aria-pressed="' + valgte.includes(s.id) + '">' + (valgte.includes(s.id) ? 'Valgt' : 'Sammenlign') + '</button></li>';
 };
+// Skoene som er valgt til sammenligning. De blir stående når filteret endres.
+let valgte = [];
+function visValgte(hint = '') {
+  for (const b of document.querySelectorAll('.vs')) { const pa = valgte.includes(b.dataset.id); b.setAttribute('aria-pressed', pa); b.textContent = pa ? 'Valgt' : 'Sammenlign'; }
+  $('vslinje').hidden = !valgte.length;
+  $('vsvalg').innerHTML = valgte.map((id) => { const s = data.find((x) => x.id === id); return '<button type="button" data-id="' + id + '" aria-label="Fjern ' + esc(s.navn + ' ' + s.modell) + '"><span>' + esc(s.modell) + '</span>×</button>'; }).join('');
+  $('vsga').hidden = valgte.length < 2;
+  $('vsga').textContent = 'Sammenlign ' + valgte.length + ' sko';
+  if (valgte.length > 1) $('vsga').href = '/guide/sammenlign/?' + valgte.map((id, i) => 'abc'[i] + '=' + id).join('&') + (kjonn === 'dame' ? '&k=dame' : '');
+  $('vshint').textContent = hint || (valgte.length === 1 ? 'Velg en sko til.' : valgte.length === 2 ? 'Du kan velge én til.' : '');
+  $('vshint').hidden = !$('vshint').textContent;
+}
+const bytt = (id) => {
+  if (valgte.includes(id)) valgte = valgte.filter((x) => x !== id);
+  else if (valgte.length === 3) return visValgte('Du kan sammenligne tre om gangen. Fjern én først.');
+  else valgte.push(id);
+  visValgte();
+};
+$('liste').addEventListener('click', (e) => { const b = e.target.closest('.vs'); if (b) bytt(b.dataset.id); });
+$('vsvalg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) bytt(b.dataset.id); });
 function vis() {
   if (!data.length) { $('antall').textContent = 'Vi fikk ikke hentet skoene. Last siden på nytt.'; return; }
   for (const b of document.querySelectorAll('.kj button')) b.setAttribute('aria-pressed', b.dataset.k === kjonn);
@@ -776,7 +812,7 @@ function vis() {
 }
 const nytt = () => { antall = STEG; vis(); };
 for (const f of [...FELT, 'sorter']) $(f).addEventListener('change', nytt);
-for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; nytt(); });
+for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; nytt(); visValgte(); });
 $('nullstill').addEventListener('click', () => { for (const f of FELT) $(f).value = ''; nytt(); $('underlag').focus(); });
 $('flere').addEventListener('click', () => { const forrige = antall; antall += STEG; vis(); $('liste').children[forrige]?.querySelector('a').focus({ preventScroll: true }); });
 vis();

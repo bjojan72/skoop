@@ -506,3 +506,18 @@ test('bruk: hybridskoene kan velges, og sko uten oppgitt bruk gjettes ikke', asy
   assert.equal(svar.treff.length, 12);
   assert.ok(svar.mangler.every((s) => !s.bruk.length));
 });
+
+test('Sammenligning av tre sko: tall nevnes bare når alle tre har dem, og vekt bare på samme grunnlag', async () => {
+  const { raderFor, kortFortaltTre } = await import('../src/sammenlign.js');
+  const { readFile } = await import('node:fs/promises');
+  const sko = (modell, herre, merke = 'x') => ({ id: modell, merke, navn: 'X', modell, stotte: null, form: null, underlag: [], bruk: [], herre });
+  const a = sko('A', { vekt: 200, str: 'EU 42', dropp: 4 }), b = sko('B', { vekt: 250, str: 'EU 42', dropp: 8 }), c = sko('C', { vekt: 230, str: 'EU 42', dropp: 8 });
+  assert.deepEqual(kortFortaltTre([a, b, c], 'herre'), ['A er lettest, 200 g. B er tyngst, 250 g.', 'A har minst dropp, 4 mm. B og C har mest, 8 mm.']);
+  assert.deepEqual(kortFortaltTre([a, b, sko('D', { vekt: 230, str: 'US 9' }, 'y')], 'herre'), []);
+  assert.deepEqual(raderFor([a, b, c], 'herre').find(([n]) => n === 'Dropp'), ['Dropp', '4 mm', '8 mm', '8 mm']);
+  const data = JSON.parse(await readFile(new URL('../guide/sammenlign/data.json', import.meta.url), 'utf8'));
+  for (let i = 0; i < data.length; i++) for (const k of ['herre', 'dame']) {
+    const l = [data[i], data[(i * 7 + 3) % data.length], data[(i * 5 + 11) % data.length]], t = JSON.stringify([raderFor(l, k), kortFortaltTre(l, k)]);
+    assert.ok(!/undefined|NaN|null/.test(t), t);
+  }
+});
