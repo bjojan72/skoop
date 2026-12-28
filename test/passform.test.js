@@ -294,6 +294,29 @@ test('Stabile løpesko: siden viser alle modellene merket selv kaller stabile, o
   assert.ok(liste.includes('Guide 19') && !liste.includes('Ghost'));
 });
 
+test('Duellene: egne adresser, i nettkartet, tall fra data.json og ingen påstand om test', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { DUELLER } = await import('../data/dueller.js');
+  const les = (s) => readFile(new URL(`../${s}`, import.meta.url), 'utf8');
+  const data = JSON.parse(await les('guide/sammenlign/data.json')), kart = await les('sitemap.xml'), titler = new Set();
+  for (const d of DUELLER) {
+    const sti = `guide/sammenlign/${d.a.replace('/', '-')}-mot-${d.b.replace('/', '-')}/`, h = await les(`${sti}index.html`);
+    assert.equal(kart.split(`https://skooper.no/${sti}<`).length, 2, sti);
+    assert.ok(h.includes(`rel="canonical" href="https://skooper.no/${sti}"`));
+    titler.add(h.match(/<title>(.*?)<\/title>/)[1]);
+    for (const id of [d.a, d.b]) {
+      const s = data.find((x) => x.id === id);
+      for (const k of ['herre', 'dame']) if (s[k].vekt) assert.ok(h.includes(`${s[k].vekt} g`), `${id} ${k}`);
+      assert.ok((await les(`guide/storrelse/${id}/index.html`)).includes(sti), id);
+    }
+    assert.ok(!/NaN|undefined|null/.test(h.slice(h.indexOf('<main'))), sti);
+    // Tekstene lover bredder og dropp. Stemmer ikke dataene lenger, skal dette stoppe.
+    const [a, b] = [d.a, d.b].map((id) => data.find((x) => x.id === id));
+    if (/\b[Ll]ik dropp|samme dropp|Droppen (er|og bruken er) den samme/.test(d.ingress)) assert.equal(a.herre.dropp, b.herre.dropp, sti);
+  }
+  assert.equal(titler.size, DUELLER.length);
+});
+
 test('Modellsidene sier ikke at merket anbefaler en justering som kommer fra en forhandler', async () => {
   const { readFile } = await import('node:fs/promises');
   const les = (s) => readFile(new URL(`../guide/storrelse/hoka/${s}/index.html`, import.meta.url), 'utf8');

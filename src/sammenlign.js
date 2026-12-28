@@ -31,7 +31,7 @@ export function raderFor(sko, kjonn) {
     ['Dropp', (s, x) => (x.dropp == null ? null : `${tall(x.dropp)} mm`)],
     ['Såle under hælen', (s, x) => (x.hael == null ? null : `${tall(x.hael)} mm`)],
     ['Såle under forfoten', (s, x) => (x.forfot == null ? null : `${tall(x.forfot)} mm`)],
-    ['Plate i sålen', (s, x) => x.plate || null],
+    ['Plate i sålen', (s, x) => x.plate || (x.ingenPlate && sko.some((y) => y[kjonn].plate) ? 'Ingen oppgitt' : null)],
     ['Støtte', (s) => s.stotte && stor(s.stotte === 'noytral' ? 'nøytral' : s.stotte)],
     ['Underlag', (s) => s.underlag.join(', ')],
     ['Laget for', (s) => s.bruk.join(', ')],

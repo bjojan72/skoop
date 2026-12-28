@@ -9,6 +9,8 @@ import { SPESIFIKASJONER } from '../data/spesifikasjoner.js';
 import { BREDDER } from '../data/bredder.js';
 import { passformFor, egenskaperFor, UNDERLAG, BRUK } from './data/modeller.js';
 import { VEKT, DROPP, PLATE, SAALE, BREDDE, SORTER } from './filter.js';
+import { raderFor, kortFortalt, vektLik, storrelser, storrelseI, navnFor, MANGLER } from './sammenlign.js';
+import { DUELLER } from '../data/dueller.js';
 import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, visEu, modellAvvik } from './passform.js';
 
 // Alle merker med egen guide. VJ og andre i EGNE_TABELLER får side, men aldri omregning.
@@ -501,7 +503,7 @@ ${breddeseksjon(r, navn)}${spesseksjon(r, navn)}
   <li>Prøv skoene inne først, så kan de returneres. Se <a href="/guide/passform/">Slik skal en løpesko sitte</a>.</li>
 </ul>
 
-${naboer.length ? `<h2>Andre modeller fra ${esc(navn)}</h2>\n<ul class="modelliste">${naboer.map((x) => `<li><a href="/guide/storrelse/${modellsti(x)}">${esc(x.modell)}</a></li>`).join('')}</ul>` : ''}
+${duellerFor(r)}${naboer.length ? `<h2>Andre modeller fra ${esc(navn)}</h2>\n<ul class="modelliste">${naboer.map((x) => `<li><a href="/guide/storrelse/${modellsti(x)}">${esc(x.modell)}</a></li>`).join('')}</ul>` : ''}
 ${teaser('Finn sko som passer foten din', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.')}
 ${bunn}
 </main>
@@ -541,6 +543,10 @@ function storrelsesraad(r) {
   const begge = rad.length === 2 && rad[0][1].tekst === rad[1][1].tekst;
   return (begge ? [rad[0]] : rad).map(([k, x]) => `${begge ? '' : `${k === 'dame' ? 'Dame' : 'Herre'}: `}${kort(x) ? `${merkenavn(r)} anbefaler ${kort(x)}` : x.tekst}.`).join(' ');
 }
+// Clifton 10 og Arahi 8 for dame: rådet står på Hokas størrelsesside, ikke på produktsiden.
+const HOKADAME = 'Hoka har endret EU-størrelsene på denne damemodellen. Bruker du Hoka fra før, anbefaler Hoka en halv størrelse ned fra den du pleier å ha. Er du ny hos Hoka, velger du vanlig størrelse';
+const hokaDameraad = (r, k) => (nokkel(r.merke) === 'hoka' && k === 'dame' && modellAvvik('hoka', r.modell, 'dame') < 0 ? HOKADAME : undefined);
+
 // ---- Løpesko som er små eller store i størrelsen: bare det merket selv skriver om modellen. ----
 const eneRaad = (r) => ['herre', 'dame'].filter((k) => !r.kjonn || r.kjonn === k).map((k) => [k, passformFor(`${r.merke} ${r.modell} ${k}`)]).filter(([, x]) => x && !x.generelt);
 const erLiten = (x) => x.halv > 0 || /liten i størrelsen|litt liten|opp på noen utgaver/.test(x.tekst);
@@ -641,20 +647,94 @@ const SKJEMASTIL = `.sml label { display: block; font-weight: 600; font-size: 14
 .sml button { min-height: 46px; padding: 0 18px; border-radius: 0; border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink); font: 600 16px Archivo, sans-serif; cursor: pointer; }
 .sml button[aria-pressed=true] { background: light-dark(#E6EFE9, #17352F); border: 2px solid light-dark(#1B4634, #4CC3AC); color: light-dark(#1B4634, #7FDCC8); }
 `;
+const SMTSTIL = `.smt { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--kort); border-radius: 0; margin: 14px 0; font-variant-numeric: tabular-nums; }
+.smt th, .smt td { text-align: left; vertical-align: top; padding: 2px 12px 11px; overflow-wrap: anywhere; } .smt td { font-weight: 600; font-size: 16px; line-height: 1.4; }
+.smt thead th { font: 800 16.4px/1.15 var(--tall); padding: 14px 12px; } .smt thead small { display: block; font: 600 14px Archivo, sans-serif; color: var(--soft); }
+.smt tbody th { padding: 9px 12px 0; font-weight: 600; font-size: 14px; color: var(--soft); border-top: 1px solid var(--linje); }
+.smt .tom { color: var(--soft); font-weight: 500; }
+.str { font-size: 17px; } .str b { font: 800 23.4px/1 var(--tall); }
+`;
 // ---- Sammenligning av to sko. Siden er tom ramme, src/sammenlign.js fyller den fra data.json. ----
 const sammenligndata = () => GUIDER.flatMap(modellerFor).map((r) => {
   const m = nokkel(r.merke), e = egenskaperFor(`${r.merke} ${r.modell}`) || {}, spes = spesifikasjoner(r), altra = r.merke === 'Altra' && ALTRA_FORM.modeller[r.modell];
   const per = (k) => {
     const s = spes.find((x) => !x.kjonn || x.kjonn === k) || {}, b = breddeinfo(r).find((x) => !x.kjonn || x.kjonn === k);
-    const ut = { raad: passformFor(`${r.merke} ${r.modell} ${k}`)?.tekst, bredder: b ? Object.keys(b.bredder) : altra && altra.bred?.includes(k) ? ['normal', 'bred'] : undefined, ...Object.fromEntries(FELT.map((x) => [x, s[x]])), ingenPlate: s.plate === '' || undefined };
+    const ut = { raad: passformFor(`${r.merke} ${r.modell} ${k}`)?.tekst ?? hokaDameraad(r, k), bredder: b ? Object.keys(b.bredder) : altra && altra.bred?.includes(k) ? ['normal', 'bred'] : undefined, ...Object.fromEntries(FELT.map((x) => [x, s[x]])), ingenPlate: s.plate === '' || undefined };
     return Object.fromEntries(Object.entries(ut).filter(([, v]) => v !== undefined && v !== null && v !== ''));
   };
   return { id: modellsti(r).slice(0, -1), merke: m, navn: MERKENAVN[m], modell: r.modell, stotte: r.stotte || null, form: skalatekst(m, r.modell) || (altra ? `${altra.form}: ${ALTRA_FORM.tekst[altra.form]}` : null),
     underlag: (e.underlag || []).map((v) => etikett(UNDERLAG, v)), bruk: (e.bruk || []).map((v) => etikett(BRUK, v)), herre: per('herre'), dame: per('dame') };
 });
-const FORSLAG = [['hoka/clifton-11', 'brooks/ghost-18'], ['brooks/ghost-17', 'brooks/ghost-18'], ['hoka/bondi-9', 'brooks/glycerin-23'], ['nike/pegasus-42', 'saucony/ride-19']];
+// Faste sider for noen få kjente par, fra data/dueller.js. Google og lesere får svaret uten JavaScript.
+const duellsko = (data, id) => { const x = data.find((y) => y.id === id); if (!x) throw new Error(`Ukjent sko i DUELLER: ${id}`); return x; };
+const fulltNavn = (s) => `${s.navn} ${s.modell}`;
+const duellsti = (d) => `${d.a.replace('/', '-')}-mot-${d.b.replace('/', '-')}/`;
+const duelliste = (data, uten) => `<ul>${DUELLER.filter((d) => d !== uten).map((d) => `<li><a href="/guide/sammenlign/${duellsti(d)}">${esc(fulltNavn(duellsko(data, d.a)))} mot ${esc(fulltNavn(duellsko(data, d.b)))}</a></li>`).join('')}</ul>`;
+const duellerFor = (r) => {
+  const id = modellsti(r).slice(0, -1), l = DUELLER.filter((d) => d.a === id || d.b === id);
+  return l.length ? `<h2>${esc(r.modell)} mot andre sko</h2>\n<ul>${l.map((d) => `<li><a href="/guide/sammenlign/${duellsti(d)}">${esc(fulltNavn(duellsko(smldata, d.a)))} mot ${esc(fulltNavn(duellsko(smldata, d.b)))}</a></li>`).join('')}</ul>\n\n` : '';
+};
+function duellside(data, d) {
+  const a = duellsko(data, d.a), b = duellsko(data, d.b), na = fulltNavn(a), nb = fulltNavn(b), KJ = ['herre', 'dame'];
+  const [ka, kb] = navnFor([a, b]);
+  // Det som er likt for herre og dame sies én gang.
+  const kort = KJ.map((k) => kortFortalt(a, b, k)), felles = kort[0].filter((x) => kort[1].includes(x));
+  const punkter = [...felles, ...KJ.flatMap((k, i) => kort[i].filter((x) => !felles.includes(x)).map((x) => `${storForbokstav(k)}: ${x}`))];
+  const rad = KJ.map((k) => raderFor([a, b], k)), bareEn = ['Støtte', 'Underlag', 'Laget for'];
+  const celle = (v) => `<td${v === MANGLER ? ' class="tom"' : ''}>${esc(v)}</td>`;
+  const tabell = (r) => `<table class="smt"><thead><tr>${[a, b].map((s) => `<th scope="col"><small>${esc(s.navn)}</small><a href="/guide/storrelse/${s.id}/">${esc(s.modell)}</a></th>`).join('')}</tr></thead><tbody>${r.map(([n, ...v]) => `<tr><th colspan="2" scope="rowgroup">${n}</th></tr><tr>${v.map(celle).join('')}</tr>`).join('')}</tbody></table>`;
+  const ulik = KJ.some((k) => a[k].vekt && b[k].vekt && !vektLik(a, b, a[k], b[k]));
+  // Hoka har endret EU-størrelsene på noen damemodeller, og rådet er ulikt for nye og gamle kunder. Da viser vi rådet, ikke et tall.
+  const endret = [a, b].filter((s) => s.dame.raad === HOKADAME);
+  const omregning = KJ.map((k) => {
+    if (k === 'dame' && endret.length) return `<h3>Dame</h3>\n<p>${esc(HOKADAME)}. Det gjelder ${esc(endret.map((s) => s.modell).join(' og '))}.</p>`;
+    const [fra, til] = k === 'dame' ? [38, 40.7] : [42, 45.4];
+    const l = storrelser(a, k).filter((n) => n >= fra && n <= til).map((n) => [n, storrelseI(a, b, n, k)]).filter(([, r]) => r);
+    if (!l.length) return `<h3>${storForbokstav(k)}</h3>\n<p>Vi har ikke ${k === 'dame' ? 'dametabell' : 'tabell'} for begge merkene, så her regner vi ikke om.</p>`;
+    return `<h3>${storForbokstav(k)}</h3>\n<table class="tabell"><tr><th>${esc(ka)}</th><th>${esc(kb)}</th></tr>${l.map(([n, r]) => `<tr><td>${visEu(n)}</td><td>${r.anslag ? 'ca. ' : ''}${visEu(r.eu)}</td></tr>`).join('')}</table>`;
+  });
+  const anslag = omregning.some((x) => x.includes('ca. '));
+  const tittel = `${na} eller ${nb}?`;
+  const beskrivelse = `${d.ingress} Se størrelse, bredde, vekt og dropp side om side.`;
+  const faq = [[`Hva er forskjellen på ${na} og ${nb}?`, punkter.join(' ')], [`Når bør du velge ${na}?`, d.velgA], [`Når bør du velge ${nb}?`, d.velgB]];
+  const sti = `sammenlign/${duellsti(d)}`;
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti, faq, brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Sammenlign løpesko', `${ADRESSE}/guide/sammenlign/`], [`${ka} mot ${kb}`, `${ADRESSE}/guide/${sti}`]] })}
+<style>
+${SMTSTIL}</style>
+<main class="inn">
+<h1>${[na, nb].map((x) => esc(x).replace(/ (\d+)$/, '&nbsp;$1')).join(' eller ')}?</h1>
+<p class="ingress">${esc(d.ingress)}</p>
+
+<h2>Hvilken skal du velge?</h2>
+<p><b>Velg ${esc(ka)} hvis:</b> ${esc(d.velgA)}</p>
+<p><b>Velg ${esc(kb)} hvis:</b> ${esc(d.velgB)}</p>
+
+<h2>Forskjellene</h2>
+<ul>${punkter.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+
+<h2>Hvilken størrelse skal du ha?</h2>
+<p>Finn størrelsen du bruker i ${esc(ka)}, og les av hva du er nærmest i ${esc(kb)}.</p>
+${omregning.join('\n')}
+<p class="kildelinje">Regnet fra merkenes egne størrelsestabeller.${anslag ? ' «Ca.» betyr at minst ett av merkene ikke oppgir fotlengden direkte, så tallet er et anslag.' : ''} Forutsetter at skoen du har, passer akkurat.</p>
+
+<h2>Side om side</h2>
+<h3>Herre</h3>
+${tabell(rad[0])}
+<h3>Dame</h3>
+${tabell(rad[1].filter(([n]) => !bareEn.includes(n)))}
+<p class="kildelinje">Tallene er merkenes egne. Vi har ikke testet skoene mot hverandre. «Ikke funnet» betyr at merket ikke oppgir det, eller at vi ikke har lest det ennå.${ulik && !d.vektForklart ? ' Vektene kan gjelde ulike størrelser, så vi kårer ingen som lettest.' : ''} Bruken er satt ut fra merkenes omtaler og vår egen vurdering. Trykk på modellnavnet for kilder.</p>
+<p><a href="/guide/sammenlign/?a=${d.a}&amp;b=${d.b}">Legg til en tredje sko i sammenligningen</a></p>
+
+<h2>Andre dueller</h2>
+${duelliste(data, d)}
+${teaser('Hva er din størrelse?', 'Si hvilken sko du har i dag, så regner vi ut størrelsen din i de andre merkene.', '/guide/sammenlign/', 'Sammenlign andre sko')}
+${bunn}
+</main>
+</body>
+</html>
+`;
+}
 function sammenlignside(data) {
-  const finn = (id) => { const x = data.find((y) => y.id === id); if (!x) throw new Error(`Ukjent sko i FORSLAG: ${id}`); return x; };
   const tittel = 'Sammenlign løpesko side om side';
   const beskrivelse = `Velg to eller tre av ${data.length} løpesko og se størrelse, bredde, vekt, dropp og bruk side om side. Tallene er hentet fra merkenes egne sider.`;
   const velger = (x, n) => `<fieldset id="${x}-felt"${x === 'c' ? ' class="lukket"' : ''}><legend>${n}</legend>${x === 'c' ? '<button type="button" id="leggtil">+ Legg til en tredje sko</button>' : ''}<label>Merke<select id="${x}-merke"></select></label><label>Modell<select id="${x}-modell"></select></label>${x === 'c' ? '<button type="button" id="fjern">Fjern sko 3</button>' : ''}</fieldset>`;
@@ -666,13 +746,7 @@ function sammenlignside(data) {
 #c-felt { grid-column: 1 / -1; } #c-felt.lukket { border: 0; background: none; padding: 0; } #c-felt.lukket > :not(#leggtil), #c-felt:not(.lukket) > #leggtil { display: none; } #leggtil { width: 100%; } #fjern { margin-top: 10px; }
 @media (min-width: 640px) { .sml .par.tre { grid-template-columns: 1fr 1fr 1fr; } .par.tre #c-felt { grid-column: auto; } }
 .smt.tre th, .smt.tre td { padding-left: 8px; padding-right: 8px; hyphens: auto; } .smt.tre td { font-size: 15px; } .smt.tre thead th { font-size: 19px; hyphens: manual; }
-${SKJEMASTIL}.smt { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--kort); border-radius: 0; margin: 14px 0; font-variant-numeric: tabular-nums; }
-.smt th, .smt td { text-align: left; vertical-align: top; padding: 2px 12px 11px; overflow-wrap: anywhere; } .smt td { font-weight: 600; font-size: 16px; line-height: 1.4; }
-.smt thead th { font: 800 16.4px/1.15 var(--tall); padding: 14px 12px; } .smt thead small { display: block; font: 600 14px Archivo, sans-serif; color: var(--soft); }
-.smt tbody th { padding: 9px 12px 0; font-weight: 600; font-size: 14px; color: var(--soft); border-top: 1px solid var(--linje); }
-.smt .tom { color: var(--soft); font-weight: 500; }
-.str { font-size: 17px; } .str b { font: 800 23.4px/1 var(--tall); }
-</style>
+${SKJEMASTIL}${SMTSTIL}</style>
 <main class="inn">
 <h1>Sammenlign løpesko</h1>
 <p class="ingress">Velg to eller tre sko og se størrelse, bredde, vekt og dropp side om side.</p>
@@ -682,8 +756,8 @@ ${SKJEMASTIL}.smt { width: 100%; table-layout: fixed; border-collapse: collapse;
 </form>
 <div id="ut" aria-live="polite"></div>
 <noscript><p>Sammenligningen trenger JavaScript. Du finner de samme tallene på siden til hver modell under <a href="/guide/storrelse/">Størrelsesguider</a>.</p></noscript>
-<h2>Prøv en av disse</h2>
-<ul>${FORSLAG.map(([a, b]) => { const x = finn(a), y = finn(b); return `<li><a href="/guide/sammenlign/?a=${a}&amp;b=${b}">${esc(x.navn)} ${esc(x.modell)} mot ${esc(y.navn)} ${esc(y.modell)}</a></li>`; }).join('')}</ul>
+<h2>Kjente dueller</h2>
+${duelliste(data)}
 <script type="module">
 import { raderFor, kortFortalt, kortFortaltTre, vektLik, kanRegnes, storrelser, storrelseI, navnFor, MANGLER } from '/src/sammenlign.js';
 import { visEu } from '/src/passform.js';
@@ -695,7 +769,7 @@ const data = svar?.ok ? await svar.json() : [];
 if (!data.length) $('ut').textContent = 'Vi fikk ikke hentet skoene. Last siden på nytt.';
 const finn = (id) => data.find((x) => x.id === id), merker = [...new Map(data.map((x) => [x.merke, x.navn])).entries()];
 const modeller = (s, valgt) => { $(s + '-modell').innerHTML = '<option value="">Velg modell</option>' + data.filter((x) => x.merke === $(s + '-merke').value).map((x) => '<option value="' + x.id + '"' + (x.id === valgt ? ' selected' : '') + '>' + esc(x.modell) + '</option>').join(''); };
-const start = { a: finn(q.get('a')) ?? (q.has('a') || q.has('b') ? null : finn('${FORSLAG[0][0]}')), b: finn(q.get('b')) ?? (q.has('a') || q.has('b') ? null : finn('${FORSLAG[0][1]}')), c: finn(q.get('c')) };
+const start = { a: finn(q.get('a')) ?? (q.has('a') || q.has('b') ? null : finn('${DUELLER[0].a}')), b: finn(q.get('b')) ?? (q.has('a') || q.has('b') ? null : finn('${DUELLER[0].b}')), c: finn(q.get('c')) };
 for (const s of ['a', 'b', 'c']) {
   $(s + '-merke').innerHTML = '<option value="">Velg merke</option>' + merker.map(([m, n]) => '<option value="' + m + '"' + (m === start[s]?.merke ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
   modeller(s, start[s]?.id);
@@ -881,6 +955,10 @@ await mkdir(new URL('guide/sammenlign/', ROT), { recursive: true });
 const smldata = sammenligndata();
 await writeFile(new URL('guide/sammenlign/data.json', ROT), JSON.stringify(smldata));
 await writeFile(new URL('guide/sammenlign/index.html', ROT), sammenlignside(smldata));
+for (const d of DUELLER) {
+  await mkdir(new URL(`guide/sammenlign/${duellsti(d)}`, ROT), { recursive: true });
+  await writeFile(new URL(`guide/sammenlign/${duellsti(d)}index.html`, ROT), duellside(smldata, d));
+}
 
 await mkdir(new URL('guide/finn-lopesko/', ROT), { recursive: true });
 await writeFile(new URL('guide/finn-lopesko/index.html', ROT), finnside(smldata));
@@ -907,14 +985,14 @@ for (const r of MODELLER) {
   await writeFile(new URL(`guide/storrelse/${sti}index.html`, ROT), modellside(r));
 }
 // Søkeindeks for guideoversikten: én linje per merke og modell.
-const indeks = [...GUIDER.map((m) => ({ t: `${MERKENAVN[m]} størrelsesguide`, u: `/guide/storrelse/${slug(m)}/` })), ...MODELLER.map((r) => ({ t: `${MERKENAVN[nokkel(r.merke)]} ${r.modell}: størrelse og passform`, u: `/guide/storrelse/${modellsti(r)}` }))];
+const indeks = [...DUELLER.map((d) => ({ t: `${fulltNavn(duellsko(smldata, d.a))} mot ${fulltNavn(duellsko(smldata, d.b))}`, u: `/guide/sammenlign/${duellsti(d)}` })), ...GUIDER.map((m) => ({ t: `${MERKENAVN[m]} størrelsesguide`, u: `/guide/storrelse/${slug(m)}/` })), ...MODELLER.map((r) => ({ t: `${MERKENAVN[nokkel(r.merke)]} ${r.modell}: størrelse og passform`, u: `/guide/storrelse/${modellsti(r)}` }))];
 await writeFile(new URL('guide/sokeindeks.json', ROT), JSON.stringify(indeks));
 // Sidekartet: alle sider under guide/storrelse skrives på nytt, resten står urørt.
 const kart = await readFile(new URL('sitemap.xml', ROT), 'utf8');
-const linjer = kart.split('\n').filter((l) => !l.includes('/guide/storrelse/'));
+const linjer = kart.split('\n').filter((l) => !l.includes('/guide/storrelse/') && !l.includes('-mot-'));
 const inn = linjer.findIndex((l) => l.includes('</urlset>'));
 const nye = ['', ...GUIDER.map((m) => `${slug(m)}/`), ...[...sett].sort()].map((s) => `  <url><loc>${ADRESSE}/guide/storrelse/${s}</loc></url>`);
-linjer.splice(inn, 0, ...nye);
+linjer.splice(inn, 0, ...DUELLER.map((d) => `  <url><loc>${ADRESSE}/guide/sammenlign/${duellsti(d)}</loc></url>`), ...nye);
 await writeFile(new URL('sitemap.xml', ROT), linjer.join('\n'));
 console.log(`Modellsider: ${sett.size} modeller til guide/storrelse/<merke>/<modell>/`);
 console.log(`Størrelsesguider: ${GUIDER.length} merker til guide/storrelse/`);
