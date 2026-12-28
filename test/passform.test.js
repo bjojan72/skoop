@@ -521,3 +521,14 @@ test('Sammenligning av tre sko: tall nevnes bare når alle tre har dem, og vekt 
     assert.ok(!/undefined|NaN|null/.test(t), t);
   }
 });
+
+test('forsiden: lenker til filter og sammenligning, og tallene stemmer med katalogen', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  const side = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(side, /href="guide\/finn-lopesko\/"/);
+  assert.match(side, /href="guide\/sammenlign\/"/);
+  assert.ok(MODELLKATALOG.length > Number(side.match(/over (\d+) modeller/)[1]));
+  const merker = (await readdir(new URL('../guide/storrelse/', import.meta.url), { withFileTypes: true })).filter((x) => x.isDirectory()).length;
+  assert.equal(Number(side.match(/(\d+) merker, fra adidas/)[1]), merker);
+});

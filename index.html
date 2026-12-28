@@ -129,7 +129,7 @@
   .leggtil span { font-weight: 500; color: var(--soft); }
   #p-flere { margin-bottom: 14px; }
   .band { padding: 56px 0; } .band:first-child { padding-top: 34px; }
-  .band section { padding-top: 0; }
+  .band section { padding-top: 0; } .band .enfot { padding-top: 24px; }
   .band.hvit { background: var(--kort); }
   .band.sand { background: light-dark(#ECE8DF, #1B1D20); }
   .band.mork { background: #16181D; color: #F1F0EC; padding-bottom: 0; }
@@ -161,10 +161,16 @@
   @keyframes opp { from { opacity: 0; transform: translateY(8px); } }
   @media (prefers-reduced-motion: reduce) { .flis { animation: none; } }
   .pass a:not(.knapp), main a { color: inherit; text-decoration: underline; text-decoration-color: light-dark(#C9432A, #F0765A); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  .verktoy { margin-bottom: 40px; } .verktoy h2 { margin: 0 0 14px; }
+  .vkort { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .vkort a { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; background: var(--kort); border: 1px solid var(--linje); border-radius: 20px; padding: 20px 18px; color: inherit; text-decoration: none; }
+  .vkort .ik { grid-row: 1 / span 3; } .vkort b { font: 800 24px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; } .vkort span { color: var(--soft); font-size: 16px; line-height: 1.45; }
+  .vkort i { font-style: normal; font-weight: 600; font-size: 16px; margin-top: 6px; color: light-dark(#C9432A, #F0765A); } .vkort i::after { content: " →"; }
+  .vkort a:hover, .vkort a:focus-visible { border-color: light-dark(#C9432A, #F0765A); }
   .enfot { background: var(--kort); border: 1px solid var(--linje); border-radius: 20px; padding: 22px 18px; display: grid; gap: 18px; align-items: center; }
   .enfot h2 { margin: 0 0 6px; } .enfot p { margin: 0; color: var(--soft); }
   .enfot svg { width: 100%; max-width: 340px; height: auto; margin: 0 auto; display: block; }
-  @media (min-width: 760px) { .enfot { grid-template-columns: 1fr 1fr; padding: 32px; } }
+  @media (min-width: 760px) { .band .enfot { grid-template-columns: 1fr 1fr; padding: 32px; } }
   .svar { border-top: 1px solid var(--linje); padding-top: 12px; min-height: 24px; }
   .svar .str { font: 800 34px/1 var(--tall); }
   .svar .merker { color: var(--soft); font-size: 15px; margin: 6px 0 0; }
@@ -283,6 +289,13 @@
 
 <main>
 <div class="band"><div class="inn">
+  <section class="verktoy" aria-labelledby="verktoy-t">
+    <h2 id="verktoy-t">Vil du se på skoene først?</h2>
+    <div class="vkort">
+      <a href="guide/finn-lopesko/"><svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13h20M36 13h6M6 24h6M22 24h20M6 35h16M32 35h10"/><circle cx="31" cy="13" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="27" cy="35" r="5"/></svg><b>Finn løpesko</b><span>Velg blant over 550 modeller etter vekt, dropp, plate, underlag og bruk.</span><i>Åpne filteret</i></a>
+      <a href="guide/sammenlign/"><svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="16" height="30" rx="4"/><rect x="27" y="9" width="16" height="30" rx="4"/><path d="M10 18h6M10 25h6M10 32h3M32 18h6M32 25h3M32 32h6"/></svg><b>Sammenlign løpesko</b><span>Sett to eller tre sko side om side, og se størrelse, bredde, vekt og dropp.</span><i>Sammenlign</i></a>
+    </div>
+  </section>
   <section class="enfot">
     <div>
       <h2>Én fot. Tre ulike tall.</h2>
@@ -326,7 +339,7 @@
   <div class="guider">
     <a href="guide/mal-foten/"><b>Slik måler du foten</b><span>Fem minutter med papir og linjal.</span></a>
     <a href="guide/haellas/"><b>Hællås: slik knyter du</b><span>Fire steg med tegninger.</span></a>
-    <a href="guide/storrelse/"><b>Størrelsesguider, merke for merke</b><span>Ti merker, fra adidas til Salomon.</span></a>
+    <a href="guide/storrelse/"><b>Størrelsesguider, merke for merke</b><span>20 merker, fra adidas til VJ.</span></a>
     <a href="guide/pronasjon/"><b>Nøytral, overpronasjon eller supinasjon?</b><span>Tre typer steg og hvilken sko som passer.</span></a>
     <a href="guide/passform/"><b>Slik skal en løpesko sitte</b><span>Sjekkliste på to minutter.</span></a>
     <a href="guide/bred-fot/"><b>Løpesko for bred fot</b><span>Breddekodene forklart.</span></a>
