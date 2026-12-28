@@ -453,7 +453,7 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
 <p class="ingress">Hvilken størrelse skal du ha i ${esc(full)}? Her er det ${esc(navn)} selv sier om modellen, og ${bar ? 'hvilke størrelser den lages i' : egen ? `${esc(genitiv(navn))} egen størrelsestabell` : 'størrelsen regnet ut fra skoen du bruker i dag'}.</p>
 
 <h2>Er ${esc(r.modell)} liten eller stor i størrelsen?</h2>
-${egne.length ? raadblokk(egne, like) : `<p>${esc(navn)} gir ikke noe eget størrelsesråd for ${esc(r.modell)} på produktsiden sin.${bar ? ` ${esc(bar.merknad[r.modell] || '')}</p>` : ` Da gjelder ${esc(genitiv(navn))} vanlige størrelsestabell, som ${egen ? 'står lenger ned på siden.' : `du finner i <a href="/guide/storrelse/${slug(m)}/">${esc(navn)} størrelsesguide</a>.`}</p>`}`}
+${egne.length ? raadblokk(egne, like) : `<p>${r.treff ? `Vi har ikke funnet noe eget størrelsesråd fra ${esc(navn)} for ${esc(r.modell)}.` : `${esc(navn)} gir ikke noe eget størrelsesråd for ${esc(r.modell)} på produktsiden sin.`}${bar ? ` ${esc(bar.merknad[r.modell] || '')}</p>` : ` Da gjelder ${esc(genitiv(navn))} vanlige størrelsestabell, som ${egen ? 'står lenger ned på siden.' : `du finner i <a href="/guide/storrelse/${slug(m)}/">${esc(navn)} størrelsesguide</a>.`}</p>`}`}
 ${generelle.length ? raadblokk(generelle, generelle.length === kjonnene.length) : ''}
 ${egne.length && egne.length < kjonnene.length ? `<p class="kildelinje">Rådet gjelder ${esc(egne[0][0])}modellen. For ${esc(kjonnene.find((k) => !egne.some(([x]) => x === k)))} har vi ikke funnet noe eget råd.</p>` : ''}
 

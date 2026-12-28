@@ -358,7 +358,7 @@ test('spesifikasjonene er plausible, har merkets egen kilde og treffer en modell
   const { SPESIFIKASJONER } = await import('../data/spesifikasjoner.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`));
-  const VERTER = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', NNormal: 'nnormal.com', Asics: 'asics.com', adidas: /^www\.adidas\.(com|no|co\.uk)$/, Altra: 'altrarunning.com', Craft: 'craftsportswear.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: 'salomon.com', Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk|no)$/, VJ: /vj(shoes|sport)\./ };
+  const VERTER = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', NNormal: 'nnormal.com', Asics: 'asics.com', adidas: /^www\.adidas\.(com|no|co\.uk)$/, Altra: 'altrarunning.com', Craft: 'craftsportswear.com', Icebug: 'icebug.com', Mizuno: 'mizuno.com', On: 'on.com', Northug: 'northug.com', Ezinne: 'ezinne.com', Puma: 'puma.com', Saucony: 'saucony.com', Hoka: 'hoka.com', Salomon: /salomon\.(com|jp)$/, Brooks: 'brooksrunning.com', Nike: 'nike.com', 'New Balance': /^(www\.)?newbalance\.(com|co\.uk|no|com\.hk|com\.sg)$/, VJ: /vj(shoes|sport)\./ };
   const sett = new Set();
   for (const s of SPESIFIKASJONER) {
     const id = `${s.merke}|${s.modell}|${s.kjonn}`;
@@ -395,7 +395,7 @@ test('Bredder: kjente modeller, gyldige bredder, merkets egen side og ingen dobb
   const { BREDDER } = await import('../data/bredder.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`)), sett = new Set();
-  const VERT = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', Asics: 'asics.com', Brooks: 'brooksrunning.com', Hoka: 'hoka.com', 'New Balance': /newbalance\.(com|co\.uk|no)$/, On: 'on.com', Salomon: 'salomon.com', Saucony: 'saucony.com' };
+  const VERT = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', Asics: 'asics.com', Brooks: 'brooksrunning.com', Hoka: 'hoka.com', 'New Balance': /newbalance\.(com|co\.uk|no|com\.hk|com\.sg)$/, On: 'on.com', Salomon: 'salomon.com', Saucony: 'saucony.com' };
   for (const x of BREDDER) {
     const id = `${x.merke}|${x.modell}|${x.kjonn}`;
     assert.ok(kjente.has(`${x.merke}|${x.modell}`), `ukjent modell: ${id}`);
@@ -531,4 +531,9 @@ test('forsiden: lenker til filter og sammenligning, og tallene stemmer med katal
   assert.ok(MODELLKATALOG.length > Number(side.match(/over (\d+) modeller/)[1]));
   const merker = (await readdir(new URL('../guide/storrelse/', import.meta.url), { withFileTypes: true })).filter((x) => x.isDirectory()).length;
   assert.equal(Number(side.match(/(\d+) merker, fra adidas/)[1]), merker);
+});
+
+test('forrige utgave treffer sin egen rad, ikke årets', async () => {
+  const { katalograd } = await import('../src/data/modeller.js');
+  for (const [tittel, modell] of [['Nike Pegasus 41', 'Pegasus 41'], ['Nike Pegasus Trail 5', 'Pegasus Trail 5'], ['Hoka Mach 6', 'Mach 6'], ['Hoka Mach X 2', 'Mach X 2'], ['Hoka Skyward X 2', 'Skyward X 2'], ['Hoka Skyward X', 'Skyward X'], ['ASICS Gel-Kayano 32', 'Gel-Kayano 32'], ['Saucony Endorphin Speed 5', 'Endorphin Speed 5'], ['Salomon Genesis 2', 'Genesis 2'], ['Nike Pegasus Plus 2', 'Pegasus Plus 2'], ['Asics Gel-Trabuco 13 GTX', 'Gel-Trabuco 13 GTX']]) assert.equal(katalograd(tittel).modell, modell, tittel);
 });

@@ -266,6 +266,12 @@ export const MODELLPASSFORM = [
   { merke: 'On', modell: 'Cloud X Tempo Pro', halv: 0, sitat: "True to size.", kilde: 'https://www.on.com/en-no/products/cloud-x-tempo-pro-m-3mh1033/mens/white-celeste-shoes-3MH10335109' },
   { merke: 'inov8', modell: 'F-Fly Max', halv: 0.5, sitat: "Can size small: Size up half a size on your usual INOV8 size or if you're unsure.", kilde: 'https://www.inov8.com/no/f-fly-max-mens' },
   { merke: 'inov8', modell: 'F-Fly', halv: 0.5, sitat: "Can size small: Size up half a size on your usual INOV8 size or if you're unsure.", kilde: 'https://www.inov8.com/no/f-fly-mens-cardio-gym-shoes' },
+  // Forrige utgave, lest 28. desember 2026.
+  { merke: 'Nike', modell: 'Pegasus Trail 5', halv: 0.5, sitat: "Fits small; we recommend ordering half a size up", kilde: 'https://www.nike.com/ca/t/nike-pegasus-trail-5-mens-trail-running-shoes-sp2BD7AB/DV3864-011' },
+  { merke: 'Brooks', modell: 'Adrenaline GTS 24', kjonn: 'dame', halv: 0.5, sitat: "Size up - Order half a size up from your daily shoe", kilde: 'https://www.brooksrunning.com/en_no/womens/road-running-shoes/adrenaline-gts-24/120426.html' },
+  { merke: 'adidas', modell: 'Adizero Boston 12', kjonn: 'herre', halv: 0, sitat: "Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.", kilde: 'https://www.adidas.no/adizero-boston-12-sko/JI4476.html' },
+  { merke: 'adidas', modell: 'Adizero Adios 8', halv: 0, sitat: "True to size: We recommend ordering your usual size.", kilde: 'https://www.adidas.com/us/adizero-adios-8-running-shoes/HP9721.html' },
+  { merke: 'adidas', modell: 'Adistar 4', kjonn: 'dame', halv: 0, sitat: "Normal i størrelsen. Vi anbefaler at du bestiller den vanlige størrelsen din.", kilde: 'https://www.adidas.no/adistar-4-running-sko/JP6582.html' },
 ];
 
 // Råd merket gir for alle sine sko, ikke for én modell. Vises når modellen ikke har et eget råd.
