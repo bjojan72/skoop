@@ -1,57 +1,90 @@
-/* Felles uttrykk for alle undersider: blå topp med enkel tekstmeny, bred Archivo i titlene, rette kanter og streker i stedet for kort.
-   Lastes sist, så reglene her gjelder foran sidens egne. Forsiden har samme uttrykk i index.html. */
-.toppbar { color: #fff; background: light-dark(#1C44A8, #17337A); }
-.toppbar .inn { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; }
-.toppbar .logo { font: 800 40px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; color: #fff; text-decoration: none; margin: 0; }
-.toppbar .logo .o1 { color: #FFD9A8; } .toppbar .logo .o2 { color: #A5EBD9; }
-.toppbar .meny { display: flex; gap: clamp(9px, 3.3vw, 18px); }
-.toppbar .meny a { color: #fff; font: 600 clamp(14px, 3.9vw, 16px)/1.5 Archivo, system-ui, sans-serif; text-decoration: none; padding: 12px 0; white-space: nowrap; }
-.toppbar .meny a:hover, .toppbar .meny a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.toppbar :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-h1, h2 { font-stretch: 120%; font-weight: 850; letter-spacing: -.02em; text-wrap: balance; }
-.inn > h1:first-child, .bane h1 { font-size: clamp(31px, 8.6vw, 64px); line-height: 1.03; overflow-wrap: break-word; }
+/* Felles uttrykk for alle undersider, likt forsiden: hvit topp, blått tittelfelt, Sora og runde, lyse flater uten rammer.
+   Lastes sist. Regler med «main» foran går også foran stilen som ligger inne på den enkelte siden. */
+:root {
+  --bg: light-dark(#fff, #10131A) !important; --ink: light-dark(#0B1020, #F1F3F8) !important; --soft: light-dark(#4B5670, #AEB7CB) !important;
+  --kort: light-dark(#EDF1FB, #1C2230) !important; --flate: light-dark(#EDF1FB, #1C2230); --linje: light-dark(#D6DDEC, #333B4D) !important;
+  --felt: light-dark(#1C44A8, #17337A); --lenke: light-dark(#1C44A8, #A9C1FF); --natt: light-dark(#0B1020, #191F2C);
+}
+body { font-family: Sora, system-ui, sans-serif; line-height: 1.6; }
+h1, h2, h3 { font-weight: 700 !important; letter-spacing: -.035em; text-wrap: balance; }
+main h2 { line-height: 1.2; }
+
+/* Toppen */
+.toppbar { background: var(--bg); color: var(--ink); }
+.toppbar .inn { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 66px; padding: 0 20px; }
+.toppbar .logo { font: 800 27px/1.4 Sora, system-ui, sans-serif; letter-spacing: -.06em; color: var(--ink); text-decoration: none; margin: 0; }
+.toppbar .logo .o1 { color: light-dark(#1C44A8, #8FAEFF); } .toppbar .logo .o2 { color: light-dark(#0B7A66, #6FD9C4); }
+.toppbar .meny { display: flex; gap: clamp(8px, 2.9vw, 30px); }
+.toppbar .meny a { color: var(--ink); font: 600 clamp(12.5px, 3.55vw, 16px)/1.5 Sora, system-ui, sans-serif; letter-spacing: -.02em; text-decoration: none; padding: 13px 0; white-space: nowrap; }
+.toppbar .meny a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.toppbar .meny a[aria-current="page"] { color: var(--lenke); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.toppbar :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
 /* Tittel og ingress ligger på det blå feltet i full bredde, rett under menyen. */
-main.inn > h1:first-child, main.inn > h1:first-child + .ingress { background: light-dark(#1C44A8, #17337A); color: #fff; margin: 0; box-shadow: 0 0 0 100vmax light-dark(#1C44A8, #17337A); clip-path: inset(0 -100vmax); }
-main.inn > h1:first-child { padding: 22px 0 18px; }
-main.inn > h1:first-child + .ingress { padding: 0 0 30px; margin-bottom: 28px; }
-main.inn > h1:first-child + :not(.ingress) { margin-top: 28px; }
-.bane { background: light-dark(#1C44A8, #17337A) !important; } .bane > svg { display: none; }
-@media (min-width: 700px) { .toppbar .inn { padding: 18px 20px 14px; } .toppbar .logo { font-size: 52px; } .toppbar .meny { gap: 32px; } .toppbar .meny a { font-size: 18px; } main.inn > h1:first-child { padding-top: 38px; } main.inn > h1:first-child + .ingress { padding-bottom: 42px; } }
-h1, h2 { font-stretch: 120% !important; font-weight: 850 !important; }
-main.inn > h1:first-child + .ingress { margin-top: -1px; }
 .inn, .inn2 { padding-left: 20px; padding-right: 20px; }
-/* Streker i stedet for kort. */
-.kort a, .boks, .minsko, .teaser { background: none; border: 0; border-top: 3px solid var(--ink); }
-.kort { gap: 0; }
-.kort a { padding: 14px 0 16px; border-top-width: 2px; } .kort a:hover b { text-decoration: underline; text-underline-offset: 4px; }
-.boks { padding: 18px 0; border-bottom: 3px solid var(--ink); }
-.teaser { color: var(--ink); padding: 13px 0; border-bottom: 3px solid var(--ink); font-size: 16.5px; }
-.teaser.stor { background: light-dark(#1B1E24, #262B35); border: 0; padding: 26px 22px; } .teaser .tknapp { color: #17181A; border-top: 5px solid #17181A; font-size: 18px; }
-main select, main input:not([type=checkbox]):not([type=radio]) { border: 2px solid var(--ink) !important; background-color: var(--bg) !important; padding-left: 12px !important; }
-/* Et valgfelt skal se ut som noe man kan trykke på: hel ramme og pil. */
-main select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 32px !important; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%) !important; background-size: 8px 8px !important; background-position: right 20px center, right 12px center !important; background-repeat: no-repeat !important; }
-main option { background: light-dark(#fff, #1F2124); color: var(--ink); }
-main button[aria-pressed="true"] { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--bg) !important; } main button[aria-pressed="true"] small { color: inherit !important; }
-.foto img { border-radius: 0; }
-/* Eget bilde rett under det blå feltet: helt ut i kanten på mobil. */
-main.inn > .ingress:has(+ .topp-foto) { margin-bottom: 0 !important; padding-bottom: 24px !important; }
-.topp-foto { margin: 0 -20px 26px; } .topp-foto img { max-height: 460px; object-fit: cover; }
-@media (min-width: 800px) { .topp-foto { margin: 0 0 32px; position: relative; } .topp-foto::before { content: ""; position: absolute; inset: -1px 0 45%; background: light-dark(#1C44A8, #17337A); box-shadow: 0 0 0 100vmax light-dark(#1C44A8, #17337A); clip-path: inset(0 -100vmax); z-index: -1; } main.inn { position: relative; z-index: 0; } }
-/* Størrelsessiden og listene: en resultatliste, ikke en rekke kort. */
-.inn2 .minsko { padding: 20px 0; border-bottom: 3px solid var(--ink); margin-top: 28px; }
-.inn2 .profil { margin-top: 24px; background: light-dark(#1B1E24, #262B35); padding: 16px; } .profil .ikon circle { fill: #1C44A8; }
-.grid { gap: 0 48px; } .grid .kort { background: none; border: 0; border-top: 2px solid var(--linje); padding: 15px 0 !important; }
-.modellrad { background: none; color: var(--ink); padding: 0; font-size: 15px; }
-.filterknapp { background: none !important; border: 0 !important; border-top: 3px solid var(--ink) !important; border-bottom: 3px solid var(--ink) !important; padding: 12px 0 !important; }
-.resultat h2 { font-size: 28px; }
-.fane, .nullstill { background: none; border: 2px solid var(--ink); }
-.velger { background: var(--bg); } @media (min-width: 700px) { .velger { padding: 20px 0; } }
-.arktopp { background: var(--bg); }
-:root { --kort: var(--bg) !important; }
-.grid .kort a { border: 0; padding: 0; } .grid .kort { border-top-color: var(--ink); } .grid .kort:hover .modell { text-decoration-color: currentColor; }
+main.inn > h1:first-child, .bane h1 { font-size: clamp(29px, 8vw, 54px); line-height: 1.1; letter-spacing: -.045em; overflow-wrap: break-word; }
+main.inn > h1:first-child, main.inn > h1:first-child + .ingress { background: var(--felt); color: #fff; margin: 0; box-shadow: 0 0 0 100vmax var(--felt); clip-path: inset(0 -100vmax); }
+main.inn > h1:first-child { padding: 28px 0 14px; }
+main.inn > h1:first-child + .ingress { color: #DCE5FB; font-size: 17px; margin-top: -1px; padding: 0 0 30px; margin-bottom: 28px; }
+main.inn > h1:first-child + :not(.ingress) { margin-top: 28px; }
+.bane { background: var(--felt) !important; } .bane > svg { display: none; }
 .bane .inn { max-width: 1160px; padding: 12px 20px 26px; } .inn2 { max-width: 1160px; }
-.minsko:not(.start):not([open]) + .filterknapp, .minsko.start + .filterknapp { border-top: 0 !important; }
-main.inn > h1:first-child { margin-top: -1px; }
+@media (min-width: 700px) { .toppbar .inn { min-height: 84px; } .toppbar .logo { font-size: 36px; } main.inn > h1:first-child { padding-top: 48px; } main.inn > h1:first-child + .ingress { font-size: 19px; padding-bottom: 46px; } }
 /* På PC står teksten i linje med logoen, i en smal spalte som er lett å lese. */
 @media (min-width: 800px) { main.inn { max-width: 1160px; } main.inn > :not(h1:first-child) { max-width: 760px; } }
-@media (max-width: 340px) { .inn > h1:first-child { font-size: 28px; } .stegkort h2 { font-size: 19px; } }
+
+/* Flater */
+main .kort a, main .boks, main .stegkort, main .valg, main .kalk, main .raad, main .merkevelger { background: var(--flate); border: 0; border-radius: 20px; }
+main .kort { gap: 10px; } main .kort a { padding: 16px 18px; } main .kort b { font-size: 17px; font-weight: 600; line-height: 1.35; } main .kort a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+main .boks { padding: 18px 20px; } main .raad { padding: 16px 18px; } main .valg { padding: 0 18px; } main .kalk { padding: 18px; }
+main .teaser { background: var(--flate); color: var(--ink); border: 0; border-radius: 20px; padding: 15px 18px; font-size: 16px; }
+main .teaser.stor { background: var(--natt); color: #fff; border-radius: 26px; padding: 28px 24px; }
+main .teaser .tknapp { background: #fff; color: #0B1020; border-radius: 99px; font: 600 16px Sora, system-ui, sans-serif; padding: 0 22px; }
+main .dinsko { background: var(--felt); border-radius: 26px; }
+main .merkevalg a, main .merkelapper li { background: var(--flate); border: 0; border-radius: 99px; padding-left: 17px; padding-right: 17px; }
+main .merkevalg a[aria-current] { background: var(--ink); color: var(--bg); }
+main .foto img { border-radius: 26px; }
+/* Eget bilde rett under det blå feltet: helt ut i kanten på mobil. */
+main.inn > .ingress:has(+ .topp-foto) { margin-bottom: 0 !important; padding-bottom: 24px !important; }
+main .topp-foto { margin: 0 -20px 26px; } main .topp-foto img { max-height: 460px; object-fit: cover; border-radius: 0; } main .topp-foto figcaption { padding: 0 20px; }
+@media (min-width: 800px) { main .topp-foto { margin: 0 0 32px; position: relative; } main .topp-foto img { border-radius: 28px; } main .topp-foto figcaption { padding: 0; } .topp-foto::before { content: ""; position: absolute; inset: -1px 0 45%; background: var(--felt); box-shadow: 0 0 0 100vmax var(--felt); clip-path: inset(0 -100vmax); z-index: -1; } main.inn { position: relative; z-index: 0; } }
+
+/* Knapper og felter */
+main .knapp, main .kjknapp, main .passknapp, main .sjekkforst, main #vsga { border-radius: 20px; background: #1C44A8; color: #fff !important; font-weight: 600; }
+main .kjknapp { flex-wrap: wrap; gap: 0 12px; padding: 9px 18px; line-height: 1.4; } main .kjknapp small { white-space: nowrap; }
+main .usjekket .kjknapp { background: var(--flate); color: var(--ink) !important; border: 0; }
+main select, main input:not([type=checkbox]):not([type=radio]) { border: 0 !important; border-radius: 16px !important; background-color: var(--flate) !important; padding-left: 14px !important; }
+main :is(.kalk, .minsko, .boks, fieldset) :is(select, input:not([type=checkbox]):not([type=radio])) { background-color: var(--bg) !important; }
+main .dinsko select { background-color: #fff !important; }
+/* Et valgfelt skal se ut som noe man kan trykke på: egen flate og pil. */
+main select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 34px !important; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%) !important; background-size: 7px 7px !important; background-position: right 21px center, right 14px center !important; background-repeat: no-repeat !important; }
+main option { background: light-dark(#fff, #1C2230); color: var(--ink); }
+main .sml button, main .vs, main .fane, main .nullstill, main .brikke { border: 0; border-radius: 99px; background: var(--flate); color: var(--ink); }
+main button[aria-pressed="true"] { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--bg) !important; } main button[aria-pressed="true"] small { color: inherit !important; }
+
+/* Priser */
+main .kjop { border: 0; background: var(--flate); border-radius: 24px; padding: 20px 18px; } main .kjop .kjrad:last-of-type { border-bottom: 0; }
+main .strl a { border: 0; border-radius: 13px; background: var(--bg); font-weight: 600; }
+main .strl a.valgt, main .strl a:hover { background: var(--ink); color: var(--bg); }
+main .kjrad .pris { font-weight: 700; letter-spacing: -.04em; }
+main .passer { background: var(--flate); border: 0; border-radius: 18px; } main :is(.kjop, .prissko) .passer { background: var(--bg) !important; }
+main .prissko { border: 0; background: var(--flate); border-radius: 24px; padding: 18px; margin-bottom: 12px; } main .skonavn { font-size: 20px; } main .prissko details:not([open]) summary { border-bottom: 0; }
+
+/* Lister og sammenligning */
+main .skoliste { background: none; display: grid; gap: 8px; } main .skoliste li, main .skoliste li + li { background: var(--flate); border: 0; border-radius: 18px; }
+main .skoliste .vs { background: var(--bg); } main #vslinje { background: var(--bg); border: 0; border-radius: 22px; box-shadow: 0 0 0 2px var(--lenke); } main #vsvalg button { border-radius: 14px; background: var(--flate); }
+main .sml fieldset { border: 0; border-radius: 20px; background: var(--flate); padding: 14px; } main .sml legend { float: left; width: 100%; padding: 0 0 4px; } main .sml legend + * { clear: both; } main #c-felt.lukket { background: none; padding: 0; }
+main .smt { border-radius: 20px; } main #strsvar { margin-top: 14px; } main .kalk output b { white-space: nowrap; }
+main .tabell.tett :is(th, td) { padding: 9px 5px; letter-spacing: -.02em; } main .tabell.tett td { font-size: 15.5px; }
+main .topplinje p { letter-spacing: -.03em; }
+
+/* Størrelsessiden */
+main.inn2 .minsko { background: var(--flate); border: 0; border-radius: 24px; padding: 18px; margin-top: 28px; }
+main.inn2 .profil { margin-top: 24px; background: var(--natt); border-radius: 20px; padding: 16px 18px; } main .profil .ikon circle { fill: #1C44A8; } main .profil button { border: 0; border-radius: 99px; background: light-dark(#2A3550, #333D55); padding: 0 18px; }
+main .grid { gap: 10px; } main .grid .kort { background: var(--flate); border: 0; border-radius: 20px; padding: 16px 18px !important; } main .grid .kort a { border: 0; padding: 0; background: none; border-radius: 0; }
+main .modellrad { background: none; color: var(--ink); padding: 0; font-size: 15px; }
+main .lapp { border: 0; border-radius: 14px; background: var(--flate); }
+main .resultat h2 { font-size: 26px; }
+@media (min-width: 700px) { main .velger { background: var(--bg); padding: 20px 0; } }
+@media (max-width: 699px) { main .filterknapp { background: var(--flate); border: 0; border-radius: 20px; padding: 14px 18px; } main .velger { background: var(--bg); border-radius: 28px 28px 0 0; } main .arktopp { background: var(--bg); } main .arkvis { border-radius: 20px; background: #1C44A8; color: #fff; } }
+@media (max-width: 340px) { main .kjop { padding-left: 12px; padding-right: 12px; } main .kjknapp { padding: 4px 14px; font-size: 15px; } main.inn > h1:first-child { font-size: 27px; } main .stegkort h2 { font-size: 18px; } main .tabell :is(th, td) { padding-left: 5px; padding-right: 5px; font-size: 14.5px; } }

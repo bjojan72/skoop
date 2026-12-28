@@ -8,12 +8,12 @@
 <meta name="description" content="Bør du bytte til den nye? Droppen og bruken er den samme. Se på bredden, og på størrelsen hvis du bruker dame. Se størrelse, bredde, vekt og dropp side om side.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/guide/guide.css">
 <style>
 .valg { background: var(--kort); border: 1.5px solid var(--linje); border-radius: 0; margin: 0 0 8px; padding: 0 14px; }
 .valg summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; cursor: pointer; }
-.valg summary small { font: 800 14px/1 var(--tall); color: var(--soft); }
+.valg summary small { font: 700 14px/1 var(--tall); color: var(--soft); }
 .valg summary::-webkit-details-marker { display: none; }
 .valg summary small { margin-left: auto; }
 .valg summary::after { content: ''; width: 9px; height: 9px; border: solid var(--soft); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-2px, -2px); }
@@ -26,7 +26,7 @@
 .tabell { border-collapse: collapse; width: 100%; max-width: 520px; font-variant-numeric: tabular-nums; }
 .tabell th, .tabell td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--linje); white-space: nowrap; }
 .tabell th { font-weight: 600; color: var(--soft); font-size: 15px; }
-.tabell td:first-child { font: 800 15.6px/1 var(--tall); }
+.tabell td:first-child { font: 700 15.6px/1 var(--tall); }
 .merkevalg { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 24px; padding: 0; list-style: none; }
 .merkevalg a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 0; background: var(--kort); border: 1.5px solid var(--linje); color: var(--ink); font-weight: 600; text-decoration: none; }
 .merkevalg a[aria-current] { background: light-dark(#E7ECF8, #1E2A44); border: 2px solid light-dark(#1C44A8, #7FA2FF); color: light-dark(#1C44A8, #A9C1FF); }
@@ -34,7 +34,7 @@
 .tabell.tett th, .tabell.tett td { padding: 9px 8px; }
 .tabell.tett td:first-child { white-space: normal; }
 .tabell.tett td { font-size: 16px; }
-.spes { width: auto; min-width: min(100%, 340px); } .spes th[scope=row] { font-size: 16px; } .tabell.spes td, .tabell.spes td:first-child { font: 600 17px Archivo, sans-serif; white-space: normal; vertical-align: top; } .spes small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); white-space: nowrap; }
+.spes { width: auto; min-width: min(100%, 340px); } .spes th[scope=row] { font-size: 16px; } .tabell.spes td, .tabell.spes td:first-child { font: 600 17px Sora, sans-serif; white-space: normal; vertical-align: top; } .spes small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); white-space: nowrap; }
 .merkelapper { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; padding: 0; list-style: none; }
 .merkelapper li { padding: 7px 12px; border-radius: 0; background: var(--kort); border: 1.5px solid var(--linje); font-weight: 600; font-size: 15px; }
 .raad { border-left: 4px solid light-dark(#1C44A8, #7FA2FF); background: light-dark(#E7ECF8, #1E2A44); padding: 14px 16px; border-radius: 0; margin: 12px 0; }
@@ -44,8 +44,8 @@
 .kalk { background: var(--kort); border: 1.5px solid var(--linje); border-radius: 0; padding: 16px; margin: 12px 0 22px; }
 .kalk .felt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .kalk label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); }
-.kalk select { width: 100%; min-height: 48px; margin-top: 4px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--bg, #fff); color: var(--ink); font: 600 17px Archivo, sans-serif; padding: 0 10px; }
-.kalk output { display: block; margin-top: 14px; font-size: 17px; } .kalk output b { font: 800 23.4px/1 var(--tall); }
+.kalk select { width: 100%; min-height: 48px; margin-top: 4px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--bg, #fff); color: var(--ink); font: 600 17px Sora, sans-serif; padding: 0 10px; }
+.kalk output { display: block; margin-top: 14px; font-size: 17px; } .kalk output b { font: 700 23.4px/1 var(--tall); }
 </style>
 <script src="/popup.js"></script>
 <link rel="stylesheet" href="/topp.css">
@@ -76,10 +76,10 @@
 <style>
 .smt { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--kort); border-radius: 0; margin: 14px 0; font-variant-numeric: tabular-nums; }
 .smt th, .smt td { text-align: left; vertical-align: top; padding: 2px 12px 11px; overflow-wrap: anywhere; } .smt td { font-weight: 600; font-size: 16px; line-height: 1.4; }
-.smt thead th { font: 800 16.4px/1.15 var(--tall); padding: 14px 12px; } .smt thead small { display: block; font: 600 14px Archivo, sans-serif; color: var(--soft); }
+.smt thead th { font: 700 16.4px/1.15 var(--tall); padding: 14px 12px; } .smt thead small { display: block; font: 600 14px Sora, sans-serif; color: var(--soft); }
 .smt tbody th { padding: 9px 12px 0; font-weight: 600; font-size: 14px; color: var(--soft); border-top: 1px solid var(--linje); }
 .smt .tom { color: var(--soft); font-weight: 500; }
-.str { font-size: 17px; } .str b { font: 800 23.4px/1 var(--tall); }
+.str { font-size: 17px; } .str b { font: 700 23.4px/1 var(--tall); }
 </style>
 <main class="inn">
 <h1>Hoka Clifton&nbsp;10 eller Hoka Clifton&nbsp;11?</h1>

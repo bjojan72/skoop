@@ -12,7 +12,7 @@
   stil.textContent = `
 dialog.skoop-pop{width:min(640px,96vw);height:min(88vh,900px);padding:0;border:0;border-radius: 0;overflow:hidden}
 dialog.skoop-pop::backdrop{background:rgba(0,0,0,.55)}
-dialog.skoop-pop .pophode{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(0,0,0,.12);font:600 17px/1.3 Archivo,system-ui,sans-serif;background:#fff}
+dialog.skoop-pop .pophode{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(0,0,0,.12);font:600 17px/1.3 Sora,system-ui,sans-serif;background:#fff}
 dialog.skoop-pop .pophode button{min-height:44px;padding:0 16px;border:0;border-radius: 0;background:#16181D;color:#fff;font:inherit;cursor:pointer}
 dialog.skoop-pop iframe{width:100%;height:calc(100% - 65px);border:0;display:block}`;
   document.head.appendChild(stil);

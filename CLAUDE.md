@@ -27,8 +27,7 @@ Når noe større er ferdig, oppdaterer du `docs/OVERLEVERING.md` uten å bli bed
 - Planen ligger i `docs/PLAN.md`. Hold fase 1 smal.
 
 ## Design
-- Eget uttrykk: blått felt #1C44A8 øverst og på alt man kan trykke på, asfaltsvart #1B1E24 på store flater. Rødt brukes bare når noe er feil. Valgfelter har ramme og pil, bred Archivo i titler, Archivo til tekst, Barlow Condensed bare i logoen. Rette kanter og streker. Ingen kort, skygger, avrunding eller pynteikoner. Egne bilder. Felles stil i `topp.css`, forsiden har sin i `index.html`.
-- Størrelser vises som startnummer, treff som en resultatliste med plassering.
+- Eget uttrykk: hvit topp, blått felt #1C44A8 bak tittelen, Sora i alt (også logoen, med blå og grønn o). Lyse flater #EDF1FB med runde hjørner (16 til 28 px), ingen rammer eller skygger. Mørkt #0B1020 på valgte knapper og store felt. Gult finnes bare i bildet av skoen, aldri som flatefarge. Rødt brukes bare når noe er feil. Ingen pynteikoner. Egne bilder. Felles stil i `topp.css`, forsiden har sin i `index.html`.
 - Kopier aldri utseendet til andre tjenester (for eksempel Ånden på norwaydeals.no). Like enkelt, men vårt eget.
 - Lys og mørk modus, test på 390 px bredde før publisering.
 
