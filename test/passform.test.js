@@ -294,6 +294,28 @@ test('Stabile løpesko: siden viser alle modellene merket selv kaller stabile, o
   assert.ok(liste.includes('Guide 19') && !liste.includes('Ghost'));
 });
 
+test('Modellsidene sier ikke at merket anbefaler en justering som kommer fra en forhandler', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const les = (s) => readFile(new URL(`../guide/storrelse/hoka/${s}/index.html`, import.meta.url), 'utf8');
+  for (const s of ['mach-6', 'mach-x-3', 'tecton-x-3']) { const h = await les(s); assert.ok(h.includes('fordi en norsk forhandler anbefaler') && !h.includes('fordi Hoka anbefaler'), s); }
+  assert.ok((await les('mach-7')).includes('fordi Hoka anbefaler'));
+  for (const s of ['clifton-10', 'arahi-8']) { const h = await les(s); assert.ok(h.includes('sizing-information') && !h.includes('Vi har ikke funnet noe eget størrelsesråd') && h.includes('fordi Hoka anbefaler'), s); }
+});
+
+test('Små i størrelsen: siden følger merkenes egne råd, og blander ikke små og store', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  const { passformFor } = await import('../src/data/modeller.js');
+  const html = await readFile(new URL('../guide/sma-i-storrelsen/index.html', import.meta.url), 'utf8');
+  const sma = html.slice(html.indexOf('<h2>Små i'), html.indexOf('<h2>Store i')), store = html.slice(html.indexOf('<h2>Store i'), html.indexOf('<h2>Trang'));
+  const finnes = (r, test) => ['herre', 'dame'].some((k) => (!r.kjonn || r.kjonn === k) && test(passformFor(`${r.merke} ${r.modell} ${k}`)));
+  const opp = new Set(MODELLKATALOG.filter((r) => finnes(r, (x) => x?.halv > 0)).map((r) => `${r.merke} ${r.modell}`));
+  assert.ok(opp.size > 30);
+  for (const r of MODELLKATALOG) if (opp.has(`${r.merke} ${r.modell}`)) assert.ok(sma.includes(`>${r.modell}</a>`), r.modell);
+  for (const m of ['Cloudmonster 2', 'MAXx2', 'UP 30', 'Wave Skyrise 6']) assert.ok(store.includes(`>${m}</a>`) && !sma.includes(`>${m}</a>`), m);
+  assert.ok(sma.includes('OL Norway Endurance 2') && sma.includes('FuelCell Rebel v5') && !sma.includes('Clifton 11') && !sma.includes('Lightspeed'));
+});
+
 test('Størrelsesguidene bygges for alle merker med tabell', async () => {
   const { readFile } = await import('node:fs/promises');
   const { MERKER_MED_TABELL } = await import('../src/passform.js');

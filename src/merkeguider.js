@@ -431,6 +431,10 @@ function modellside(r) {
   const tabell = (k) => `<div class="rull"><table class="tabell tett"><tr><th>Du bruker</th>${prov[k].map((n) => `<th>${n}</th>`).join('')}</tr>
 ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="font:600 16px Archivo,sans-serif">${esc(MERKENAVN[x])}</td>${celler(k, x).map((y) => `<td>${esc(ca(y))}</td>`).join('')}</tr>`).join('\n')}</table></div>`;
   const justert = kjonnene.filter((k) => modellAvvik(m, r.modell, k));
+  // Noen justeringer i MODELLJUSTERING kommer fra en forhandler, ikke fra merket. Da skal ikke siden si at merket anbefaler det.
+  // Damemodellene Hoka har endret, står på Hokas egen størrelsesside selv når produktsiden mangler rådet.
+  const fraForhandler = justert.some((k) => modellAvvik(m, r.modell, k) > 0 && !egne.some(([x]) => x === k));
+  const hokaDame = m === 'hoka' && !egne.length && modellAvvik(m, r.modell, 'dame') < 0;
   const lapper = [...(e.underlag || []).map((v) => etikett(UNDERLAG, v)), ...(e.bruk || []).map((v) => etikett(BRUK, v)), ...(r.stotte ? [STOTTE[r.stotte]] : [])];
   const tittel = `${full}: størrelse og passform`;
   const svar = egne.length ? `${like ? '' : `${egne[0][0][0].toUpperCase()}${egne[0][0].slice(1)}: `}${egne[0][1].tekst}.` : null;
@@ -453,7 +457,7 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
 <p class="ingress">Hvilken størrelse skal du ha i ${esc(full)}? Her er det ${esc(navn)} selv sier om modellen, og ${bar ? 'hvilke størrelser den lages i' : egen ? `${esc(genitiv(navn))} egen størrelsestabell` : 'størrelsen regnet ut fra skoen du bruker i dag'}.</p>
 
 <h2>Er ${esc(r.modell)} liten eller stor i størrelsen?</h2>
-${egne.length ? raadblokk(egne, like) : `<p>${r.treff ? `Vi har ikke funnet noe eget størrelsesråd fra ${esc(navn)} for ${esc(r.modell)}.` : `${esc(navn)} gir ikke noe eget størrelsesråd for ${esc(r.modell)} på produktsiden sin.`}${bar ? ` ${esc(bar.merknad[r.modell] || '')}</p>` : ` Da gjelder ${esc(genitiv(navn))} vanlige størrelsestabell, som ${egen ? 'står lenger ned på siden.' : `du finner i <a href="/guide/storrelse/${slug(m)}/">${esc(navn)} størrelsesguide</a>.`}</p>`}`}
+${egne.length ? raadblokk(egne, like) : hokaDame ? `<div class="raad"><p><b>Dame: Hoka har endret EU-størrelsene på denne modellen. Bruker du Hoka fra før, anbefaler Hoka en halv størrelse ned. Er du ny hos Hoka, velger du vanlig størrelse.</b></p><p class="kildelinje"><a href="https://www.hoka.com/en/al/sizing-information.html" rel="nofollow noopener">Kilde: Hokas størrelsesside</a></p></div>\n<p class="kildelinje">For herre har vi ikke funnet noe eget råd.</p>` : `<p>${r.treff ? `Vi har ikke funnet noe eget størrelsesråd fra ${esc(navn)} for ${esc(r.modell)}.` : `${esc(navn)} gir ikke noe eget størrelsesråd for ${esc(r.modell)} på produktsiden sin.`}${bar ? ` ${esc(bar.merknad[r.modell] || '')}</p>` : ` Da gjelder ${esc(genitiv(navn))} vanlige størrelsestabell, som ${egen ? 'står lenger ned på siden.' : `du finner i <a href="/guide/storrelse/${slug(m)}/">${esc(navn)} størrelsesguide</a>.`}</p>`}`}
 ${generelle.length ? raadblokk(generelle, generelle.length === kjonnene.length) : ''}
 ${egne.length && egne.length < kjonnene.length ? `<p class="kildelinje">Rådet gjelder ${esc(egne[0][0])}modellen. For ${esc(kjonnene.find((k) => !egne.some(([x]) => x === k)))} har vi ikke funnet noe eget råd.</p>` : ''}
 
@@ -478,7 +482,7 @@ function regn() {
 }
 f.addEventListener('change', regn); regn();
 </script>
-<p class="kildelinje">Regnet fra merkenes egne størrelsestabeller${justert.length ? `, og justert en halv størrelse fordi ${esc(navn)} anbefaler det for denne modellen${justert.length < kjonnene.length ? ` (${esc(justert[0])})` : ''}` : ''}. Forutsetter at skoen du har, passer akkurat. <a href="/">Størrelsesverktøyet</a> regner også med sko som er litt for små eller store.</p>
+<p class="kildelinje">Regnet fra merkenes egne størrelsestabeller${justert.length ? `, og justert en halv størrelse fordi ${fraForhandler ? 'en norsk forhandler' : esc(navn)} anbefaler det for denne modellen${justert.length < kjonnene.length ? ` (${esc(justert[0])})` : ''}` : ''}. Forutsetter at skoen du har, passer akkurat. <a href="/">Størrelsesverktøyet</a> regner også med sko som er litt for små eller store.</p>
 
 ${kjonnene.map((k) => `<h3>${k === 'herre' ? 'Herre' : 'Dame'}: fra andre merker til ${esc(r.modell)}</h3>\n${tabell(k)}`).join('\n')}
 <p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at merket ikke lager den størrelsen.</p>`}
@@ -536,6 +540,54 @@ function storrelsesraad(r) {
   const kort = (x) => (x.halv > 0 ? 'en halv størrelse opp' : x.halv < 0 ? 'en halv størrelse ned' : null);
   const begge = rad.length === 2 && rad[0][1].tekst === rad[1][1].tekst;
   return (begge ? [rad[0]] : rad).map(([k, x]) => `${begge ? '' : `${k === 'dame' ? 'Dame' : 'Herre'}: `}${kort(x) ? `${merkenavn(r)} anbefaler ${kort(x)}` : x.tekst}.`).join(' ');
+}
+// ---- Løpesko som er små eller store i størrelsen: bare det merket selv skriver om modellen. ----
+const eneRaad = (r) => ['herre', 'dame'].filter((k) => !r.kjonn || r.kjonn === k).map((k) => [k, passformFor(`${r.merke} ${r.modell} ${k}`)]).filter(([, x]) => x && !x.generelt);
+const erLiten = (x) => x.halv > 0 || /liten i størrelsen|litt liten|opp på noen utgaver/.test(x.tekst);
+const erStor = (x) => x.halv < 0 || /er (noe|litt) stor/.test(x.tekst);
+const unike = [...new Map(MODELLKATALOG.map((r) => [`${nokkel(r.merke)} ${r.modell}`, r])).values()];
+const avvikere = (test) => unike.map((r) => [r, eneRaad(r).filter(([, x]) => test(x))]).filter(([, l]) => l.length)
+  .sort(([a], [c]) => merkenavn(a).localeCompare(merkenavn(c), 'nb') || a.modell.localeCompare(c.modell, 'nb', { numeric: true }));
+const SMA = avvikere(erLiten), STORE = avvikere(erStor);
+function avvikliste(liste) {
+  return [...new Set(liste.map(([r]) => merkenavn(r)))].map((m) => `<section class="stabil"><h3>${esc(m)}</h3><ul>${liste.filter(([r]) => merkenavn(r) === m).map(([r, l]) => {
+    const like = l.length === 2 && l[0][1].tekst === l[1][1].tekst;
+    const tekst = (like ? [l[0]] : l).map(([k, x]) => `${like ? 'Herre og dame' : k === 'dame' ? 'Dame' : 'Herre'}: ${x.tekst.replace(/ på denne modellen$/, '')}.`).join(' ');
+    return `<li><b>${modellnavn(r)}</b><span>${esc(tekst)}</span></li>`;
+  }).join('')}</ul></section>`).join('\n');
+}
+function smaside() {
+  const merker = [...new Set(SMA.map(([r]) => merkenavn(r)))], teller = (m) => SMA.filter(([r]) => merkenavn(r) === m).length;
+  const topp = [...merker].sort((a, c) => teller(c) - teller(a)).slice(0, 3);
+  const beskrivelse = `${SMA.length} løpesko fra ${merker.length} merker som er små i størrelsen, ifølge merkene selv. Se hvor du bør gå opp en halv, og hvilke sko som er store.`;
+  const faq = [
+    ['Hvilke løpesko er små i størrelsen?', `${merker.map((m) => `${m}: ${SMA.filter(([r]) => merkenavn(r) === m).map(([r]) => r.modell).join(', ')}`).join('. ')}.`],
+    ['Hvilke løpesko er store i størrelsen?', `${STORE.map(([r]) => `${merkenavn(r)} ${r.modell}`).join(', ')}.`],
+  ];
+  return `${hode({ tittel: 'Løpesko som er små i størrelsen: her bør du gå opp', beskrivelse, mappe: 'guide/', sti: 'sma-i-storrelsen/', faq, brod: [['Skoop', `${ADRESSE}/`], ['Guider', `${ADRESSE}/guide/`], ['Løpesko som er små i størrelsen', `${ADRESSE}/guide/sma-i-storrelsen/`]] })}
+<main class="inn">
+<h1>Løpesko som er små i størrelsen</h1>
+<p class="ingress">${SMA.length} modeller der merket selv sier at skoen er liten, eller at du bør gå opp en halv. Og ${STORE.length} der du bør gå motsatt vei.</p>
+
+<h2>Flest hos ${esc(topp[0])}, ${esc(topp[1])} og ${esc(topp[2])}</h2>
+<p>${topp.map((m) => `${esc(m)} har ${teller(m)}`).join(', ').replace(/, ([^,]*)$/, ' og $1')} av modellene på listen. Det betyr ikke at alt fra merket er lite. Rådet kan være ulikt fra modell til modell, og fra herre til dame.</p>
+<p>Bruker du <a href="/">størrelseshjelpen vår</a>, og velger modellen du har, er en anbefalt halv størrelse allerede regnet med. Da skal du ikke legge den til selv.</p>
+
+<h2>Små i størrelsen</h2>
+${avvikliste(SMA)}
+
+<h2>Store i størrelsen</h2>
+${avvikliste(STORE)}
+<p class="kildelinje">Alt er hentet fra merkenes egne produktsider. Trykk på modellen for å se hva merket skriver, med lenke til kilden. Står det bare herre eller dame, har vi ikke funnet samme råd for den andre. Mangler en modell, betyr det ikke at den er normal i størrelsen, bare at vi ikke har funnet noe råd.</p>
+
+<h2>Trang er ikke det samme som liten</h2>
+<p>Stopper tærne mot fronten, er skoen for kort. Da hjelper det å gå opp. Klemmer den på sidene, trenger du mer bredde, og en større størrelse gir deg nesten bare lengde. Se <a href="/guide/bred-fot/">Løpesko for bred fot</a>.</p>
+${teaser('Hva er din størrelse?', 'Si hvilken sko du har i dag, så regner vi ut størrelsen din i de andre merkene.', '/guide/finn-lopesko/', 'Se alle løpesko')}
+${bunn}
+</main>
+</body>
+</html>
+`;
 }
 function stabilside() {
   const merker = [...new Set(STABILE.map(merkenavn))].sort((a, b) => a.localeCompare(b, 'nb'));
@@ -835,6 +887,8 @@ await writeFile(new URL('guide/finn-lopesko/index.html', ROT), finnside(smldata)
 
 await mkdir(new URL('guide/stabile-lopesko/', ROT), { recursive: true });
 await writeFile(new URL('guide/stabile-lopesko/index.html', ROT), stabilside());
+await mkdir(new URL('guide/sma-i-storrelsen/', ROT), { recursive: true });
+await writeFile(new URL('guide/sma-i-storrelsen/index.html', ROT), smaside());
 await settInnBreddeliste('guide/bred-fot/index.html', ['bred', 'ekstra']);
 await settInnBreddeliste('guide/smal-fot/index.html', ['smal']);
 
