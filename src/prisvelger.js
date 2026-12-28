@@ -31,6 +31,8 @@ export function vurder(sko, r, kjonn) {
     else if (mine.every((x) => !x.s.length)) { svar = 'nei'; tekst = `Din størrelse: <b>${ca(r)}</b>. Butikken oppgir ikke EU-størrelser, så vi vet ikke om den er på lager.`; }
     else { svar = 'nei'; tekst = `Din størrelse: <b>${ca(r)}</b>. Den er ikke på lager nå.`; }
   }
+  // Uten svar på størrelsen er butikklenken bare en vanlig tekstlenke, ikke den store knappen.
+  sko.classList.toggle('usjekket', !r);
   if (ut) { ut.innerHTML = tekst; ut.hidden = !tekst; ut.dataset.svar = svar; }
   return svar;
 }
@@ -61,7 +63,8 @@ export function startListe() {
       el.querySelectorAll('.kjrad').forEach((r) => { r.hidden = klar && !vis && ![s.kjonn, 'unisex', 'ukjent'].includes(r.dataset.k); });
       el.style.order = el === spurt ? -1 : klar ? (svar === 'ja' ? (el.dataset.side ? 0 : 1) : svar === 'ukjent' ? 2 : 3) : (el.dataset.side ? 0 : 1);
       if (el.querySelector('.passknapp')) { el.querySelector('.passknapp').hidden = klar; el.querySelector('.etter').hidden = !klar || svar === 'ukjent'; }
-      el.querySelector('.ikkestr').hidden = !(klar && svar === 'ukjent');
+      el.querySelector('.ikkestr').hidden = el.dataset.merke ? !(klar && svar === 'ukjent') : false;
+      const forst = el.querySelector('.sjekkforst'); if (forst) forst.hidden = klar;
     }
     $('v-svar').innerHTML = klar ? `<b>${tall.ja} løpesko</b> er på lager i din størrelse${fraFot ? `, regnet fra foten din på ${String(valg.fotCm).replace('.', ',')} cm` : ''}. De med passformråd står først.`
       : 'Fortell hvilken løpesko du har i dag, så regner vi om og viser bare skoene som finnes i din størrelse.';
@@ -78,7 +81,7 @@ export function startListe() {
   }; };
   endre('v-merke', (v) => { s.merke = v; s.modell = ''; }); endre('v-kjonn', (v) => { s.kjonn = v; }); endre('v-str', (v) => { s.str = Number(v); }); endre('v-pass', (v) => { s.passform = v; });
   // Vi trenger skoen løperen har før vi kan svare. Skoen det ble spurt om, legges øverst med svaret.
-  sko.forEach((el) => { const k = el.querySelector('.passknapp'); if (k) k.onclick = () => { spurt = el; tegn(); $('v-svar').innerHTML = `Velg skoen du har i dag, så svarer vi for <b>${el.querySelector('.skonavn').innerHTML}</b>.`; $('dinsko').scrollIntoView({ block: 'start' }); $('v-merke').focus({ preventScroll: true }); }; });
+  sko.forEach((el) => { for (const k of el.querySelectorAll('.passknapp, .sjekkforst')) k.onclick = () => { spurt = el; tegn(); $('v-svar').innerHTML = `Velg skoen du har i dag, så svarer vi for <b>${el.querySelector('.skonavn').innerHTML}</b>.`; $('dinsko').scrollIntoView({ block: 'start' }); $('v-merke').focus({ preventScroll: true }); }; });
   $('v-alle').onclick = () => { vis = !vis; tegn(); };
   tegn();
 }
@@ -99,5 +102,5 @@ export function startModell() {
   f.addEventListener('change', fraSkjema);
   const lagret = dinStr(valg, m, modell);
   if (lagret && !passer) vurder(blokk, lagret, valg.kjonn || 'herre'); else if (lagret) fraSkjema();
-  else { blokk.querySelector('.passer').innerHTML = 'Velg skoen din over, så ser du om størrelsen din er på lager.'; blokk.querySelector('.passer').hidden = false; }
+  else { blokk.classList.add('usjekket'); blokk.querySelector('.passer').innerHTML = '<b>Sjekk størrelsen din først.</b> <a href="#kalk">Velg skoen du har i dag</a>, så ser du hvilken størrelse du skal ha, og om den er på lager.'; blokk.querySelector('.passer').hidden = false; }
 }

@@ -14,6 +14,7 @@ export const PRISSTIL = `
 .lager { margin: 0 0 6px; font-size: 15px; color: var(--soft); } .strl { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; } .strl li { margin: 0; padding: 0; }
 .strl a { display: grid; place-items: center; min-width: 48px; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 700; font-size: 16px; text-decoration: none; } .strl a.valgt, .strl a:hover { background: var(--ink); color: var(--bg, #fff); }
 .kjknapp { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 4px 18px; background: #1B4634; color: #fff !important; font-weight: 750; text-decoration: none; } .kjknapp small { font-weight: 500; font-size: 14px; white-space: nowrap; }
+.usjekket .kjknapp { background: none; color: var(--ink) !important; border: 1.5px solid var(--linje); font-weight: 600; }
 .utsolgt { margin: 14px 0 0; color: var(--soft); }
 .passer { margin: 10px 0 12px; padding: 12px 14px; border-left: 5px solid var(--ink); background: light-dark(#F3F1EC, #26282A); font-size: 17px; } .passer[hidden] { display: none; } .passer[data-svar="ja"] { border-color: #1B4634; background: light-dark(#E6EFE9, #17352F); }
 @media (min-width: 700px) { .kjrad { grid-template-columns: 170px 1fr; } .kjknapp { grid-column: 1 / -1; } }`;
@@ -65,10 +66,11 @@ export function prisliste(priser, info) {
     const i = info(m);
     return `<article class="prissko" data-merke="${esc(i.merke)}" data-modell="${esc(i.modell)}"${i.lenke ? ' data-side="1"' : ''}><h3 class="skonavn">${esc(m.navn)}</h3>
 ${i.fakta ? `<p class="fakta">${esc(i.fakta)}</p>` : ''}<p class="passer" hidden></p>
-<p class="ikkestr" hidden>${i.merke ? 'Merket har ingen størrelse som passer i sin tabell.' : 'Vi har ikke størrelsestabellen til dette merket, så vi kan ikke si hvilken størrelse du skal ha.'}</p>
+<p class="ikkestr"${i.merke ? ' hidden' : ''}>${i.merke ? 'Merket har ingen størrelse som passer i sin tabell.' : 'Vi har ikke størrelsestabellen til dette merket, så vi kan ikke regne ut størrelsen din. Sjekk butikkens størrelsesguide før du bestiller.'}</p>
 ${i.merke ? `<button type="button" class="passknapp">Passer denne meg?</button>
 <p class="etter" hidden>${i.lenke ? `<a href="${i.lenke}">Se råd om størrelse og passform</a>` : 'Regnet fra merkets vanlige tabell. Vi har ikke lest rådene for akkurat denne modellen ennå.'}</p>` : ''}
 <details><summary>Pris og størrelser på lager<span>${fraPris(m)}</span></summary>
+${i.merke ? '<button type="button" class="sjekkforst">Sjekk størrelsen din før du går til butikken</button>' : ''}
 ${varianterader(m, priser.butikk, 'h4')}</details></article>`;
   };
   const html = `<section data-hentet="${priser.hentet}">
