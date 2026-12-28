@@ -19,7 +19,7 @@ export const DUELLER = [
     velgA: 'Du vil ha litt mindre dropp, eller en stabil sko som også er ført opp til lange turer og maraton.',
     velgB: 'Du har smal fot, eller du er dame og trenger bred utgave. Adrenaline lages i fire bredder, både til herre og dame.' },
   { a: 'nike/pegasus-41', b: 'nike/pegasus-42',
-    ingress: 'Bør du bytte til den nye? Droppen er den samme. Det er plassen foran Nike har endret.',
+    ingress: '41 og 42 er utgaven av skoen, ikke størrelsen. Droppen er den samme i begge, men Nike har gitt den nye mer plass foran.',
     velgA: 'Pegasus 41 passer deg godt i dag, og du finner den til en god pris.',
     velgB: 'Pegasus 41 klemmer over tærne eller forfoten. Der har 42 fått mer plass, ifølge Nike.' },
   { a: 'hoka/clifton-10', b: 'hoka/clifton-11',
