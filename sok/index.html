@@ -520,7 +520,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
       ? `Størrelse ${visStr(a.str)}${a.bredde ? ' · bred passform' : ''}`
       : `Fotlengde ${String(valg.fotCm).replace('.', ',')} cm`;
     $('profil-sko').textContent = valg.minSko?.merke && valg.minSko.merke !== 'annet'
-      ? `Ut fra ${valg.minSko.merke}${valg.minSko.modell ? ` ${valg.minSko.modell}` : ''} ${visStr(valg.minSko.str)}${pf ? `, ${pf.toLowerCase()}` : ''}` : '';
+      ? `Ut fra ${valg.minSko.merke}${valg.minSko.modell ? ` ${valg.minSko.modell}` : ''} ${visEu(valg.minSko.str)}${pf ? `, ${pf.toLowerCase()}` : ''}` : '';
   }
 
   function tegn() {
@@ -643,7 +643,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     const sett = new Map(); for (const m of [...MERKER, ...data.tilbud.map((t) => t.merke).filter(Boolean)]) if (!sett.has(m.toLowerCase())) sett.set(m.toLowerCase(), m);
     const merker = [...sett.values()].sort((a, b) => a.localeCompare(b, 'nb'));
     fyll($('ms-merke'), [['', 'Velg merke'], ...merker.map((m) => [m, m]), ['annet', 'Annet merke']], ms.merke);
-    fyll($('ms-str'), msStr.map((n) => [n, visStr(n)]), ms.str);
+    fyll($('ms-str'), (msStr.includes(ms.str) ? msStr : [...msStr, ms.str].sort((a, b) => a - b)).map((n) => [n, visEu(n)]), ms.str);
     knapper($('ms-passform'), 'fane', LENGDE, (v) => ms.passform === v, (v) => { ms.passform = v; bruk(); });
     knapper($('ms-plager'), 'fane', PLAGER.map(([v, t]) => [v, t]), (v) => ms.plager.includes(v), (v) => { ms.plager = ms.plager.includes(v) ? ms.plager.filter((x) => x !== v) : [...ms.plager, v]; bruk(); });
     $('ms-tips').textContent = PLAGETIPS;

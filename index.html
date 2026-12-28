@@ -10,203 +10,84 @@
 <meta name="description" content="Fortell hvilken løpesko du har og hvordan den passer. Skoop regner ut riktig størrelse og bredde i andre merker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    color-scheme: light dark;
-    --bane: #C9432A; --bane-mork: #A63520;
-    --bg: light-dark(#F3F1EC, #121315); --kort: light-dark(#FFFFFF, #1C1E21);
-    --ink: light-dark(#16181D, #F1F0EC); --soft: light-dark(#5B5F66, #A7AAB0); --linje: light-dark(#E2DFD8, #2C2F33);
-    --tall: "Barlow Condensed", "Arial Narrow", sans-serif;
-  }
-  * { box-sizing: border-box; min-width: 0; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 Barlow, system-ui, sans-serif; overflow-x: clip; }
-  .inn { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-
-  .bane { background: radial-gradient(120% 90% at 100% 0%, light-dark(#E0603C, #B8452A) 0%, transparent 55%), linear-gradient(170deg, light-dark(#CF472C, #A93420), light-dark(#B4391F, #7E2616)); color: #fff; position: relative; }
-  .bane { overflow: hidden; } .bane > .baner { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .baner.pc { display: none; }
-  @media (min-width: 900px) { .bane > .baner.pc { display: block; inset: 0 auto auto 50%; width: 1200px; height: 540px; margin-left: -600px; overflow: visible; } .baner.mob { display: none; } }
-  @media (max-width: 1139px) { .skotegning { display: none; } }
-  .bane .inn { position: relative; padding-top: 120px; padding-bottom: 104px; }
-  .status { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: #fff; font: 600 12px/1 Barlow, system-ui, sans-serif; letter-spacing: .7px; text-transform: uppercase; padding: 7px 12px; border-radius: 99px; }
-  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #FFD9A8; }
-  h1 { font: 800 clamp(46px, 11.5vw, 72px)/.96 var(--tall); margin: 16px 0 12px; text-wrap: balance; }
-  h1 em { font-style: normal; text-decoration: underline; text-decoration-color: #FFD9A8; text-decoration-thickness: 4px; text-underline-offset: 6px; }
-  .lead { font-size: 17.5px; line-height: 1.45; max-width: 22em; margin: 0 0 14px; }
-  .bane .tillit { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 14px; line-height: 1.35; max-width: 26em; }
-  .bane .tillit svg { width: 18px; height: 18px; flex: none; margin-top: 1px; fill: none; stroke: #FFD9A8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .overlapp { margin-top: -84px; position: relative; }
-  .knapp { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #16181D; color: #fff;
-    font: 800 20px/1 var(--tall); text-decoration: none; border-radius: 4px; }
-  .knapp.lys { background: #fff; color: #16181D; margin-left: 6px; }
-  .knapp:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-
-  /* Utdrag av en resultatliste som bildet på forsiden */
-  .liste { margin-top: -44px; position: relative; display: grid; gap: 8px; }
-  .rad { display: grid; grid-template-columns: 34px 1fr auto; gap: 2px 12px; background: var(--kort); border-radius: 6px;
-    padding: 14px 14px 14px 10px; border-left: 5px solid var(--bane); box-shadow: 0 1px 0 var(--linje); }
-  .plass { font: 800 26px/1 var(--tall); color: var(--soft); text-align: center; }
-  .rad .navn { font-weight: 600; }
-  .rad .info { color: var(--soft); font-size: 14px; }
-  .rad .pris { text-align: right; }
-  .rad .pris b { display: block; font: 800 28px/1 var(--tall); }
-  .rad .spar { display: inline-block; margin-top: 6px; background: var(--bane); color: #fff; font: 800 16px/1 var(--tall); padding: 4px 7px; border-radius: 2px; }
-  .note { color: var(--soft); font-size: 14px; margin: 8px 2px 0; }
-
-  section { padding-top: 56px; }
-  h2 { font: 800 clamp(30px, 5vw, 40px)/1.05 var(--tall); margin: 0 0 18px; }
-  .etapper { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
-  .etappe { background: var(--kort); border-radius: 6px; padding: 18px; }
-  a.etappe { color: inherit; text-decoration: none; border-left: 5px solid var(--bane); }
-  .etappe .nr { font: 800 44px/1 var(--tall); color: var(--bane); }
-  .etappe b { display: block; font-size: 19px; margin: 6px 0 4px; }
-  .etappe p, .tekst p, li { color: var(--soft); margin: 0; }
-  .to { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
-  .tekst { background: var(--kort); border-radius: 6px; padding: 18px 20px; }
-  .tekst h3 { margin: 0 0 8px; font-size: 19px; }
-  ul { margin: 0; padding-left: 20px; } li { margin: 5px 0; }
-  footer { margin-top: 64px; border-top: 1px solid var(--linje); padding: 22px 0 44px; color: var(--soft); font-size: 14px; }
-  footer a { color: var(--ink); font-weight: 600; }
-
-  /* Toppfelt i to kolonner på store skjermer */
-  .helt { display: grid; gap: 24px; align-items: start; }
-  @media (min-width: 900px) { .helt { grid-template-columns: 1.05fr .95fr; gap: 40px; } .overlapp .helt { grid-template-columns: 560px minmax(0, 1fr); gap: 32px; } .ved { padding-top: 116px; } }
-  /* Passformskortet */
-  .pass { background: var(--kort); color: var(--ink); border-radius: 20px; padding: 20px 18px; border: 1px solid var(--linje); border-top: 5px solid #C9432A; box-shadow: 0 1px 2px rgba(22,24,29,.06), 0 18px 40px -18px rgba(22,24,29,.35); }
-  .pass h2 { font-size: 36px; line-height: 1.02; margin: 0 0 8px; text-wrap: balance; }
-  .pass .merkelapp { display: inline-block; margin: 0 0 10px; padding: 5px 10px; border-radius: 999px; background: light-dark(#FBEDE9,#3A1F18); color: light-dark(#A5321C,#F6B3A3); font: 700 12.5px/1 Barlow, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
-  .pass .hjelp { color: var(--soft); font-size: 15px; margin: 0 0 14px; }
-  .pass label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); }
-  .pass select { width: 100%; min-height: 48px; margin-top: 4px; font: 500 17px Barlow, system-ui, sans-serif; color: var(--ink);
-    background: var(--kort); border: 1.5px solid var(--linje); border-radius: 12px; padding: 0 12px; min-height: 50px; }
-  .felt2.like { grid-template-columns: 1fr; margin-bottom: 0; }
-  @media (min-width: 560px) { .felt2.like { grid-template-columns: 1fr 1fr; } }
-  .bruk { padding: 14px 0 0; margin: 14px 0 16px; border-top: 1px solid var(--linje); min-width: 0; }
-  .bruktittel { margin: 0 0 10px; font-weight: 700; font-size: 16px; color: var(--ink); }
-  .bruktittel span { font-weight: 500; font-size: 13px; color: var(--soft); margin-left: 4px; }
-  .bruk select { min-width: 0; width: 100%; }
-  .felt2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .pass .modellfelt { margin: -4px 0 14px; }
-  .pass .modellfelt[hidden] { display: none; }
-  .modellfelt span { font-weight: 500; opacity: .8; }
-  .modellfelt input { display: block; width: 100%; min-height: 50px; margin-top: 4px; font: 500 17px Barlow, system-ui, sans-serif; color: var(--ink);
-    background: var(--kort); border: 1.5px solid var(--linje); border-radius: 12px; padding: 0 12px; }
-  .snarveier { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
-  .snarveier a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.45); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
-  .snarveier a::after { content: "→"; opacity: .8; }
-  .faner { display: flex; gap: 6px; margin-bottom: 14px; }
-  .faner.modus { margin-bottom: 8px; }
-  #p-fot input { width: 100%; min-height: 52px; margin-top: 6px; padding: 0 14px; border: 1.5px solid var(--linje); border-radius: 12px; background: var(--kort); color: var(--ink); font: 800 24px/1 var(--tall); }
-  #p-fot label, #p-direkte label { display: block; font-weight: 600; }
-  #p-direkte select { width: 100%; margin-top: 6px; }
-  .faner.modus button { padding-left: 6px; padding-right: 6px; font-size: 15px; }
-  .fothjelp { font-size: 14px; color: var(--soft); margin: 8px 0 4px; }
-  .kryss { border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; font-size: 14.5px; line-height: 1.4; }
-  .brukSko { display: inline-block; margin-top: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid currentColor; border-radius: 12px; background: none; color: inherit; font: 600 15px Barlow, sans-serif; cursor: pointer; }
-  .kryss.ok { background: light-dark(#E4F1EE, #17352F); color: light-dark(#155C50, #7FDCC8); }
-  .kryss.obs { background: light-dark(#FBEDE9, #3A1F18); color: light-dark(#8A2A18, #F6B3A3); }
-  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 14px; }
-  .faner button, .chips button { min-height: 48px; border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink);
-    border-radius: 12px; font: 600 15px Barlow, system-ui, sans-serif; cursor: pointer; padding: 6px 10px; }
-  .faner button { flex: 1; }
-  .chips.tre { grid-template-columns: repeat(3, 1fr); }
-  .chips.tre button { padding-left: 4px; padding-right: 4px; font-size: 15px; }
-  .plaglbl { margin-top: 14px; } .plaglbl span { font-weight: 500; opacity: .8; }
-  .plagetips { margin: 8px 0 12px; font-size: 14px; color: var(--soft); }
-  .radliste { margin: 10px 0 0; padding: 0; list-style: none; font-size: 15px; }
-  .radliste li.lege { border-left-color: var(--soft); font-size: 13.5px; color: var(--soft); }
-  .radliste li { padding: 8px 10px; border-left: 3px solid #1F7A6B; background: var(--bg); border-radius: 0 6px 6px 0; margin-top: 6px; }
-  /* Valgt knapp: blågrønn med hake, synlig i både lys og mørk modus. */
-  .faner button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: light-dark(#E4F1EE, #17352F); color: light-dark(#155C50, #7FDCC8); border: 2px solid light-dark(#1F7A6B, #4CC3AC); }
-  .faner button[aria-pressed="true"]::before, .chips button[aria-pressed="true"]::before { content: "✓"; font-weight: 800; margin-right: 6px; }
-  .pass .knapp { background: var(--bane); min-height: 54px; border-radius: 14px; font-size: 21px; box-shadow: 0 10px 20px -8px rgba(201,67,42,.7); }
-  .ekstra { border: 1.5px solid var(--linje); border-radius: 14px; padding: 10px 12px 12px; margin-top: 10px; }
-  .ekstrahode { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--soft); }
-  .ekstra .fjern { border: 0; background: none; color: inherit; font: 600 14px Barlow, sans-serif; text-decoration: underline; min-height: 36px; cursor: pointer; }
-  .felt3 { display: grid; grid-template-columns: 1.3fr .9fr 1.4fr; gap: 6px; }
-  .felt3 select { margin-top: 0; padding: 0 6px; font-size: 15.5px; }
-  .leggtil { width: 100%; min-height: 48px; margin-top: 10px; border: 1.5px dashed light-dark(#1F7A6B, #4CC3AC); border-radius: 12px; background: none; color: light-dark(#155C50, #7FDCC8); font: 600 15.5px Barlow, sans-serif; cursor: pointer; }
-  .leggtil span { font-weight: 500; color: var(--soft); }
-  #p-flere { margin-bottom: 14px; }
-  .band { padding: 56px 0; } .band:first-child { padding-top: 34px; }
-  .band section { padding-top: 0; }
-  .band.hvit { background: var(--kort); }
-  .band.sand { background: light-dark(#ECE8DF, #1B1D20); }
-  .band.mork { background: #16181D; color: #F1F0EC; padding-bottom: 0; }
-  .band h2 { margin-top: 0; }
-  .over { font: 600 12.5px/1 Barlow, sans-serif; letter-spacing: .8px; text-transform: uppercase; color: light-dark(#C9432A, #F0765A); margin: 0 0 8px; }
-  .band.hvit .etappe { background: var(--bg); border-radius: 20px; padding: 22px 20px; }
-  .ik { width: 48px; height: 48px; fill: none; stroke: light-dark(#1F7A6B, #4CC3AC); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .band.sand .sitat { background: none; border: 0; padding: 0; max-width: 34em; margin: 0 auto; }
-  .band.sand .sitat p { font-size: 22px; line-height: 1.4; }
-  .guider { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-  .guider a { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; background: var(--kort); border: 1px solid var(--linje); border-radius: 16px; padding: 14px 16px; color: inherit; text-decoration: none; min-height: 64px; }
-  .guider a::after { content: "→"; grid-row: 1 / span 2; grid-column: 2; font-size: 20px; color: light-dark(#C9432A, #F0765A); }
-  .guider a b { font-size: 17px; } .guider a span { color: var(--soft); font-size: 14.5px; grid-column: 1; }
-  .guider a:hover, .guider a:focus-visible { border-color: light-dark(#C9432A, #F0765A); }
-  .band.mork .lofte { font: 800 clamp(26px, 7vw, 38px)/1.12 var(--tall, "Barlow Condensed", sans-serif); color: #F1F0EC; margin: 0 0 32px; max-width: 18em; } .band.mork .lofte b { color: #7FDCC8; }
-  .band.mork h3 { margin: 0 0 6px; font-size: 19px; } .band.mork p { margin: 0; color: #B9BCC2; }
-  .band.mork a { color: #F1F0EC; text-decoration-color: #F0765A; }
-  .band.mork footer { border-top-color: #2E3136; color: #A7AAB0; margin-top: 40px; }
-  .startpany { display: block; margin: 12px auto 0; border: 0; background: none; color: var(--soft); font: 600 14.5px Barlow, sans-serif; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; cursor: pointer; }
-  .startpany[hidden] { display: none; }
-  .svartittel { font: 800 24px/1.1 var(--tall); margin: 4px 0 10px; }
-  .fliser { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .flis { border: 1.5px solid var(--linje); border-radius: 14px; padding: 10px 6px 9px; text-align: center; display: flex; flex-direction: column; gap: 2px; animation: opp .28s ease both; }
-  .flis span { font-size: 13px; font-weight: 600; color: var(--soft); }
-  .flis b { font: 800 27px/1 var(--tall); white-space: nowrap; }
-  .flis b i { font: 500 13px Barlow, sans-serif; color: var(--soft); }
-  .flis em { font: 600 11px/1 Barlow, sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .5px; color: light-dark(#155C50, #7FDCC8); margin-top: 3px; }
-  .flis.min { background: light-dark(#E4F1EE, #17352F); border-color: light-dark(#1F7A6B, #4CC3AC); }
-  @keyframes opp { from { opacity: 0; transform: translateY(8px); } }
-  @media (prefers-reduced-motion: reduce) { .flis { animation: none; } }
-  .pass a:not(.knapp), main a { color: inherit; text-decoration: underline; text-decoration-color: light-dark(#C9432A, #F0765A); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-  .verktoy { margin-bottom: 40px; } .verktoy h2 { margin: 0 0 14px; }
-  .vkort { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-  .vkort a { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; background: var(--kort); border: 1px solid var(--linje); border-radius: 20px; padding: 20px 18px; color: inherit; text-decoration: none; }
-  .vkort .ik { grid-row: 1 / span 3; } .vkort b { font: 800 24px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; } .vkort span { color: var(--soft); font-size: 16px; line-height: 1.45; }
-  .vkort i { font-style: normal; font-weight: 600; font-size: 16px; margin-top: 6px; color: light-dark(#C9432A, #F0765A); } .vkort i::after { content: " →"; }
-  .vkort a:hover, .vkort a:focus-visible { border-color: light-dark(#C9432A, #F0765A); }
-  .enfot { background: var(--kort); border: 1px solid var(--linje); border-radius: 20px; padding: 22px 18px; display: grid; gap: 18px; align-items: center; }
-  .ved .sitat { border-radius: 20px; border-left: 0; border: 1px solid var(--linje); } .ved .sitat a { color: light-dark(#1F7A6B, #4CC3AC); }
-  .ved { display: grid; gap: 20px; min-width: 0; }
-  .enfot h2 { margin: 0 0 6px; } .enfot p { margin: 0; color: var(--soft); }
-  .enfot svg { width: 100%; max-width: 340px; height: auto; margin: 0 auto; display: block; }
-  .svar { border-top: 1px solid var(--linje); padding-top: 12px; min-height: 24px; }
-  .svar .str { font: 800 34px/1 var(--tall); }
-  .svar .merker { color: var(--soft); font-size: 15px; margin: 6px 0 0; }
-  .pass .knapp { width: 100%; justify-content: center; margin-top: 14px; }
-  .pass .knapp[aria-disabled="true"] { background: light-dark(#ECE8DF, #2A2D31); color: #8A8D93; box-shadow: none; pointer-events: none; }
-  .mer { margin-top: 14px; border-top: 1px solid var(--linje); padding-top: 6px; }
-  .mer summary { cursor: pointer; font-weight: 600; font-size: 15px; min-height: 44px; display: flex; align-items: center; gap: 8px; list-style: none; }
-  .mer summary::-webkit-details-marker { display: none; }
-  .mer summary::before { content: "+"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: light-dark(#E4F1EE, #17352F); color: light-dark(#155C50, #7FDCC8); font-weight: 800; }
-  .mer[open] summary::before { content: "–"; }
-  .mer summary span { font-weight: 500; color: var(--soft); }
-  .pass .liten { color: var(--soft); font-size: 13px; margin: 8px 0 0; text-align: center; }
-  .sitat { background: var(--kort); border-radius: 6px; padding: 20px 22px; border-left: 5px solid var(--bane); margin: 0; }
-  .sitat p { margin: 0 0 10px; font-size: 18px; }
-  .sitat footer, .sitat cite { margin: 0; padding: 0; border: 0; color: var(--soft); font-size: 14px; font-style: normal; }
-</style>
-<script src="/popup.js"></script>
-<link rel="stylesheet" href="/topp.css">
-<style>
-  /* Forsiden: toppen ligger oppå det røde feltet, og krymper til vanlig høyde når man blar. */
-  .toppbar { position: fixed; left: 0; right: 0; background: transparent; border-bottom-color: transparent; transition: background .2s, box-shadow .2s; }
-  .toppbar .inn { padding-top: 22px; padding-bottom: 22px; gap: 14px; transition: padding .2s; }
-  .toppbar .logo { color: #fff; font-size: 46px; transition: font-size .2s; } .toppbar .logo .o1 { color: #FFD9A8; } .toppbar .logo .o2 { color: #A5EBD9; }
-  .toppbar .meny { max-width: 520px; padding: 4px; border-radius: 20px; background: light-dark(#fff, #1C1E21); box-shadow: 0 8px 22px -8px rgba(70,16,6,.5); }
-  .toppbar .meny a { min-height: 52px; gap: 4px; border-radius: 16px; font-size: 13px; transition: background .15s, min-height .2s; } .toppbar .meny a:hover, .toppbar .meny a:focus-visible { background: light-dark(#FBE9E4, #3A2420); }
-  .toppbar .meny svg { width: 22px; height: 22px; color: light-dark(#C9432A, #F0765A); }
-  .toppbar.rullet { background: light-dark(#C5402A, #96301E); box-shadow: 0 2px 10px rgba(0,0,0,.18); } .toppbar.rullet .inn { padding-top: 8px; padding-bottom: 8px; } .toppbar.rullet .logo { font-size: 38px; } .toppbar.rullet .meny a { min-height: 46px; }
-  @media (max-width: 374px) { .toppbar .logo, .toppbar.rullet .logo { font-size: 36px; } .toppbar .meny a { font-size: 12px; } .toppbar .inn { gap: 10px; } }
-  @media (min-width: 700px) { .toppbar .logo { font-size: 62px; } .toppbar.rullet .logo { font-size: 44px; } .toppbar .meny { border-radius: 24px; padding: 5px; } .toppbar .meny a { min-height: 62px; border-radius: 19px; font-size: 16px; } .toppbar .meny svg { width: 25px; height: 25px; } .toppbar.rullet .meny a { min-height: 50px; } .bane .inn { padding-top: 134px; } }
-  .overlapp .pass { border: 0; padding-top: 24px; }
-  @media (prefers-reduced-motion: reduce) { .toppbar, .toppbar .inn, .toppbar .logo { transition: none; } }
+:root{color-scheme:light dark;--rod:light-dark(#BE4229,#8F2F1C);--gronn:light-dark(#1B4634,#14352A);--bg:light-dark(#fff,#141517);--ink:light-dark(#17181A,#F2F1EE);--soft:light-dark(#5A5D61,#A9ACB1);--strek:light-dark(#C9CBCE,#3A3D41)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 18px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2{font-stretch:120%;font-weight:850;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(33px,9.6vw,54px);line-height:1;margin:30px 0 24px}
+h2{font-size:clamp(28px,3.7vw,44px);line-height:1.06;margin:0 0 10px}
+.bane{position:relative;color:#fff;background:var(--rod);overflow:hidden}
+.bane::before{content:"";position:absolute;inset:0;opacity:.34;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .04 0 0 0 0 .02 0 0 0 2.2 -1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bane>*{position:relative}
+.topp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px}
+.logo{font:800 40px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none}.logo span{color:#FFD9A8}.logo span+span{color:#A5EBD9}
+.topp nav{display:flex;gap:clamp(9px,3.3vw,18px);font-weight:600;font-size:clamp(14px,3.9vw,16px)}.topp nav a{text-decoration:none;padding:12px 0}.topp nav a:hover{text-decoration:underline}
+figure{margin:0 -20px 24px}figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 38%}
+.setn{font-size:clamp(21px,2.4vw,29px);line-height:1.85;margin:0;max-width:32em}
+.setn select,.setn input{font:inherit;font-weight:700;color:#fff;background:transparent;border:0;border-bottom:3px solid #fff;padding:0 2px;border-radius:0;appearance:none;cursor:pointer;line-height:1.3;height:44px;max-width:100%;field-sizing:content}
+.setn input{width:4.2em;field-sizing:fixed;cursor:text}.setn input::placeholder{color:#fff;opacity:.75;font-weight:500}
+option{color:#17181A;background:#fff}
+.vei{margin:12px 0 0;font-size:16px;display:flex;flex-wrap:wrap;gap:0 22px}
+.tekstknapp{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+.felt{--n:104px;--h:104px;margin-top:26px}
+.hode,.lop{display:grid;grid-template-columns:var(--n) 1fr var(--h);align-items:center}
+.hode{font-size:14px;font-weight:600;line-height:1.25;padding-bottom:8px;align-items:end}
+.hode .m{display:flex;justify-content:space-between}.hode b{text-align:right}
+.lop{height:52px;border-top:3px solid #fff}.lop:last-child{border-bottom:3px solid #fff}
+.lop b{font-weight:700;font-size:16px}
+.lop .m{position:relative;height:100%}
+.lop .m::before{content:"";position:absolute;left:50%;top:-3px;bottom:0;width:5px;margin-left:-2.5px;background:#fff}
+.nr{position:absolute;top:50%;transform:translate(-50%,-50%);background:#fff;color:#17181A;font-weight:800;font-size:16px;line-height:1;padding:7px 7px 6px;font-variant-numeric:tabular-nums;white-space:nowrap;border-top:4px solid #17181A}
+.du{text-align:right;font-stretch:110%;font-weight:850;font-size:24px;letter-spacing:-.02em;white-space:nowrap}.du small{font-size:.62em}.du i{font:500 13px Archivo,sans-serif;letter-spacing:0;margin-right:4px}
+.forklar{margin:14px 0 0;font-size:16px;max-width:46em}.forklar p{margin:0 0 10px}
+.bunn{padding-bottom:40px}
+.knapp{display:inline-block;background:#fff;color:#17181A;font-weight:800;font-stretch:110%;font-size:20px;line-height:1.2;text-decoration:none;padding:17px 24px 16px;margin:10px 0 6px;border-top:5px solid #17181A}
+.knapp:hover{background:#17181A;color:#fff}
+.mer{padding-top:60px;padding-bottom:20px}
+.mer>p{margin:0 0 24px;max-width:36em}
+.felter{display:grid;gap:22px 48px}
+.felter label,.lbl{display:block;font-weight:700;font-size:16px;margin:0}
+.felter select,.felter input{display:block;width:100%;height:50px;margin-top:4px;font:500 18px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:0;border-bottom:3px solid var(--ink);border-radius:0;padding:0 2px}
+.felter option{color:var(--ink);background:var(--bg)}
+.ord{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ord button{font:600 16px/1.2 Archivo,sans-serif;min-height:44px;padding:8px 13px;border:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);cursor:pointer}
+.ord button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.ord button[aria-pressed=true]::before{content:"✓ "}
+.ekstra{border-top:3px solid var(--ink);padding:10px 0 4px}.ekstra .rad{display:grid;grid-template-columns:1.2fr .8fr 1.3fr;gap:10px}.ekstrahode{display:flex;justify-content:space-between;align-items:center}
+.rader{list-style:none;margin:14px 0 0;padding:0;font-size:16px}.rader li{border-top:1px solid var(--strek);padding:11px 0}
+.liten{font-size:15px;color:var(--soft);max-width:46em}
+.jeg{display:grid;gap:28px;padding-top:64px;padding-bottom:64px}
+.jeg blockquote{margin:0;font-size:clamp(23px,2.7vw,33px);line-height:1.36;font-weight:500;letter-spacing:-.01em}.jeg p{margin:18px 0 0}
+.jeg img{width:100%;height:auto;display:block;aspect-ratio:1;object-fit:cover}
+.liste{padding-bottom:64px}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-variant-numeric:tabular-nums}
+th{font-size:14px;text-align:right;font-weight:600;color:var(--soft);padding:6px 0 6px 14px;border-bottom:3px solid var(--ink)}
+td{padding:13px 0 13px 14px;border-bottom:1px solid var(--strek);text-align:right;white-space:nowrap}td small{display:block;font-size:14px;color:var(--soft)}
+th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:0}td:first-child{font-weight:600}
+.lenker{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:700}.lenker a{padding:10px 0}
+.gress{background:var(--gronn);color:#fff;padding:60px 0 44px}
+.gress ol{list-style:none;margin:22px 0 0;padding:0}.gress li{border-top:2px solid #ffffff55}.gress li a{display:block;padding:15px 0;text-decoration:none;font-size:clamp(20px,2.2vw,25px);font-weight:600;line-height:1.25}.gress li a:hover{text-decoration:underline}
+.apent{display:grid;gap:24px 56px;margin-top:52px;font-size:17px}.apent b{display:block;font-size:20px}.apent p{margin:4px 0 0}
+footer{margin-top:44px;font-size:15px}footer a{display:inline-block;padding:6px 0}
+@media(max-width:480px){.setn{font-size:22px}}
+@media(max-width:360px){.felt{--n:88px;--h:92px}.lop b{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.nr{transition:left .6s cubic-bezier(.2,.8,.2,1)}}
+@media(min-width:820px){
+.topp{padding-top:18px}.topp nav{gap:32px;font-size:18px}.logo{font-size:52px}
+.helt{display:grid;grid-template-columns:1fr minmax(0,1.02fr);grid-template-rows:auto 1fr;column-gap:48px;align-items:start}
+.helt h1{grid-area:1/1;margin:52px 0 24px;font-size:clamp(46px,5.5vw,76px)}.helt .inn{grid-area:2/1}.helt figure{grid-area:1/2/3/3;margin:24px calc(-1*max(20px,(100vw - 1160px)/2 + 20px)) 0 0}figure img{aspect-ratio:4/3}
+.felt{--n:200px;--h:170px;margin-top:40px}.lop{height:58px}.lop b{font-size:20px}.nr{font-size:21px;padding:8px 11px 7px}.du{font-size:32px}.du i{font-size:16px}.hode{font-size:16px}
+.bunn{padding-bottom:56px}.mer{padding-top:88px}.felter{grid-template-columns:1fr 1fr}
+.jeg{grid-template-columns:1.25fr .75fr;gap:64px;align-items:center;padding-top:88px;padding-bottom:88px}.gress ol{columns:2;column-gap:56px}.gress li{break-inside:avoid}.apent{grid-template-columns:1fr 1fr 1fr}}
 </style>
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
-<meta name="theme-color" content="#C9432A">
+<meta name="theme-color" content="#BE4229">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skoop">
 <meta property="og:locale" content="nb_NO">
@@ -218,294 +99,208 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Skoop", "url": "https://skooper.no/", "inLanguage": "nb"}, {"@context": "https://schema.org", "@type": "Organization", "name": "Skoop", "url": "https://skooper.no/", "logo": "https://skooper.no/ikon-180.png", "email": "hei@skooper.no", "founder": {"@type": "Person", "name": "Jan Rune Bjørkeng"}}]</script>
 </head>
 <body>
-<div class="toppbar kompakt"><div class="inn">
-  <a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a>
-  <nav class="meny" aria-label="Hovedmeny">
-    <a href="/sok/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Størrelse</a>
-    <a href="/guide/finn-lopesko/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>Alle sko</a>
-    <a href="/guide/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V19.5"/></svg>Guider</a>
-    <a href="/om/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Om</a>
-  </nav>
-</div></div>
-<script>(() => { const t = document.querySelector('.toppbar'), f = () => t.classList.toggle('rullet', scrollY > 24); addEventListener('scroll', f, { passive: true }); f(); })();</script>
-<header class="bane">
-  <svg class="baner mob" viewBox="0 0 390 600" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><g fill="none" stroke="#fff"><path d="M-60 23H110A317 317 0 0 1 427 340V620" stroke-width="26" stroke-opacity=".055"/><path d="M-60 10H110A330 330 0 0 1 440 340V620" stroke-width="1.3" stroke-opacity="0.22"/><path d="M-60 36H110A304 304 0 0 1 414 340V620" stroke-width="1.3" stroke-opacity="0.22"/><path d="M-60 62H110A278 278 0 0 1 388 340V620" stroke-width="1.3" stroke-opacity="0.22"/></g></svg>
-  <svg class="baner pc" viewBox="0 0 1200 540" aria-hidden="true"><g fill="none" stroke="#fff"><path d="M-1600 31H790A389 389 0 0 1 1179 420V1200" stroke-width="30" stroke-opacity=".055"/><path d="M-1600 16H790A404 404 0 0 1 1194 420V1200" stroke-width="1.5" stroke-opacity="0.24"/><path d="M-1600 46H790A374 374 0 0 1 1164 420V1200" stroke-width="1.5" stroke-opacity="0.24"/><path d="M-1600 91H790A329 329 0 0 1 1119 420V1200" stroke-width="30" stroke-opacity=".055"/><path d="M-1600 76H790A344 344 0 0 1 1134 420V1200" stroke-width="1.5" stroke-opacity="0.24"/><path d="M-1600 106H790A314 314 0 0 1 1104 420V1200" stroke-width="1.5" stroke-opacity="0.24"/><g class="skotegning" transform="translate(712 276)" stroke-width="3" stroke-opacity=".6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 116C10 92 8 64 14 40C18 26 34 26 40 38C48 54 72 58 92 46C104 38 112 26 122 20C130 16 138 18 144 26C166 50 200 66 238 76C286 86 326 88 342 116"/><path d="M20 116C100 126 250 126 342 114C362 118 366 136 350 144C318 156 268 152 212 150C146 148 82 160 26 152C6 146 4 124 20 116Z"/><path d="M12 136C100 143 260 138 358 130" stroke-opacity=".32"/><path d="M134 44L156 38M152 58L174 52M172 70L194 64M194 80L216 74"/><path d="M66 119C78 96 100 80 128 72M98 121C110 104 130 92 156 86" stroke="#FFD9A8" stroke-opacity=".8"/><path d="M288 87C282 98 282 108 286 118" stroke-opacity=".32"/></g></g></svg>
-  <div class="inn">
-    <span class="status">20 merker · over 600 modeller</span>
-    <h1>Løpesko som passer <em>foten din.</em></h1>
-    <p class="lead">Si hvilken sko du har, mål foten eller velg størrelse. Vi finner størrelsen din i hvert merke.</p>
-    <nav class="snarveier" aria-label="Andre veier inn">
-      <a href="guide/finn-lopesko/">Se alle løpesko</a>
-      <a href="guide/velg-lopesko/">Første løpesko?</a>
-    </nav>
+<header class="bane"><div class="w bunn">
+  <div class="topp"><a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span>o</span><span>o</span>p</a>
+  <nav aria-label="Hovedmeny"><a href="/sok/">Størrelse</a><a href="/guide/finn-lopesko/">Alle sko</a><a href="/guide/">Guider</a><a href="/om/">Om</a></nav></div>
+  <div class="helt">
+    <h1>Størrelsen på lappen sier lite.</h1>
+    <figure><img src="grafikk/mine-fotter.webp" srcset="grafikk/mine-fotter-liten.webp 800w, grafikk/mine-fotter.webp 1400w" sizes="(min-width:820px) 55vw, 100vw" width="1400" height="1050" fetchpriority="high" alt="To føtter på våt asfalt, med en Saucony på den ene og en adidas på den andre"></figure>
+    <form class="inn" onsubmit="return false">
+      <p class="setn" id="s-sko">Jeg løper i <select id="p-merke" aria-label="Merke"></select> for <select id="p-kjonn" aria-label="Sko for"></select> i størrelse <select id="p-str" aria-label="Størrelse"></select>, og den <select id="p-pass" aria-label="Hvordan skoen passer"></select>.</p>
+      <p class="setn" id="s-fot" hidden>Foten min er <input id="p-fotcm" type="text" inputmode="decimal" autocomplete="off" placeholder="27,1" aria-label="Fotlengde i centimeter"> cm, og jeg vil ha sko for <select id="p-kjonn2" aria-label="Sko for"></select>.</p>
+      <p class="setn" id="s-str" hidden>Jeg bruker størrelse <select id="p-dstr" aria-label="Størrelse"></select> for <select id="p-kjonn3" aria-label="Sko for"></select>.</p>
+      <p class="vei" id="p-modus"></p>
+    </form>
   </div>
-</header>
-<div class="inn overlapp"><div class="helt">
-      <form class="pass" id="pass" onsubmit="return false">
-        <span class="merkelapp">Finn størrelsen din</span>
-        <h2 id="p-tittel">Hvilken løpesko bruker du nå?</h2>
-        <p class="hjelp">Ingen konto. Svaret lagres bare i nettleseren din.</p>
-        <div class="faner modus" id="p-modus" role="group" aria-label="Regn fra"></div>
-        <div class="faner" id="p-kjonn" role="group" aria-label="Sko for"></div>
-        <div id="p-fot" hidden>
-          <label>Fotlengde i cm<input id="p-fotcm" type="text" inputmode="decimal" autocomplete="off" placeholder="for eksempel 27,1"></label>
-          <p class="fothjelp">Mål den lengste foten, stående, om kvelden. <a href="guide/mal-foten/">Slik måler du foten</a></p>
-          <p class="fothjelp" id="p-form-lbl" style="margin-bottom:0">Har du noe av dette? <span style="opacity:.75">valgfritt</span></p>
-          <div class="chips" id="p-fotform" role="group" aria-labelledby="p-form-lbl"></div>
-        </div>
-        <div id="p-direkte" hidden>
-          <label>Størrelse<select id="p-dstr"></select></label>
-          <p class="fothjelp">Du får sko i denne størrelsen i alle merker. Merkene er ulike i størrelsen, så svaret blir sikrere fra en sko du har eller fra foten.</p>
-        </div>
-        <div id="p-sko">
-        <div class="felt2">
-          <label>Merke<select id="p-merke"></select></label>
-          <label>Størrelse<select id="p-str"></select></label>
-        </div>
-        <label class="modellfelt" id="p-modell-lbl" hidden>Modell <span>valgfritt</span><input id="p-modell" type="text" list="p-modeller" autocomplete="off" autocapitalize="words" maxlength="40" placeholder="for eksempel Pegasus 41"><datalist id="p-modeller"></datalist></label>
-        <label id="p-pass-lbl">Hvordan passer den?</label>
-        <div class="chips tre" id="p-pass" role="group" aria-labelledby="p-pass-lbl"></div>
-        <div id="p-flere"></div>
-        </div>
-        <div class="svar" id="p-svar" aria-live="polite"></div>
-        <div class="bruk" role="group" aria-labelledby="p-bruk-lbl">
-          <p class="bruktittel" id="p-bruk-lbl">Hva skal du bruke dem til? <span>valgfritt</span></p>
-          <div class="felt2 like">
-            <label>Hvor løper du mest?<select id="p-underlag"></select></label>
-            <label>Hva slags løping?<select id="p-bruk"></select></label>
-          </div>
-        </div>
-        <a class="knapp" id="p-ga" href="sok/" aria-disabled="true"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px;margin-right:8px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Vis sko som passer meg</a>
-        <details class="mer"><summary>Noe som plager? <span>Få et tips til</span></summary>
-        <span id="p-plag-lbl" hidden>Noe som plager</span>
-        <div class="chips" id="p-plager" role="group" aria-labelledby="p-plag-lbl"></div>
-        <p class="plagetips" id="p-tips"></p>
-        </details>
-        <button type="button" class="startpany" id="p-nullstill" hidden>Start på nytt</button>
-        <p class="liten" style="text-align:left">Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.</p>
-      </form>
-<aside class="ved">
-  <section class="enfot">
-    <div>
-      <h2>Én fot. Tre ulike tall.</h2>
-      <p>En fot på 26,2 cm er 42 i Hoka, 42,5 i Nike og 42 2/3 i adidas. Velger du samme tall som sist, kan skoen bli en halv størrelse feil. Skoop regner det om for deg.</p>
-      <p style="font-size:13.5px;margin-top:8px">Regnet fra merkenes egne størrelsestabeller for herre.</p>
-    </div>
-    <svg viewBox="0 0 340 250" role="img" aria-label="Samme fot på 26,2 cm gir størrelse 42 i Hoka, 42,5 i Nike og 42 2/3 i adidas">
-      <g font-family="Barlow Condensed, Arial Narrow, sans-serif" text-anchor="middle">
-        <path d="M72 18c26 0 44 22 46 58 1 22-5 40-6 62-1 20 6 38 3 58-3 22-18 36-40 36s-37-14-41-36c-4-22 2-40 0-62-2-24-10-42-8-64 3-32 22-52 46-52z" fill="light-dark(#E4F1EE,#17352F)" stroke="light-dark(#1F7A6B,#4CC3AC)" stroke-width="3"/>
-        <text x="74" y="128" font-size="34" font-weight="800" fill="light-dark(#155C50,#7FDCC8)">26,2</text>
-        <text x="74" y="148" font-size="15" font-weight="600" font-family="Barlow, sans-serif" fill="light-dark(#155C50,#7FDCC8)">cm</text>
-        <g stroke="light-dark(#C9432A,#F0765A)" stroke-width="2" fill="none" stroke-linecap="round"><path d="M128 70H176"/><path d="M128 125H176"/><path d="M128 180H176"/></g>
-        <g fill="light-dark(#FFFFFF,#1E2024)" stroke="light-dark(#E2DFD8,#2E3136)" stroke-width="1.5"><rect x="180" y="44" width="150" height="50" rx="14"/><rect x="180" y="99" width="150" height="50" rx="14"/><rect x="180" y="154" width="150" height="50" rx="14"/></g>
-        <g font-family="Barlow, sans-serif" font-size="15" font-weight="600" fill="light-dark(#5B5F66,#A7AAB0)" text-anchor="start"><text x="196" y="75">Hoka</text><text x="196" y="130">Nike</text><text x="196" y="185">adidas</text></g>
-        <g font-size="30" font-weight="800" fill="light-dark(#16181D,#F1F0EC)" text-anchor="end"><text x="316" y="80">42</text><text x="316" y="135">42,5</text><text x="316" y="189" font-size="26">42 2/3</text></g>
-      </g>
-    </svg>
-  </section>
-  <blockquote class="sitat">
-    <p>«Som løper med bred vrist har jeg flere ganger bestilt løpesko på nett som ikke passet da jeg fikk dem hjem. Med Skoop ser jeg bare sko som passer min fot, i riktig størrelse beregnet ut fra skoene jeg allerede løper i.»</p>
-    <cite>Jan Rune, grunnlegger av Skoop · <a href="om/">Les mer om Skoop</a></cite>
-  </blockquote>
-</aside>
-</div></div>
-
+  <div id="p-svar" aria-live="polite"></div>
+  <a class="knapp" id="p-ga" href="sok/">Se skoene i din størrelse</a>
+  <div><button type="button" class="tekstknapp" id="p-nullstill" hidden>Start på nytt</button></div>
+</div></header>
 <main>
-<div class="band"><div class="inn">
-  <section class="verktoy" aria-labelledby="verktoy-t">
-    <h2 id="verktoy-t">Vil du se på skoene først?</h2>
-    <div class="vkort">
-      <a href="guide/finn-lopesko/"><svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13h20M36 13h6M6 24h6M22 24h20M6 35h16M32 35h10"/><circle cx="31" cy="13" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="27" cy="35" r="5"/></svg><b>Finn løpesko</b><span>Velg blant over 600 modeller etter vekt, dropp, plate, underlag og bruk.</span><i>Åpne filteret</i></a>
-      <a href="guide/sammenlign/"><svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="16" height="30" rx="4"/><rect x="27" y="9" width="16" height="30" rx="4"/><path d="M10 18h6M10 25h6M10 32h3M32 18h6M32 25h3M32 32h6"/></svg><b>Sammenlign løpesko</b><span>Sett to eller tre sko side om side, og se størrelse, bredde, vekt og dropp.</span><i>Sammenlign</i></a>
-    </div>
-  </section>
-</div></div>
-
-<div class="band hvit"><div class="inn">
-  <p class="over">Derfor Skoop</p>
-  <h2>Riktig sko, før du bestiller</h2>
-  <div class="etapper">
-    <div class="etappe"><svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6c5 0 8 5 8 12 0 5-1 8-1 13 0 6-3 11-7 11s-7-5-7-11c0-5-1-8-1-13 0-7 3-12 8-12z"/><path d="M35 12c4 0 6 4 6 10 0 4-1 6-1 10 0 5-2 9-5 9s-5-4-5-9c0-4-1-6-1-10 0-6 2-10 6-10z"/></svg><b>Størrelse ut fra skoen du har</b><p>Vi regner om med merkenes egne størrelsestabeller, fra en eller flere sko du kjenner.</p></div>
-    <div class="etappe"><svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c8 0 12 7 12 16 0 6-2 9-2 14 0 5-4 8-10 8s-10-3-10-8c0-5-2-8-2-14 0-9 4-16 12-16z"/><path d="M4 22h7M4 22l3-3M4 22l3 3M44 22h-7M44 22l-3-3M44 22l-3 3"/></svg><b>Bred fot, bred vrist og steget ditt</b><p>Er skoen trang, viser vi bred passform i stedet for å sende deg opp en størrelse. Kjenner du pronasjonen din, filtrerer du på den.</p></div>
-    <div class="etappe"><svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13h20M36 13h6M6 24h6M22 24h20M6 35h16M32 35h10"/><circle cx="31" cy="13" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="27" cy="35" r="5"/></svg><b>Tallene merkene selv oppgir</b><p>Vekt, dropp, såle og plate fra merkenes egne sider. Mangler et tall, sier vi det i stedet for å gjette.</p></div>
+<section class="w mer" aria-labelledby="mer-t">
+  <h2 id="mer-t">Vil du ha et sikrere svar?</h2>
+  <p>Alt her er valgfritt. Svarene blir bare lagret i nettleseren din.</p>
+  <div class="felter">
+    <label id="p-modell-lbl">Hvilken modell har du?<input id="p-modell" type="text" list="p-modeller" autocomplete="off" autocapitalize="words" maxlength="40"><datalist id="p-modeller"></datalist></label>
+    <div id="p-fotform-felt" hidden><p class="lbl" id="p-form-lbl">Har du noe av dette?</p><div class="ord" id="p-fotform" role="group" aria-labelledby="p-form-lbl"></div><p class="liten"><a href="guide/mal-foten/">Slik måler du foten</a></p></div>
+    <label>Hvor løper du mest?<select id="p-underlag"></select></label>
+    <label>Hva slags løping?<select id="p-bruk"></select></label>
+    <div id="p-flere"></div>
+    <div id="p-plagefelt"><p class="lbl" id="p-plag-lbl">Er det noe som plager?</p><div class="ord" id="p-plager" role="group" aria-labelledby="p-plag-lbl"></div><p class="liten" id="p-tips"></p><div id="p-rad" aria-live="polite"></div></div>
   </div>
-</div></div>
+  <p class="liten">Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Sjekk også butikkens egne regler for retur.</p>
+</section>
 
-<div class="band"><div class="inn">
-  <p class="over">Løpeguider</p>
-  <h2>Kort og nyttig</h2>
-  <div class="guider">
-    <a href="guide/mal-foten/"><b>Slik måler du foten</b><span>Fem minutter med papir og linjal.</span></a>
-    <a href="guide/haellas/"><b>Hællås: slik knyter du</b><span>Fire steg med tegninger.</span></a>
-    <a href="guide/storrelse/"><b>Størrelsesguider, merke for merke</b><span>20 merker, fra adidas til VJ.</span></a>
-    <a href="guide/pronasjon/"><b>Nøytral, overpronasjon eller supinasjon?</b><span>Tre typer steg og hvilken sko som passer.</span></a>
-    <a href="guide/passform/"><b>Slik skal en løpesko sitte</b><span>Sjekkliste på to minutter.</span></a>
-    <a href="guide/bred-fot/"><b>Løpesko for bred fot</b><span>Breddekodene forklart.</span></a>
-    <a href="guide/velg-lopesko/"><b>Slik velger du riktig løpesko</b><span>Demping, dropp, passform og størrelse.</span></a>
-    <a href="guide/vinterlop/"><b>Løpesko for vinteren</b><span>Piggsko, grovt mønster eller vanntett?</span></a>
-    <a href="guide/bytte-lopesko/"><b>Når bør du bytte løpesko?</b><span>Tegnene på at skoene er slitt ut.</span></a>
-  </div>
-</div></div>
+<section class="w jeg"><div><blockquote>«Som løper med bred vrist har jeg flere ganger bestilt løpesko på nett som ikke passet da jeg fikk dem hjem. Størrelsen på lappen sier lite, for merkene er store eller små i størrelsen, og noen har smal tåboks mens andre har god plass.»</blockquote><p><b>Jan Rune</b>, som lager Skoop. <a href="om/">Les hele historien</a></p></div><img src="grafikk/hoka-lapp.webp" width="900" height="900" loading="lazy" alt="Størrelseslappen inni en blå Hoka-sko"></section>
 
-<div class="band mork"><div class="inn">
-  <p class="lofte"><b>Ingen bannerreklame.</b> Bare hjelp til å finne skoen som passer foten din og løpingen din.</p>
-  <div class="to">
-    <div><h3>Åpent om penger</h3><p>Skoop tjener ingenting i dag. Når butikkene er med, kan vi få en liten provisjon når du kjøper via oss. Det koster deg ingenting, og det påvirker aldri rekkefølgen.</p></div>
-    <div><h3>Personvern</h3><p>Ingen konto, ingen sporing og ingen bannere. Skoen din og størrelsen din ligger bare i nettleseren din.</p></div>
+<section class="w liste"><h2>Lette sko for asfalt</h2>
+  <div id="tab"></div>
+  <p class="lenker"><a href="guide/finn-lopesko/">Velg blant over 600 modeller</a><a href="guide/sammenlign/">Sammenlign to eller tre sko</a></p>
+  <p class="liten">Tallene er de merkene selv oppgir, ofte for ulike størrelser. Mangler et tall, sier vi det i stedet for å gjette.</p></section>
+
+<section class="gress"><div class="w"><h2>Når skoen gnager, glipper eller klemmer</h2>
+  <ol>
+    <li><a href="guide/gnagsar/">Hvor gnager det?</a></li>
+    <li><a href="guide/haellas/">Hællås når hælen glipper</a></li>
+    <li><a href="guide/bred-fot/">Løpesko for bred fot</a></li>
+    <li><a href="guide/mal-foten/">Slik måler du foten</a></li>
+    <li><a href="guide/passform/">Slik skal en løpesko sitte</a></li>
+    <li><a href="guide/velg-lopesko/">Første løpesko?</a></li>
+    <li><a href="guide/pronasjon/">Nøytral, overpronasjon eller supinasjon?</a></li>
+    <li><a href="guide/vinterlop/">Løpesko for vinteren</a></li>
+    <li><a href="guide/bytte-lopesko/">Når bør du bytte løpesko?</a></li>
+    <li><a href="guide/storrelse/">Størrelsen i 20 merker, fra adidas til VJ</a></li>
+  </ol>
+  <div class="apent">
+    <div><b>Ingen bannerreklame</b><p>Bare hjelp til å finne skoen som passer foten din og løpingen din.</p></div>
+    <div><b>Åpent om penger</b><p>Skoop tjener ingenting i dag. Når butikkene er med, kan vi få en liten provisjon når du kjøper via oss. Det koster deg ingenting, og det påvirker aldri rekkefølgen.</p></div>
+    <div><b>Personvern</b><p>Ingen konto og ingen sporing. Skoen din og størrelsen din ligger bare i nettleseren din.</p></div>
   </div>
-  <footer>
-    Skoop er uavhengig og drives av Jan Rune Bjørkeng, løper i Norge.
-    <a href="om/">Om Skoop</a> · <a href="guide/finn-lopesko/">Alle sko</a> · <a href="guide/">Guider</a> · <a href="butikker/">For butikker</a> · <a href="personvern/">Personvern</a> ·
-    Spørsmål eller innspill: <a href="mailto:hei@skooper.no">hei@skooper.no</a>.
-  <div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
-</div></div>
+  <footer>Skoop er uavhengig og drives av Jan Rune Bjørkeng, løper i Norge. Vi er ikke tilknyttet skomerkene.<br><a href="om/">Om Skoop</a> · <a href="butikker/">For butikker</a> · <a href="personvern/">Personvern</a> · <a href="mailto:hei@skooper.no">hei@skooper.no</a><br>© 2026 Skoop</footer>
+</div></section>
 </main>
 <script type="module">
 import { MODELLKATALOG } from './data/modellkatalog.js';
+import { FOTLENGDE } from './data/fotlengde.js';
 import { UNDERLAG, BRUK } from './src/data/modeller.js';
-import { LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, UTEN_OMREGNING, MERKENAVN, visEu } from './src/passform.js';
+import { LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, fotFraSko, storrelseIMerke, storrelseForFot, storrelserFor, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
 const LAGRING = 'skoop:valg';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let valg = {};
-try { valg = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
 const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Craft', 'Hoka', 'Icebug', 'inov8', 'La Sportiva', 'Mizuno', 'New Balance', 'Nike', 'NNormal', 'On', 'Puma', 'Salomon', 'Saucony', 'VJ'];
+const FORST = ['nike', 'hoka', 'adidas', 'salomon', 'asics', 'brooks', 'saucony', 'new balance'];
 const STR = []; for (let n = 35; n <= 49; n += 0.5) STR.push(n);
-const p = { kjonn: valg.kjonn || 'herre', merke: '', modell: '', str: 44, passform: '', plager: [], ...(valg.minSko || {}) };
-// Modellnavn vi har lest på merkenes egne sider. Andre merker får fritekst uten forslag.
-const modellerFor = (merke) => [...new Set(MODELLKATALOG.filter((r) => r.merke.toLowerCase() === String(merke).toLowerCase()).map((r) => r.modell))].sort();
 const EKSEMPEL = { Adidas: 'Adizero SL', Asics: 'Novablast 5', Brooks: 'Ghost 17', Craft: 'Endurance 3', Hoka: 'Clifton 10', Icebug: 'Pytho 7 BUGrip', inov8: 'Trailfly V2', 'La Sportiva': 'Bushido III', NNormal: 'Kjerag 02', Mizuno: 'Wave Rider 29', 'New Balance': '1080 v14', Nike: 'Pegasus 41', On: 'Cloudmonster 2', Puma: 'Velocity Nitro 3', Salomon: 'Speedcross 6', Saucony: 'Ride 18', Altra: 'Torin 9' };
-if (!Array.isArray(p.plager)) p.plager = [];
-if (!Array.isArray(p.fotform)) p.fotform = [];
+const START = { merke: 'Hoka', modell: '', str: 44.67, passform: 'passe', plager: [], flere: [] };
+const les = () => { try { return JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch { return {}; } };
+const valg = les();
+const p = { ...START, ...(valg.minSko || {}), kjonn: valg.kjonn || 'herre', fotCm: valg.fotCm || null, fotform: [], underlag: valg.underlag || '', bruk: valg.bruk || '', alle: false };
+for (const k of ['plager', 'flere']) if (!Array.isArray(p[k])) p[k] = [];
 if (p.passform === 'vrist') { p.passform = 'passe'; if (!p.plager.includes('vrist')) p.plager.push('vrist'); }
-if (!Array.isArray(p.flere)) p.flere = [];
-p.fotCm = valg.fotCm || null;
-p.underlag = valg.underlag || ''; p.bruk = valg.bruk || '';
-p.dstr = Array.isArray(valg.str) && valg.str.length === 1 ? Number(valg.str[0]) : 44;
-p.modus = valg.fotCm ? 'fot' : !valg.minSko && Array.isArray(valg.str) && valg.str.length === 1 ? 'str' : 'sko';
+if (!p.passform) p.passform = 'passe';
+const enStr = Array.isArray(valg.str) && valg.str.length === 1;
+p.dstr = enStr ? Number(valg.str[0]) : 44;
+p.modus = valg.fotCm ? 'fot' : !valg.minSko && enStr ? 'str' : 'sko';
+// Så lenge ingen har valgt noe, er setningen et eksempel. Eksempelet lagres aldri som brukerens sko.
+p.egen = Boolean(valg.minSko || valg.fotCm || enStr);
 const sko = () => ({ merke: p.merke, modell: (p.modell || '').trim().slice(0, 40), str: p.str, passform: p.passform, plager: p.plager, flere: p.flere.filter((x) => x.merke && x.passform) });
-if (valg.kjonn) p.kjonn = valg.kjonn;
-const NAVN = MERKENAVN;
+const navn = (m) => MERKENAVN[m.toLowerCase()] || m;
+const modellerFor = (merke) => [...new Set(MODELLKATALOG.filter((r) => r.merke.toLowerCase() === merke.toLowerCase()).map((r) => r.modell))].sort();
+const strFor = (merke, na) => { const l = storrelserFor(merke, p.kjonn).filter((x) => x >= 35 && x <= 50); return l.some((x) => Math.abs(x - na) < 0.05) ? l : [...l, na].sort((a, b) => a - b); };
+const naermest = (l, v) => l.reduce((a, x) => (Math.abs(x - v) < Math.abs(a - v) ? x : a));
+const brok = (t) => esc(t).replace(/ (\d\/\d)/, ' <small>$1</small>');
+const PASS = { passe: 'passer akkurat', liten: 'er litt for liten', stor: 'er litt for stor' };
+const alt = (liste, valgt) => liste.map(([v, t]) => `<option value="${esc(v)}"${(typeof v === 'number' ? Math.abs(v - valgt) < 0.05 : v === valgt) ? ' selected' : ''}>${esc(t)}</option>`).join('');
+const fyll = (id, liste, valgt) => { $(id).innerHTML = alt(liste, valgt); };
+function knapper(id, liste, feltnavn) {
+  $(id).innerHTML = liste.map(([v, t]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${p[feltnavn].includes(v)}">${esc(t)}</button>`).join('');
+  $(id).querySelectorAll('button').forEach((b) => b.onclick = () => {
+    const v = b.dataset.v; p[feltnavn] = p[feltnavn].includes(v) ? p[feltnavn].filter((x) => x !== v) : [...p[feltnavn], v];
+    if (feltnavn === 'plager') p.egen = true;
+    tegn(); $(id).querySelector(`[data-v="${v}"]`).focus();
+  });
+}
 
-function knapper(el, liste, aktiv, velg) {
-  el.innerHTML = liste.map(([v, t]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${aktiv(v)}">${esc(t)}</button>`).join('');
-  el.querySelectorAll('button').forEach((b) => b.onclick = () => { velg(b.dataset.v); tegn(); });
-}
-function fyll(el, liste, valgt) {
-  el.innerHTML = liste.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(valgt) ? ' selected' : ''}>${esc(t)}</option>`).join('');
-}
-function tegn() {
-  knapper($('p-modus'), [['sko', 'En sko jeg har'], ['fot', 'Foten min'], ['str', 'Vet størrelsen']], (v) => p.modus === v, (v) => p.modus = v);
-  knapper($('p-kjonn'), [['herre', 'Herre'], ['dame', 'Dame']], (v) => p.kjonn === v, (v) => p.kjonn = v);
+function baner() {
   const fot = p.modus === 'fot';
-  const direkte = p.modus === 'str';
-  $('p-fot').hidden = !fot; $('p-sko').hidden = fot || direkte; $('p-direkte').hidden = !direkte;
-  $('p-tittel').textContent = fot ? 'Hvor lang er foten din?' : direkte ? 'Hvilken størrelse bruker du?' : 'Hvilken løpesko bruker du nå?';
-  if (fot && document.activeElement !== $('p-fotcm')) $('p-fotcm').value = p.fotCm ?? '';
-  knapper($('p-pass'), LENGDE, (v) => p.passform === v, (v) => p.passform = v);
-  knapper($('p-fotform'), [['vrist', 'Høy vrist'], ['bred', 'Bred fot']], (v) => p.fotform.includes(v), (v) => { p.fotform = p.fotform.includes(v) ? p.fotform.filter((x) => x !== v) : [...p.fotform, v]; });
-  knapper($('p-plager'), PLAGER, (v) => p.plager.includes(v), (v) => { p.plager = p.plager.includes(v) ? p.plager.filter((x) => x !== v) : [...p.plager, v]; });
-  const medModell = Boolean(p.merke) && p.merke !== 'annet';
-  $('p-modell-lbl').hidden = !medModell;
-  if (medModell) {
-    $('p-modeller').innerHTML = modellerFor(p.merke).map((m) => `<option value="${esc(m)}">`).join('');
-    $('p-modell').placeholder = `for eksempel ${EKSEMPEL[p.merke] || 'modellnavnet'}`;
-    if (document.activeElement !== $('p-modell')) $('p-modell').value = p.modell || '';
+  if (p.modus === 'str') return '<div class="forklar" style="margin-top:26px"><p>Du får sko i denne størrelsen i alle merker. Merkene er ulike i størrelsen, så svaret blir sikrere fra en sko du har eller fra foten.</p></div>';
+  if (fot && !p.fotCm) return '<div class="forklar" style="margin-top:26px"><p>Skriv inn lengden, så ser du størrelsen din i hvert merke. Mål den lengste foten, stående, om kvelden. <a href="guide/mal-foten/">Slik måler du foten</a></p></div>';
+  const mm = fot ? p.fotCm * 10 : fotFraSko(sko(), p.kjonn)?.mm;
+  const m0 = p.merke.toLowerCase();
+  if (mm == null) return `<div class="forklar" style="margin-top:26px"><p><b>Vi kan ikke regne om fra ${p.merke === 'annet' ? 'dette merket' : `${esc(navn(p.merke))} i denne størrelsen`}.</b> Velg en annen sko som passer deg, eller mål foten.${MERKENAVN[m0] ? ` <a href="guide/storrelse/${esc(m0.replace(/ /g, '-'))}/">Se rådene ${esc(navn(p.merke))} selv gir</a>` : ''}</p></div>`;
+  const rad = (m) => {
+    const r = fot ? storrelseForFot(mm, m, { kjonn: p.kjonn }) : m === m0 && p.passform === 'passe' && !sko().flere.length && !p.modell && storrelserFor(m, p.kjonn).some((x) => Math.abs(x - p.str) < 0.05) ? { eu: p.str, anslag: false } : storrelseIMerke(sko(), m, { kjonn: p.kjonn });
+    if (!r) return '';
+    const t = (p.kjonn === 'dame' && FOTLENGDE[m].dame) || FOTLENGDE[m].mm;
+    const [eu, lappMm] = Object.entries(t).map(([k, v]) => [Number(k), v]).reduce((a, x) => (Math.abs(x[0] - (fot ? r.eu : p.str)) < Math.abs(a[0] - (fot ? r.eu : p.str)) ? x : a));
+    const x = 50 + Math.max(-1, Math.min(1, (lappMm - mm) / 11)) * 38;
+    return `<div class="lop" role="row"><b role="rowheader">${esc(navn(m))}</b><span class="m" aria-hidden="true"><span class="nr" data-m="${esc(m)}" style="left:${x}%">${esc(visEu(eu))}</span></span><span class="du" role="cell">${r.anslag ? '<i>ca.</i>' : ''}${brok(visEu(r.eu))}</span></div>`;
+  };
+  const rest = MERKER_MED_TABELL.filter((m) => !FORST.includes(m));
+  const synlige = p.alle ? [...FORST, ...rest] : FORST.includes(m0) || fot || !rest.includes(m0) ? FORST : [m0, ...FORST];
+  const alleRader = synlige.map(rad).join('');
+  const a = !fot && anbefaling(sko());
+  const cm = (mm / 10).toFixed(1).replace('.', ',');
+  let kryss = '';
+  if (fot && valg.minSko?.merke && valg.minSko.passform) {
+    const fraSko = storrelseIMerke(valg.minSko, valg.minSko.merke, { kjonn: p.kjonn }), fraFot = storrelseForFot(mm, valg.minSko.merke, { kjonn: p.kjonn });
+    if (fraSko && fraFot) kryss = Math.abs(fraSko.eu - fraFot.eu) <= 0.7 ? `<p><b>Målingen stemmer med skoen din.</b> Den gir ${esc(visEu(fraFot.eu))} i ${esc(navn(valg.minSko.merke))}.</p>`
+      : `<p><b>Målingen og skoen din gir ulike svar.</b> Målingen gir ${esc(visEu(fraFot.eu))} i ${esc(navn(valg.minSko.merke))}, skoen du la inn tilsier ${esc(visEu(fraSko.eu))}. Mål gjerne en gang til.</p>`;
   }
-  const harSko = p.merke && p.passform;
-  const klar = direkte ? true : fot ? Boolean(p.fotCm) : harSko;
-  // Flere sko gir sikrere svar: vi regner fra alle, og stoler mest på merkene med offisiell fotlengde.
-  $('p-flere').innerHTML = !harSko ? '' : p.flere.map((x, i) => `<div class="ekstra"><div class="ekstrahode"><b>Sko ${i + 2}</b><button type="button" class="fjern" data-fjern="${i}" aria-label="Fjern sko ${i + 2}">Fjern</button></div>
-      <div class="felt3"><select data-i="${i}" data-felt="merke" aria-label="Merke">${[['', 'Velg merke'], ...MERKER.filter((m) => NAVN[m.toLowerCase()]).map((m) => [m, m])].map(([v, t]) => `<option value="${esc(v)}"${v === x.merke ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>
-      <select data-i="${i}" data-felt="str" aria-label="Størrelse">${STR.map((n) => `<option value="${n}"${n === x.str ? ' selected' : ''}>${esc(visStr(n))}</option>`).join('')}</select>
-      <select data-i="${i}" data-felt="passform" aria-label="Hvordan passer den?">${LENGDE.map(([v, t]) => `<option value="${esc(v)}"${v === x.passform ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div></div>`).join('')
-    + (p.flere.length < 2 ? `<button type="button" class="leggtil" id="p-leggtil">+ Legg til en sko til <span>for sikrere svar</span></button>` : '');
-  $('p-flere').querySelectorAll('select').forEach((el) => el.onchange = () => { const x = p.flere[el.dataset.i]; x[el.dataset.felt] = el.dataset.felt === 'str' ? Number(el.value) : el.value; tegn(); });
+  return `<div class="felt"><div class="hode"><span></span><span class="m" aria-hidden="true"><span>← Liten</span><span>Stor →</span></span><b>Din størrelse</b></div><div role="table" aria-label="Din størrelse i hvert merke">${alleRader}</div></div>
+    <button type="button" class="tekstknapp" id="p-alle">${p.alle ? 'Vis færre merker' : `Vis alle ${MERKER_MED_TABELL.length} merkene`}</button>
+    <div class="forklar">${p.egen ? '' : '<p><b>Dette er et eksempel.</b> Trykk på ordene med strek under og sett inn din egen sko.</p>'}
+    <p>Den hvite streken er ${p.egen ? 'foten din' : 'foten'}, ${cm} cm. ${fot ? 'Lappene viser hvor nær størrelsen din kommer hos hvert merke.' : `Lappene viser hvor størrelse ${esc(visEu(p.str))}, eller den nærmeste, havner hos hvert merke.`} <b>ca.</b> betyr anslag, fordi ikke alle merker oppgir fotlengde selv.</p>
+    ${sko().flere.length && !fot ? `<p>Regnet fra ${sko().flere.length + 1} sko. Merker med offisiell fotlengde teller mest.</p>` : ''}${a?.bredde ? '<p><b>Velg bred passform.</b> Vi viser brede modeller først.</p>' : ''}${kryss}</div>`;
+}
+
+function tegn() {
+  $('s-sko').hidden = p.modus !== 'sko'; $('s-fot').hidden = p.modus !== 'fot'; $('s-str').hidden = p.modus !== 'str';
+  fyll('p-merke', [...MERKER.map((m) => [m, navn(m)]), ['annet', 'et annet merke']], p.merke);
+  for (const id of ['p-kjonn', 'p-kjonn2', 'p-kjonn3']) fyll(id, [['herre', 'herre'], ['dame', 'dame']], p.kjonn);
+  fyll('p-str', strFor(p.merke, p.str).map((n) => [n, visEu(n)]), p.str);
+  fyll('p-pass', LENGDE.map(([v]) => [v, PASS[v]]), p.passform);
+  fyll('p-dstr', (STR.some((x) => x === p.dstr) ? STR : [...STR, p.dstr].sort((a, b) => a - b)).map((n) => [n, visEu(n)]), p.dstr);
+  if (document.activeElement !== $('p-fotcm')) $('p-fotcm').value = p.fotCm ? String(p.fotCm).replace('.', ',') : '';
+  $('p-modus').innerHTML = [['sko', 'Regn fra en sko jeg har'], ['fot', 'Jeg vil heller måle foten'], ['str', 'Jeg vet bare størrelsen']].filter(([v]) => v !== p.modus).map(([v, t]) => `<button type="button" class="tekstknapp" data-v="${v}">${t}</button>`).join('');
+  $('p-modus').querySelectorAll('button').forEach((b) => b.onclick = () => { p.modus = b.dataset.v; if (p.modus === 'str') p.egen = true; tegn(); $(`s-${p.modus}`).querySelector('input,select').focus(); });
+  // Beholder lappene som står, så de glir til ny plass i stedet for å hoppe.
+  const for_ = new Map([...document.querySelectorAll('.nr')].map((e) => [e.dataset.m, e.style.left]));
+  $('p-svar').innerHTML = baner();
+  document.querySelectorAll('.nr').forEach((e) => { const ny = e.style.left, gml = for_.get(e.dataset.m); if (gml && gml !== ny) { e.style.left = gml; e.getBoundingClientRect(); e.style.left = ny; } });
+  if ($('p-alle')) $('p-alle').onclick = () => { p.alle = !p.alle; tegn(); $('p-alle').focus({ preventScroll: true }); };
+  const paaSko = p.modus === 'sko';
+  $('p-modell-lbl').hidden = !paaSko || p.merke === 'annet'; $('p-flere').hidden = $('p-plagefelt').hidden = !paaSko; $('p-fotform-felt').hidden = p.modus !== 'fot';
+  $('p-modeller').innerHTML = modellerFor(p.merke).map((m) => `<option value="${esc(m)}">`).join('');
+  $('p-modell').placeholder = `for eksempel ${EKSEMPEL[p.merke] || 'modellnavnet'}`;
+  if (document.activeElement !== $('p-modell')) $('p-modell').value = p.modell || '';
+  knapper('p-plager', PLAGER, 'plager');
+  knapper('p-fotform', [['vrist', 'Høy vrist'], ['bred', 'Bred fot']], 'fotform');
+  $('p-fotform').insertAdjacentHTML('beforeend', p.fotform.length ? '<p class="liten" style="margin:4px 0 0">Da tar foten mer plass enn lengden viser. Se først etter bred passform. Har du en sko som sitter godt, er den et sikrere mål enn målebåndet. <a href="guide/bred-fot/">Løpesko for bred fot</a></p>' : '');
+  const rad = anbefaling(sko())?.rad ?? [];
+  $('p-rad').innerHTML = rad.length ? `<ul class="rader">${rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li>${esc(LEGERAD)}</li></ul>` : '';
+  $('p-flere').innerHTML = '<p class="lbl">Har du flere løpesko?</p>' + p.flere.map((x, i) => `<div class="ekstra"><div class="ekstrahode"><b>Sko ${i + 2}</b><button type="button" class="tekstknapp" data-fjern="${i}" aria-label="Fjern sko ${i + 2}">Fjern</button></div><div class="rad"><select data-i="${i}" data-felt="merke" aria-label="Merke">${alt([['', 'Merke'], ...MERKER.filter((m) => MERKER_MED_TABELL.includes(m.toLowerCase())).map((m) => [m, navn(m)])], x.merke)}</select><select data-i="${i}" data-felt="str" aria-label="Størrelse">${alt(strFor(x.merke, x.str).map((n) => [n, visEu(n)]), x.str)}</select><select data-i="${i}" data-felt="passform" aria-label="Hvordan passer den?">${alt(LENGDE, x.passform)}</select></div></div>`).join('')
+    + (p.flere.length < 2 ? '<button type="button" class="tekstknapp" id="p-leggtil">Legg til en sko til</button>' : '');
+  $('p-flere').querySelectorAll('select').forEach((el) => el.onchange = () => { const x = p.flere[el.dataset.i]; x[el.dataset.felt] = el.dataset.felt === 'str' ? Number(el.value) : el.value; if (el.dataset.felt === 'merke') x.str = naermest(storrelserFor(x.merke, p.kjonn), x.str); p.egen = true; tegn(); $('p-flere').querySelector(`[data-i="${el.dataset.i}"][data-felt="${el.dataset.felt}"]`).focus(); });
   $('p-flere').querySelectorAll('[data-fjern]').forEach((el) => el.onclick = () => { p.flere.splice(Number(el.dataset.fjern), 1); tegn(); });
   if ($('p-leggtil')) $('p-leggtil').onclick = () => { p.flere.push({ merke: '', str: p.str, passform: 'passe' }); tegn(); };
-  const a = !fot && !direkte && klar && anbefaling(sko());
-  if (direkte) {
-    $('p-svar').innerHTML = '';
-  } else if (fot && !klar) {
-    $('p-svar').innerHTML = '<p class="merker" style="margin:0">Skriv inn fotlengden, så regner vi ut størrelsen din i hvert merke.</p>';
-  } else if (fot) {
-    const mm = p.fotCm * 10;
-    const treff = MERKER_MED_TABELL.map((m) => [m, storrelseForFot(mm, m, { kjonn: p.kjonn })]).filter(([, r]) => r);
-    const anslag = treff.some(([, r]) => r.anslag);
-    // Kryssjekk: har brukeren også lagt inn en sko, skal målingen og skoen gi omtrent samme størrelse i det merket.
-    let kryss = '';
-    const m0 = harSko && p.merke.toLowerCase();
-    const fraFot = m0 && MERKER_MED_TABELL.includes(m0) && storrelseForFot(mm, m0, { kjonn: p.kjonn });
-    if (fraFot) {
-      const fraSko = anbefaling(sko()).str, d = fraFot.eu - fraSko, n = NAVN[m0] || p.merke;
-      kryss = Math.abs(d) <= 0.7
-        ? `<p class="kryss ok"><b>Stemmer.</b> Målingen gir ${esc(visEu(fraFot.eu))} i ${esc(n)}, og det passer med skoen du la inn.</p>`
-        : `<p class="kryss obs"><b>Målingen og skoen din gir ulike svar.</b> Målingen gir ${esc(visEu(fraFot.eu))} i ${esc(n)}, skoen du la inn tilsier ${esc(visStr(fraSko))}. Mål gjerne en gang til. ${d > 0 ? 'Liker du at skoene sitter tett, er skoen din det beste målet.' : 'Liker du god plass, er skoen din det beste målet.'} <button type="button" class="brukSko" id="p-bruksko">Regn fra skoen min</button></p>`;
-    }
-    const flis = (navn, str, ca, min) => `<div class="flis${min ? ' min' : ''}"><span>${esc(navn)}</span><b>${ca ? '<i>ca.</i> ' : ''}${esc(str)}</b>${min ? '<em>Foten din</em>' : ''}</div>`;
-    $('p-svar').innerHTML = `<h3 class="svartittel">Din størrelse i hvert merke</h3>`
-      + `<div class="fliser">${flis('Fotlengde', p.fotCm.toLocaleString('nb-NO') + ' cm', false, true)}${treff.map(([m, r]) => flis(NAVN[m] || m, visEu(r.eu), r.anslag)).join('')}</div>`
-      + kryss
-      + (p.fotform.length ? `<p class="kryss obs"><b>${p.fotform.length === 2 ? 'Høy vrist og bred fot' : p.fotform[0] === 'vrist' ? 'Høy vrist' : 'Bred fot'}:</b> da tar foten mer plass enn lengden viser. Størrelsene over passer lengden din, men kan bli trange. Se først etter bred passform. I modeller uten bred utgave går mange opp en halv eller hel størrelse. Har du en sko som sitter godt, er den et sikrere mål enn målebåndet. <a href="guide/bred-fot/">Løpesko for bred fot</a> <button type="button" class="brukSko" id="p-bruksko2">Regn fra en sko jeg har</button></p>` : '')
-      + '<p class="merker">Størrelsen er den merket selv lager for en fot på denne lengden. Tåplassen er allerede regnet inn.</p>'
-      + (anslag ? '<p class="merker" style="font-size:13.5px"><i>ca.</i> betyr anslag. Ikke alle merker oppgir fotlengde selv, så svaret kan avvike med en halv størrelse.</p>' : '');
-    if ($('p-bruksko')) $('p-bruksko').onclick = () => { p.modus = 'sko'; tegn(); };
-    if ($('p-bruksko2')) $('p-bruksko2').onclick = () => { p.modus = 'sko'; tegn(); };
-  } else if (!a) {
-    $('p-svar').innerHTML = '<p class="merker" style="margin:0">Velg merke, størrelse og hvordan skoen passer.</p>';
-  } else {
-    const treff = MERKER_MED_TABELL
-      .map((m) => [m, storrelseIMerke(sko(), m, { kjonn: p.kjonn })])
-      .filter(([m, r]) => r && m !== p.merke.toLowerCase());
-    const anslag = treff.some(([, r]) => r.anslag);
-    const flis = (navn, str, ca, min) => `<div class="flis${min ? ' min' : ''}"><span>${esc(navn)}</span><b>${ca ? '<i>ca.</i> ' : ''}${esc(str)}</b>${min ? '<em>Skoen din</em>' : ''}</div>`;
-    $('p-svar').innerHTML = `<h3 class="svartittel">${treff.length || !UTEN_OMREGNING.includes(p.merke.toLowerCase()) ? 'Din størrelse i andre merker' : 'Skoen din'}</h3>`
-      + `<div class="fliser">${flis(NAVN[p.merke.toLowerCase()] || p.merke, visStr(p.str), false, true)}${treff.map(([m, r]) => flis(NAVN[m] || m, visEu(r.eu), r.anslag)).join('')}</div>`
-      + (!treff.length && MERKER_MED_TABELL.includes(p.merke.toLowerCase()) ? `<p class="merker"><b>${esc(NAVN[p.merke.toLowerCase()] || p.merke)} lager ikke størrelse ${esc(visStr(a.str))}</b> i følge merkets egen tabell. Velg nærmeste størrelse over eller under, så regner vi om.</p>` : '')
-      + (UTEN_OMREGNING.includes(p.merke.toLowerCase()) && !treff.length ? `<p class="merker"><b>Vi regner ikke om fra ${esc(NAVN[p.merke.toLowerCase()] || p.merke)}.</b> Størrelsene deres er laget for konkurranse og sitter tettere. Velg heller en sko fra et annet merke som passer deg. <a href="guide/storrelse/${esc(p.merke.toLowerCase())}/">Se rådene ${esc(NAVN[p.merke.toLowerCase()] || p.merke)} selv gir</a></p>` : '')
-      + (sko().flere.length ? `<p class="merker"><b>Regnet fra ${sko().flere.length + 1} sko.</b> Merker med offisiell fotlengde teller mest.</p>` : '')
-      + (a.str !== p.str ? `<p class="merker">Siden skoen din er ${a.str > p.str ? 'litt for liten' : 'litt for stor'}, har vi regnet ut fra størrelse <b>${esc(visStr(a.str))}</b>.</p>` : '')
-      + (a.bredde ? '<p class="merker"><b>Bred passform</b> anbefales. Vi viser brede modeller først.</p>' : '')
-      + (treff.length || !UTEN_OMREGNING.includes(p.merke.toLowerCase()) ? '<p class="merker" style="font-size:13.5px">Tallene følger merkets størrelsestabell. Enkelte modeller sitter trangere eller romsligere enn merket ellers.</p>' : '')
-      + (anslag ? '<p class="merker" style="font-size:13.5px"><i>ca.</i> betyr anslag. Ikke alle merker oppgir fotlengde selv, så svaret kan avvike med en halv størrelse.</p>' : '')
-      + (a.rad.length ? `<ul class="radliste">${a.rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li class="lege">${esc(LEGERAD)}</li></ul>` : '');
-  }
-  $('p-ga').setAttribute('aria-disabled', klar ? 'false' : 'true');
-  $('p-nullstill').hidden = !(p.merke || p.passform || p.plager.length || p.flere.length || p.fotCm);
+  const klar = p.egen && (p.modus !== 'fot' || p.fotCm);
+  $('p-ga').textContent = klar ? 'Se skoene i din størrelse' : 'Se alle løpeskoene'; $('p-ga').href = klar ? 'sok/' : 'guide/finn-lopesko/';
+  $('p-nullstill').hidden = !p.egen;
 }
 $('p-tips').textContent = PLAGETIPS;
-fyll($('p-merke'), [['', 'Velg merke'], ...MERKER.map((m) => [m, m]), ['annet', 'Annet merke']], p.merke);
-fyll($('p-str'), STR.map((n) => [n, visStr(n)]), p.str);
-fyll($('p-underlag'), UNDERLAG.map(([v, t]) => [v, v ? t : 'Alle underlag']), p.underlag);
-fyll($('p-bruk'), BRUK.map(([v, t]) => [v, v ? t : 'All slags løping']), p.bruk);
+fyll('p-underlag', UNDERLAG.map(([v, t]) => [v, v ? t : 'Alle underlag']), p.underlag);
+fyll('p-bruk', BRUK.map(([v, t]) => [v, v ? t : 'All slags løping']), p.bruk);
 $('p-underlag').onchange = (e) => { p.underlag = e.target.value; };
 $('p-bruk').onchange = (e) => { p.bruk = e.target.value; };
-fyll($('p-dstr'), STR.map((n) => [n, visStr(n)]), p.dstr);
-$('p-dstr').onchange = (e) => { p.dstr = Number(e.target.value); tegn(); };
-$('p-nullstill').onclick = () => { Object.assign(p, { merke: '', modell: '', str: 44, passform: '', plager: [], flere: [], fotform: [], fotCm: null, modus: 'sko', underlag: '', bruk: '' }); $('p-underlag').value = ''; $('p-bruk').value = ''; $('p-merke').value = ''; $('p-str').value = '44'; tegn(); };
-$('p-merke').onchange = (e) => { p.merke = e.target.value; p.modell = ''; $('p-modell').value = ''; tegn(); };
-$('p-modell').oninput = (e) => { p.modell = e.target.value; };
-$('p-fotcm').oninput = (e) => { const cm = Number(String(e.target.value).replace(',', '.')); p.fotCm = cm >= 18 && cm <= 34 ? Math.round(cm * 10) / 10 : null; tegn(); };
-$('p-str').onchange = (e) => { p.str = Number(e.target.value); tegn(); };
+const endre = (f) => (e) => { p.egen = true; f(e.target.value); tegn(); e.target.focus({ preventScroll: true }); };
+const tilTabell = () => { p.str = naermest(storrelserFor(p.merke, p.kjonn), p.str); };
+$('p-merke').onchange = endre((v) => { p.merke = v; p.modell = ''; $('p-modell').value = ''; tilTabell(); });
+for (const id of ['p-kjonn', 'p-kjonn2', 'p-kjonn3']) $(id).onchange = endre((v) => { p.kjonn = v; tilTabell(); tabell(); });
+$('p-str').onchange = endre((v) => { p.str = Number(v); });
+$('p-pass').onchange = endre((v) => { p.passform = v; });
+$('p-dstr').onchange = endre((v) => { p.dstr = Number(v); });
+$('p-modell').oninput = (e) => { p.modell = e.target.value; p.egen = true; tegn(); };
+$('p-fotcm').oninput = (e) => { const cm = Number(e.target.value.replace(',', '.')); p.fotCm = cm >= 18 && cm <= 34 ? Math.round(cm * 10) / 10 : null; p.egen = p.egen || Boolean(p.fotCm); tegn(); };
+$('p-nullstill').onclick = () => { Object.assign(p, START, { plager: [], flere: [], fotform: [], fotCm: null, modus: 'sko', underlag: '', bruk: '', egen: false }); tilTabell(); $('p-underlag').value = ''; $('p-bruk').value = ''; tegn(); };
 $('p-ga').onclick = () => {
+  if (!p.egen || (p.modus === 'fot' && !p.fotCm)) return;
   // Legger til ved siden av det som er lagret fra før, sletter aldri gamle valg.
-  let lagret = {}; try { lagret = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
-  lagret = { ...lagret, underlag: p.underlag, bruk: p.bruk };
-  if (p.modus === 'str') {
-    try { localStorage.setItem(LAGRING, JSON.stringify({ ...lagret, kjonn: p.kjonn, str: [p.dstr], minSko: null, fotCm: null, bredde: '' })); } catch {}
-    return;
-  }
-  if (p.modus === 'fot') {
-    if (!p.fotCm) return;
-    try { localStorage.setItem(LAGRING, JSON.stringify({ ...lagret, kjonn: p.kjonn, fotCm: p.fotCm })); } catch {}
-    return;
-  }
-  if (!(p.merke && p.passform)) return;
-  const minSko = sko();
-  const a = anbefaling(minSko);
-  try { localStorage.setItem(LAGRING, JSON.stringify({ ...lagret, kjonn: p.kjonn, minSko, str: [a.str], bredde: a.bredde, fotCm: null })); } catch {}
+  const ut = { ...les(), underlag: p.underlag, bruk: p.bruk, kjonn: p.kjonn };
+  if (p.modus === 'str') Object.assign(ut, { str: [p.dstr], minSko: null, fotCm: null, bredde: '' });
+  else if (p.modus === 'fot') ut.fotCm = p.fotCm;
+  else { const minSko = sko(), a = anbefaling(minSko); Object.assign(ut, { minSko, str: [a.str], bredde: a.bredde, fotCm: null }); }
+  try { localStorage.setItem(LAGRING, JSON.stringify(ut)); } catch {}
 };
+let modeller;
+function tabell() {
+  if (!modeller) return;
+  const k = p.kjonn, tall = (n) => String(n).replace('.', ',');
+  const l = modeller.filter((x) => x.underlag.includes('Asfalt, grus og mølle') && x[k]?.vekt).sort((a, b) => a[k].vekt - b[k].vekt).slice(0, 6);
+  $('tab').innerHTML = `<table><tr><th scope="col">${k === 'dame' ? 'Dame' : 'Herre'}</th><th scope="col">Vekt</th><th scope="col">Dropp</th></tr>${l.map((x) => `<tr><td>${esc(x.navn)} ${esc(x.modell)}</td><td>${tall(x[k].vekt)} g${x[k].str ? `<small>${esc(x[k].str.replace(/ (herre|dame)/, ''))}</small>` : ''}</td><td>${x[k].dropp == null ? 'ukjent' : `${tall(x[k].dropp)} mm`}</td></tr>`).join('')}</table>`;
+}
+const se = new IntersectionObserver(async (l) => { if (!l.some((x) => x.isIntersecting)) return; se.disconnect(); try { modeller = await (await fetch('guide/sammenlign/data.json')).json(); tabell(); } catch {} }, { rootMargin: '900px' });
+se.observe($('tab'));
 tegn();
 </script>
 </body>
