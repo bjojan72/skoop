@@ -14,6 +14,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Sora,
 .inn { max-width: 760px; margin: 0 auto; padding: 0 16px; }
 h1 { font: 700 clamp(28.1px, 6.2vw, 43.7px)/1.02 var(--tall); margin: 32px 0 10px; }
 .ingress { font-size: 19px; color: var(--soft); margin: 0 0 24px; }
+.forfatter { color: var(--soft); font-size: 15px; margin: 0 0 20px; }
+.forfatter a { color: inherit; }
 h2 { font: 700 21.8px/1.1 var(--tall); margin: 36px 0 10px; }
 p, li { margin: 0 0 12px; }
 ul, ol { padding-left: 22px; }
@@ -40,3 +42,4 @@ footer a { color: var(--ink); font-weight: 600; }
 .foto { margin: 0 0 24px; }
 .foto img { display: block; width: 100%; height: auto; border-radius: 0; background: var(--linje); }
 .foto figcaption { margin-top: 6px; font-size: 14px; color: var(--soft); }
+::placeholder { color: light-dark(#5A6278, #C3CEEE); opacity: 1; }
