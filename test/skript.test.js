@@ -67,3 +67,15 @@ test('herre-dame: droppet og Hoka-tallene i guiden stemmer med dataene', async (
   assert.ok(h.includes(`<b>${hoka.bredde[40][0]} mm</b></td><td><b>${cm(hoka.mm[40])}</b>`));
   assert.ok(h.includes(cm(Math.min(...Object.values(hoka.mm)))) && h.includes(cm(Math.max(...Object.values(hoka.dame)))));
 });
+
+test('søket i guidene ligger øverst og dekker teksten i alle håndskrevne guider', async () => {
+  const h = await readFile(new URL('../guide/index.html', import.meta.url), 'utf8'), tekst = JSON.parse(await readFile(new URL('../guide/guidetekst.json', import.meta.url), 'utf8'));
+  assert.ok(h.indexOf('id="gsok"') < h.indexOf('id="gmeny"') && h.indexOf('id="gsok"') < h.indexOf('<figure'));
+  let antall = 0;
+  for (const [, g] of h.matchAll(/<a href="([\w-]+\/)" data-sok=/g)) {
+    if (!(await readFile(new URL(`../guide/${g}index.html`, import.meta.url), 'utf8')).includes('id="kilder"')) continue;
+    antall++; assert.ok(tekst[g]?.length > 5, g); assert.ok(!tekst[g].some((a) => /[<>]|&\w+;/.test(a)), g);
+  }
+  assert.ok(antall >= 16);
+  assert.ok(tekst['bytte-lopesko/'].some((a) => a.includes('varmekabler')));
+});

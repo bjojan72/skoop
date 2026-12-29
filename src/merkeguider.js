@@ -1167,6 +1167,15 @@ for (const r of MODELLER) {
 // Søkeindeks for guideoversikten: én linje per merke og modell.
 const indeks = [...PAR.map((x) => ({ t: `Fra ${MERKENAVN[x[0]]} til ${MERKENAVN[x[1]]}: størrelse`, u: `/guide/omregning/${parsti(x)}` })), ...DUELLER.map((d) => ({ t: `${fulltNavn(duellsko(smldata, d.a))} mot ${fulltNavn(duellsko(smldata, d.b))}`, u: `/guide/sammenlign/${duellsti(d)}` })), ...GUIDER.map((m) => ({ t: `${MERKENAVN[m]} størrelsesguide`, u: `/guide/storrelse/${slug(m)}/` })), ...MODELLER.map((r) => ({ t: `${MERKENAVN[nokkel(r.merke)]} ${r.modell}: størrelse og passform`, u: `/guide/storrelse/${modellsti(r)}` }))];
 await writeFile(new URL('guide/sokeindeks.json', ROT), JSON.stringify(indeks));
+// Teksten i de håndskrevne guidene, avsnitt for avsnitt, så søket på guidesiden finner ord inne i guidene. Kildelistene er ikke med.
+const guidetekst = {};
+for (const [, g] of (await readFile(new URL('guide/index.html', ROT), 'utf8')).matchAll(/<a href="([\w-]+\/)" data-sok=/g)) {
+  const h = await readFile(new URL(`guide/${g}index.html`, ROT), 'utf8');
+  if (!h.includes('id="kilder"')) continue;
+  const ren = (s) => s.replace(/<a href="#kilde\d+">.*?<\/a>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').replace(/ ([.,:;?!])/g, '$1').trim();
+  guidetekst[g] = [...h.slice(h.indexOf('</h1>'), h.indexOf('id="kilder"')).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '').matchAll(/<(p|li|h2|h3|tr|summary|figcaption)\b([^>]*)>([\s\S]*?)<\/\1>/g)].filter((m) => !/forfatter/.test(m[2])).map((m) => ren(m[3])).filter(Boolean);
+}
+await writeFile(new URL('guide/guidetekst.json', ROT), JSON.stringify(guidetekst));
 // Modellnavnene per merke, til feltene der man velger skoen man har.
 const navnliste = Object.fromEntries([...new Set(unike.map((r) => nokkel(r.merke)))].sort().map((m) => [m, unike.filter((r) => nokkel(r.merke) === m).map((r) => r.modell).sort((x, y) => x.localeCompare(y, 'nb', { numeric: true }))]));
 await writeFile(new URL('data/modellnavn.js', ROT), `// Lages av src/merkeguider.js fra data/modellkatalog.js. Rediger ikke for hånd.\nexport const MODELLNAVN = ${JSON.stringify(navnliste)};\n`);

@@ -24,12 +24,15 @@
 <meta property="og:image" content="https://skooper.no/delebilde.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-.gsok { display: block; margin: 0 0 8px; }
-.gsok span { display: block; font-weight: 600; font-size: 15px; color: var(--soft); margin-bottom: 4px; }
-.gsok input { width: 100%; min-height: 52px; padding: 0 14px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--kort); color: var(--ink); font: 500 17px Sora, sans-serif; }
-.gsok input:focus { outline: 2px solid var(--bane); outline-offset: 1px; }
+.gsok { display: block; margin: 0; padding: 0 0 16px; background: var(--felt); box-shadow: 0 0 0 100vmax var(--felt); clip-path: inset(-1px -100vmax); }
+.gsok span { display: block; font-weight: 600; font-size: 15px; color: #fff; margin-bottom: 6px; }
+main .gsok #gsok { width: 100%; min-height: 56px; padding: 0 18px; border: 0; border-radius: 16px; background: #fff !important; color: #0B1020 !important; color-scheme: light; font: 500 17px Sora, sans-serif; }
+main .gsok #gsok::placeholder { color: #5A6480; opacity: 1; }
+main .gsok #gsok:focus { outline: 3px solid #A9C0FF; outline-offset: 2px; }
+.soker .gsok { padding-bottom: 28px; margin-bottom: 24px; }
+.kort mark { background: none; color: inherit; font-weight: 700; }
 .gmeny { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0 0 24px; background: var(--felt); box-shadow: 0 0 0 100vmax var(--felt); clip-path: inset(-1px -100vmax); }
-main.inn > h1:first-child + .ingress:has(+ .gmeny) { margin-bottom: 0; padding-bottom: 20px; }
+main.inn > h1:first-child + .ingress:has(+ .gsok) { margin-bottom: 0; padding-bottom: 20px; }
 .gmeny a { display: flex; align-items: center; min-height: 52px; padding: 8px 14px; border-radius: 16px; background: #315CC6; color: #fff; font-weight: 600; font-size: 15px; line-height: 1.25; text-decoration: none; }
 .gmeny a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (min-width: 640px) { .gmeny { grid-template-columns: repeat(4, 1fr); } }
@@ -52,6 +55,7 @@ main.inn > h1:first-child + .ingress:has(+ .gmeny) { margin-bottom: 0; padding-b
 <main class="inn">
 <h1>Skoguider</h1>
 <p class="ingress">Slik finner du sko som passer foten din, og får dem til å vare.</p>
+<label class="gsok"><span>Søk i alle guidene</span><input id="gsok" type="search" placeholder="blå tær, piggsko, tørke sko" autocomplete="off" enterkeyhint="search"></label>
 <nav class="gmeny" id="gmeny" aria-label="Guidene etter tema">
   <a href="#storrelse-og-passform">Størrelse og passform</a>
   <a href="#velg-sko">Velg riktig sko</a>
@@ -59,8 +63,7 @@ main.inn > h1:first-child + .ingress:has(+ .gmeny) { margin-bottom: 0; padding-b
   <a href="#teknikk-og-stell">Teknikk, knyting og stell</a>
 </nav>
 <figure class="foto topp-foto"><img src="/grafikk/sko-pa-benk.webp" width="1100" height="558" alt="To ulike par løpesko på en trebenk"></figure>
-<label class="gsok"><span>Søk i guider og modeller</span><input id="gsok" type="search" placeholder="piggsko, bred fot, Clifton" autocomplete="off" enterkeyhint="search"></label>
-<p id="gtom" hidden>Ingen treff. Prøv et annet ord, eller se alle guidene under.</p>
+<p id="gtom" hidden>Ingen treff. Prøv et annet ord, eller tøm feltet for å se alle guidene.</p>
 <div id="gmod" class="kort" hidden></div>
 <section class="gkat" id="storrelse-og-passform"><h2>Størrelse og passform</h2>
 <div class="kort">
@@ -101,14 +104,29 @@ main.inn > h1:first-child + .ingress:has(+ .gmeny) { margin-bottom: 0; padding-b
 (() => {
   const felt = document.getElementById('gsok'), tom = document.getElementById('gtom'), mod = document.getElementById('gmod');
   const kort = [...document.querySelectorAll('.gkat .kort a')], kat = [...document.querySelectorAll('.gkat')];
-  let indeks = null;
+  let indeks = null, tekster = {};
   const enkel = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // «tørke» og «tørking» skal finne «tørk»: endelsen kuttes når det er minst fire bokstaver igjen.
+  const stamme = (o) => o.replace(/^(.{4,}?)(ene|ing|en|et|er|e)$/, '$1');
+  // Alle ordene må stå i samme avsnitt, og treffe fra starten av et ord.
+  const finn = (avsnitt, ord) => avsnitt.find((a) => { const t = enkel(a).split(/[^a-z0-9æø]+/); return ord.every((o) => t.some((x) => x.startsWith(o))); });
+  // Kort utdrag rundt første treff, med hele ord.
+  const utdrag = (a, ord) => {
+    const biter = a.split(' '), nr = Math.max(0, biter.findIndex((b) => enkel(b).split(/[^a-z0-9æø]+/).some((x) => ord.some((o) => x.startsWith(o)))));
+    const fra = nr < 9 ? 0 : nr - 6, til = Math.min(biter.length, fra + 20);
+    return [(fra ? '… ' : '') + biter.slice(fra, nr).join(' ') + (nr > fra ? ' ' : ''), biter[nr], (nr + 1 < til ? ' ' : '') + biter.slice(nr + 1, til).join(' ') + (til < biter.length ? ' …' : '')];
+  };
+  for (const a of kort) a.dataset.om = a.querySelector('span').textContent;
   const vis = () => {
-    const ord = enkel(felt.value).split(/\s+/).filter(Boolean);
+    const ord = enkel(felt.value).split(/[^a-z0-9æø]+/).filter(Boolean).map(stamme);
     let treff = 0;
     for (const a of kort) {
-      const tekst = enkel(a.textContent + ' ' + a.dataset.sok), ok = ord.every((o) => tekst.includes(o));
-      a.hidden = !ok; if (ok) treff++;
+      const span = a.querySelector('span');
+      span.textContent = a.dataset.om;
+      const tekst = enkel(a.querySelector('b').textContent + ' ' + a.dataset.om + ' ' + a.dataset.sok), stikk = ord.every((o) => tekst.includes(o));
+      const avsnitt = !stikk && finn(tekster[a.getAttribute('href')] || [], ord);
+      if (avsnitt) { const [f, m, e] = utdrag(avsnitt, ord), merket = document.createElement('mark'); merket.textContent = m; span.replaceChildren(f, merket, e); }
+      a.hidden = !stikk && !avsnitt; if (!a.hidden) treff++;
     }
     for (const k of kat) k.hidden = ![...k.querySelectorAll('a')].some((a) => !a.hidden);
     mod.replaceChildren();
@@ -118,9 +136,12 @@ main.inn > h1:first-child + .ingress:has(+ .gmeny) { margin-bottom: 0; padding-b
         a.href = m.u; b.textContent = m.t.split(':')[0]; s.textContent = 'Størrelse og passform for modellen'; a.append(b, s); mod.append(a); treff++;
       }
     }
-    mod.hidden = !mod.children.length; tom.hidden = treff > 0; document.getElementById('gmeny').hidden = ord.length > 0;
+    mod.hidden = !mod.children.length; tom.hidden = treff > 0;
+    for (const e of document.querySelectorAll('.gmeny, .topp-foto')) e.hidden = ord.length > 0;
+    document.body.classList.toggle('soker', ord.length > 0);
   };
-  felt.addEventListener('focus', async () => { if (!indeks) { try { indeks = await (await fetch('sokeindeks.json')).json(); } catch { indeks = []; } vis(); } }, { once: true });
+  const hent = async (fil, tomt) => { try { return await (await fetch(fil)).json(); } catch { return tomt; } };
+  felt.addEventListener('focus', async () => { [indeks, tekster] = await Promise.all([hent('sokeindeks.json', []), hent('guidetekst.json', {})]); vis(); }, { once: true });
   felt.addEventListener('input', vis);
 })();
 </script>
