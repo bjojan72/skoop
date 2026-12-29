@@ -111,7 +111,10 @@ ${topp}`;
 }
 
 const merkevalg = (aktiv) => `<ul class="merkevalg" aria-label="Velg merke">${GUIDER.map((m) => `<li><a href="/guide/storrelse/${slug(m)}/"${m === aktiv ? ' aria-current="page"' : ''}>${esc(MERKENAVN[m])}</a></li>`).join('')}</ul>`;
-const teaser = (h, t, lenke = '/guide/finn-lopesko/', navn = 'Se alle løpesko') => `<aside class="teaser stor skjul-innebygd"><div><h2>${h}</h2><p>${t}</p></div><div class="tk"><a class="tknapp" href="/">Finn størrelsen min</a><a class="tlenke" href="${lenke}">${navn}</a></div></aside>`;
+// Samme råd i alle kjøpeguidene. Teksten hentes fra guiden om bred fot, så den bare står ett sted.
+const butikkrad = mal.match(/<p class="butikkrad">.*<\/p>/)[0];
+const teaser = (h, t, lenke = '/guide/finn-lopesko/', navn = 'Se alle løpesko') => `${butikkrad}
+<aside class="teaser stor skjul-innebygd"><div><h2>${h}</h2><p>${t}</p></div><div class="tk"><a class="tknapp" href="/">Finn størrelsen min</a><a class="tlenke" href="${lenke}">${navn}</a></div></aside>`;
 
 // Rådene merket selv gir: først det som gjelder alle skoene, så modellene med eget råd.
 function merkerad(navn) {
@@ -726,6 +729,7 @@ function prisside() {
 .prissko summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 650; border-bottom: 1px solid var(--linje); } .sjekkforst { font: inherit; font-weight: 750; text-align: left; border: 0; cursor: pointer; width: 100%; min-height: 54px; padding: 8px 18px; margin: 14px 0 0; background: #1C44A8; color: #fff; } .sjekkforst[hidden] { display: none; } .prissko summary::-webkit-details-marker { display: none; } .prissko summary span { margin-left: auto; } .prissko summary::after { content: ''; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-2px, -2px); } .prissko details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); } .prissko .kjrad:last-child { border-bottom: 0; }
 .tekstknapp { font: inherit; font-weight: 650; background: none; border: 0; padding: 0; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }</style>
 ${html}
+${butikkrad}
 ${bunn}
 </main>
 </body>
