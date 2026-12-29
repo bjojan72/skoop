@@ -296,7 +296,7 @@ function topp(demo, rot, innhold) {
   <a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a>
   <nav class="meny" aria-label="Hovedmeny">
     <a href="/sok/">Søk</a>
-    <a href="/guide/">Skoguider</a>
+    <a href="/guide/">Løpeguider</a>
     <a href="/sko/" aria-current="page">Alle sko</a>
     <a href="/om/">Om</a>
   </nav>

@@ -172,7 +172,7 @@ function egenMerkeside(m) {
   const beskrivelse = `Hvilken størrelse skal du ha i ${navn}? Se rådene ${navn} selv gir for hver modell, hvor smal eller bred skoen er, og ${genitiv(navn)} egen størrelsestabell.`;
   const skala = Object.entries(t.skala).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0], 'nb', { numeric: true }));
   const finn = (modell) => modellerFor(m).find((x) => x.modell === modell);
-  return `${hode({ tittel, beskrivelse, sti: `${slug(m)}/`, brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`]] })}
+  return `${hode({ tittel, beskrivelse, sti: `${slug(m)}/`, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`]] })}
 <main class="inn">
 <h1>${esc(navn)} størrelsesguide</h1>
 <p class="ingress">Rådet varierer fra modell til modell hos ${esc(navn)}. Finn modellen din først, og bruk tabellen etterpå.</p>
@@ -211,7 +211,7 @@ function bareMerkeside(m) {
   const t = UTEN_TABELL[m], navn = MERKENAVN[m], makker = MERKENAVN[t.makker];
   const tittel = `${navn} størrelsesguide for løpesko`;
   const beskrivelse = `Er løpeskoene fra ${navn} store eller små? Se rådene ${navn} selv gir for hver modell, og hvilke størrelser skoene lages i.`;
-  return `${hode({ tittel, beskrivelse, sti: `${slug(m)}/`, brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`]] })}
+  return `${hode({ tittel, beskrivelse, sti: `${slug(m)}/`, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`]] })}
 <main class="inn">
 <h1>${esc(navn)} størrelsesguide</h1>
 <p class="ingress">Rådet varierer fra modell til modell hos ${esc(navn)}. Finn modellen din, og se hva merket selv anbefaler.</p>
@@ -260,7 +260,7 @@ function merkeside(m) {
   const tabell = (liste) => `<div class="rull"><table class="tabell"><tr><th>EU-størrelse</th><th>${t.anslag ? 'Laget for fot, ca.' : 'Laget for fot'}</th></tr>${liste.map(([eu, mm]) => `<tr><td>${esc(visEu(eu))}</td><td>${cm(mm)} cm</td></tr>`).join('')}</table></div>`;
   const tittel = `${navn} størrelsesguide for løpesko`;
   const beskrivelse = `Hvilken størrelse skal du ha i ${navn}? Se hvilken fotlengde hver ${navn}-størrelse er laget for, og hva størrelsen din tilsvarer i ${andre.length} andre merker.`;
-  return `${hode({ tittel, beskrivelse, sti: `${slug(m)}/`, brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`]] })}
+  return `${hode({ tittel, beskrivelse, sti: `${slug(m)}/`, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`]] })}
 <main class="inn">
 <h1>${esc(navn)} størrelsesguide</h1>
 <p class="ingress">Her ser du hvilken fot hver ${esc(navn)}-størrelse er laget for, og hva størrelsen din tilsvarer i andre merker.</p>
@@ -460,7 +460,7 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
   if (vekter) faq.push([`Hva veier ${full}?`, `${vekter}. Vekten er per sko, slik ${navn} oppgir den.`]);
   if (dropper.length === 1) faq.push([`Hvor mye dropp har ${full}?`, `${tallNo(dropper[0])} mm. Dropp er hvor mye høyere hælen ligger enn forfoten.`]);
   const naboer = modellerFor(m).filter((x) => x !== r);
-  return `${hode({ tittel, beskrivelse, sti: modellsti(r), faq, brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`], [r.modell, `${ADRESSE}/guide/storrelse/${modellsti(r)}`]] })}
+  return `${hode({ tittel, beskrivelse, sti: modellsti(r), faq, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`], [r.modell, `${ADRESSE}/guide/storrelse/${modellsti(r)}`]] })}
 <main class="inn">
 <h1>${esc(full)}: størrelse og passform</h1>
 <p class="ingress">Hvilken størrelse skal du ha i ${esc(full)}? Her er det ${esc(navn)} selv sier om modellen, og ${bar ? 'hvilke størrelser den lages i' : egen ? `${esc(genitiv(navn))} egen størrelsestabell` : 'størrelsen regnet ut fra skoen du bruker i dag'}.</p>
@@ -529,7 +529,7 @@ ${bunn}
 function oversikt() {
   const tittel = 'Størrelsesguider for løpesko, merke for merke';
   const beskrivelse = `Størrelsesguider for ${GUIDER.length} løpeskomerker. Se hvilken fotlengde hver størrelse er laget for, og hva størrelsen din tilsvarer i andre merker.`;
-  return `${hode({ tittel, beskrivelse, sti: '', brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`]] })}
+  return `${hode({ tittel, beskrivelse, sti: '', brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`]] })}
 <main class="inn">
 <h1>Størrelsesguider</h1>
 <p class="ingress">Løpesko fra ulike merker er ikke like store, selv med samme nummer. Velg merket ditt og se hva størrelsen betyr.</p>
@@ -612,7 +612,7 @@ function parside(par) {
   const sporsmal = (fra, til) => { const k = parsvar(fra, til, 'herre'); return [`Hvilken størrelse skal jeg ha i ${MERKENAVN[til]} hvis jeg bruker ${MERKENAVN[fra]}?`, `For herre: ${k}, regnet fra merkenes egne størrelsestabeller. Det forutsetter at skoen du har, passer akkurat.`]; };
   const sti = `omregning/${parsti(par)}`;
   const andre = PAR.filter((x) => x !== par && (x.includes(a) || x.includes(b)));
-  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti, faq: [sporsmal(a, b), sporsmal(b, a)], brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Fra merke til merke', `${ADRESSE}/guide/omregning/`], [navn, `${ADRESSE}/guide/${sti}`]] })}
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti, faq: [sporsmal(a, b), sporsmal(b, a)], brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Fra merke til merke', `${ADRESSE}/guide/omregning/`], [navn, `${ADRESSE}/guide/${sti}`]] })}
 <main class="inn">
 <h1>Fra ${esc(na)} til ${esc(nb)}: hvilken størrelse?</h1>
 <p class="ingress">${esc(svartekst)}</p>
@@ -690,7 +690,7 @@ ${bunn}
 function paroversikt() {
   const tittel = 'Løpesko: størrelsen din fra merke til merke';
   const beskrivelse = `Fra Adidas til Hoka, fra Nike til Salomon. Se hvilken størrelse du skal ha når du bytter merke, med ${PAR.length} ferdige omregninger.`;
-  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'omregning/', brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Fra merke til merke', `${ADRESSE}/guide/omregning/`]] })}
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'omregning/', brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Fra merke til merke', `${ADRESSE}/guide/omregning/`]] })}
 <main class="inn">
 <h1>Fra merke til merke</h1>
 <p class="ingress">Samme nummer er ikke alltid samme lengde. Finn merket du har og merket du vil kjøpe.</p>
@@ -715,7 +715,7 @@ function prisside() {
   };
   const { html, inne } = prisliste(PRISER, info);
   const beskrivelse = `Se pris og størrelser på lager for ${PRISER.modeller.length} løpesko hos ${PRISER.butikk}. Velg din størrelse, og se bare skoene som finnes i den.`;
-  return `${hode({ tittel: 'Løpesko på lager i din størrelse, med pris', beskrivelse, mappe: 'guide/', sti: 'priser/', brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Løpesko med pris', `${ADRESSE}/guide/priser/`]] })}
+  return `${hode({ tittel: 'Løpesko på lager i din størrelse, med pris', beskrivelse, mappe: 'guide/', sti: 'priser/', brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Løpesko med pris', `${ADRESSE}/guide/priser/`]] })}
 <main class="inn">
 <h1>Løpesko på lager i din størrelse</h1>
 <p class="ingress">Alle løpesko for voksne vi har funnet hos ${esc(PRISER.butikk)}: ${PRISER.modeller.length} modeller, ${inne} på lager ${norskDato(PRISER.hentet)}.</p>
@@ -744,7 +744,7 @@ function smaside() {
     ['Hvilke løpesko er små i størrelsen?', `${merker.map((m) => `${m}: ${SMA.filter(([r]) => merkenavn(r) === m).map(([r]) => r.modell).join(', ')}`).join('. ')}.`],
     ['Hvilke løpesko er store i størrelsen?', `${STORE.map(([r]) => `${merkenavn(r)} ${r.modell}`).join(', ')}.`],
   ];
-  return `${hode({ tittel: 'Løpesko som er små i størrelsen: her bør du gå opp', beskrivelse, mappe: 'guide/', sti: 'sma-i-storrelsen/', faq, brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Løpesko som er små i størrelsen', `${ADRESSE}/guide/sma-i-storrelsen/`]] })}
+  return `${hode({ tittel: 'Løpesko som er små i størrelsen: her bør du gå opp', beskrivelse, mappe: 'guide/', sti: 'sma-i-storrelsen/', faq, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Løpesko som er små i størrelsen', `${ADRESSE}/guide/sma-i-storrelsen/`]] })}
 <main class="inn">
 <h1>Løpesko som er små i størrelsen</h1>
 <p class="ingress">${SMA.length} modeller der merket selv sier at skoen er liten, eller at du bør gå opp en halv. Og ${STORE.length} der du bør gå motsatt vei.</p>
@@ -783,7 +783,7 @@ function stabilside() {
     ['Hva er en stabil løpesko?', 'En stabil løpesko har støtte som hjelper foten når den ruller for mye innover, det som kalles overpronasjon. En nøytral sko har ikke slik støtte.'],
     ['Hvilke stabile løpesko finnes?', `${merker.map((m) => `${m}: ${av(m).map((r) => r.modell).join(', ')}`).join('. ')}.`],
   ];
-  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'stabile-lopesko/', faq, brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Stabile løpesko', `${ADRESSE}/guide/stabile-lopesko/`]] })}
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'stabile-lopesko/', faq, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Stabile løpesko', `${ADRESSE}/guide/stabile-lopesko/`]] })}
 <main class="inn">
 <h1>Stabile løpesko</h1>
 <p class="ingress">${antall} modeller fra ${merker.length} merker, samlet på ett sted. For deg som overpronerer og vil ha støtte.</p>
@@ -872,7 +872,7 @@ function duellside(data, d) {
   const beskrivelse = `${d.ingress} Se størrelse, bredde, vekt og dropp side om side.`;
   const faq = [[`Hva er forskjellen på ${na} og ${nb}?`, punkter.join(' ')], [`Når bør du velge ${na}?`, d.velgA], [`Når bør du velge ${nb}?`, d.velgB]];
   const sti = `sammenlign/${duellsti(d)}`;
-  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti, faq, brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Sammenlign løpesko', `${ADRESSE}/guide/sammenlign/`], [`${ka} mot ${kb}`, `${ADRESSE}/guide/${sti}`]] })}
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti, faq, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Sammenlign løpesko', `${ADRESSE}/guide/sammenlign/`], [`${ka} mot ${kb}`, `${ADRESSE}/guide/${sti}`]] })}
 <style>
 ${SMTSTIL}</style>
 <main class="inn">
@@ -912,7 +912,7 @@ function sammenlignside(data) {
   const tittel = 'Sammenlign løpesko side om side';
   const beskrivelse = `Velg to eller tre av ${data.length} løpesko og se størrelse, bredde, vekt, dropp og bruk side om side. Tallene er hentet fra merkenes egne sider.`;
   const velger = (x, n) => `<fieldset id="${x}-felt"${x === 'c' ? ' class="lukket"' : ''}><legend>${n}</legend>${x === 'c' ? '<button type="button" id="leggtil">+ Legg til en tredje sko</button>' : ''}<label>Merke<select id="${x}-merke"></select></label><label>Modell<select id="${x}-modell"></select></label>${x === 'c' ? '<button type="button" id="fjern">Fjern sko 3</button>' : ''}</fieldset>`;
-  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'sammenlign/', brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Sammenlign løpesko', `${ADRESSE}/guide/sammenlign/`]] })}
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'sammenlign/', brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Sammenlign løpesko', `${ADRESSE}/guide/sammenlign/`]] })}
 <style>
 .sml fieldset { border: 1.5px solid var(--linje); border-radius: 0; background: var(--kort); padding: 6px 12px 12px; margin: 0; }
 .sml legend { font: 700 15.6px/1 var(--tall); padding: 0 6px; }
@@ -997,7 +997,7 @@ function finnside(data) {
   const valg = (id, navn, alle, liste) => `<label>${navn}<select id="${id}">${alle ? `<option value="">${alle}</option>` : ''}${liste.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('')}</select></label>`;
   const bruk = BRUK.filter(([k, v]) => k && data.some((x) => x.bruk.includes(v))).map(([, v]) => [v, v]);
   const under = UNDERLAG.filter(([k, v]) => k && data.some((x) => x.underlag.includes(v))).map(([, v]) => [v, v]);
-  const side = `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'finn-lopesko/', brod: [['Skoop', `${ADRESSE}/`], ['Skoguider', `${ADRESSE}/guide/`], ['Finn løpesko', `${ADRESSE}/guide/finn-lopesko/`]] })}
+  const side = `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'finn-lopesko/', brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Finn løpesko', `${ADRESSE}/guide/finn-lopesko/`]] })}
 <style>
 ${SKJEMASTIL}.finn .valgene { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
 @media (min-width: 640px) { .finn .valgene { grid-template-columns: 1fr 1fr 1fr; } }
