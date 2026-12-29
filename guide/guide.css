@@ -44,3 +44,5 @@ footer a { color: var(--ink); font-weight: 600; }
 .foto figcaption { margin-top: 6px; font-size: 14px; color: var(--soft); }
 ::placeholder { color: light-dark(#5A6278, #C3CEEE); opacity: 1; }
 .butikkrad { background: light-dark(#EDF1FB, #2B3D7C); border-radius: 20px; padding: 16px 20px; margin: 32px 0 20px; }
+.kilder { color: var(--soft); font-size: 15px; }
+.kilder li:target { color: var(--ink); }
