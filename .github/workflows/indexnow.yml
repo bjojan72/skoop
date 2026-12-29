@@ -1,0 +1,26 @@
+# Sier fra til Bing om nye og endrede sider. Startes bare for hånd, fra Actions-fanen.
+name: Si fra til Bing
+
+on:
+  workflow_dispatch:
+    inputs:
+      fra:
+        description: 'Commit før endringen. Tomt felt betyr hele nettkartet.'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          FRA: ${{ inputs.fra }}
+        run: node scripts/indexnow.js "$FRA" --send
