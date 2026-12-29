@@ -28,6 +28,12 @@
 .gsok span { display: block; font-weight: 600; font-size: 15px; color: var(--soft); margin-bottom: 4px; }
 .gsok input { width: 100%; min-height: 52px; padding: 0 14px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--kort); color: var(--ink); font: 500 17px Sora, sans-serif; }
 .gsok input:focus { outline: 2px solid var(--bane); outline-offset: 1px; }
+.gmeny { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0 0 24px; background: var(--felt); box-shadow: 0 0 0 100vmax var(--felt); clip-path: inset(-1px -100vmax); }
+main.inn > h1:first-child + .ingress:has(+ .gmeny) { margin-bottom: 0; padding-bottom: 20px; }
+.gmeny a { display: flex; align-items: center; min-height: 52px; padding: 8px 14px; border-radius: 16px; background: #315CC6; color: #fff; font-weight: 600; font-size: 15px; line-height: 1.25; text-decoration: none; }
+.gmeny a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (min-width: 640px) { .gmeny { grid-template-columns: repeat(4, 1fr); } }
+.gkat { scroll-margin-top: 80px; }
 .gkat h2 { margin: 28px 0 0; }
 .gkat .kort { margin: 10px 0 0; }
 [hidden] { display: none !important; }
@@ -46,11 +52,17 @@
 <main class="inn">
 <h1>Skoguider</h1>
 <p class="ingress">Slik finner du sko som passer foten din, og får dem til å vare.</p>
+<nav class="gmeny" id="gmeny" aria-label="Guidene etter tema">
+  <a href="#storrelse-og-passform">Størrelse og passform</a>
+  <a href="#velg-sko">Velg riktig sko</a>
+  <a href="#vinter">Vinter</a>
+  <a href="#teknikk-og-stell">Teknikk, knyting og stell</a>
+</nav>
 <figure class="foto topp-foto"><img src="/grafikk/sko-pa-benk.webp" width="1100" height="558" alt="To ulike par løpesko på en trebenk"></figure>
 <label class="gsok"><span>Søk i guider og modeller</span><input id="gsok" type="search" placeholder="piggsko, bred fot, Clifton" autocomplete="off" enterkeyhint="search"></label>
 <p id="gtom" hidden>Ingen treff. Prøv et annet ord, eller se alle guidene under.</p>
 <div id="gmod" class="kort" hidden></div>
-<section class="gkat"><h2>Størrelse og passform</h2>
+<section class="gkat" id="storrelse-og-passform"><h2>Størrelse og passform</h2>
 <div class="kort">
   <a href="omregning/" data-sok="omregning størrelse fra merke til merke nike hoka adidas salomon asics brooks saucony new balance"><b>Fra merke til merke</b><span>44 i Adidas, hva blir det i Hoka? Ferdige svar for åtte merker.</span></a>
   <a href="storrelse/" data-sok="storrelse størrelse merke modell omregning tabell"><b>Størrelsesguider, merke for merke</b><span>25 merker og over 600 modeller: hva merket selv sier om størrelsen, og størrelsen din i andre merker.</span></a>
@@ -62,7 +74,7 @@
   <a href="gnagsar/" data-sok="gnagsår blemmer vannblemme gnager hæl tær fotbue innersåle"><b>Hvor gnager det?</b><span>Stedet på foten forteller hva som er galt med skoen. Årsak og løsning, sted for sted.</span></a>
   <a href="smal-fot/" data-sok="smal narrow 2a glir hæl"><b>Løpesko for smal fot</b><span>Når foten glir i skoen: smale utgaver, knyting og hva du bør unngå.</span></a>
 </div></section>
-<section class="gkat"><h2>Velg riktig sko</h2>
+<section class="gkat" id="velg-sko"><h2>Velg riktig sko</h2>
 <div class="kort">
   <a href="finn-lopesko/" data-sok="finn filter filtrer vekt lett lette dropp plate karbon karbonplate bred"><b>Finn løpesko etter vekt, dropp og plate</b><span>Filtrer over 600 modeller på tallene merkene selv oppgir.</span></a>
   <a href="sammenlign/" data-sok="sammenlign sammenligning mot versus vs forskjell modell vekt dropp bredde"><b>Sammenlign løpesko</b><span>Velg to eller tre modeller og se størrelse, bredde, vekt og dropp side om side.</span></a>
@@ -71,13 +83,13 @@
   <a href="pronasjon/" data-sok="pronasjon underpronasjon supinasjon nøytral stabil støtte overpronerer supinerer"><b>Nøytral, overpronasjon eller underpronasjon?</b><span>Tre typer steg, slitasjen under skoen, og hvilken sko som passer.</span></a>
   <a href="stabile-lopesko/" data-sok="stabil støtte overpronasjon overpronerer pronasjonsstøtte kayano gts plattfot"><b>Stabile løpesko</b><span>Alle modellene samlet, merke for merke, for deg som overpronerer.</span></a>
 </div></section>
-<section class="gkat"><h2>Vinter</h2>
+<section class="gkat" id="vinter"><h2>Vinter</h2>
 <div class="kort">
   <a href="vinterlop/" data-sok="vinter is snø slaps gtx gore-tex vanntett refleks"><b>Løpesko for vinteren</b><span>Is, snø og slaps: piggsko, grovt mønster eller vanntett?</span></a>
   <a href="piggsko/" data-sok="piggsko brodder pigge pigger is glatt icebug"><b>Piggsko, brodder eller pigge skoene selv?</b><span>Tre måter å få feste på is, og hvilken som passer deg.</span></a>
   <a href="vinterstorrelse/" data-sok="vinter størrelse ullsokker kalde tær fryser piggsko halv størrelse"><b>Hvilken størrelse i vintersko?</b><span>Plass til ullsokker uten at skoen blir for stor, og råd mot kalde tær.</span></a>
 </div></section>
-<section class="gkat"><h2>Teknikk, knyting og stell</h2>
+<section class="gkat" id="teknikk-og-stell"><h2>Teknikk, knyting og stell</h2>
 <div class="kort">
   <a href="lopeteknikk/" data-sok="teknikk løpeteknikk skade skader forebygge kne smerte steg stegfrekvens kadens forfot hæl landing styrke beinhinne"><b>Løpeteknikk og skader</b><span>Hva forskningen sier om steget, landingen og hvor fort du kan øke.</span></a>
   <a href="haellas/" data-sok="hællås knyte lisser hæl glir blå tå"><b>Hællås: slik knyter du</b><span>Holder hælen på plass og hindrer at foten glir frem. Fire steg med tegninger.</span></a>
@@ -104,7 +116,7 @@
         a.href = m.u; b.textContent = m.t.split(':')[0]; s.textContent = 'Størrelse og passform for modellen'; a.append(b, s); mod.append(a); treff++;
       }
     }
-    mod.hidden = !mod.children.length; tom.hidden = treff > 0;
+    mod.hidden = !mod.children.length; tom.hidden = treff > 0; document.getElementById('gmeny').hidden = ord.length > 0;
   };
   felt.addEventListener('focus', async () => { if (!indeks) { try { indeks = await (await fetch('sokeindeks.json')).json(); } catch { indeks = []; } vis(); } }, { once: true });
   felt.addEventListener('input', vis);

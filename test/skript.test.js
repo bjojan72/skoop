@@ -48,3 +48,10 @@ test('alle håndskrevne guider har kilder nederst, og hver henvisning peker på 
     assert.ok(kart.includes(`/guide/${g}/</loc><lastmod>${dato}</lastmod>`), `${g} i nettkartet`);
   }
 });
+
+test('menyen øverst i guidene peker på hver kategori, med samme navn', async () => {
+  const h = await readFile(new URL('../guide/index.html', import.meta.url), 'utf8');
+  const meny = [...h.match(/<nav class="gmeny"[\s\S]*?<\/nav>/)[0].matchAll(/href="#([\w-]+)">(.*?)<\/a>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(meny, [...h.matchAll(/<section class="gkat" id="([\w-]+)"><h2>(.*?)<\/h2>/g)].map((m) => [m[1], m[2]]));
+  assert.ok(meny.length >= 4);
+});
