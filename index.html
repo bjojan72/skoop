@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--blaa:#1C44A8;--mork:#14337F;--natt:#0B1020;--bg:light-dark(#fff,#0A1130);--ink:light-dark(#0B1020,#F1F3F8);--soft:light-dark(#4B5670,#B9C4E4);--flate:light-dark(#EDF1FB,#19264F);--lenke:light-dark(#1C44A8,#A9C1FF)}
+:root{color-scheme:light dark;--blaa:#1C44A8;--mork:#315CC6;--natt:#0B1020;--bg:light-dark(#fff,#0A1130);--ink:light-dark(#0B1020,#F1F3F8);--soft:light-dark(#4B5670,#B9C4E4);--flate:light-dark(#EDF1FB,#2B3D7C);--lenke:light-dark(#1C44A8,#A9C1FF)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:400 16px/1.55 Sora,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
 .w{max-width:1160px;margin:0 auto;padding:0 20px}
@@ -31,9 +31,9 @@ h2{font-size:clamp(27px,3.4vw,40px);line-height:1.1;margin:0 0 10px}
 .sp{font-weight:600;font-size:16px;margin:18px 0 8px}
 .to{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
 .felt{display:block;width:100%;background:var(--mork);color:#fff;border:0;border-radius:20px;padding:13px 16px;min-height:78px;position:relative;text-align:left;cursor:pointer}
-.felt small{display:block;font-size:13px;color:#D3DDF7}.felt b{display:block;font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.02em;padding-right:20px;overflow-wrap:anywhere}
+.felt small{display:block;font-size:13px;color:#EAF0FF}.felt b{display:block;font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.02em;padding-right:20px;overflow-wrap:anywhere}
 .felt::after{content:"";position:absolute;right:18px;bottom:25px;width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.felt.tom{background:#fff;color:#0B1020}.felt.tom small{color:#4B5670}.felt:disabled{cursor:default;color:#D3DDF7}
+.felt.tom{background:#fff;color:#0B1020}.felt.tom small{color:#4B5670}.felt:disabled{cursor:default;color:#EAF0FF}
 .valg{display:flex;gap:8px}.valg button{flex:1;min-height:48px;border:0;border-radius:99px;background:var(--mork);color:#fff;font-size:15px;font-weight:600;padding:0 6px;cursor:pointer}
 .valg [aria-pressed=true]{background:#fff;color:#0B1020}
 .fire{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fire label{display:flex;flex-direction:column;justify-content:flex-end;font-weight:600;font-size:15px;line-height:1.3}
@@ -50,7 +50,7 @@ h2{font-size:clamp(27px,3.4vw,40px);line-height:1.1;margin:0 0 10px}
 .du{display:block;color:#1C44A8;font-size:27px;font-weight:700;letter-spacing:-.05em;line-height:1.1;white-space:nowrap}.du small{font-size:.5em;margin-left:2px;letter-spacing:0}.svar li{font-size:13px;line-height:1.3}
 .svar p{font-size:14px;margin:10px 0 0}.svar .tekstknapp{margin-top:4px}
 .ga{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;background:#0B1020;color:#fff;border:0;border-radius:20px;min-height:62px;padding:0 20px;font-size:17px;font-weight:600;cursor:pointer;text-align:left}.ga:hover{background:#fff;color:#0B1020}.ga small{display:block;font-size:14px;font-weight:400;line-height:1.35}.ga span{padding:10px 0;line-height:1.3}.ga.klar svg{transform:rotate(-90deg)}
-.sikrere{--flate:#14337F;--ink:#fff;--soft:#DCE5FB;--lenke:#fff;--bg:#14337F;margin-top:10px;color:#fff}.sikrere summary{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 20px;border-radius:20px;background:var(--mork);font-size:17px;font-weight:600;cursor:pointer;list-style:none}.sikrere summary::-webkit-details-marker{display:none}.sikrere summary::after{content:"+";font-size:27px;font-weight:500;line-height:1}.sikrere[open] summary::after{content:"–"}.sikrere .felter{padding:22px 0 8px}.sikrere .ord button[aria-pressed=true]{color:#0B1020}
+.sikrere{--flate:#315CC6;--ink:#fff;--soft:#DCE5FB;--lenke:#fff;--bg:#315CC6;margin-top:10px;color:#fff}.sikrere summary{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 20px;border-radius:20px;background:var(--mork);font-size:17px;font-weight:600;cursor:pointer;list-style:none}.sikrere summary::-webkit-details-marker{display:none}.sikrere summary::after{content:"+";font-size:27px;font-weight:500;line-height:1}.sikrere[open] summary::after{content:"–"}.sikrere .felter{padding:22px 0 8px}.sikrere .ord button[aria-pressed=true]{color:#0B1020}
 .felter{display:grid;gap:22px 48px}.felter label,.lbl{display:block;font-weight:600;font-size:16px;margin:0}
 .ord{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .ord button{font-weight:600;font-size:15px;line-height:1.2;min-height:46px;padding:8px 17px;border:0;border-radius:99px;background:var(--flate);cursor:pointer}
@@ -59,7 +59,7 @@ h2{font-size:clamp(27px,3.4vw,40px);line-height:1.1;margin:0 0 10px}
 .rader{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.rader li{background:var(--flate);border-radius:18px;padding:13px 17px}
 .liten{font-size:14.5px;color:var(--soft);max-width:46em}main a{color:var(--lenke)}
 .jeg{display:grid;gap:24px;padding-top:44px;padding-bottom:44px}
-.jeg blockquote{margin:0;font-size:clamp(21px,2.4vw,30px);line-height:1.38;font-weight:500;letter-spacing:-.025em}.jeg p{margin:18px 0 0}
+.jeg p{margin:14px 0 0;font-size:18px;max-width:34em}
 .jeg img{width:100%;height:auto;display:block;aspect-ratio:1.25;object-fit:cover;border-radius:28px}
 .liste{padding-bottom:52px}table{border-collapse:collapse;width:100%;margin:14px 0;font-variant-numeric:tabular-nums}
 th{font-size:14px;text-align:right;font-weight:600;color:var(--soft);padding:6px 0 6px 12px}
@@ -67,7 +67,7 @@ td{padding:12px 0 12px 12px;border-top:1px solid light-dark(#D6DDEC,#2C3A6B);tex
 th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:0}td:first-child{font-weight:600}
 .lenker{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}.lenker a{padding:10px 0}
 .gress{background:light-dark(#0B1020,#101A42);color:#fff;padding:44px 0;border-radius:30px 30px 0 0}
-.gress ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}main .gress a{color:#fff}.gress li a{display:block;padding:16px 18px;border-radius:18px;background:light-dark(#1D2639,#1D2B5C);text-decoration:none;font-size:17px;font-weight:600;line-height:1.3}.gress li a:hover{text-decoration:underline}
+.gress ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}main .gress a{color:#fff}.gress li a{display:block;padding:16px 18px;border-radius:18px;background:light-dark(#1D2639,#2B3D7C);text-decoration:none;font-size:17px;font-weight:600;line-height:1.3}.gress li a:hover{text-decoration:underline}
 .apent{display:grid;gap:24px 56px;margin-top:44px;font-size:15.5px}.apent b{display:block;font-size:18px;font-weight:600}.apent p{margin:4px 0 0}
 footer{margin-top:40px;font-size:14.5px}footer a{display:inline-block;padding:6px 0}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;height:min(86dvh,720px);max-height:none;border-radius:28px 28px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0B1020b3}
@@ -80,7 +80,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;height:m
 .ark .valg button{background:var(--flate);color:var(--ink)}.ark .valg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media(max-width:350px){.svar ul{gap:12px 5px}.du{font-size:23px}.svar{padding:16px 14px}.topp nav{gap:7px;font-size:12px}.logo{font-size:23px}}
 @media(min-width:820px){.logo{font-size:36px}.topp{min-height:84px}
-.helt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:48px;align-items:start}.helt .tekst{grid-area:1/1}.helt figure{grid-area:1/2;margin:44px 0 0;background:var(--mork);border-radius:30px;overflow:hidden}.bane figure img{max-height:none;padding:40px 0}
+.helt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:48px;align-items:start}.helt .tekst{grid-area:1/1}.helt figure{grid-area:1/2;margin:44px 0 0;background:#14337F;border-radius:30px;overflow:hidden}.bane figure img{max-height:none;padding:40px 0}
 h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font-size:14px}
 
 .jeg{grid-template-columns:1.25fr .75fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:72px}.gress{padding:64px 0}.gress ol{grid-template-columns:repeat(3,1fr)}.apent{grid-template-columns:1fr 1fr 1fr}}
@@ -132,7 +132,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
 <dialog id="d-sko" aria-labelledby="d-sko-t"><div class="ark"><div class="ho"><h2 id="d-sko-t">Hvilken sko har du?</h2><button type="button" class="lukk">Lukk</button></div><button type="button" class="tekstknapp tilbake" id="p-tilbake" hidden>Alle merker</button><input id="p-sok" type="search" placeholder="Skriv for eksempel Pegasus" aria-label="Søk etter skoen din" autocomplete="off"><div class="rull" id="p-treff"></div></div></dialog>
 <dialog id="d-str" aria-labelledby="d-str-t"><div class="ark"><div class="ho"><h2 id="d-str-t">Størrelsen på lappen</h2><button type="button" class="lukk">Lukk</button></div><div class="valg" id="p-kjonn" role="group" aria-label="Dame eller herre"></div><div class="rull"><div class="net str" id="p-strl"></div></div></div></dialog>
 
-<section class="w jeg"><div><blockquote>«Som løper med bred vrist har jeg flere ganger bestilt løpesko på nett som ikke passet da jeg fikk dem hjem. Størrelsen på lappen sier lite, for merkene er store eller små i størrelsen, og noen har smal tåboks mens andre har god plass.»</blockquote><p><b>Jan Rune</b>, som lager Skoop. <a href="om/">Les hele historien</a></p></div><img src="grafikk/hoka-lapp.webp" width="900" height="900" loading="lazy" alt="Størrelseslappen inni en blå Hoka-sko"></section>
+<section class="w jeg"><div><h2>Størrelsen på lappen sier lite</h2><p>Noen merker er store i størrelsen, andre er små. Noen har smal tåboks, andre har god plass. Derfor regner vi ut fra en sko du vet passer.</p><p><a href="om/">Hvorfor vi lager Skoop</a></p></div><img src="grafikk/hoka-lapp.webp" width="900" height="900" loading="lazy" alt="Størrelseslappen inni en blå Hoka-sko"></section>
 
 <section class="w liste"><h2>Lette sko for asfalt</h2>
   <div id="tab"></div>
