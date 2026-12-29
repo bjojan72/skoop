@@ -75,7 +75,7 @@ ${varianterader(m, priser.butikk, 'h4')}</details></article>`;
   };
   const html = `<section data-hentet="${priser.hentet}">
 <form class="dinsko" id="dinsko" onsubmit="return false"><h2>Hvilken løpesko har du i dag?</h2>
-<div class="fire"><label>Merke<select id="v-merke"></select></label><label>Størrelse på lappen<select id="v-str"></select></label><label>Dame eller herre<select id="v-kjonn"></select></label><label>Hvordan passer den?<select id="v-pass"></select></label></div></form>
+<div class="fire"><label>Merke<select id="v-merke"></select></label><label>Dame eller herre<select id="v-kjonn"></select></label><label style="grid-column:1/-1">Modell<select id="v-modell"></select></label><label>Størrelsen på lappen<select id="v-str"></select></label><label>Hvordan passer den?<select id="v-pass"></select></label></div></form>
 <p id="v-svar" aria-live="polite"></p>
 <div id="prisliste">
 ${inne.map(kort).join('\n')}

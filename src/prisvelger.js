@@ -1,4 +1,5 @@
 // Kjører i nettleseren. Regner ut størrelsen fra skoen løperen har, før vi viser veien til butikken.
+import { fyllModell, fyllStr } from './modellvalg.js';
 import { storrelseIMerke, storrelseForFot, storrelserFor, anbefaling, MERKER_MED_TABELL, MERKENAVN, visEu, LENGDE } from './passform.js';
 
 const LAGRING = 'skoop:valg';
@@ -50,6 +51,7 @@ export function startListe() {
   const liste = $('prisliste'), sko = [...liste.children];
   function tegn() {
     $('v-merke').innerHTML = alt([...(s.merke ? [] : [['', 'Velg merke']]), ...MERKER_MED_TABELL.map((m) => [m, MERKENAVN[m]])], s.merke);
+    fyllModell($('v-modell'), s.merke, s.modell); $('v-modell').disabled = !s.merke;
     $('v-kjonn').innerHTML = alt([['herre', 'Herre'], ['dame', 'Dame']], s.kjonn);
     const l = storrelserFor(s.merke, s.kjonn).filter((x) => x >= 35 && x <= 50); s.str = naermest(l, s.str);
     $('v-str').innerHTML = alt(l.map((n) => [n, visEu(n)]), s.str);
@@ -74,12 +76,12 @@ export function startListe() {
     f(e.target.value); fraFot = false; tegn(); $(id).focus({ preventScroll: true });
     if (!s.merke) return;
     // Samme lagring som på forsiden. Vi legger til, og rører ikke andre valg.
-    const gml = lesValg(), samme = gml.minSko?.merke?.toLowerCase() === s.merke;
-    const minSko = { plager: [], flere: [], ...(gml.minSko || {}), merke: MERKENAVN[s.merke], modell: samme ? gml.minSko.modell || '' : '', str: s.str, passform: s.passform };
-    s.modell = minSko.modell; const a = anbefaling(minSko);
+    const gml = lesValg();
+    const minSko = { plager: [], flere: [], ...(gml.minSko || {}), merke: MERKENAVN[s.merke], modell: s.modell || '', str: s.str, passform: s.passform };
+    const a = anbefaling(minSko);
     try { localStorage.setItem(LAGRING, JSON.stringify({ ...gml, kjonn: s.kjonn, minSko, str: [a.str], bredde: a.bredde, fotCm: null })); } catch {}
   }; };
-  endre('v-merke', (v) => { s.merke = v; s.modell = ''; }); endre('v-kjonn', (v) => { s.kjonn = v; }); endre('v-str', (v) => { s.str = Number(v); }); endre('v-pass', (v) => { s.passform = v; });
+  endre('v-merke', (v) => { s.merke = v; s.modell = ''; }); endre('v-modell', (v) => { s.modell = v; }); endre('v-kjonn', (v) => { s.kjonn = v; }); endre('v-str', (v) => { s.str = Number(v); }); endre('v-pass', (v) => { s.passform = v; });
   // Vi trenger skoen løperen har før vi kan svare. Skoen det ble spurt om, legges øverst med svaret.
   sko.forEach((el) => { for (const k of el.querySelectorAll('.passknapp, .sjekkforst')) k.onclick = () => { spurt = el; tegn(); $('v-svar').innerHTML = `Velg skoen du har i dag, så svarer vi for <b>${el.querySelector('.skonavn').innerHTML}</b>.`; $('dinsko').scrollIntoView({ block: 'start' }); $('v-merke').focus({ preventScroll: true }); }; });
   $('v-alle').onclick = () => { vis = !vis; tegn(); };
@@ -95,10 +97,9 @@ export function startModell() {
   const passer = valg.minSko && (valg.minSko.passform || 'passe') === 'passe' && !valg.minSko.flere?.length;
   if (passer && [...$('k-merke').options].some((o) => o.value === merke)) {
     $('k-merke').value = merke;
-    if (![...$('k-str').options].some((o) => Number(o.value) === valg.minSko.str)) $('k-str').insertAdjacentHTML('beforeend', `<option value="${Number(valg.minSko.str)}">${visEu(Number(valg.minSko.str))}</option>`);
-    $('k-str').value = String(valg.minSko.str); f.dispatchEvent(new Event('change'));
+    fyllModell($('k-modell'), merke, valg.minSko.modell); fyllStr($('k-str'), merke, $('k-kjonn').value, valg.minSko.str); f.dispatchEvent(new Event('change'));
   }
-  const fraSkjema = () => vurder(blokk, storrelseIMerke({ merke: $('k-merke').value, str: Number($('k-str').value), passform: 'passe' }, m, { modell, kjonn: $('k-kjonn').value }), $('k-kjonn').value);
+  const fraSkjema = () => vurder(blokk, storrelseIMerke({ merke: $('k-merke').value, modell: $('k-modell').value, str: Number($('k-str').value), passform: 'passe' }, m, { modell, kjonn: $('k-kjonn').value }), $('k-kjonn').value);
   f.addEventListener('change', fraSkjema);
   const lagret = dinStr(valg, m, modell);
   if (lagret && !passer) vurder(blokk, lagret, valg.kjonn || 'herre'); else if (lagret) fraSkjema();

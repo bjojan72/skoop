@@ -127,6 +127,7 @@
   .minsko summary { font-weight: 600; cursor: pointer; min-height: 28px; }
   .minsko .hjelp { color: var(--soft); font-size: 15px; margin: 8px 0 10px; }
   .minsko .felt { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .minsko .felt .hel, .minsko .felt .hel select { width: 100%; max-width: none; flex: 1 0 100%; }
   .minsko label { display: grid; gap: 4px; font-size: 14px; color: var(--soft); }
   .minsko input { min-height: 44px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--linje); border-radius: 0; padding: 0 10px; width: 200px; }
   .minsko select { min-height: 44px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--linje); border-radius: 0; padding: 0 10px; min-width: 130px; }
@@ -277,8 +278,9 @@
     <summary id="ms-tittel">Finn størrelsen din ut fra løpesko du har</summary>
     <p class="hjelp">Fortell oss om et par du løper i nå. Da regner vi ut hvilken størrelse og passform du bør se etter.</p>
     <div class="felt">
-      <label>Merke<select id="ms-merke"></select></label>
-      <label>Størrelse<select id="ms-str"></select></label>
+      <label class="hel">Merke<select id="ms-merke"></select></label>
+      <label class="hel">Modell<select id="ms-modell"></select></label>
+      <label class="hel">Størrelsen på lappen<select id="ms-str"></select></label>
     </div>
     <div class="lbl">Hvordan passer de?</div>
     <div class="rad" id="ms-passform"></div>
@@ -337,7 +339,8 @@
 </main>
 
 <script type="module">
-import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, modellAvvik, MERKER_MED_TABELL, UTEN_OMREGNING, MERKENAVN, visEu, breddeForFot, merkeliste } from '../src/passform.js';
+import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, storrelserFor, avvikFor, MERKER_MED_TABELL, UTEN_OMREGNING, MERKENAVN, visEu, breddeForFot, merkeliste } from '../src/passform.js';
+  import { fyllModell } from '../src/modellvalg.js';
   import { STEG, STOTTE_FOR_STEG, STEGTEKST, UNDERLAG, BRUK } from '../src/data/modeller.js';
 {
   const LAGRING = 'skoop:valg';
@@ -478,7 +481,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     const str = eu != null ? visEu(eu) : a ? visStr(a.str) : null;
     if (str == null) return '';
     const bred = a?.bredde === 'bred' ? (t.bredde === 'bred' ? '' : ' · se etter Wide-utgave') : '';
-    const just = eu != null && modellAvvik(merke, t.tittel, valg.kjonn) ? ' · justert for modellen' : '';
+    const just = eu != null && avvikFor(valg.fotCm ? null : valg.minSko, merke, t.tittel, valg.kjonn) ? ' · justert for modellen' : '';
     return `<div class="dinstr">Din størrelse her: <b>${eu != null ? ca : ''}${esc(str)}</b>${esc(just)}${esc(bred)}</div>`;
   }
 
@@ -639,11 +642,18 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   if (ms.passform === 'vrist') { ms.passform = 'passe'; if (!ms.plager.includes('vrist')) ms.plager.push('vrist'); }
   $('profil-endre').onclick = () => { $('minsko').open = true; $('minsko').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const fyll = (el, liste, valgt) => { el.innerHTML = liste.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(valgt) ? ' selected' : ''}>${esc(t)}</option>`).join(''); };
+  const naerStr = (merke, n) => (MERKER_MED_TABELL.includes(merke.toLowerCase()) ? storrelserFor(merke.toLowerCase(), valg.kjonn).reduce((a, x) => (Math.abs(x - n) < Math.abs(a - n) ? x : a)) : Math.round(n * 2) / 2);
+  // Bare størrelser merket lager. En størrelse som alt er lagret, beholdes i listen.
+  const strI = (merke) => {
+    const l = MERKER_MED_TABELL.includes(merke.toLowerCase()) ? storrelserFor(merke.toLowerCase(), valg.kjonn).filter((n) => n >= 35 && n <= 50) : msStr;
+    return l.some((n) => Math.abs(n - ms.str) < 0.05) ? l.map((n) => (Math.abs(n - ms.str) < 0.05 ? ms.str : n)) : [...l, ms.str].sort((a, b) => a - b);
+  };
   function tegnMinSko() {
     const sett = new Map(); for (const m of [...MERKER, ...data.tilbud.map((t) => t.merke).filter(Boolean)]) if (!sett.has(m.toLowerCase())) sett.set(m.toLowerCase(), m);
     const merker = [...sett.values()].sort((a, b) => a.localeCompare(b, 'nb'));
     fyll($('ms-merke'), [['', 'Velg merke'], ...merker.map((m) => [m, m]), ['annet', 'Annet merke']], ms.merke);
-    fyll($('ms-str'), (msStr.includes(ms.str) ? msStr : [...msStr, ms.str].sort((a, b) => a - b)).map((n) => [n, visEu(n)]), ms.str);
+    fyllModell($('ms-modell'), ms.merke, ms.modell); $('ms-modell').disabled = !ms.merke || ms.merke === 'annet';
+    fyll($('ms-str'), strI(ms.merke).map((n) => [n, visEu(n)]), ms.str);
     knapper($('ms-passform'), 'fane', LENGDE, (v) => ms.passform === v, (v) => { ms.passform = v; bruk(); });
     knapper($('ms-plager'), 'fane', PLAGER.map(([v, t]) => [v, t]), (v) => ms.plager.includes(v), (v) => { ms.plager = ms.plager.includes(v) ? ms.plager.filter((x) => x !== v) : [...ms.plager, v]; bruk(); });
     $('ms-tips').textContent = PLAGETIPS;
@@ -691,7 +701,8 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     valg.breddeCm = cm >= 7 && cm <= 14 ? cm : null; lagre(); tegnMinSko();
   };
   // Ekstra sko fra forsiden vises ikke i dette skjemaet. Bytter brukeren sko her, skal de ikke styre svaret i det skjulte.
-  $('ms-merke').onchange = (e) => { ms.merke = e.target.value; ms.flere = []; if (ms.passform) { bruk(); lagre(); tegn(); } };
+  $('ms-merke').onchange = (e) => { ms.merke = e.target.value; ms.modell = ''; ms.flere = []; ms.str = naerStr(ms.merke, ms.str); tegnMinSko(); if (ms.passform) { bruk(); lagre(); tegn(); } };
+  $('ms-modell').onchange = (e) => { ms.modell = e.target.value; if (ms.passform) { bruk(); lagre(); tegn(); } };
   $('ms-str').onchange = (e) => { ms.str = Number(e.target.value); ms.flere = []; if (ms.passform) { bruk(); lagre(); tegn(); } };
 
   fetch('tilbud.json').then((r) => r.json()).then(async (d) => {

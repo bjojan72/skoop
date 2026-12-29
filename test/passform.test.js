@@ -322,7 +322,7 @@ test('Modellsidene sier ikke at merket anbefaler en justering som kommer fra en 
   const les = (s) => readFile(new URL(`../guide/storrelse/hoka/${s}/index.html`, import.meta.url), 'utf8');
   for (const s of ['mach-6', 'mach-x-3', 'tecton-x-3']) { const h = await les(s); assert.ok(h.includes('fordi en norsk forhandler anbefaler') && !h.includes('fordi Hoka anbefaler'), s); }
   assert.ok((await les('mach-7')).includes('fordi Hoka anbefaler'));
-  for (const s of ['clifton-10', 'arahi-8']) { const h = await les(s); assert.ok(h.includes('sizing-information') && !h.includes('Vi har ikke funnet noe eget størrelsesråd') && h.includes('fordi Hoka anbefaler'), s); }
+  for (const s of ['clifton-10', 'arahi-8']) { const h = await les(s); assert.ok(h.includes('sizing-information') && !h.includes('Vi har ikke funnet noe eget størrelsesråd') && /ny hos Hoka/.test(h) && !h.includes('fordi Hoka anbefaler'), s); }
 });
 
 test('Små i størrelsen: siden følger merkenes egne råd, og blander ikke små og store', async () => {
@@ -608,4 +608,33 @@ test('Butikkmodellene: nye merker, riktig modell og egen side fra prislisten', a
   assert.deepEqual(finnModell({ merke: 'Salming', navn: 'Salming Greyhound Herre', kategori: '' }), { egen: false, navn: 'Salming Greyhound' });
   const navn = new Set(MODELLKATALOG.map((r) => `${r.merke} ${r.modell}`));
   for (const m of JSON.parse(await readFile(new URL('../data/butikkpriser.json', import.meta.url), 'utf8')).modeller) assert.equal(m.egen, navn.has(m.navn), m.navn);
+});
+
+test('fra merke til merke: hvert par har én side, og svaret er det samme som på forsiden', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const { storrelseIMerke, visEu } = await import('../src/passform.js');
+  const rot = new URL('../guide/omregning/', import.meta.url);
+  const par = (await readdir(rot, { withFileTypes: true })).filter((x) => x.isDirectory()).map((x) => x.name);
+  assert.equal(par.length, 28);
+  const side = await readFile(new URL('adidas-og-salomon/index.html', rot), 'utf8');
+  const r = storrelseIMerke({ merke: 'adidas', str: 44, passform: 'passe' }, 'salomon', { kjonn: 'herre' });
+  assert.ok(side.includes(`44 i Adidas blir ${visEu(r.eu)} i Salomon`));
+  // Modellen skal kunne velges på begge sidene, både den du har og den du vil ha.
+  assert.ok(side.includes('id="k-modell"') && side.includes('id="k-ny"') && side.includes('Speedcross 6'));
+  const kart = await readFile(new URL('../sitemap.xml', import.meta.url), 'utf8');
+  for (const x of par) { assert.ok(kart.includes(`/guide/omregning/${x}/`), x); assert.doesNotMatch(await readFile(new URL(`${x}/index.html`, rot), 'utf8'), /undefined|NaN|null i /); }
+});
+
+test('alle steder man velger skoen man har, kan man også velge modellen', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const les = (f) => readFile(new URL(`../${f}`, import.meta.url), 'utf8');
+  for (const [f, id] of [['sok/index.html', 'ms-modell'], ['guide/priser/index.html', 'v-modell'], ['guide/storrelse/hoka/clifton-10/index.html', 'k-modell'], ['guide/omregning/adidas-og-salomon/index.html', 'k-modell']]) assert.ok((await les(f)).includes(`id="${id}"`), f);
+  assert.ok((await les('index.html')).includes('Hvilken modell fra'));
+});
+test('Hokas endrede damemodeller: ny hos Hoka får vanlig størrelse, Hoka-brukere en halv ned', async () => {
+  const { storrelseIMerke } = await import('../src/passform.js');
+  const i = (merke, modell, mer = {}) => storrelseIMerke({ merke, str: 38 + 2 / 3, passform: 'passe', ...mer }, 'hoka', { modell, kjonn: 'dame' }).eu;
+  assert.equal(i('adidas', 'Clifton 10'), i('adidas', ''));
+  assert.ok(i('hoka', 'Clifton 10') < i('hoka', ''));
+  assert.ok(i('adidas', 'Clifton 10', { flere: [{ merke: 'Hoka', str: 38 + 2 / 3, passform: 'passe' }] }) < i('adidas', ''));
 });

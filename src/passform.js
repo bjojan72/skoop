@@ -124,18 +124,29 @@ export function fotFraSko(minSko, kjonn) {
   return { mm: bruk.reduce((sum, x) => sum + x.mm, 0) / bruk.length, anslag: !sikre.length, antall: alle.length };
 }
 
+/**
+ * Avviket som gjelder for akkurat denne løperen. Hoka har endret EU-størrelsene på noen damemodeller:
+ * den som bruker Hoka fra før, går en halv ned, og den som er ny hos Hoka, velger vanlig størrelse.
+ */
+export function avvikFor(minSko, merke, modell, kjonn) {
+  const halve = modellAvvik(merke, modell, kjonn);
+  if (halve < 0 && kjonn === 'dame' && merke?.toLowerCase() === 'hoka' && !brukerHoka(minSko)) return 0;
+  return halve;
+}
+const brukerHoka = (s) => Boolean(s?.hokaFraFor || [s, ...(s?.flere ?? [])].some((x) => x?.merke?.toLowerCase() === 'hoka'));
+
 export function storrelseIMerke(minSko, malMerke, { modell, kjonn } = {}) {
   if (minSko?.fotMm == null && minSko?.flere?.length) {
     const f = fotFraSko(minSko, kjonn);
     if (!f) return null;
-    const r = storrelseIMerke({ fotMm: f.mm, passform: 'passe' }, malMerke, { modell, kjonn });
+    const r = storrelseIMerke({ fotMm: f.mm, passform: 'passe', hokaFraFor: brukerHoka(minSko) }, malMerke, { modell, kjonn });
     return r && { ...r, anslag: r.anslag || f.anslag };
   }
   const fot = minSko?.fotMm ?? fotlengde(minSko?.merke, minSko?.str, kjonn);
   const tabell = FOTLENGDE[malMerke?.toLowerCase()];
   if (fot == null || !tabell || (kjonn === 'dame' && tabell.bareHerre)) return null;
   const halve = (minSko.passform === 'liten' ? 1 : minSko.passform === 'stor' ? -1 : 0)
-    - modellAvvik(minSko.merke, minSko.modell, kjonn) + modellAvvik(malMerke, modell, kjonn);
+    - modellAvvik(minSko.merke, minSko.modell, kjonn) + avvikFor(minSko, malMerke, modell, kjonn);
   const mal = fot + halve * HALV_MM;
   const [eu, mm] = Object.entries((kjonn === 'dame' && tabell.dame) || tabell.mm).map(([k, v]) => [Number(k), v])
     .reduce((best, x) => (Math.abs(x[1] - mal) < Math.abs(best[1] - mal) - 0.01 ? x : best));
