@@ -322,6 +322,7 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
+<meta name="theme-color" content="#132A6B" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#1C44A8">
 <link rel="stylesheet" href="/topp.css">
 <style>

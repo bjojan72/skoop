@@ -95,6 +95,7 @@ function hode({ tittel, beskrivelse, sti, brod, faq, mappe = 'guide/storrelse/' 
 <link rel="stylesheet" href="/topp.css">
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
+<meta name="theme-color" content="#132A6B" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#1C44A8">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Skoop">

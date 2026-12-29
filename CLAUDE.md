@@ -28,7 +28,7 @@ Når noe større er ferdig, oppdaterer du `docs/OVERLEVERING.md` uten å bli bed
 - Alle guider skal ha en seksjon «Kilder» nederst, med lenker. Kilden leses før den brukes, og forbehold tas med. Bygger guiden på egne erfaringer eller egen utregning, står det der.
 
 ## Design
-- Eget uttrykk: hvit topp, blått felt #1C44A8 bak tittelen, Sora i alt (også logoen, med blå og grønn o). Lyse flater #EDF1FB med runde hjørner (16 til 28 px), ingen rammer eller skygger. Mørkt #0B1020 på valgte knapper og store felt. Gult finnes bare i bildet av skoen, aldri som flatefarge. Rødt brukes bare når noe er feil. Ingen pynteikoner. Egne bilder. Felles stil i `topp.css`, forsiden har sin i `index.html`.
+- Eget uttrykk: hvit topp, blått felt #1C44A8 bak tittelen, Sora i alt (også logoen, med blå og grønn o). Lyse flater #EDF1FB med runde hjørner (16 til 28 px), ingen rammer eller skygger. Mørkt #0B1020 på valgte knapper og store felt. Gult finnes bare i bildet av skoen, aldri som flatefarge. Rødt brukes bare når noe er feil. Ingen pynteikoner. Egne bilder. Felles stil i `topp.css`, forsiden har sin i `index.html`. I mørk visning har menyen og det blå feltet samme dype blå, #132A6B, og nettleserlinjen følger med.
 - Kopier aldri utseendet til andre tjenester (for eksempel Ånden på norwaydeals.no). Like enkelt, men vårt eget.
 - Lys og mørk modus, test på 390 px bredde før publisering.
 

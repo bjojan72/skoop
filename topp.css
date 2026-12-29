@@ -3,14 +3,15 @@
 :root {
   --bg: light-dark(#fff, #0A1130) !important; --ink: light-dark(#0B1020, #F1F3F8) !important; --soft: light-dark(#4B5670, #B9C4E4) !important;
   --kort: light-dark(#EDF1FB, #2B3D7C) !important; --flate: light-dark(#EDF1FB, #2B3D7C); --linje: light-dark(#D6DDEC, #2C3A6B) !important;
-  --felt: #1C44A8; --lenke: light-dark(#1C44A8, #A9C1FF); --natt: light-dark(#0B1020, #101A42);
+  --felt: light-dark(#1C44A8, #132A6B); --lenke: light-dark(#1C44A8, #A9C1FF); --natt: light-dark(#0B1020, #101A42);
 }
 body { font-family: Sora, system-ui, sans-serif; line-height: 1.6; }
 h1, h2, h3 { font-weight: 700 !important; letter-spacing: -.035em; text-wrap: balance; }
 main h2 { line-height: 1.2; }
 
 /* Toppen */
-.toppbar { background: var(--bg); color: var(--ink); }
+/* I mørk visning har menyen samme dype blå som feltet under, så toppen er én flate. */
+.toppbar { background: light-dark(#fff, #132A6B); color: var(--ink); }
 .toppbar .inn { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 66px; padding: 0 20px; }
 .toppbar .logo { font: 800 27px/1.4 Sora, system-ui, sans-serif; letter-spacing: -.06em; color: var(--ink); text-decoration: none; margin: 0; }
 .toppbar .logo .o1 { color: light-dark(#1C44A8, #8FAEFF); } .toppbar .logo .o2 { color: light-dark(#0B7A66, #6FD9C4); }
