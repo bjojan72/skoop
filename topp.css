@@ -1,9 +1,9 @@
 /* Felles uttrykk for alle undersider, likt forsiden: hvit topp, blått tittelfelt, Sora og runde, lyse flater uten rammer.
    Lastes sist. Regler med «main» foran går også foran stilen som ligger inne på den enkelte siden. */
 :root {
-  --bg: light-dark(#fff, #10131A) !important; --ink: light-dark(#0B1020, #F1F3F8) !important; --soft: light-dark(#4B5670, #AEB7CB) !important;
-  --kort: light-dark(#EDF1FB, #1C2230) !important; --flate: light-dark(#EDF1FB, #1C2230); --linje: light-dark(#D6DDEC, #333B4D) !important;
-  --felt: light-dark(#1C44A8, #17337A); --lenke: light-dark(#1C44A8, #A9C1FF); --natt: light-dark(#0B1020, #191F2C);
+  --bg: light-dark(#fff, #0A1130) !important; --ink: light-dark(#0B1020, #F1F3F8) !important; --soft: light-dark(#4B5670, #B9C4E4) !important;
+  --kort: light-dark(#EDF1FB, #19264F) !important; --flate: light-dark(#EDF1FB, #19264F); --linje: light-dark(#D6DDEC, #2C3A6B) !important;
+  --felt: #1C44A8; --lenke: light-dark(#1C44A8, #A9C1FF); --natt: light-dark(#0B1020, #101A42);
 }
 body { font-family: Sora, system-ui, sans-serif; line-height: 1.6; }
 h1, h2, h3 { font-weight: 700 !important; letter-spacing: -.035em; text-wrap: balance; }
@@ -58,7 +58,7 @@ main :is(.kalk, .minsko, .boks, fieldset) :is(select, input:not([type=checkbox])
 main .dinsko select { background-color: #fff !important; }
 /* Et valgfelt skal se ut som noe man kan trykke på: egen flate og pil. */
 main select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 34px !important; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%) !important; background-size: 7px 7px !important; background-position: right 21px center, right 14px center !important; background-repeat: no-repeat !important; }
-main option { background: light-dark(#fff, #1C2230); color: var(--ink); }
+main option { background: light-dark(#fff, #19264F); color: var(--ink); }
 main .sml button, main .vs, main .fane, main .nullstill, main .brikke { border: 0; border-radius: 99px; background: var(--flate); color: var(--ink); }
 main button[aria-pressed="true"] { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--bg) !important; } main button[aria-pressed="true"] small { color: inherit !important; }
 

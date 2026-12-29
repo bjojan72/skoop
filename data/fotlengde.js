@@ -5,7 +5,7 @@
 import { STORRELSESTABELLER } from './storrelsestabeller.js';
 
 // Anslått fotlengde for merker som ikke oppgir den selv. Amerikanske størrelser bygger på Brannock-standarden:
-// herre US = 3 × fotlengde i tommer − 22. Formelen treffer de offisielle fotlengdene til Nike, adidas og Hoka
+// herre US = 3 × fotlengde i tommer − 22. Formelen treffer de offisielle fotlengdene til Nike, Adidas og Hoka
 // innenfor 1,5 mm (US 9: 26,25 cm mot 26,2, 26,3 og 26,4). `dameTillegg` er hvor mye dame-US ligger over herre-US
 // hos merket (1,5 hos New Balance). Resultatet er et anslag og merkes slik i omregneren.
 function fraUs(tilEu, dameTillegg) {
@@ -186,7 +186,7 @@ export const FOTLENGDE = {
     dame: { 36: 210, 36.5: 215, 37: 220, 37.5: 225, 38: 230, 38.5: 235, 39: 240, 40: 245, 40.5: 250, 41: 255, 42: 260, 42.5: 265, 43: 270, 44: 280 },
   },
   adidas: {
-    // Kilde: adidas.com «Size Guide», Men's and women's adidas footwear sizing, «Heel-toe» i cm. Sjekket 21.12.2026.
+    // Kilde: adidas.com «Size Guide», Men's and women's Adidas footwear sizing, «Heel-toe» i cm. Sjekket 21.12.2026.
     // Samme tabell for herre og dame. JP-raden er skostørrelse, ikke fotlengde, og brukes ikke.
     kilde: 'adidas sin offisielle størrelsestabell',
     mm: {

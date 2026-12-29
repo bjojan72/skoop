@@ -75,7 +75,7 @@ export function startListe() {
     if (!s.merke) return;
     // Samme lagring som på forsiden. Vi legger til, og rører ikke andre valg.
     const gml = lesValg(), samme = gml.minSko?.merke?.toLowerCase() === s.merke;
-    const minSko = { plager: [], flere: [], ...(gml.minSko || {}), merke: MERKENAVN[s.merke] === 'adidas' ? 'Adidas' : MERKENAVN[s.merke], modell: samme ? gml.minSko.modell || '' : '', str: s.str, passform: s.passform };
+    const minSko = { plager: [], flere: [], ...(gml.minSko || {}), merke: MERKENAVN[s.merke], modell: samme ? gml.minSko.modell || '' : '', str: s.str, passform: s.passform };
     s.modell = minSko.modell; const a = anbefaling(minSko);
     try { localStorage.setItem(LAGRING, JSON.stringify({ ...gml, kjonn: s.kjonn, minSko, str: [a.str], bredde: a.bredde, fotCm: null })); } catch {}
   }; };

@@ -43,7 +43,7 @@ test('kjønn og merke ryddes', () => {
   assert.equal(finnKjonn('male', ''), 'herre');
   assert.equal(finnKjonn('', "women's ghost 16"), 'dame');
   assert.equal(normaliserMerke('Hoka One One'), 'HOKA');
-  assert.equal(normaliserMerke('adidas Performance'), 'adidas');
+  assert.equal(normaliserMerke('adidas Performance'), 'Adidas');
 });
 
 test('priser i ulike format blir hele kroner', () => {

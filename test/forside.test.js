@@ -18,3 +18,10 @@ test('priser eldre enn fire dager vises ikke', () => {
   assert.equal(ferske({ hentet: '2026-12-28' }, Date.parse('2026-12-30')), true);
   assert.equal(ferske({ hentet: '2026-12-28' }, Date.parse('2027-01-03')), false);
 });
+test('merkene i svaret på forsiden står én gang hver, og hele lagerlisten vises ikke der', async () => {
+  const side = await readFile('index.html', 'utf8');
+  const { MERKER_MED_TABELL } = await import('../src/passform.js');
+  const forst = JSON.parse(side.match(/const FORST = (\[.*?\]);/)[1].replaceAll("'", '"'));
+  for (const m of forst) assert.ok(MERKER_MED_TABELL.includes(m), m);
+  assert.ok(!side.includes('id="p-liste"'));
+});

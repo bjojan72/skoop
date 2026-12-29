@@ -2,9 +2,9 @@
 // De får pris og lager på guide/priser/, men egen modellside først når navnet også står i data/modellkatalog.js.
 // [mønster i butikkens navn, navnet vi viser]. Første treff gjelder, og listen går foran treff i katalogen.
 export const BUTIKKMODELLER = [
-  [/adidas pureboost 5/i, 'adidas Pureboost 5'],
-  [/adidas questar 3/i, 'adidas Questar 3'],
-  [/adidas supernova stride 2/i, 'adidas Supernova Stride 2'],
+  [/adidas pureboost 5/i, 'Adidas Pureboost 5'],
+  [/adidas questar 3/i, 'Adidas Questar 3'],
+  [/adidas supernova stride 2/i, 'Adidas Supernova Stride 2'],
   [/altra timp 5 gtx/i, 'Altra Timp 5 GTX'],
   [/altra fwd experience/i, 'Altra FWD Experience'],
   [/altra outroad 3/i, 'Altra Outroad 3'],

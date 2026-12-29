@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--blaa:light-dark(#1C44A8,#17337A);--mork:light-dark(#14337F,#0F245A);--natt:#0B1020;--bg:light-dark(#fff,#10131A);--ink:light-dark(#0B1020,#F1F3F8);--soft:light-dark(#4B5670,#AEB7CB);--flate:light-dark(#EDF1FB,#1C2230);--lenke:light-dark(#1C44A8,#A9C1FF)}
+:root{color-scheme:light dark;--blaa:#1C44A8;--mork:#14337F;--natt:#0B1020;--bg:light-dark(#fff,#0A1130);--ink:light-dark(#0B1020,#F1F3F8);--soft:light-dark(#4B5670,#B9C4E4);--flate:light-dark(#EDF1FB,#19264F);--lenke:light-dark(#1C44A8,#A9C1FF)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:400 16px/1.55 Sora,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
 .w{max-width:1160px;margin:0 auto;padding:0 20px}
@@ -49,34 +49,31 @@ h2{font-size:clamp(27px,3.4vw,40px);line-height:1.1;margin:0 0 10px}
 .svar ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
 .du{display:block;color:#1C44A8;font-size:27px;font-weight:700;letter-spacing:-.05em;line-height:1.1;white-space:nowrap}.du small{font-size:.5em;margin-left:2px;letter-spacing:0}.svar li{font-size:13px;line-height:1.3}
 .svar p{font-size:14px;margin:10px 0 0}.svar .tekstknapp{margin-top:4px}
-.ga{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;background:#0B1020;color:#fff;border:0;border-radius:20px;min-height:62px;padding:0 20px;font-size:17px;font-weight:600;cursor:pointer;text-align:left}.ga:hover{background:#fff;color:#0B1020}
-.skoene{background:var(--bg);padding:34px 0 20px}.skoene p{margin:0 0 16px;color:var(--soft);font-size:15px}
-#p-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:10px}
-.sko{background:var(--flate);border-radius:20px;padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none}.sko b{display:block;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.01em}.sko:hover b{text-decoration:underline}.sko span{font-size:14px;color:var(--soft)}.sko em{font-style:normal;background:#1C44A8;color:#fff;border-radius:14px;padding:9px 13px;font-weight:700;font-size:17px;white-space:nowrap}
-.mer{padding-top:44px;padding-bottom:20px}.mer>p{margin:0 0 24px;max-width:36em}
+.ga{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;background:#0B1020;color:#fff;border:0;border-radius:20px;min-height:62px;padding:0 20px;font-size:17px;font-weight:600;cursor:pointer;text-align:left}.ga:hover{background:#fff;color:#0B1020}.ga small{display:block;font-size:14px;font-weight:400;line-height:1.35}.ga span{padding:10px 0;line-height:1.3}.ga.klar svg{transform:rotate(-90deg)}
+.sikrere{--flate:#14337F;--ink:#fff;--soft:#DCE5FB;--lenke:#fff;--bg:#14337F;margin-top:10px;color:#fff}.sikrere summary{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 20px;border-radius:20px;background:var(--mork);font-size:17px;font-weight:600;cursor:pointer;list-style:none}.sikrere summary::-webkit-details-marker{display:none}.sikrere summary::after{content:"+";font-size:27px;font-weight:500;line-height:1}.sikrere[open] summary::after{content:"–"}.sikrere .felter{padding:22px 0 8px}.sikrere .ord button[aria-pressed=true]{color:#0B1020}
 .felter{display:grid;gap:22px 48px}.felter label,.lbl{display:block;font-weight:600;font-size:16px;margin:0}
 .ord{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .ord button{font-weight:600;font-size:15px;line-height:1.2;min-height:46px;padding:8px 17px;border:0;border-radius:99px;background:var(--flate);cursor:pointer}
 .ord button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.ord button[aria-pressed=true]::before{content:"✓ "}
-.ekstra{background:none;padding:10px 0 4px}.ekstra .rad{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}.ekstra .rad :nth-child(3){grid-column:1/-1}.ekstra select{padding:0 26px 0 12px;font-size:16px;background-position:right 15px center,right 8px center}.ekstrahode{display:flex;justify-content:space-between;align-items:center}
+.ekstra{background:none;padding:10px 0 4px}.ekstra .rad{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}.ekstra .rad select{grid-column:1/-1;margin:0}.ekstra select{padding:0 26px 0 12px;font-size:16px;background-position:right 15px center,right 8px center}.ekstrahode{display:flex;justify-content:space-between;align-items:center}
 .rader{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.rader li{background:var(--flate);border-radius:18px;padding:13px 17px}
-.liten{font-size:14.5px;color:var(--soft);max-width:46em}main a:not(.sko){color:var(--lenke)}
+.liten{font-size:14.5px;color:var(--soft);max-width:46em}main a{color:var(--lenke)}
 .jeg{display:grid;gap:24px;padding-top:44px;padding-bottom:44px}
 .jeg blockquote{margin:0;font-size:clamp(21px,2.4vw,30px);line-height:1.38;font-weight:500;letter-spacing:-.025em}.jeg p{margin:18px 0 0}
 .jeg img{width:100%;height:auto;display:block;aspect-ratio:1.25;object-fit:cover;border-radius:28px}
 .liste{padding-bottom:52px}table{border-collapse:collapse;width:100%;margin:14px 0;font-variant-numeric:tabular-nums}
 th{font-size:14px;text-align:right;font-weight:600;color:var(--soft);padding:6px 0 6px 12px}
-td{padding:12px 0 12px 12px;border-top:1px solid light-dark(#D6DDEC,#333B4D);text-align:right;white-space:nowrap}td small{display:block;font-size:13.5px;color:var(--soft)}
+td{padding:12px 0 12px 12px;border-top:1px solid light-dark(#D6DDEC,#2C3A6B);text-align:right;white-space:nowrap}td small{display:block;font-size:13.5px;color:var(--soft)}
 th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:0}td:first-child{font-weight:600}
 .lenker{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}.lenker a{padding:10px 0}
-.gress{background:light-dark(#0B1020,#191F2C);color:#fff;padding:44px 0;border-radius:30px 30px 0 0}
-.gress ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}main .gress a{color:#fff}.gress li a{display:block;padding:16px 18px;border-radius:18px;background:light-dark(#1D2639,#283044);text-decoration:none;font-size:17px;font-weight:600;line-height:1.3}.gress li a:hover{text-decoration:underline}
+.gress{background:light-dark(#0B1020,#101A42);color:#fff;padding:44px 0;border-radius:30px 30px 0 0}
+.gress ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}main .gress a{color:#fff}.gress li a{display:block;padding:16px 18px;border-radius:18px;background:light-dark(#1D2639,#1D2B5C);text-decoration:none;font-size:17px;font-weight:600;line-height:1.3}.gress li a:hover{text-decoration:underline}
 .apent{display:grid;gap:24px 56px;margin-top:44px;font-size:15.5px}.apent b{display:block;font-size:18px;font-weight:600}.apent p{margin:4px 0 0}
 footer{margin-top:40px;font-size:14.5px}footer a{display:inline-block;padding:6px 0}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;height:min(86dvh,720px);max-height:none;border-radius:28px 28px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0B1020b3}
 .ark{height:100%;display:flex;flex-direction:column;padding:20px 16px 0}.ark h2{font-size:23px;letter-spacing:-.03em;margin:0;line-height:1.2}.ho{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 4px 12px}
-.lukk{background:var(--flate);border:0;border-radius:99px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;cursor:pointer}
-#p-sok{width:100%;height:58px;border:2.5px solid var(--lenke);border-radius:18px;padding:0 16px;font-size:17px;background:var(--bg)}
+.tilbake{padding:0 4px 8px;margin:0;color:var(--lenke)}.lukk{background:var(--flate);border:0;border-radius:99px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;cursor:pointer}
+#p-sok::placeholder{color:var(--soft);opacity:1}#p-sok{width:100%;height:58px;border:2.5px solid var(--lenke);border-radius:18px;padding:0 16px;font-size:17px;background:var(--bg)}
 .rull{overflow:auto;flex:1;padding:14px 3px 28px}.net{display:grid;grid-template-columns:1fr 1fr;gap:8px}.net button,.rad1{min-height:56px;border:0;border-radius:16px;background:var(--flate);padding:8px 16px;font-size:16.5px;font-weight:600;text-align:left;cursor:pointer}
 .net.str{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.net.str button{text-align:center;padding:4px}.net [aria-pressed=true]{background:#1C44A8;color:#fff}
 .rad1{display:block;width:100%;margin-bottom:7px}.rad1 span{display:block;font-size:13.5px;font-weight:400;color:var(--soft)}
@@ -85,7 +82,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;height:m
 @media(min-width:820px){.logo{font-size:36px}.topp{min-height:84px}
 .helt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:48px;align-items:start}.helt .tekst{grid-area:1/1}.helt figure{grid-area:1/2;margin:44px 0 0;background:var(--mork);border-radius:30px;overflow:hidden}.bane figure img{max-height:none;padding:40px 0}
 h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font-size:14px}
-.skoene{padding-top:48px}.mer{padding-top:64px}.felter{grid-template-columns:1fr 1fr}
+
 .jeg{grid-template-columns:1.25fr .75fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:72px}.gress{padding:64px 0}.gress ol{grid-template-columns:repeat(3,1fr)}.apent{grid-template-columns:1fr 1fr 1fr}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
@@ -107,7 +104,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
   <nav aria-label="Hovedmeny"><a href="/sok/">Størrelse</a><a href="/guide/finn-lopesko/">Alle sko</a><a href="/guide/">Guider</a><a href="/om/">Om</a></nav></div></header>
 <main>
 <section class="bane"><div class="w bunn helt">
-  <figure><img src="grafikk/gul-sko.webp" width="816" height="629" fetchpriority="high" alt="Gul løpesko fra adidas, sett fra siden"></figure>
+  <figure><img src="grafikk/gul-sko.webp" width="816" height="629" fetchpriority="high" alt="Gul løpesko fra Adidas, sett fra siden"></figure>
   <div class="tekst">
     <h1>Slutt å bomme på størrelsen</h1>
     <p class="under">Finn løpesko som passer foten din.</p>
@@ -119,17 +116,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
     </form>
     <div id="p-svar" aria-live="polite"></div>
     <button type="button" class="ga" id="p-ga"><span></span><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4v14M5 12l6 6 6-6"/></svg></button>
-    <div class="vei"><span class="vei" id="p-modus" style="margin:0"></span><button type="button" class="tekstknapp" id="p-nullstill" hidden>Start på nytt</button></div>
-  </div>
-</div></section>
-<section class="skoene" id="skoene" hidden><div class="w"><h2>På lager i din størrelse</h2><p id="p-antall" aria-live="polite"></p><div id="p-liste"></div>
-<p class="lenker" style="margin:14px 0 0"><a href="guide/priser/">Alle sko med pris</a><a href="sok/">Alle modellene i din størrelse</a></p></div></section>
-<dialog id="d-sko" aria-labelledby="d-sko-t"><div class="ark"><div class="ho"><h2 id="d-sko-t">Hvilken sko har du?</h2><button type="button" class="lukk">Lukk</button></div><input id="p-sok" type="search" placeholder="Skriv for eksempel Pegasus" aria-label="Søk etter skoen din" autocomplete="off"><div class="rull" id="p-treff"></div></div></dialog>
-<dialog id="d-str" aria-labelledby="d-str-t"><div class="ark"><div class="ho"><h2 id="d-str-t">Størrelsen på lappen</h2><button type="button" class="lukk">Lukk</button></div><div class="valg" id="p-kjonn" role="group" aria-label="Dame eller herre"></div><div class="rull"><div class="net str" id="p-strl"></div></div></div></dialog>
-
-<section class="w mer" aria-labelledby="mer-t">
-  <h2 id="mer-t">Vil du ha et sikrere svar?</h2>
-  <p>Alt her er valgfritt. Svarene blir bare lagret i nettleseren din.</p>
+    <details class="sikrere" id="sikrere"><summary>Gjør svaret sikrere</summary>
   <div class="felter">
     <div id="p-fotform-felt" hidden><p class="lbl" id="p-form-lbl">Har du noe av dette?</p><div class="ord" id="p-fotform" role="group" aria-labelledby="p-form-lbl"></div><p class="liten"><a href="guide/mal-foten/">Slik måler du foten</a></p></div>
     <label>Hvor løper du mest?<select id="p-underlag"></select></label>
@@ -138,7 +125,12 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
     <div id="p-plagefelt"><p class="lbl" id="p-plag-lbl">Er det noe som plager?</p><div class="ord" id="p-plager" role="group" aria-labelledby="p-plag-lbl"></div><p class="liten" id="p-tips"></p><div id="p-rad" aria-live="polite"></div></div>
   </div>
   <p class="liten">Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Sjekk også butikkens egne regler for retur.</p>
-</section>
+    </details>
+    <div class="vei"><span class="vei" id="p-modus" style="margin:0"></span><button type="button" class="tekstknapp" id="p-nullstill" hidden>Start på nytt</button></div>
+  </div>
+</div></section>
+<dialog id="d-sko" aria-labelledby="d-sko-t"><div class="ark"><div class="ho"><h2 id="d-sko-t">Hvilken sko har du?</h2><button type="button" class="lukk">Lukk</button></div><button type="button" class="tekstknapp tilbake" id="p-tilbake" hidden>Alle merker</button><input id="p-sok" type="search" placeholder="Skriv for eksempel Pegasus" aria-label="Søk etter skoen din" autocomplete="off"><div class="rull" id="p-treff"></div></div></dialog>
+<dialog id="d-str" aria-labelledby="d-str-t"><div class="ark"><div class="ho"><h2 id="d-str-t">Størrelsen på lappen</h2><button type="button" class="lukk">Lukk</button></div><div class="valg" id="p-kjonn" role="group" aria-label="Dame eller herre"></div><div class="rull"><div class="net str" id="p-strl"></div></div></div></dialog>
 
 <section class="w jeg"><div><blockquote>«Som løper med bred vrist har jeg flere ganger bestilt løpesko på nett som ikke passet da jeg fikk dem hjem. Størrelsen på lappen sier lite, for merkene er store eller små i størrelsen, og noen har smal tåboks mens andre har god plass.»</blockquote><p><b>Jan Rune</b>, som lager Skoop. <a href="om/">Les hele historien</a></p></div><img src="grafikk/hoka-lapp.webp" width="900" height="900" loading="lazy" alt="Størrelseslappen inni en blå Hoka-sko"></section>
 
@@ -160,7 +152,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
     <li><a href="guide/pronasjon/">Nøytral, overpronasjon eller supinasjon?</a></li>
     <li><a href="guide/vinterlop/">Løpesko for vinteren</a></li>
     <li><a href="guide/bytte-lopesko/">Når bør du bytte løpesko?</a></li>
-    <li><a href="guide/storrelse/">Størrelsen i 25 merker, fra adidas til VJ</a></li>
+    <li><a href="guide/storrelse/">Størrelsen i 25 merker, fra Adidas til VJ</a></li>
   </ol>
   <div class="apent">
     <div><b>Ingen bannerreklame</b><p>Bare hjelp til å finne skoen som passer foten din og løpingen din.</p></div>
@@ -247,32 +239,44 @@ function iModell(merke, modell) {
   if (p.modus === 'str') return { eu: p.dstr, anslag: false };
   return p.modus === 'fot' ? storrelseForFot(p.fotCm * 10, merke, { modell, kjonn: p.kjonn }) : storrelseIMerke(sko(), merke, { modell, kjonn: p.kjonn });
 }
-async function skoliste() {
-  if (!klarNa()) { $('skoene').hidden = true; return; }
-  try { priser ??= await (await fetch('data/butikkpriser.json')).json(); } catch { return; }
-  if (!klarNa() || !ferske(priser)) { $('skoene').hidden = true; return; }
-  const l = iStorrelsen(priser, iModell, p.kjonn);
-  $('p-antall').textContent = l.length ? `${l.length} sko hos ${priser.butikk}, billigst først. Vi har bare én butikk så langt, så sjekk gjerne flere steder.` : `Ingen sko hos ${priser.butikk} i din størrelse akkurat nå.`;
-  $('p-liste').innerHTML = l.map((x) => `<a class="sko" href="${x.lenke}"><div><b>${esc(x.navn)}</b><span>${x.pris} kr</span></div><em>${x.anslag ? 'ca. ' : ''}${esc(visEu(x.eu))}</em></a>`).join('');
-  $('skoene').hidden = false;
+// Bare antall og pris fra. Selve listen ligger på guide/priser/, der størrelsen er valgt fra før.
+async function lager() {
+  const g = $('p-ga'), klar = klarNa(); let l = [];
+  if (klar) { try { priser ??= await (await fetch('data/butikkpriser.json')).json(); if (ferske(priser)) l = iStorrelsen(priser, iModell, p.kjonn); } catch {} }
+  if (klar !== klarNa()) return;
+  g.dataset.til = l.length ? 'guide/priser/' : 'sok/'; g.classList.toggle('klar', klar);
+  if (klar) g.querySelector('span').innerHTML = l.length ? `Se skoene som er på lager<small>${l.length} i din størrelse, fra ${l[0].pris} kr</small>` : 'Se modellene i din størrelse';
 }
 
 const KATALOG = [...new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`))].map((x) => x.split('|')).sort((a, b) => a.join(' ').localeCompare(b.join(' '), 'nb'));
 const REKKE = [...MERKER].sort((a, b) => (FORST.indexOf(a.toLowerCase()) + 1 || 99) - (FORST.indexOf(b.toLowerCase()) + 1 || 99));
+let plass = -1, merkeNa = ''; // Hvilken sko velgeren gjelder (-1 er den første), og merket når modellen skal velges.
+const finnMerke = (m) => MERKER.find((x) => x.toLowerCase() === m.toLowerCase());
+const modellerI = (m) => KATALOG.filter(([k]) => k.toLowerCase() === m.toLowerCase());
+const kanVelges = (m) => plass < 0 || MERKER_MED_TABELL.includes(m.toLowerCase());
 function treff() {
   const q = $('p-sok').value.trim().toLowerCase().split(/\s+/).filter(Boolean), med = (s) => q.every((x) => s.toLowerCase().includes(x));
-  if (!q.length) { $('p-treff').innerHTML = `<div class="net">${REKKE.map((m) => `<button type="button" data-m="${esc(m)}">${esc(navn(m))}</button>`).join('')}</div><button type="button" class="tekstknapp" data-fot>Merket mitt er ikke her</button>`; return; }
-  const finn = (m) => MERKER.find((x) => x.toLowerCase() === m.toLowerCase());
-  $('p-treff').innerHTML = REKKE.filter((m) => med(navn(m))).map((m) => `<button type="button" class="rad1" data-m="${esc(m)}">${esc(navn(m))}<span>Husker ikke modellen</span></button>`).join('')
-    + KATALOG.filter(([m, n]) => finn(m) && med(`${m} ${n}`)).slice(0, 40).map(([m, n]) => `<button type="button" class="rad1" data-m="${esc(finn(m))}" data-n="${esc(n)}">${esc(n)}<span>${esc(navn(m))}</span></button>`).join('')
-    || '<p>Vi fant ikke den. Prøv bare merket, for eksempel Hoka.</p><button type="button" class="tekstknapp" data-fot>Merket mitt er ikke her</button>';
+  const rad = ([m, n]) => `<button type="button" class="rad1" data-m="${esc(finnMerke(m))}" data-n="${esc(n)}">${esc(n)}${merkeNa ? '' : `<span>${esc(navn(m))}</span>`}</button>`;
+  const vetIkke = (m) => `<button type="button" class="rad1 ukjent" data-m="${esc(m)}" data-n="">${esc(merkeNa ? 'Husker ikke modellen' : navn(m))}<span>${merkeNa ? `Vi regner fra ${esc(navn(m))} generelt` : 'Husker ikke modellen'}</span></button>`;
+  const annet = plass < 0 ? '<button type="button" class="tekstknapp" data-fot>Merket mitt er ikke her</button>' : '';
+  $('p-tilbake').hidden = !merkeNa;
+  $('d-sko-t').textContent = merkeNa ? `Hvilken modell fra ${navn(merkeNa)}?` : 'Hvilken sko har du?';
+  $('p-sok').placeholder = merkeNa ? `Søk i ${navn(merkeNa)}` : 'Skriv for eksempel Pegasus';
+  if (merkeNa) $('p-treff').innerHTML = vetIkke(merkeNa) + modellerI(merkeNa).filter(([, n]) => med(n)).map(rad).join('');
+  else if (!q.length) $('p-treff').innerHTML = `<div class="net">${REKKE.filter(kanVelges).map((m) => `<button type="button" data-m="${esc(m)}">${esc(navn(m))}</button>`).join('')}</div>${annet}`;
+  else $('p-treff').innerHTML = REKKE.filter((m) => kanVelges(m) && med(navn(m))).map(vetIkke).join('') + KATALOG.filter(([m, n]) => finnMerke(m) && kanVelges(m) && med(`${m} ${n}`)).slice(0, 40).map(rad).join('')
+    || `<p>Vi fant ikke den. Prøv bare merket, for eksempel Hoka.</p>${annet}`;
+  $('p-treff').scrollTop = 0;
 }
+const denne = () => (plass < 0 ? p : p.flere[plass]);
 function strl() {
+  const s = denne(), valgt = plass < 0 ? p.valgtStr : s.valgtStr !== false;
+  $('p-kjonn').hidden = plass >= 0;
   $('p-kjonn').innerHTML = [['herre', 'Herre'], ['dame', 'Dame']].map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="${p.kjonn === v}">${n}</button>`).join('');
-  $('p-strl').innerHTML = strFor(p.merke, p.str).map((n) => `<button type="button" data-s="${n}" aria-pressed="${p.valgtStr && Math.abs(n - p.str) < 0.05}">${esc(visEu(n))}</button>`).join('');
+  $('p-strl').innerHTML = strFor(s.merke, s.str).map((n) => `<button type="button" data-s="${n}" aria-pressed="${valgt && Math.abs(n - s.str) < 0.05}">${esc(visEu(n))}</button>`).join('');
 }
-const apneSko = () => { $('p-sok').value = ''; treff(); $('d-sko').showModal(); $('d-sko').querySelector('.lukk').focus(); };
-const apneStr = () => { strl(); $('d-str').showModal(); ($('p-strl').querySelector('[aria-pressed=true]') ?? $('p-kjonn').firstChild).focus(); };
+const apneSko = (i = -1) => { plass = i; merkeNa = ''; $('p-sok').value = ''; treff(); $('d-sko').showModal(); $('d-sko').querySelector('.lukk').focus(); };
+const apneStr = (i = -1) => { plass = i; strl(); $('d-str').showModal(); ($('p-strl').querySelector('[aria-pressed=true]') ?? (i < 0 ? $('p-kjonn') : $('p-strl')).firstChild).focus(); };
 
 function tegn() {
   $('s-sko').hidden = p.modus !== 'sko'; $('s-fot').hidden = p.modus !== 'fot'; $('s-str').hidden = p.modus !== 'str';
@@ -295,14 +299,16 @@ function tegn() {
   $('p-fotform').insertAdjacentHTML('beforeend', p.fotform.length ? '<p class="liten" style="margin:4px 0 0">Da tar foten mer plass enn lengden viser. Se først etter bred passform. Har du en sko som sitter godt, er den et sikrere mål enn målebåndet. <a href="guide/bred-fot/">Løpesko for bred fot</a></p>' : '');
   const rad = anbefaling(sko())?.rad ?? [];
   $('p-rad').innerHTML = rad.length ? `<ul class="rader">${rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li>${esc(LEGERAD)}</li></ul>` : '';
-  $('p-flere').innerHTML = '<p class="lbl">Har du flere løpesko?</p>' + p.flere.map((x, i) => `<div class="ekstra"><div class="ekstrahode"><b>Sko ${i + 2}</b><button type="button" class="tekstknapp" data-fjern="${i}" aria-label="Fjern sko ${i + 2}">Fjern</button></div><div class="rad"><select data-i="${i}" data-felt="merke" aria-label="Merke">${alt([['', 'Merke'], ...MERKER.filter((m) => MERKER_MED_TABELL.includes(m.toLowerCase())).map((m) => [m, navn(m)])], x.merke)}</select><select data-i="${i}" data-felt="str" aria-label="Størrelse">${alt(strFor(x.merke, x.str).map((n) => [n, visEu(n)]), x.str)}</select><select data-i="${i}" data-felt="passform" aria-label="Hvordan passer den?">${alt(LENGDE, x.passform)}</select></div></div>`).join('')
+  $('p-flere').innerHTML = '<p class="lbl">Har du flere løpesko?</p>' + p.flere.map((x, i) => `<div class="ekstra"><div class="ekstrahode"><b>Sko ${i + 2}</b><button type="button" class="tekstknapp" data-fjern="${i}" aria-label="Fjern sko ${i + 2}">Fjern</button></div><div class="rad"><button type="button" class="felt${x.merke ? '' : ' tom'}" data-sko="${i}"><small>Skoen du har</small><b>${x.merke ? esc(`${navn(x.merke)} ${x.modell || ''}`) : 'Velg sko'}</b></button><button type="button" class="felt" data-str="${i}"${x.merke ? '' : ' disabled'}><small>Størrelse</small><b>${x.merke ? esc(visEu(x.str)) : 'Velg'}</b></button><select data-i="${i}" data-felt="passform" aria-label="Hvordan passer den?">${alt(LENGDE, x.passform)}</select></div></div>`).join('')
     + (p.flere.length < 2 ? '<button type="button" class="tekstknapp" id="p-leggtil">Legg til en sko til</button>' : '');
-  $('p-flere').querySelectorAll('select').forEach((el) => el.onchange = () => { const x = p.flere[el.dataset.i]; x[el.dataset.felt] = el.dataset.felt === 'str' ? Number(el.value) : el.value; if (el.dataset.felt === 'merke') x.str = naermest(storrelserFor(x.merke, p.kjonn), x.str); p.egen = true; tegn(); $('p-flere').querySelector(`[data-i="${el.dataset.i}"][data-felt="${el.dataset.felt}"]`).focus(); });
+  $('p-flere').querySelectorAll('select').forEach((el) => el.onchange = () => { p.flere[el.dataset.i].passform = el.value; p.egen = true; tegn(); $('p-flere').querySelector(`select[data-i="${el.dataset.i}"]`).focus(); });
+  $('p-flere').querySelectorAll('[data-sko]').forEach((el) => el.onclick = () => apneSko(Number(el.dataset.sko)));
+  $('p-flere').querySelectorAll('[data-str]').forEach((el) => el.onclick = () => apneStr(Number(el.dataset.str)));
   $('p-flere').querySelectorAll('[data-fjern]').forEach((el) => el.onclick = () => { p.flere.splice(Number(el.dataset.fjern), 1); tegn(); });
-  if ($('p-leggtil')) $('p-leggtil').onclick = () => { p.flere.push({ merke: '', str: p.str, passform: 'passe' }); tegn(); };
+  if ($('p-leggtil')) $('p-leggtil').onclick = () => { p.flere.push({ merke: '', modell: '', str: p.str, passform: 'passe' }); tegn(); apneSko(p.flere.length - 1); };
   const klar = klarNa();
   $('p-ga').querySelector('span').textContent = klar ? 'Se skoene i din størrelse' : p.modus === 'fot' ? 'Skriv inn fotlengden din' : p.harSko ? 'Velg størrelsen din' : 'Start med skoen din';
-  skoliste();
+  lager();
   $('p-nullstill').hidden = !p.egen;
 }
 $('p-tips').textContent = PLAGETIPS;
@@ -312,16 +318,24 @@ $('p-underlag').onchange = (e) => { p.underlag = e.target.value; };
 $('p-bruk').onchange = (e) => { p.bruk = e.target.value; };
 const endre = (f) => (e) => { f(e.target.value); tegn(); e.target.focus({ preventScroll: true }); };
 const tilTabell = () => { p.str = naermest(storrelserFor(p.merke, p.kjonn), p.str); };
-$('p-merke').onclick = apneSko; $('p-str').onclick = apneStr; $('p-sok').oninput = treff;
+$('p-merke').onclick = () => apneSko(); $('p-str').onclick = () => apneStr(); $('p-tilbake').onclick = () => { merkeNa = ''; $('p-sok').value = ''; treff(); }; $('p-sok').oninput = treff;
 $('p-treff').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
+  const m = b.dataset.m;
+  if (m == null) { $('d-sko').close(); p.modus = 'fot'; tegn(); $('p-fotcm').focus(); return; }
+  // Først merket, så modellen. Merker uten modeller hos oss går rett til størrelsen.
+  if (b.dataset.n == null && modellerI(m).length) { merkeNa = m; $('p-sok').value = ''; treff(); $('p-treff').querySelector('button').focus(); return; }
   $('d-sko').close();
-  if (b.dataset.m == null) { p.modus = 'fot'; tegn(); $('p-fotcm').focus(); return; }
-  if (b.dataset.m !== p.merke || !p.harSko) p.valgtStr = false;
-  p.egen = p.harSko = true; p.merke = b.dataset.m; p.modell = b.dataset.n || ''; tilTabell(); tegn();
+  if (plass >= 0) {
+    const x = p.flere[plass], ny = x.merke !== m; Object.assign(x, { merke: m, modell: b.dataset.n || '' });
+    if (ny) x.str = naermest(storrelserFor(m, p.kjonn), x.str);
+    p.egen = true; tegn(); if (ny) apneStr(plass); return;
+  }
+  if (m !== p.merke || !p.harSko) p.valgtStr = false;
+  p.egen = p.harSko = true; p.merke = m; p.modell = b.dataset.n || ''; tilTabell(); tegn();
   if (!p.valgtStr) apneStr();
 };
-$('p-strl').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; p.str = Number(b.dataset.s); p.valgtStr = true; $('d-str').close(); tegn(); };
+$('p-strl').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (plass < 0) { p.str = Number(b.dataset.s); p.valgtStr = true; } else p.flere[plass].str = Number(b.dataset.s); $('d-str').close(); tegn(); };
 $('p-kjonn').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.dataset.v === p.kjonn) return; p.kjonn = b.dataset.v; p.valgtStr = false; tilTabell(); strl(); tegn(); tabell(); $('p-kjonn').querySelector('[aria-pressed=true]').focus(); };
 $('p-pass').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; p.passform = b.dataset.v; tegn(); $('p-pass').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); };
 document.querySelectorAll('dialog').forEach((d) => { d.onclick = (e) => { if (e.target === d || e.target.closest('.lukk')) d.close(); }; });
@@ -339,7 +353,7 @@ function lagre() {
   try { localStorage.setItem(LAGRING, JSON.stringify(ut)); } catch {}
 }
 $('p-ga').onclick = () => {
-  if (klarNa()) { lagre(); if ($('skoene').hidden) location.href = 'sok/'; else $('skoene').scrollIntoView(); return; }
+  if (klarNa()) { lagre(); location.href = $('p-ga').dataset.til || 'sok/'; return; }
   if (p.modus === 'fot') $('p-fotcm').focus(); else if (p.harSko) apneStr(); else apneSko();
 };
 // Størrelsen følger med når løperen går videre til en annen side.

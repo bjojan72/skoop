@@ -156,7 +156,7 @@ export const MERKER_MED_TABELL = Object.keys(FOTLENGDE).sort();
 export const UTEN_OMREGNING = [...Object.keys(EGNE_TABELLER), ...Object.keys(UTEN_TABELL)];
 
 /** Visningsnavn for merkene i omregneren. */
-export const MERKENAVN = { cmp: 'CMP', diadora: 'Diadora', merrell: 'Merrell', salming: 'Salming', 'under armour': 'Under Armour', altra: 'Altra', brooks: 'Brooks', craft: 'Craft', mizuno: 'Mizuno', puma: 'Puma', salomon: 'Salomon', saucony: 'Saucony', adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', icebug: 'Icebug', inov8: 'inov8', 'la sportiva': 'La Sportiva', nnormal: 'NNormal', 'new balance': 'New Balance', nike: 'Nike', on: 'On', vj: 'VJ', northug: 'Northug', ezinne: 'Ezinne' };
+export const MERKENAVN = { cmp: 'CMP', diadora: 'Diadora', merrell: 'Merrell', salming: 'Salming', 'under armour': 'Under Armour', altra: 'Altra', brooks: 'Brooks', craft: 'Craft', mizuno: 'Mizuno', puma: 'Puma', salomon: 'Salomon', saucony: 'Saucony', adidas: 'Adidas', asics: 'Asics', hoka: 'Hoka', icebug: 'Icebug', inov8: 'inov8', 'la sportiva': 'La Sportiva', nnormal: 'NNormal', 'new balance': 'New Balance', nike: 'Nike', on: 'On', vj: 'VJ', northug: 'Northug', ezinne: 'Ezinne' };
 
 /** Viser tredjedeler som 42 2/3, slik merkene selv skriver dem. */
 export function visEu(n) {
@@ -184,7 +184,7 @@ export function breddeForFot(merke, eu, breddeMm, kjonn) {
   return { bredde: BREDDENAVN[valgt], mm: rad[valgt] };
 }
 
-/** Merkene vi har tabell for, som tekst: «adidas, Altra og Nike». */
+/** Merkene vi har tabell for, som tekst: «Adidas, Altra og Nike». */
 export function merkeliste(bare = () => true) {
   const n = MERKER_MED_TABELL.filter(bare).map((m) => MERKENAVN[m] ?? m);
   return n.length > 1 ? `${n.slice(0, -1).join(', ')} og ${n.at(-1)}` : (n[0] ?? '');
