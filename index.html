@@ -83,7 +83,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;height:m
 .helt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:48px;align-items:start}.helt .tekst{grid-area:1/1}.helt figure{grid-area:1/2;margin:44px 0 0;background:#14337F;border-radius:30px;overflow:hidden}.bane figure img{max-height:none;padding:40px 0}
 h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font-size:14px}
 
-.jeg{grid-template-columns:1.25fr .75fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:72px}.gress{padding:64px 0}.gress ol{grid-template-columns:repeat(3,1fr)}.apent{grid-template-columns:1fr 1fr 1fr}}
+.jeg{grid-template-columns:1.25fr .75fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:72px}.gress{padding:64px 0}.gress ol{grid-template-columns:repeat(2,1fr)}.apent{grid-template-columns:1fr 1fr 1fr}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
@@ -116,7 +116,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
     </form>
     <div id="p-svar" aria-live="polite"></div>
     <button type="button" class="ga" id="p-ga"><span></span><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4v14M5 12l6 6 6-6"/></svg></button>
-    <details class="sikrere" id="sikrere"><summary>Gjør svaret sikrere</summary>
+    <details class="sikrere" id="sikrere" hidden><summary>Gjør svaret sikrere</summary>
   <div class="felter">
     <div id="p-fotform-felt" hidden><p class="lbl" id="p-form-lbl">Har du noe av dette?</p><div class="ord" id="p-fotform" role="group" aria-labelledby="p-form-lbl"></div><p class="liten"><a href="guide/mal-foten/">Slik måler du foten</a></p></div>
     <label>Hvor løper du mest?<select id="p-underlag"></select></label>
@@ -136,7 +136,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
 
 <section class="w liste"><h2>Lette sko for asfalt</h2>
   <div id="tab"></div>
-  <p class="lenker"><a href="guide/finn-lopesko/">Velg blant over 600 modeller</a><a href="guide/sammenlign/">Sammenlign to eller tre sko</a></p>
+  <p class="lenker"><a href="guide/finn-lopesko/">Bla i over 600 modeller, og sammenlign mens du blar</a><a href="guide/sammenlign/">Sammenlign to eller tre sko</a></p>
   <p class="liten">Tallene er de merkene selv oppgir, ofte for ulike størrelser. Mangler et tall, sier vi det i stedet for å gjette.</p></section>
 
 <section class="gress"><div class="w"><h2>Når skoen gnager, glipper eller klemmer</h2>
@@ -144,16 +144,9 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
     <li><a href="guide/gnagsar/">Hvor gnager det?</a></li>
     <li><a href="guide/haellas/">Hællås når hælen glipper</a></li>
     <li><a href="guide/bred-fot/">Løpesko for bred fot</a></li>
-    <li><a href="guide/sma-i-storrelsen/">Løpesko som er små i størrelsen</a></li>
     <li><a href="guide/priser/">Løpesko på lager i din størrelse</a></li>
-    <li><a href="guide/mal-foten/">Slik måler du foten</a></li>
-    <li><a href="guide/passform/">Slik skal en løpesko sitte</a></li>
-    <li><a href="guide/velg-lopesko/">Første løpesko?</a></li>
-    <li><a href="guide/pronasjon/">Nøytral, overpronasjon eller supinasjon?</a></li>
-    <li><a href="guide/vinterlop/">Løpesko for vinteren</a></li>
-    <li><a href="guide/bytte-lopesko/">Når bør du bytte løpesko?</a></li>
-    <li><a href="guide/storrelse/">Størrelsen i 25 merker, fra Adidas til VJ</a></li>
   </ol>
+  <p class="lenker"><a href="guide/">Se alle guidene</a><a href="guide/storrelse/">Størrelsen i 25 merker, fra Adidas til VJ</a></p>
   <div class="apent">
     <div><b>Ingen bannerreklame</b><p>Bare hjelp til å finne skoen som passer foten din og løpingen din.</p></div>
     <div><b>Åpent om penger</b><p>Noen sider har annonselenker til butikker, og de er alltid merket. Kjøper du via en av dem, får vi provisjon. Det koster deg ingenting, og det påvirker aldri rådene.</p></div>
@@ -284,6 +277,7 @@ function tegn() {
   $('p-merke').querySelector('b').textContent = !p.harSko ? 'Velg sko' : p.merke === 'annet' ? 'Et annet merke' : `${navn(p.merke)} ${p.modell || ''}`.trim();
   $('p-str').disabled = !p.harSko; $('p-str').querySelector('b').textContent = p.harSko && p.valgtStr ? visEu(p.str) : 'Velg'; $('p-str').querySelector('small').textContent = p.harSko && p.valgtStr ? `Størrelse, ${p.kjonn}` : 'Størrelse';
   $('p-passfelt').hidden = !klarNa();
+  $('sikrere').hidden = !klarNa();
   for (const id of ['p-kjonn2', 'p-kjonn3']) fyll(id, [['herre', 'Herre'], ['dame', 'Dame']], p.kjonn);
   $('p-pass').innerHTML = PASS.map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="${p.passform === v}">${n}</button>`).join('');
   fyll('p-dstr', (STR.some((x) => x === p.dstr) ? STR : [...STR, p.dstr].sort((a, b) => a - b)).map((n) => [n, visEu(n)]), p.dstr);
