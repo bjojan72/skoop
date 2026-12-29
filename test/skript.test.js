@@ -30,7 +30,7 @@ test('telleren sender aldri valgene til leseren, og personvernsiden forteller om
 test('alle kjøpeguidene anbefaler løpebutikken først, med samme ord', async () => {
   const les = (sti) => readFile(new URL(`../${sti}/index.html`, import.meta.url), 'utf8');
   const rad = (await les('guide/bred-fot')).match(/<p class="butikkrad">.*<\/p>/)[0];
-  for (const g of ['velg-lopesko', 'forste-lopesko', 'bred-fot', 'smal-fot', 'pronasjon', 'underlag', 'herre-dame', 'hoy-vrist', 'piggsko', 'vinterlop', 'vinterstorrelse', 'finn-lopesko', 'priser', 'sammenlign', 'stabile-lopesko', 'sma-i-storrelsen', 'storrelse', 'storrelse/hoka', 'storrelse/hoka/arahi-8']) {
+  for (const g of ['velg-lopesko', 'forste-lopesko', 'bred-fot', 'smal-fot', 'pronasjon', 'underlag', 'herre-dame', 'hoy-vrist', 'karbonsko', 'piggsko', 'vinterlop', 'vinterstorrelse', 'finn-lopesko', 'priser', 'sammenlign', 'stabile-lopesko', 'sma-i-storrelsen', 'storrelse', 'storrelse/hoka', 'storrelse/hoka/arahi-8']) {
     assert.equal((await les(`guide/${g}`)).split(rad).length, 2, g);
   }
 });
@@ -38,7 +38,7 @@ test('alle kjøpeguidene anbefaler løpebutikken først, med samme ord', async (
 test('alle håndskrevne guider har kilder nederst, og hver henvisning peker på en kilde', async () => {
   const les = (sti) => readFile(new URL(`../${sti}`, import.meta.url), 'utf8');
   const kart = await les('sitemap.xml');
-  for (const g of ['velg-lopesko', 'forste-lopesko', 'bred-fot', 'smal-fot', 'pronasjon', 'bytte-lopesko', 'haellas', 'mal-foten', 'passform', 'gnagsar', 'piggsko', 'vinterlop', 'vinterstorrelse', 'lopeteknikk', 'underlag', 'herre-dame', 'hoy-vrist']) {
+  for (const g of ['velg-lopesko', 'forste-lopesko', 'bred-fot', 'smal-fot', 'pronasjon', 'bytte-lopesko', 'haellas', 'mal-foten', 'passform', 'gnagsar', 'piggsko', 'vinterlop', 'vinterstorrelse', 'lopeteknikk', 'underlag', 'herre-dame', 'hoy-vrist', 'karbonsko']) {
     const h = await les(`guide/${g}/index.html`), liste = h.match(/<h2 id="kilder">Kilder<\/h2>\s*<ol class="kilder">([\s\S]*?)<\/ol>/)?.[1];
     assert.ok(liste, `${g} mangler kilder`);
     const antall = (liste.match(/<li id="kilde\d+"><a href="(?:https:|\/)/g) || []).length;
