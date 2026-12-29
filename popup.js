@@ -1,6 +1,13 @@
 // Skoop: åpner hjelpesider (guider, Om Skoop, personvern) i et vindu oppå siden,
 // så brukeren beholder det de holdt på med. Lastes i <head> på alle sider.
 (() => {
+  // Besøkstelleren lastes herfra, så den er lik på alle sider. Forsiden laster den selv.
+  const teller = document.createElement('script');
+  teller.src = '/teller.js';
+  teller.defer = true;
+  teller.async = false;
+  document.head.appendChild(teller);
+
   const innebygd = new URLSearchParams(location.search).has('innebygd');
   const stil = document.createElement('style');
   if (innebygd) {

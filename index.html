@@ -150,7 +150,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
   <div class="apent">
     <div><b>Ingen bannerreklame</b><p>Bare hjelp til å finne skoen som passer foten din og løpingen din.</p></div>
     <div><b>Åpent om penger</b><p>Noen sider har annonselenker til butikker, og de er alltid merket. Kjøper du via en av dem, får vi provisjon. Det koster deg ingenting, og det påvirker aldri rådene.</p></div>
-    <div><b>Personvern</b><p>Ingen konto, og Skoop sporer deg ikke. Skoen din og størrelsen din ligger bare i nettleseren din.</p></div>
+    <div><b>Personvern</b><p>Ingen konto. Vi teller besøk, men sporer deg ikke. Skoen din og størrelsen din ligger bare i nettleseren din.</p></div>
   </div>
   <footer>Skoop er uavhengig og drives av Jan Rune Bjørkeng, løper i Norge. Vi er ikke tilknyttet skomerkene.<br><a href="om/">Om Skoop</a> · <a href="butikker/">For butikker</a> · <a href="personvern/">Personvern</a> · <a href="mailto:hei@skooper.no">hei@skooper.no</a><br>© 2026 Skoop</footer>
 </div></section>
@@ -363,5 +363,6 @@ const se = new IntersectionObserver(async (l) => { if (!l.some((x) => x.isInters
 se.observe($('tab'));
 tegn();
 </script>
+<script src="/teller.js" defer></script>
 </body>
 </html>

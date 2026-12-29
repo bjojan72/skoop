@@ -16,3 +16,13 @@ test('livesjekken bruker riktige adresser og hopper over det som ikke vises', ()
   assert.equal(adresse('topp.css'), 'https://skooper.no/topp.css');
   assert.deepEqual(['test/a.js', 'docs/PLAN.md', 'CLAUDE.md', 'scripts/x.js', 'index.html', 'src/passform.js'].filter(erSynlig), ['index.html', 'src/passform.js']);
 });
+test('telleren sender aldri valgene til leseren, og personvernsiden forteller om den', async () => {
+  const s = await readFile('teller.js', 'utf8');
+  assert.doesNotMatch(s, /location\.(search|href|hash)|document\.cookie|screen\./);
+  assert.match(await readFile('popup.js', 'utf8'), /\/teller\.js/);
+  assert.match(await readFile('index.html', 'utf8'), /src="\/teller\.js"/);
+  const p = await readFile('personvern/index.html', 'utf8');
+  assert.match(p, /GoatCounter/);
+  assert.match(p, /id="telleknapp"/);
+  assert.doesNotMatch(p, /ingen analyseverktøy/);
+});

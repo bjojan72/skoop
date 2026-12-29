@@ -67,6 +67,9 @@
   .melding { margin: 0; font-weight: 600; }
   .melding:empty { display: none; }
   footer { color: var(--soft); font-size: 13px; padding: 4px 2px 40px; max-width: 70ch; }
+  .tellevalg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .tellevalg[hidden] { display: none; }
+  #telleknapp { min-height: 48px; padding: 0 20px; border: 0; border-radius: 16px; background: #1C44A8; color: #fff; font: 600 16px/1.2 Sora, system-ui, sans-serif; cursor: pointer; }
 </style>
 <script src="/popup.js"></script>
 <link rel="stylesheet" href="/topp.css">
@@ -101,11 +104,17 @@
 <main class="inn2">
   <section class="boks">
     <h2>Kort fortalt</h2>
-    <p>Skoop samler så lite som mulig. Du trenger ingen konto. Valgene dine (kjønn, skoen din, størrelse, merker, passform, skjulte butikker) lagres bare i din egen nettleser og sendes aldri til oss. Skoop setter selv ingen informasjonskapsler for sporing eller annonser og bruker ingen analyseverktøy. Trykker du på en lenke til en butikk, kan butikken og affiliatenettverket sette sine egne. Det står mer om det under.</p>
+    <p>Skoop samler så lite som mulig. Du trenger ingen konto. Valgene dine (kjønn, skoen din, størrelse, merker, passform, skjulte butikker) lagres bare i din egen nettleser og sendes aldri til oss. Skoop setter selv ingen informasjonskapsler. Vi teller besøk, men følger ikke enkeltpersoner. Trykker du på en lenke til en butikk, kan butikken og affiliatenettverket sette sine egne. Det står mer om det under.</p>
     <h2>Hvem som er ansvarlig</h2>
     <p>Skoop drives av Jan Rune Bjørkeng, Norge, som er behandlingsansvarlig for opplysningene som er nevnt her. Kontakt: <a href="mailto:hei@skooper.no">hei@skooper.no</a>.</p>
     <h2>Teknisk drift</h2>
     <p>Nettstedet ligger hos GitHub Pages, og skriftene hentes fra Google Fonts. Begge mottar IP-adressen din når siden lastes, slik alle nettsteder gjør. Vi har ikke tilgang til disse loggene og bruker dem ikke.</p>
+    <h2 id="telling">Telling av besøk</h2>
+    <p>Vi teller besøk for å se hvilke sider som er til nytte, og for å kunne vise butikker vi vil samarbeide med hvor mange som bruker Skoop. Grunnlaget er vår berettigede interesse i å vite det.</p>
+    <p><b>Hva vi sender.</b> Hvilken side du åpner, og hvilket nettsted du kom fra. Vi sender aldri skoen din, størrelsen din eller andre valg.</p>
+    <p><b>Hvem som teller.</b> Vi bruker GoatCounter, som drives fra Irland og lagrer tallene i Finland og Tyskland. De mottar IP-adressen din og hva slags nettleser du har, slik alle nettsteder gjør. For at samme besøk ikke skal telles to ganger, holder de dette i minnet i opptil åtte timer. Det lagres ikke. Det som lagres, er samlede tall, for eksempel hvor mange som åpnet en side og hvilke land de kom fra. Les mer hos <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a> (på engelsk).</p>
+    <p><b>Vil du ikke telles?</b> Trykk på knappen. Valget lagres bare i denne nettleseren.</p>
+    <p class="tellevalg" hidden><button type="button" id="telleknapp">Ikke tell meg</button> <span id="tellestatus" role="status"></span></p>
     <h2>Lenker til butikker</h2>
     <p>Lenkene til butikkene er annonselenker, også kalt affiliatelenker, og de er merket. Kjøper du noe, kan Skoop få provisjon. Det koster deg ingenting og påvirker aldri rekkefølgen.</p>
     <p><b>Hva som skjer når du trykker.</b> Lenken går innom et affiliatenettverk på vei til butikken. Nettverket registrerer klikket og kan lagre en informasjonskapsel i nettleseren din. Slik kan butikken se at kjøpet kom fra Skoop. Kapselen settes av nettverket, ikke av Skoop, og først når du selv trykker på lenken. Blar du bare på Skoop, settes ingen slik kapsel.</p>
@@ -118,7 +127,7 @@
     <p>Prisvarsel på e-post er ikke i drift ennå. Når det kommer, ber vi om samtykke først, og denne siden oppdateres med hva som lagres og hvordan du sletter det.</p>
     <h2>Spørsmål og innsyn</h2>
     <p>Du kan når som helst be om innsyn i eller sletting av opplysninger vi har om deg. Send en e-post til <a href="mailto:hei@skooper.no">hei@skooper.no</a>, så svarer vi innen 30 dager. Du kan også klage til Datatilsynet.</p>
-    <p class="liten">Sist oppdatert 28. desember 2026.</p>
+    <p class="liten">Sist oppdatert 29. desember 2026.</p>
   </section>
 </main>
 </body>
