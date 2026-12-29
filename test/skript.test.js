@@ -34,3 +34,17 @@ test('alle kjøpeguidene anbefaler løpebutikken først, med samme ord', async (
     assert.equal((await les(`guide/${g}`)).split(rad).length, 2, g);
   }
 });
+
+test('alle håndskrevne guider har kilder nederst, og hver henvisning peker på en kilde', async () => {
+  const les = (sti) => readFile(new URL(`../${sti}`, import.meta.url), 'utf8');
+  const kart = await les('sitemap.xml');
+  for (const g of ['velg-lopesko', 'forste-lopesko', 'bred-fot', 'smal-fot', 'pronasjon', 'bytte-lopesko', 'haellas', 'mal-foten', 'passform', 'gnagsar', 'piggsko', 'vinterlop', 'vinterstorrelse', 'lopeteknikk']) {
+    const h = await les(`guide/${g}/index.html`), liste = h.match(/<h2 id="kilder">Kilder<\/h2>\s*<ol class="kilder">([\s\S]*?)<\/ol>/)?.[1];
+    assert.ok(liste, `${g} mangler kilder`);
+    const antall = (liste.match(/<li id="kilde\d+"><a href="https:/g) || []).length;
+    const brukt = new Set([...h.matchAll(/<a href="#kilde(\d+)">\[(\d+)\]<\/a>/g)].map((m) => { assert.equal(m[1], m[2], g); return m[1]; }));
+    assert.deepEqual([...brukt].map(Number).sort((a, b) => a - b), Array.from({ length: antall }, (_, i) => i + 1), g);
+    const dato = h.match(/Oppdatert <time datetime="([\d-]+)"/)[1];
+    assert.ok(kart.includes(`/guide/${g}/</loc><lastmod>${dato}</lastmod>`), `${g} i nettkartet`);
+  }
+});

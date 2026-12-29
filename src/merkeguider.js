@@ -1176,6 +1176,13 @@ const linjer = kart.split('\n').filter((l) => !l.includes('/guide/storrelse/') &
 const inn = linjer.findIndex((l) => l.includes('</urlset>'));
 const nye = ['', ...GUIDER.map((m) => `${slug(m)}/`), ...[...sett].sort()].map((s) => `  <url><loc>${ADRESSE}/guide/storrelse/${s}</loc></url>`);
 linjer.splice(inn, 0, ...['', ...PAR.map(parsti)].map((s) => `  <url><loc>${ADRESSE}/guide/omregning/${s}</loc></url>`), ...DUELLER.map((d) => `  <url><loc>${ADRESSE}/guide/sammenlign/${duellsti(d)}</loc></url>`), ...nye);
-await writeFile(new URL('sitemap.xml', ROT), linjer.join('\n'));
+// lastmod er datoen som står synlig på siden («Oppdatert»). Sider uten dato får ingen lastmod, så nattjobben aldri later som noe er nytt.
+const medDato = await Promise.all(linjer.map(async (l) => {
+  const sti = l.match(/<loc>https:\/\/skooper\.no\/(.*?)<\/loc>/)?.[1];
+  if (sti === undefined) return l;
+  const dato = (await readFile(new URL(`${sti}index.html`, ROT), 'utf8')).match(/Oppdatert <time datetime="(\d{4}-\d\d-\d\d)"/)?.[1];
+  return l.replace(/<lastmod>.*?<\/lastmod>/, '').replace('</loc>', `</loc>${dato ? `<lastmod>${dato}</lastmod>` : ''}`);
+}));
+await writeFile(new URL('sitemap.xml', ROT), medDato.join('\n'));
 console.log(`Modellsider: ${sett.size} modeller til guide/storrelse/<merke>/<modell>/`);
 console.log(`Størrelsesguider: ${GUIDER.length} merker til guide/storrelse/`);
