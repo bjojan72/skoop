@@ -604,7 +604,11 @@ test('Butikkmodellene: nye merker, riktig modell og egen side fra prislisten', a
   const { finnModell } = await import('../src/butikkpriser.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const { readFile } = await import('node:fs/promises');
-  assert.equal(fotlengde('Diadora', 42, 'dame'), 265);
+  // Diadoras «Foot length» er lik JP-kolonnen, altså ikke foten. Anslag fra US for løpesko: EU 43 = US 10 = 270,9 mm, og likt for dame.
+  assert.equal(fotlengde('Diadora', 43, 'herre'), 270.9);
+  assert.equal(fotlengde('Diadora', 43, 'dame'), 270.9);
+  assert.equal(storrelseIMerke({ merke: 'Adidas', str: 44, passform: 'passe' }, 'Diadora', { kjonn: 'herre' }).eu, 43);
+  assert.equal(storrelseIMerke({ merke: 'Adidas', str: 44, passform: 'passe' }, 'Diadora', { kjonn: 'herre' }).anslag, true);
   assert.equal(fotlengde('Merrell', 42, 'dame'), fotlengde('Merrell', 42, 'herre'));
   // Samme EU skal gi samme fot for herre og dame hos merkene vi anslår, innenfor en halv størrelse.
   for (const m of ['Merrell', 'Salming', 'Under Armour', 'CMP']) assert.ok(Math.abs(fotlengde(m, 42, 'dame') - fotlengde(m, 42, 'herre')) < 4.3, m);

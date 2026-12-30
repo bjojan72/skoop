@@ -120,10 +120,15 @@ export const FOTLENGDE = {
     bredde: { 35.5: [85, 90], 36: [85, 90], 37: [87, 92], 37.5: [87, 92], 38: [89, 94], 38.5: [91, 96], 39.5: [91, 96], 40: [93, 98], 40.5: [93, 98], 41.5: [95, 100], 42: [95, 100], 42.5: [98, 103], 43: [98, 103], 44: [100, 105], 44.5: [100, 105], 45: [102, 107], 45.5: [102, 107], 46.5: [104, 109], 47: [104, 109], 48: [107, 112], 50: [107, 112] },
   },
   diadora: {
-    // Kilde: diadora.com/en/no/sizechart, kolonnen «Foot length (mm)», lest 28.12.2026. Samme EU og fotlengde for herre og dame.
-    kilde: 'Diadoras offisielle størrelsestabell',
+    // Diadora har kolonnen «Foot length (mm)», men tallene er de samme som JP-kolonnen på hver linje (EU 44 = 280 mm = JP 28), altså den
+    // japanske størrelsen, slik som hos Saucony. Adidas har også JP 280 på EU 44, men oppgir 271 mm fot. Fotlengden er derfor et ANSLAG fra
+    // merkets egen US-størrelse for herre i «Running/Tennis/Football shoes» (se fraUs). Dame-US ligger 1,5 over, med samme EU.
+    // Kilde: diadora.com/en/no/sizechart, lest 30.12.2026.
+    kilde: 'Diadora sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    anslagTekst: 'Diadora har en kolonne for fotlengde i tabellen sin, men tallene der er de samme som den japanske størrelsen, og den er vanligvis lengre enn foten. Tallene under er derfor vårt anslag, regnet fra Diadoras egne amerikanske størrelser for løpesko. De kan avvike med en halv størrelse.',
     raad: { tekst: 'Er du mellom to størrelser, anbefaler Diadora den minste for tettere passform og den største for romsligere passform.', kilde: 'https://www.diadora.com/en/no/sizechart' },
-    mm: { 35: 210, 35.5: 215, 36: 220, 36.5: 225, 37: 230, 38: 235, 38.5: 240, 39: 245, 40: 250, 40.5: 255, 41: 260, 42: 265, 42.5: 270, 43: 275, 44: 280, 44.5: 285, 45: 290, 45.5: 295, 46: 300, 47: 305, 47.5: 310, 48: 315, 49: 320, 49.5: 325 },
+    mm: fraUs({ 3.5: 35, 4: 35.5, 4.5: 36, 5: 36.5, 5.5: 37, 6: 38, 6.5: 38.5, 7: 39, 7.5: 40, 8: 40.5, 8.5: 41, 9: 42, 9.5: 42.5, 10: 43, 10.5: 44, 11: 44.5, 11.5: 45, 12: 45.5, 12.5: 46, 13: 47, 13.5: 47.5, 14: 48, 14.5: 49, 15: 49.5 }, 0),
   },
   merrell: {
     // Merrell oppgir bare JPN uten forklaring (merrell.com/NO, All Size Charts, lest 28.12.2026). ANSLAG fra merkets egen US-størrelse
