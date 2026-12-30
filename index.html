@@ -200,7 +200,7 @@ function knapper(id, liste, feltnavn) {
   $(id).querySelectorAll('button').forEach((b) => b.onclick = () => {
     const v = b.dataset.v; p[feltnavn] = p[feltnavn].includes(v) ? p[feltnavn].filter((x) => x !== v) : [...p[feltnavn], v];
     if (feltnavn === 'plager') p.egen = true;
-    tegn(); $(id).querySelector(`[data-v="${v}"]`).focus();
+    endret(); $(id).querySelector(`[data-v="${v}"]`).focus();
   });
 }
 
@@ -340,10 +340,10 @@ function tegn() {
   $('p-rad').innerHTML = rad.length ? `<ul class="rader">${rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>').replace(/åpent vindu/, '<a href="guide/hoy-vrist/">$&</a>')}</li>`).join('')}<li>${esc(LEGERAD)}</li></ul>` : '';
   $('p-flere').innerHTML = '<p class="lbl">Har du flere løpesko?</p>' + p.flere.map((x, i) => `<div class="ekstra"><div class="ekstrahode"><b>Sko ${i + 2}</b><button type="button" class="tekstknapp" data-fjern="${i}" aria-label="Fjern sko ${i + 2}">Fjern</button></div><div class="rad"><button type="button" class="felt${x.merke ? '' : ' tom'}" data-sko="${i}"><small>Skoen du har</small><b>${x.merke ? esc(`${navn(x.merke)} ${x.modell || ''}`) : 'Velg sko'}</b></button><button type="button" class="felt" data-str="${i}"${x.merke ? '' : ' disabled'}><small>Størrelse</small><b>${x.merke ? esc(visEu(x.str)) : 'Velg'}</b></button><select data-i="${i}" data-felt="passform" aria-label="Hvordan passer den?">${alt(LENGDE, x.passform)}</select></div></div>`).join('')
     + (p.flere.length < 2 ? '<button type="button" class="tekstknapp" id="p-leggtil">Legg til en sko til</button>' : '');
-  $('p-flere').querySelectorAll('select').forEach((el) => el.onchange = () => { p.flere[el.dataset.i].passform = el.value; p.egen = true; tegn(); $('p-flere').querySelector(`select[data-i="${el.dataset.i}"]`).focus(); });
+  $('p-flere').querySelectorAll('select').forEach((el) => el.onchange = () => { p.flere[el.dataset.i].passform = el.value; p.egen = true; endret(); $('p-flere').querySelector(`select[data-i="${el.dataset.i}"]`).focus(); });
   $('p-flere').querySelectorAll('[data-sko]').forEach((el) => el.onclick = () => apneSko(Number(el.dataset.sko)));
   $('p-flere').querySelectorAll('[data-str]').forEach((el) => el.onclick = () => apneStr(Number(el.dataset.str)));
-  $('p-flere').querySelectorAll('[data-fjern]').forEach((el) => el.onclick = () => { p.flere.splice(Number(el.dataset.fjern), 1); tegn(); });
+  $('p-flere').querySelectorAll('[data-fjern]').forEach((el) => el.onclick = () => { p.flere.splice(Number(el.dataset.fjern), 1); endret(); });
   if ($('p-leggtil')) $('p-leggtil').onclick = () => { p.flere.push({ merke: '', modell: '', str: p.str, passform: 'passe' }); tegn(); apneSko(p.flere.length - 1); };
   const klar = klarNa();
   $('p-ga').querySelector('span').textContent = klar ? 'Se skoene i din størrelse' : p.modus === 'fot' ? 'Skriv inn fotlengden din' : p.harSko ? 'Velg størrelsen din' : 'Start med skoen din';
@@ -353,32 +353,32 @@ function tegn() {
 $('p-tips').textContent = PLAGETIPS;
 fyll('p-underlag', UNDERLAG.map(([v, t]) => [v, v ? t : 'Alle underlag']), p.underlag);
 fyll('p-bruk', BRUK.map(([v, t]) => [v, v ? t : 'All slags løping']), p.bruk);
-$('p-underlag').onchange = (e) => { p.underlag = e.target.value; };
-$('p-bruk').onchange = (e) => { p.bruk = e.target.value; };
-const endre = (f) => (e) => { f(e.target.value); tegn(); e.target.focus({ preventScroll: true }); };
+$('p-underlag').onchange = (e) => { p.underlag = e.target.value; lagre(); };
+$('p-bruk').onchange = (e) => { p.bruk = e.target.value; lagre(); };
+const endre = (f) => (e) => { f(e.target.value); endret(); e.target.focus({ preventScroll: true }); };
 const tilTabell = () => { p.str = naermest(storrelserFor(p.merke, p.kjonn), p.str); };
 $('p-merke').onclick = () => apneSko(); $('p-str').onclick = () => apneStr(); $('p-mal').onclick = () => apneSko(MAL); $('p-tilbake').onclick = () => { merkeNa = ''; $('p-sok').value = ''; treff(); }; $('p-sok').oninput = treff;
 $('p-treff').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const m = b.dataset.m;
-  if (b.dataset.ingen != null) { p.mal = null; $('d-sko').close(); tegn(); $('p-mal').focus(); return; }
+  if (b.dataset.ingen != null) { p.mal = null; $('d-sko').close(); endret(); $('p-mal').focus(); return; }
   if (m == null) { $('d-sko').close(); p.modus = 'fot'; tegn(); $('p-fotcm').focus(); return; }
   // Først merket, så modellen. Merker uten modeller hos oss går rett til størrelsen.
   if (b.dataset.n == null && modellerI(m).length) { merkeNa = m; $('p-sok').value = ''; treff(); $('p-treff').querySelector('button').focus(); return; }
   $('d-sko').close();
-  if (plass === MAL) { p.mal = { merke: m, modell: b.dataset.n || '' }; tegn(); $('p-mal').focus({ preventScroll: true }); $('p-svar').scrollIntoView({ block: 'nearest' }); return; }
+  if (plass === MAL) { p.mal = { merke: m, modell: b.dataset.n || '' }; endret(); $('p-mal').focus({ preventScroll: true }); $('p-svar').scrollIntoView({ block: 'nearest' }); return; }
   if (plass >= 0) {
     const x = p.flere[plass], ny = x.merke !== m; Object.assign(x, { merke: m, modell: b.dataset.n || '' });
     if (ny) x.str = naermest(storrelserFor(m, p.kjonn), x.str);
-    p.egen = true; tegn(); if (ny) apneStr(plass); return;
+    p.egen = true; endret(); if (ny) apneStr(plass); return;
   }
   if (m !== p.merke || !p.harSko) p.valgtStr = false;
-  p.egen = p.harSko = true; p.merke = m; p.modell = b.dataset.n || ''; tilTabell(); tegn();
+  p.egen = p.harSko = true; p.merke = m; p.modell = b.dataset.n || ''; tilTabell(); endret();
   if (!p.valgtStr) apneStr();
 };
 $('p-strl').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (plass < 0) { p.str = Number(b.dataset.s); p.valgtStr = true; } else p.flere[plass].str = Number(b.dataset.s); $('d-str').close(); tegn(); lagre(); };
 $('p-kjonn').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.dataset.v === p.kjonn) return; p.kjonn = b.dataset.v; p.valgtStr = false; tilTabell(); strl(); tegn(); tabell(); $('p-kjonn').querySelector('[aria-pressed=true]').focus(); };
-$('p-pass').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; p.passform = b.dataset.v; tegn(); $('p-pass').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); };
+$('p-pass').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; p.passform = b.dataset.v; endret(); $('p-pass').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); };
 document.querySelectorAll('dialog').forEach((d) => { d.onclick = (e) => { if (e.target === d || e.target.closest('.lukk')) d.close(); }; });
 for (const id of ['p-kjonn2', 'p-kjonn3']) $(id).onchange = endre((v) => { p.kjonn = v; tilTabell(); tabell(); });
 $('p-dstr').onchange = endre((v) => { p.dstr = Number(v); });
@@ -392,8 +392,10 @@ function glem() {
   for (const k of Object.keys(valg)) delete valg[k];
   try { localStorage.setItem(LAGRING, JSON.stringify(ut)); sessionStorage.removeItem('skoop:sml-str'); } catch {}
 }
+// Alt løperen endrer, lagres med en gang, så det står der etter en oppfriskning. Bytte av startmåte er ikke et valg og lagres ikke.
+function endret() { tegn(); lagre(); }
 function lagre() {
-  if (!klarNa()) { if (p.mal) try { localStorage.setItem(LAGRING, JSON.stringify({ ...les(), malSko: p.mal })); } catch {} return; }
+  if (!klarNa()) { if (p.mal || les().malSko) try { localStorage.setItem(LAGRING, JSON.stringify({ ...les(), malSko: p.mal })); } catch {} return; }
   // Legger til ved siden av det som er lagret fra før, sletter aldri gamle valg.
   const ut = { ...les(), underlag: p.underlag, bruk: p.bruk, kjonn: p.kjonn, malSko: p.mal };
   if (p.modus === 'str') Object.assign(ut, { str: [p.dstr], minSko: null, fotCm: null, bredde: '' });

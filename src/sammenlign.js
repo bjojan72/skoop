@@ -1,6 +1,7 @@
 // Sammenligner to eller tre sko fra guide/sammenlign/data.json. Brukes av siden i nettleseren og av testene.
 // Bare det merkene selv oppgir. Mangler et tall, sier vi det, vi gjetter ikke.
 import { storrelseIMerke, storrelserFor, MERKER_MED_TABELL } from './passform.js';
+import { FOTLENGDE } from '../data/fotlengde.js';
 
 const BREDDE = { smal: 'smal', normal: 'vanlig', bred: 'bred', ekstra: 'ekstra bred' };
 export const MANGLER = 'Ikke funnet';
@@ -18,8 +19,8 @@ export function breddetekst(b) {
 }
 const harBred = (x) => Boolean(x.bredder?.some((b) => b === 'bred' || b === 'ekstra'));
 
-/** Vekt kan bare måles mot hverandre når den gjelder samme størrelse, eller samme merke uten oppgitt størrelse. */
-export const vektLik = (a, b, x, y) => Boolean(x.vekt && y.vekt && (x.str === y.str) && (x.str || a.merke === b.merke));
+/** Vekt kan bare måles mot hverandre når begge er oppgitt for samme størrelse. Samme merke er ikke nok. */
+export const vektLik = (a, b, x, y) => Boolean(x.vekt && y.vekt && x.str && x.str === y.str);
 
 /** Radene i sammenligningen: [navn, verdi for sko 1, sko 2 og så videre]. Rader der ingen har svar, faller bort. */
 export function raderFor(sko, kjonn) {
@@ -76,7 +77,7 @@ export function kortFortaltTre(sko, kjonn) {
   return ut;
 }
 
-export const kanRegnes = (a, b) => [a, b].every((x) => MERKER_MED_TABELL.includes(x.merke));
+export const kanRegnes = (a, b, kjonn) => [a, b].every((x) => MERKER_MED_TABELL.includes(x.merke) && !(kjonn === 'dame' && FOTLENGDE[x.merke].bareHerre));
 export const storrelser = (a, kjonn) => storrelserFor(a.merke, kjonn);
 /** Størrelsen i sko b for en som bruker størrelsen str i sko a, og er fornøyd med den. */
-export const storrelseI = (a, b, str, kjonn) => (kanRegnes(a, b) ? storrelseIMerke({ merke: a.merke, modell: a.modell, str, passform: 'passe' }, b.merke, { modell: b.modell, kjonn }) : null);
+export const storrelseI = (a, b, str, kjonn) => (kanRegnes(a, b, kjonn) ? storrelseIMerke({ merke: a.merke, modell: a.modell, str, passform: 'passe' }, b.merke, { modell: b.modell, kjonn }) : null);

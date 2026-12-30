@@ -935,7 +935,8 @@ const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const lagret = lesValg(), husk = 'skoop:sml-str';
 // Størrelsen valgt her gjelder bare den samme skoen, det samme kjønnet og den samme lagrede profilen.
-const nokkel = () => JSON.stringify([$('a-modell').value, kjonn, lagret.fotCm ?? null, lagret.minSko ?? null, lagret.str ?? null]);
+let fraId = '';
+const nokkel = () => JSON.stringify([fraId, kjonn, lagret.fotCm ?? null, lagret.minSko ?? null, lagret.str ?? null]);
 let kjonn = q.get('k') === 'dame' || (!q.has('k') && lagret.kjonn === 'dame') ? 'dame' : 'herre';
 const valgtStr = () => { try { const v = JSON.parse(sessionStorage.getItem(husk)); return v?.k === nokkel() ? v.str : null; } catch { return null; } };
 const svar = await fetch('/guide/sammenlign/data.json').catch(() => null);
@@ -963,12 +964,14 @@ function vis() {
   if (!a || !b) { ut.innerHTML = '<p class="boks">Velg merke og modell for sko 1 og sko 2, så kommer sammenligningen her.</p>'; return; }
   if (new Set(sko).size < sko.length) { ut.innerHTML = '<p class="boks">Du har valgt samme sko to ganger. Bytt den ene.</p>'; return; }
   history.replaceState(null, '', '?a=' + a.id + '&b=' + b.id + (c ? '&c=' + c.id : '') + (kjonn === 'dame' ? '&k=dame' : ''));
-  const navn = navnFor(sko), na = navn[0], andre = sko.slice(1), kort = c ? kortFortaltTre(sko, kjonn) : kortFortalt(a, b, kjonn), rad = raderFor(sko, kjonn);
-  const regnes = andre.some((s) => kanRegnes(a, s)), ulik = sko.some((s, i) => sko.some((t, j) => j > i && s[kjonn].vekt && t[kjonn].vekt && !vektLik(s, t, s[kjonn], t[kjonn])));
+  // Mangler vi tabellen til sko 1, regner vi fra den første skoen vi har tabell til.
+  const fra = sko.find((s) => kanRegnes(s, s, kjonn)) ?? a, andre = sko.filter((s) => s !== fra); fraId = fra.id;
+  const navn = navnFor(sko), na = navn[sko.indexOf(fra)], kort = c ? kortFortaltTre(sko, kjonn) : kortFortalt(a, b, kjonn), rad = raderFor(sko, kjonn);
+  const regnes = andre.some((s) => kanRegnes(fra, s, kjonn)), ulik = sko.some((s, i) => sko.some((t, j) => j > i && s[kjonn].vekt && t[kjonn].vekt && !vektLik(s, t, s[kjonn], t[kjonn])));
   const celle = (v) => '<td' + (v === MANGLER ? ' class="tom"' : '') + '>' + esc(v) + '</td>';
   const note = [rad.some((r) => r.includes(MANGLER)) ? '«Ikke funnet» betyr at merket ikke oppgir det, eller at vi ikke har lest det ennå.' : '', ulik ? 'Vektene kan gjelde ulike størrelser, så vi kårer ingen som lettest.' : ''].filter(Boolean).join(' ');
   ut.innerHTML = (kort.length ? '<h2>Kort fortalt</h2><ul>' + kort.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
-    + '<h2>Størrelsen din</h2>' + (regnes ? '<div class="sml"><label><span id="strlbl"></span><select id="str"></select></label></div><p class="str" id="strsvar" aria-live="polite"></p>' : '<p>Vi regner ikke om størrelsen mellom disse, fordi ' + esc(sko.filter((s) => !kanRegnes(s, s)).map((s) => s.navn).filter((n, i, l) => l.indexOf(n) === i).join(' og ')) + ' ikke har en tabell vi kan regne om fra eller til. Se rådet fra merket under.</p>')
+    + '<h2>Størrelsen din</h2>' + (regnes ? '<div class="sml"><label><span id="strlbl"></span><select id="str"></select></label></div><p class="str" id="strsvar" aria-live="polite"></p>' : '<p>Vi regner ikke om størrelsen mellom disse, fordi ' + 'vi mangler ' + (kjonn === 'dame' ? 'dametabellen' : 'tabellen') + ' fra ' + esc(sko.filter((s) => !kanRegnes(s, s, kjonn)).map((s) => s.navn).filter((n, i, l) => l.indexOf(n) === i).join(' og ')) + '. Se rådet fra merket under. <a href="/">Finn størrelsen din fra en annen sko eller fotmål</a></p>')
     + '<h2>Side om side</h2>' + (c ? '<p class="sveip">Dra tabellen sidelengs for å se alle tre.</p><div class="smrull" tabindex="0" role="region" aria-label="Tabell med tre sko">' : '') + '<table class="smt' + (c ? ' tre' : '') + '"><thead><tr>' + sko.map((s) => '<th scope="col"><small>' + esc(s.navn) + '</small><a href="/guide/storrelse/' + s.id + '/">' + esc(s.modell) + '</a></th>').join('') + '</tr></thead><tbody>'
     + rad.map(([n, ...v]) => '<tr><th colspan="' + sko.length + '" scope="rowgroup">' + n + '</th></tr><tr>' + v.map(celle).join('') + '</tr>').join('') + '</tbody></table>'
     + '<p class="kildelinje">' + note + ' Trykk på modellnavnet for kilder og detaljer.</p><div class="sml"><button type="button" id="del">Del sammenligningen</button></div>';
@@ -977,13 +980,13 @@ function vis() {
   });
   if (!regnes) return;
   // Rekkefølgen: størrelsen valgt her, så den vi regner ut fra lagret sko eller fot. Ellers spør vi, og gjetter ikke.
-  const alle = storrelser(a, kjonn), valgtHer = valgtStr(), min = lagret.minSko, regnet = kjonn === (lagret.kjonn || 'herre') ? dinStr(lagret, a.merke, a.modell) : null, mal = valgtHer ?? regnet?.eu;
-  const egen = !lagret.fotCm && min && String(min.merke).toLowerCase() === a.merke && min.modell === a.modell && (min.passform || 'passe') === 'passe' && !min.flere?.length;
+  const alle = storrelser(fra, kjonn), valgtHer = valgtStr(), min = lagret.minSko, regnet = kjonn === (lagret.kjonn || 'herre') ? dinStr(lagret, fra.merke, fra.modell) : null, mal = valgtHer ?? regnet?.eu;
+  const egen = !lagret.fotCm && min && String(min.merke).toLowerCase() === fra.merke && min.modell === fra.modell && (min.passform || 'passe') === 'passe' && !min.flere?.length;
   const valgt = mal == null ? null : alle.reduce((p, n) => (Math.abs(n - mal) < Math.abs(p - mal) ? n : p));
   const merkelapp = (her) => { $('strlbl').textContent = (!her && regnet && !egen ? (lagret.fotCm ? 'Regnet fra foten din: størrelsen i ' : 'Regnet fra skoen din: størrelsen i ') : 'Størrelsen du bruker i ') + na; };
   merkelapp(valgtHer);
   $('str').innerHTML = (valgt == null ? '<option value="">Velg størrelse</option>' : '') + alle.map((n) => '<option value="' + n + '"' + (n === valgt ? ' selected' : '') + '>' + visEu(n) + '</option>').join('');
-  const regn = () => { $('strsvar').innerHTML = !$('str').value ? 'Velg størrelsen, så regner vi om.' : andre.map((s, i) => { const r = storrelseI(a, s, Number($('str').value), kjonn); return r ? 'Da er du nærmest <b>' + (r.anslag ? 'ca. ' : '') + visEu(r.eu) + '</b> i ' + esc(navn[i + 1]) + '.' : ingenSvarTekst(ingenSvar({ merke: a.merke, modell: a.modell, str: Number($('str').value), passform: 'passe' }, s.merke, { modell: s.modell, kjonn }), s.merke, kjonn); }).join('<br>'); };
+  const regn = () => { $('strsvar').innerHTML = !$('str').value ? 'Velg størrelsen, så regner vi om.' : andre.map((s, i) => { const r = storrelseI(fra, s, Number($('str').value), kjonn); return r ? 'Da er du nærmest <b>' + (r.anslag ? 'ca. ' : '') + visEu(r.eu) + '</b> i ' + esc(navn[sko.indexOf(s)]) + '.' : ingenSvarTekst(ingenSvar({ merke: fra.merke, modell: fra.modell, str: Number($('str').value), passform: 'passe' }, s.merke, { modell: s.modell, kjonn }), s.merke, kjonn); }).join('<br>'); };
   $('str').addEventListener('change', () => { if (!$('str').value) return; try { sessionStorage.setItem(husk, JSON.stringify({ k: nokkel(), str: Number($('str').value) })); } catch {} merkelapp(true); regn(); }); regn();
 }
 // Får ikke navnet plass i feltet, står det helt ut under.

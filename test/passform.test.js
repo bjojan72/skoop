@@ -462,7 +462,13 @@ test('Sammenligning: data for alle modeller, vekt kåres bare på samme grunnlag
   assert.equal(new Set(data.map((x) => x.id)).size, data.length);
   const finn = (id) => data.find((x) => x.id === id);
   const g17 = finn('brooks/ghost-17'), g18 = finn('brooks/ghost-18'), c11 = finn('hoka/clifton-11'), vj = data.find((x) => x.merke === 'vj');
-  assert.ok(kortFortalt(g17, g18, 'herre').some((t) => /lettere|veier det samme/.test(t)));
+  const vektet = (s, vekt, str) => ({ ...s, herre: { ...s.herre, vekt, str } }), kaarer = (a, b) => kortFortalt(a, b, 'herre').some((t) => /lettere|veier det samme/.test(t));
+  assert.ok(kaarer(vektet(g17, 280, 'US 9'), vektet(g18, 270, 'US 9')), 'samme oppgitte størrelse');
+  assert.ok(!kaarer(vektet(g17, 280, ''), vektet(g18, 270, '')), 'samme merke er ikke nok uten oppgitt størrelse');
+  assert.ok(!kaarer(vektet(g17, 280, 'US 9'), vektet(g18, 270, 'US 10')), 'ulike størrelser');
+  const asics = finn('asics/gel-kayano-32'), pegasus = finn('nike/pegasus-42');
+  assert.equal(kanRegnes(asics, pegasus, 'dame'), false);
+  assert.equal(kanRegnes(asics, pegasus, 'herre'), true);
   assert.ok(!kortFortalt(c11, g18, 'herre').some((t) => /lettere|veier det samme/.test(t)), 'ulike merker uten oppgitt størrelse');
   const tom = { ...g18, id: 'x', modell: 'X', form: null, herre: {}, dame: {} };
   assert.equal(rader(g18, tom, 'herre').find(([n]) => n === 'Dropp')[2], MANGLER);
