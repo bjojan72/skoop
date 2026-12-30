@@ -25,3 +25,13 @@ test('merkene i svaret på forsiden står én gang hver, og hele lagerlisten vis
   for (const m of forst) assert.ok(MERKER_MED_TABELL.includes(m), m);
   assert.ok(!side.includes('id="p-liste"'));
 });
+
+test('alle modeller løperen kan vurdere på forsiden, har en egen side og et råd uten «null»', async () => {
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  const { passformFor } = await import('../src/data/modeller.js');
+  const { slug } = await import('../src/forsideliste.js');
+  for (const { merke, modell } of MODELLKATALOG) {
+    await access(`guide/storrelse/${slug(merke)}/${slug(modell)}/index.html`);
+    for (const k of ['herre', 'dame']) { const r = passformFor(`${merke} ${modell} ${k}`); if (r) assert.ok(r.tekst && /^https:/.test(r.kilde), `${merke} ${modell} ${k}`); }
+  }
+});

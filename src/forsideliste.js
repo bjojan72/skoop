@@ -1,7 +1,7 @@
 // Skoene fra butikken som er på lager i løperens størrelse, til listen på forsiden. Kjører i nettleseren.
 import { MERKER_MED_TABELL } from './passform.js';
 
-const slug = (t) => t.toLowerCase().replace(/[æåä]/g, 'a').replace(/ø/g, 'o').replace(/é/g, 'e').replace(/í/g, 'i').replace(/(\d)\+/g, '$1-pluss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const slug = (t) => t.toLowerCase().replace(/[æåä]/g, 'a').replace(/ø/g, 'o').replace(/é/g, 'e').replace(/í/g, 'i').replace(/(\d)\+/g, '$1-pluss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const LENGST_FORST = [...MERKER_MED_TABELL].sort((a, b) => b.length - a.length);
 
 /** Merke, modell og lenke til vår egen side for skoen. Null når vi mangler størrelsestabell for merket. */
