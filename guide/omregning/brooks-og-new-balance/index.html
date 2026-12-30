@@ -94,7 +94,7 @@
   <output id="k-svar" aria-live="polite"></output>
 </form>
 <script type="module">
-import { storrelseIMerke, modellAvvik, avvikFor, visEu, MERKENAVN } from '/src/passform.js';
+import { storrelseIMerke, ingenSvar, ingenSvarTekst, fraForhandler, modellAvvik, avvikFor, visEu, MERKENAVN } from '/src/passform.js';
 import { lesValg } from '/src/prisvelger.js';
 import { fyllModell, fyllStr } from '/src/modellvalg.js';
 const PAR = ["brooks","new balance"], $ = (id) => document.getElementById(id);
@@ -110,13 +110,14 @@ function regn() {
   const fra = $('k-fra').value, m = til(), modell = $('k-ny').value, kjonn = $('k-kjonn').value;
   const avvik = modell ? avvikFor({ merke: fra }, m, modell, kjonn) : 0;
   const hoka = modell && modellAvvik(m, modell, kjonn) !== avvik;
-  const r = storrelseIMerke({ merke: fra, modell: $('k-modell').value, str: Number($('k-str').value), passform: $('k-pass').value }, m, { modell, kjonn });
+  const skoen = { merke: fra, modell: $('k-modell').value, str: Number($('k-str').value), passform: $('k-pass').value }, r = storrelseIMerke(skoen, m, { modell, kjonn });
   const ut = $('k-svar'); ut.textContent = '';
-  if (!r) { ut.textContent = 'Vi har ikke dametabell for begge merkene, så her regner vi ikke om.'; return; }
+  if (!r) { ut.textContent = ingenSvarTekst(ingenSvar(skoen, m, { modell, kjonn }), m, kjonn); return; }
   const b = document.createElement('b'); b.textContent = (r.anslag ? 'ca. ' : '') + visEu(r.eu);
   ut.append('Din størrelse i ' + (MERKENAVN[m] + ' ' + modell).trim() + ': ', b);
   const p = document.createElement('span'); p.style.cssText = 'display:block;margin-top:6px;font-size:16px';
   if (hoka) p.textContent = "Hoka har endret EU-størrelsene på denne damemodellen. Bruker du Hoka fra før, anbefaler Hoka en halv størrelse ned fra den du pleier å ha. Er du ny hos Hoka, velger du vanlig størrelse" + '.';
+  else if (avvik && fraForhandler(m, modell, kjonn)) p.textContent = 'En norsk forhandler anbefaler en halv størrelse opp på denne modellen. Det er regnet inn.';
   else if (avvik) p.textContent = 'Modellen er ' + (avvik > 0 ? 'liten' : 'stor') + ' i størrelsen. Det er regnet inn.';
   const sti = modell && SIDER[m][modell];
   if (sti) { const a = document.createElement('a'); a.href = sti; a.textContent = 'Se ' + modell; if (p.textContent) p.append(' '); p.append(a); }

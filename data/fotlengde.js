@@ -116,6 +116,7 @@ export const FOTLENGDE = {
     raad: { tekst: 'inov8 anbefaler å måle begge føttene og velge størrelse etter den lengste.', kilde: 'https://www.inov8.com/no/size-guide' },
     mm: { 35.5: 216, 36: 220, 37: 225, 37.5: 229, 38: 233, 38.5: 237, 39.5: 242, 40: 246, 40.5: 250, 41.5: 254, 42: 259, 42.5: 263, 43: 267, 44: 271, 44.5: 275, 45: 279, 45.5: 284, 46.5: 288, 47: 292, 48: 301, 50: 305 },
     // Fotbredde i mm for Standard og Wide, fra breddeguiden på samme side. Precision ligger 5 mm under Standard.
+    breddeFelles: true, // samme guide for herre og dame
     bredde: { 35.5: [85, 90], 36: [85, 90], 37: [87, 92], 37.5: [87, 92], 38: [89, 94], 38.5: [91, 96], 39.5: [91, 96], 40: [93, 98], 40.5: [93, 98], 41.5: [95, 100], 42: [95, 100], 42.5: [98, 103], 43: [98, 103], 44: [100, 105], 44.5: [100, 105], 45: [102, 107], 45.5: [102, 107], 46.5: [104, 109], 47: [104, 109], 48: [107, 112], 50: [107, 112] },
   },
   diadora: {
@@ -246,11 +247,11 @@ export const FOTLENGDE = {
 // Lagt til 27.12.2026 fra hoka.com/en/no, samme tekst fra Hoka: dame Clifton 11, Clifton PRO, Arahi 9 og Rincon 5.
 export const MODELLJUSTERING = {
   hoka: [
-    { modell: 'mach 6', halve: 1 }, { modell: 'mach 7', halve: 1 },
-    { modell: 'mach x', halve: 1 }, { modell: 'cielo x1', halve: 1 },
-    { modell: 'rocket x 3', halve: 1 }, { modell: 'tecton x', halve: 1 },
-    { modell: 'bondi sr', halve: 1 }, { modell: 'skyward x 2', halve: 1 },
-    { modell: 'speedgoat 7', halve: 1 }, { modell: 'mafate hike', halve: 1 },
+    { modell: 'mach 6', halve: 1, forhandler: true }, { modell: 'mach 7', halve: 1 },
+    { modell: 'mach x', halve: 1, forhandler: true }, { modell: 'cielo x1', halve: 1, forhandler: true },
+    { modell: 'rocket x 3', halve: 1, forhandler: true }, { modell: 'tecton x', halve: 1, forhandler: true },
+    { modell: 'bondi sr', halve: 1, forhandler: true }, { modell: 'skyward x 2', halve: 1, forhandler: true },
+    { modell: 'speedgoat 7', halve: 1 }, { modell: 'mafate hike', halve: 1, forhandler: true },
     { modell: 'arahi 8', halve: -1, kjonn: 'dame' }, { modell: 'arahi sr', halve: -1, kjonn: 'dame' },
     { modell: 'challenger 8', halve: -1, kjonn: 'dame' }, { modell: 'clifton 10', halve: -1, kjonn: 'dame' },
     { modell: 'clifton 11', halve: -1, kjonn: 'dame' }, { modell: 'clifton pro', halve: -1, kjonn: 'dame' },

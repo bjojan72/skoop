@@ -12,7 +12,7 @@ import { VEKT, DROPP, PLATE, SAALE, BREDDE, SORTER } from './filter.js';
 import { raderFor, kortFortalt, vektLik, storrelser, storrelseI, navnFor, MANGLER } from './sammenlign.js';
 import { prisblokk, prisliste, PRISSTIL, norskDato } from './prisblokk.js';
 import { DUELLER } from '../data/dueller.js';
-import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, storrelserFor, visEu, modellAvvik, avvikFor } from './passform.js';
+import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, storrelserFor, visEu, modellAvvik, avvikFor, fraForhandler as avForhandler } from './passform.js';
 
 // Alle merker med egen guide. VJ og andre i EGNE_TABELLER får side, men aldri omregning.
 const GUIDER = [...MERKER_MED_TABELL, ...Object.keys(EGNE_TABELLER), ...Object.keys(UTEN_TABELL)].sort();
@@ -443,7 +443,7 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
   const justert = kjonnene.filter((k) => avvikFor(null, m, r.modell, k));
   // Noen justeringer i MODELLJUSTERING kommer fra en forhandler, ikke fra merket. Da skal ikke siden si at merket anbefaler det.
   // Damemodellene Hoka har endret, står på Hokas egen størrelsesside selv når produktsiden mangler rådet.
-  const fraForhandler = justert.some((k) => modellAvvik(m, r.modell, k) > 0 && !egne.some(([x]) => x === k));
+  const fraForhandler = justert.some((k) => avForhandler(m, r.modell, k));
   const hokaDame = m === 'hoka' && !egne.length && modellAvvik(m, r.modell, 'dame') < 0;
   const lapper = [...(e.underlag || []).map((v) => etikett(UNDERLAG, v)), ...(e.bruk || []).map((v) => etikett(BRUK, v)), ...(r.stotte ? [STOTTE[r.stotte]] : [])];
   const tittel = `${full}: størrelse og passform`;
@@ -487,7 +487,7 @@ ${altraform(r)}${skala ? `<h2>Er ${esc(r.modell)} smal eller bred?</h2>\n<p><b>$
 <p class="kildelinje">Regnet fra merkenes egne størrelsestabeller${justert.length ? `, og justert en halv størrelse fordi ${fraForhandler ? 'en norsk forhandler' : esc(navn)} anbefaler det for denne modellen${justert.length < kjonnene.length ? ` (${esc(justert[0])})` : ''}` : ''}. Forutsetter at skoen du har, passer akkurat. <a href="/">Størrelsesverktøyet</a> regner også med sko som er litt for små eller store.</p>
 
 ${kjonnene.map((k) => `<h3>${k === 'herre' ? 'Herre' : 'Dame'}: fra andre merker til ${esc(r.modell)}</h3>\n${tabell(k)}`).join('\n')}
-<p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at vi ikke har en omregning for den størrelsen.</p>`}
+<p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv${fraForhandler ? ', eller fordi justeringen kommer fra en forhandler' : ''}. Strek betyr at vi ikke har en omregning for den størrelsen.</p>`}
 
 ${prisblokk(PRISER, `${r.merke} ${r.modell}`)}${lapper.length ? `<h2>Hva er ${esc(r.modell)} laget for?</h2>
 <ul class="merkelapper">${lapper.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
@@ -618,7 +618,7 @@ function parside(par) {
   <output id="k-svar" aria-live="polite"></output>
 </form>
 <script type="module">
-import { storrelseIMerke, modellAvvik, avvikFor, visEu, MERKENAVN } from '/src/passform.js';
+import { storrelseIMerke, ingenSvar, ingenSvarTekst, fraForhandler, modellAvvik, avvikFor, visEu, MERKENAVN } from '/src/passform.js';
 import { lesValg } from '/src/prisvelger.js';
 import { fyllModell, fyllStr } from '/src/modellvalg.js';
 const PAR = ${JSON.stringify(par)}, $ = (id) => document.getElementById(id);
@@ -634,13 +634,14 @@ function regn() {
   const fra = $('k-fra').value, m = til(), modell = $('k-ny').value, kjonn = $('k-kjonn').value;
   const avvik = modell ? avvikFor({ merke: fra }, m, modell, kjonn) : 0;
   const hoka = modell && modellAvvik(m, modell, kjonn) !== avvik;
-  const r = storrelseIMerke({ merke: fra, modell: $('k-modell').value, str: Number($('k-str').value), passform: $('k-pass').value }, m, { modell, kjonn });
+  const skoen = { merke: fra, modell: $('k-modell').value, str: Number($('k-str').value), passform: $('k-pass').value }, r = storrelseIMerke(skoen, m, { modell, kjonn });
   const ut = $('k-svar'); ut.textContent = '';
-  if (!r) { ut.textContent = 'Vi har ikke dametabell for begge merkene, så her regner vi ikke om.'; return; }
+  if (!r) { ut.textContent = ingenSvarTekst(ingenSvar(skoen, m, { modell, kjonn }), m, kjonn); return; }
   const b = document.createElement('b'); b.textContent = (r.anslag ? 'ca. ' : '') + visEu(r.eu);
   ut.append('Din størrelse i ' + (MERKENAVN[m] + ' ' + modell).trim() + ': ', b);
   const p = document.createElement('span'); p.style.cssText = 'display:block;margin-top:6px;font-size:16px';
   if (hoka) p.textContent = ${JSON.stringify(HOKADAME)} + '.';
+  else if (avvik && fraForhandler(m, modell, kjonn)) p.textContent = 'En norsk forhandler anbefaler en halv størrelse opp på denne modellen. Det er regnet inn.';
   else if (avvik) p.textContent = 'Modellen er ' + (avvik > 0 ? 'liten' : 'stor') + ' i størrelsen. Det er regnet inn.';
   const sti = modell && SIDER[m][modell];
   if (sti) { const a = document.createElement('a'); a.href = sti; a.textContent = 'Se ' + modell; if (p.textContent) p.append(' '); p.append(a); }
@@ -926,13 +927,15 @@ ${SKJEMASTIL}${SMTSTIL}</style>
 ${duelliste(data)}
 <script type="module">
 import { raderFor, kortFortalt, kortFortaltTre, vektLik, kanRegnes, storrelser, storrelseI, navnFor, MANGLER } from '/src/sammenlign.js';
-import { visEu } from '/src/passform.js';
+import { ingenSvar, ingenSvarTekst, visEu } from '/src/passform.js';
 import { lesValg, dinStr } from '/src/prisvelger.js';
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const lagret = lesValg(), husk = 'skoop:sml-str';
-let kjonn = q.get('k') === 'dame' || (!q.has('k') && lagret.kjonn === 'dame') ? 'dame' : 'herre', str = null;
-try { str = Number(sessionStorage.getItem(husk)) || null; } catch {}
+// Størrelsen valgt her gjelder bare den samme skoen, det samme kjønnet og den samme lagrede profilen.
+const nokkel = () => JSON.stringify([$('a-modell').value, kjonn, lagret.fotCm ?? null, lagret.minSko ?? null, lagret.str ?? null]);
+let kjonn = q.get('k') === 'dame' || (!q.has('k') && lagret.kjonn === 'dame') ? 'dame' : 'herre';
+const valgtStr = () => { try { const v = JSON.parse(sessionStorage.getItem(husk)); return v?.k === nokkel() ? v.str : null; } catch { return null; } };
 const svar = await fetch('/guide/sammenlign/data.json').catch(() => null);
 const data = svar?.ok ? await svar.json() : [];
 if (!data.length) $('ut').textContent = 'Vi fikk ikke hentet skoene. Last siden på nytt.';
@@ -945,7 +948,7 @@ for (const s of ['a', 'b', 'c']) {
   $(s + '-merke').addEventListener('change', () => { modeller(s); vis(); });
   $(s + '-modell').addEventListener('change', vis);
 }
-for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; str = null; try { sessionStorage.removeItem(husk); } catch {} vis(); });
+for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; vis(); });
 const tredje = (pa) => { $('c-felt').classList.toggle('lukket', !pa); $('c-felt').parentElement.classList.toggle('tre', pa); };
 tredje(Boolean(start.c));
 $('leggtil').addEventListener('click', () => { tredje(true); $('c-merke').focus(); });
@@ -962,7 +965,7 @@ function vis() {
   const celle = (v) => '<td' + (v === MANGLER ? ' class="tom"' : '') + '>' + esc(v) + '</td>';
   const note = [rad.some((r) => r.includes(MANGLER)) ? '«Ikke funnet» betyr at merket ikke oppgir det, eller at vi ikke har lest det ennå.' : '', ulik ? 'Vektene kan gjelde ulike størrelser, så vi kårer ingen som lettest.' : ''].filter(Boolean).join(' ');
   ut.innerHTML = (kort.length ? '<h2>Kort fortalt</h2><ul>' + kort.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
-    + '<h2>Størrelsen din</h2>' + (regnes ? '<div class="sml"><label>Størrelsen du bruker i ' + esc(na) + '<select id="str"></select></label></div><p class="str" id="strsvar" aria-live="polite"></p>' : '<p>Vi regner ikke om størrelsen mellom disse, fordi ' + esc(sko.filter((s) => !kanRegnes(s, s)).map((s) => s.navn).filter((n, i, l) => l.indexOf(n) === i).join(' og ')) + ' ikke har en tabell vi kan regne om fra eller til. Se rådet fra merket under.</p>')
+    + '<h2>Størrelsen din</h2>' + (regnes ? '<div class="sml"><label><span id="strlbl"></span><select id="str"></select></label></div><p class="str" id="strsvar" aria-live="polite"></p>' : '<p>Vi regner ikke om størrelsen mellom disse, fordi ' + esc(sko.filter((s) => !kanRegnes(s, s)).map((s) => s.navn).filter((n, i, l) => l.indexOf(n) === i).join(' og ')) + ' ikke har en tabell vi kan regne om fra eller til. Se rådet fra merket under.</p>')
     + '<h2>Side om side</h2><table class="smt' + (c ? ' tre' : '') + '"><thead><tr>' + sko.map((s) => '<th scope="col"><small>' + esc(s.navn) + '</small><a href="/guide/storrelse/' + s.id + '/">' + esc(s.modell) + '</a></th>').join('') + '</tr></thead><tbody>'
     + rad.map(([n, ...v]) => '<tr><th colspan="' + sko.length + '" scope="rowgroup">' + n + '</th></tr><tr>' + v.map(celle).join('') + '</tr>').join('') + '</tbody></table>'
     + '<p class="kildelinje">' + note + ' Trykk på modellnavnet for kilder og detaljer.</p><div class="sml"><button type="button" id="del">Del sammenligningen</button></div>';
@@ -970,12 +973,15 @@ function vis() {
     try { if (navigator.share) await navigator.share({ title: navn.join(' mot '), url: location.href }); else { await navigator.clipboard.writeText(location.href); $('del').textContent = 'Lenken er kopiert'; } } catch { /* avbrutt */ }
   });
   if (!regnes) return;
-  // Rekkefølgen: størrelsen valgt her, så den vi regner ut fra lagret sko eller fot, så et vanlig utgangspunkt.
-  const alle = storrelser(a, kjonn), mal = str ?? dinStr({ ...lagret, kjonn }, a.merke, a.modell)?.eu ?? (kjonn === 'dame' ? 39 : 43);
-  const valgt = alle.reduce((p, n) => (Math.abs(n - mal) < Math.abs(p - mal) ? n : p));
-  $('str').innerHTML = alle.map((n) => '<option value="' + n + '"' + (n === valgt ? ' selected' : '') + '>' + visEu(n) + '</option>').join('');
-  const regn = () => { $('strsvar').innerHTML = andre.map((s, i) => { const r = storrelseI(a, s, Number($('str').value), kjonn); return r ? 'Da er du nærmest <b>' + (r.anslag ? 'ca. ' : '') + visEu(r.eu) + '</b> i ' + esc(navn[i + 1]) + '.' : 'Vi har ingen ' + (kjonn === 'dame' ? 'dametabell' : 'tabell') + ' som dekker dette hos ' + esc(s.navn) + (kanRegnes(a, s) ? ' eller ' + esc(a.navn) : '') + '.'; }).join('<br>'); };
-  $('str').addEventListener('change', () => { str = Number($('str').value); try { sessionStorage.setItem(husk, str); } catch {} regn(); }); regn();
+  // Rekkefølgen: størrelsen valgt her, så den vi regner ut fra lagret sko eller fot. Ellers spør vi, og gjetter ikke.
+  const alle = storrelser(a, kjonn), valgtHer = valgtStr(), min = lagret.minSko, regnet = kjonn === (lagret.kjonn || 'herre') ? dinStr(lagret, a.merke, a.modell) : null, mal = valgtHer ?? regnet?.eu;
+  const egen = !lagret.fotCm && min && String(min.merke).toLowerCase() === a.merke && min.modell === a.modell && (min.passform || 'passe') === 'passe' && !min.flere?.length;
+  const valgt = mal == null ? null : alle.reduce((p, n) => (Math.abs(n - mal) < Math.abs(p - mal) ? n : p));
+  const merkelapp = (her) => { $('strlbl').textContent = (!her && regnet && !egen ? (lagret.fotCm ? 'Regnet fra foten din: størrelsen i ' : 'Regnet fra skoen din: størrelsen i ') : 'Størrelsen du bruker i ') + na; };
+  merkelapp(valgtHer);
+  $('str').innerHTML = (valgt == null ? '<option value="">Velg størrelse</option>' : '') + alle.map((n) => '<option value="' + n + '"' + (n === valgt ? ' selected' : '') + '>' + visEu(n) + '</option>').join('');
+  const regn = () => { $('strsvar').innerHTML = !$('str').value ? 'Velg størrelsen, så regner vi om.' : andre.map((s, i) => { const r = storrelseI(a, s, Number($('str').value), kjonn); return r ? 'Da er du nærmest <b>' + (r.anslag ? 'ca. ' : '') + visEu(r.eu) + '</b> i ' + esc(navn[i + 1]) + '.' : ingenSvarTekst(ingenSvar({ merke: a.merke, modell: a.modell, str: Number($('str').value), passform: 'passe' }, s.merke, { modell: s.modell, kjonn }), s.merke, kjonn); }).join('<br>'); };
+  $('str').addEventListener('change', () => { if (!$('str').value) return; try { sessionStorage.setItem(husk, JSON.stringify({ k: nokkel(), str: Number($('str').value) })); } catch {} merkelapp(true); regn(); }); regn();
 }
 vis();
 </script>

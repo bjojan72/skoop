@@ -638,3 +638,60 @@ test('Hokas endrede damemodeller: ny hos Hoka får vanlig størrelse, Hoka-bruke
   assert.ok(i('hoka', 'Clifton 10') < i('hoka', ''));
   assert.ok(i('adidas', 'Clifton 10', { flere: [{ merke: 'Hoka', str: 38 + 2 / 3, passform: 'passe' }] }) < i('adidas', ''));
 });
+
+test('utenfor merkets tabell gir vi ingen størrelse, men sier hvorfor', async () => {
+  const { ingenSvar, ingenSvarTekst } = await import('../src/passform.js');
+  for (const m of ['hoka', 'puma', 'cmp', 'on', 'altra']) {
+    assert.equal(storrelseForFot(300, m, { kjonn: 'dame' }), null, m);
+    assert.equal(ingenSvar({ fotMm: 300, passform: 'passe' }, m, { kjonn: 'dame' }), 'stor', m);
+  }
+  assert.equal(storrelseForFot(180, 'hoka', { kjonn: 'herre' }), null);
+  assert.equal(storrelseForFot(340, 'adidas', { kjonn: 'herre' }), null);
+  assert.equal(storrelseForFot(271, 'adidas').eu, 44);
+  // Det samme når størrelsen regnes fra en sko: største Hoka til herre som er for liten, har ingen større utgave.
+  assert.equal(storrelseIMerke({ merke: 'Hoka', str: 50, passform: 'liten' }, 'hoka', { kjonn: 'herre' }), null);
+  assert.equal(storrelseIMerke({ merke: 'Hoka', str: 50, passform: 'passe' }, 'hoka', { kjonn: 'herre' }).eu, 50);
+  assert.equal(ingenSvar({ fotMm: 245, passform: 'passe' }, 'asics', { kjonn: 'dame' }), 'dame');
+  assert.equal(ingenSvar({ fotMm: 245, passform: 'passe' }, 'vj', { kjonn: 'dame' }), 'tabell');
+  assert.equal(ingenSvar({ fotMm: 245, passform: 'passe' }, 'hoka', { kjonn: 'dame' }), null);
+  for (const g of ['stor', 'liten', 'dame', 'tabell', 'skoen']) assert.ok(ingenSvarTekst(g, 'hoka', 'dame').length > 20, g);
+});
+
+test('ingen størrelse vi foreslår, ligger mer enn et halvt steg fra foten', async () => {
+  const { MERKER_MED_TABELL } = await import('../src/passform.js');
+  for (const m of MERKER_MED_TABELL) for (const kjonn of ['herre', 'dame']) for (let mm = 180; mm <= 340; mm++) {
+    const r = storrelseForFot(mm, m, { kjonn });
+    if (r) assert.ok(Math.abs(r.mm - mm) <= 5.1, `${m} ${kjonn} ${mm} mm ga ${r.eu} (${r.mm} mm)`);
+  }
+});
+
+test('råd fra en forhandler gir anslag, og råd fra merket gjør det ikke', async () => {
+  const { fraForhandler } = await import('../src/passform.js');
+  const evo = { merke: 'Adidas', modell: 'Adizero Evo SL', str: 44, passform: 'passe' };
+  assert.equal(storrelseIMerke(evo, 'hoka', { modell: 'Cielo X1 2.0', kjonn: 'herre' }).anslag, true);
+  assert.equal(storrelseIMerke(evo, 'hoka', { modell: 'Speedgoat 7', kjonn: 'herre' }).anslag, false);
+  assert.equal(fraForhandler('hoka', 'Mach 7', 'herre'), false);
+  assert.equal(fraForhandler('hoka', 'Clifton 11', 'dame'), false);
+});
+
+test('en modell låner aldri størrelsesrådet fra en annen utgave', async () => {
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  const { MODELLPASSFORM } = await import('../data/modellpassform.js');
+  const { passformFor } = await import('../src/data/modeller.js');
+  const lik = (a, b) => a.toLowerCase() === b.toLowerCase();
+  for (const { merke, modell } of MODELLKATALOG) for (const k of ['herre', 'dame']) {
+    const r = passformFor(`${merke} ${modell} ${k}`);
+    if (r && !r.generelt) assert.ok(MODELLPASSFORM.some((x) => lik(x.merke, merke) && lik(x.modell, modell) && (!x.kjonn || x.kjonn === k)), `${merke} ${modell} ${k}`);
+  }
+});
+
+test('bredde: herremål brukes aldri for dame, og to sko som spriker, varsles', async () => {
+  const { fotFraSko } = await import('../src/passform.js');
+  assert.equal(breddeForFot('new balance', 40, 99, 'dame'), null);
+  assert.ok(breddeForFot('new balance', 40, 99, 'herre'));
+  assert.ok(breddeForFot('inov8', 42, 100, 'dame'));
+  const sko = (str) => ({ merke: 'Adidas', str: 44, passform: 'passe', flere: [{ merke: 'Hoka', str, passform: 'passe' }] });
+  assert.equal(fotFraSko(sko(47 + 1 / 3), 'herre').sprik, true);
+  assert.equal(storrelseIMerke(sko(47 + 1 / 3), 'nike', { kjonn: 'herre' }).anslag, true);
+  assert.equal(fotFraSko(sko(44), 'herre').sprik, undefined);
+});

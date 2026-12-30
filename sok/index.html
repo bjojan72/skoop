@@ -479,6 +479,8 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
       if (r?.anslag) ca = 'ca. ';
     }
     const a = valg.minSko && anbefaling(valg.minSko);
+    // Har vi merkets tabell, men ikke noe svar, viser vi ingenting i stedet for en størrelse som ikke er regnet om.
+    if (eu == null && MERKER_MED_TABELL.includes(merke)) return '';
     const str = eu != null ? visEu(eu) : a ? visStr(a.str) : null;
     if (str == null) return '';
     const bred = a?.bredde === 'bred' ? (t.bredde === 'bred' ? '' : ' · se etter Wide-utgave') : '';

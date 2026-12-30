@@ -1,6 +1,6 @@
 // Kjører i nettleseren. Regner ut størrelsen fra skoen løperen har, før vi viser veien til butikken.
 import { fyllModell, fyllStr } from './modellvalg.js';
-import { storrelseIMerke, storrelseForFot, storrelserFor, anbefaling, MERKER_MED_TABELL, MERKENAVN, visEu, LENGDE } from './passform.js';
+import { ingenSvar, ingenSvarTekst, storrelseIMerke, storrelseForFot, storrelserFor, anbefaling, MERKER_MED_TABELL, MERKENAVN, visEu, LENGDE } from './passform.js';
 
 const LAGRING = 'skoop:valg';
 export const lesValg = () => { try { return JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch { return {}; } };
@@ -53,7 +53,7 @@ export function startListe() {
   let bareEu = !fraFot && !valg.minSko && valg.str?.length === 1 ? Number(valg.str[0]) : null;
   if (bareEu) s.str = bareEu;
   const liste = $('prisliste'), sko = [...liste.children];
-  const skille = document.createElement('p'); skille.className = 'ikkestr'; skille.style.order = 2; skille.innerHTML = '<b>Disse kan vi ikke regne ut størrelsen i.</b>'; liste.append(skille);
+  const skille = document.createElement('p'); skille.className = 'ikkestr'; skille.innerHTML = '<b>Disse kan vi ikke regne ut størrelsen i.</b>'; liste.append(skille);
   function tegn() {
     $('v-merke').innerHTML = alt([...(s.merke ? [] : [['', 'Velg merke']]), ...MERKER_MED_TABELL.map((m) => [m, MERKENAVN[m]])], s.merke);
     fyllModell($('v-modell'), s.merke, s.modell); $('v-modell').disabled = !s.merke;
@@ -63,18 +63,22 @@ export function startListe() {
     $('v-pass').innerHTML = alt([['passe', 'Akkurat'], ['liten', 'Litt for liten'], ['stor', 'Litt for stor']], s.passform);
     const na = fraFot ? { ...valg, kjonn: s.kjonn } : { kjonn: s.kjonn, minSko: s.merke ? { ...s } : null };
     const klar = fraFot || Boolean(bareEu) || Boolean(s.merke), tall = { ja: 0, nei: 0, annet: 0, ukjent: 0 };
+    const plass = new Map([[skille, 2]]);
     for (const el of sko) {
       const svar = vurder(el, !klar ? null : bareEu ? (el.dataset.merke ? { eu: bareEu } : null) : dinStr(na, el.dataset.merke, el.dataset.modell), s.kjonn, Boolean(bareEu)); tall[svar]++;
       const iKjonn = raderI(el).some((x) => [s.kjonn, 'unisex', 'ukjent'].includes(x.k));
       el.hidden = klar && !vis && el !== spurt && (svar === 'nei' || svar === 'annet' || (svar === 'ukjent' && !iKjonn));
       el.querySelectorAll('.kjrad').forEach((r) => { r.hidden = klar && !vis && ![s.kjonn, 'unisex', 'ukjent'].includes(r.dataset.k); });
-      el.style.order = el === spurt ? -1 : klar ? (svar === 'ja' ? (el.dataset.side ? 0 : 1) : svar === 'ukjent' ? 3 : 4) : (el.dataset.side ? 0 : 1);
+      plass.set(el, el === spurt ? -1 : klar ? (svar === 'ja' ? (el.dataset.side ? 0 : 1) : svar === 'ukjent' ? 3 : 4) : (el.dataset.side ? 0 : 1));
       if (el.querySelector('.passknapp')) { el.querySelector('.passknapp').hidden = klar; el.querySelector('.etter').hidden = !klar || svar === 'ukjent'; }
       el.querySelector('.ikkestr').hidden = el.dataset.merke ? !(klar && svar === 'ukjent') : false;
       const forst = el.querySelector('.sjekkforst'); if (forst) forst.hidden = klar;
     }
+    // Rekkefølgen i dokumentet er den samme som på skjermen, så skjermleser og tastatur følger med.
+    const na2 = [...liste.children], ny = [...sko, skille].sort((a, b) => plass.get(a) - plass.get(b));
+    if (ny.some((el, i) => el !== na2[i])) liste.append(...ny);
     skille.hidden = !klar || !sko.some((el) => !el.hidden && el.querySelector('.passer').dataset.svar === 'ukjent');
-    $('v-svar').innerHTML = bareEu ? `<b>${tall.ja} løpesko</b> er på lager i ${visEu(bareEu)}. Vi har ikke regnet om mellom merkene. Velg skoen du har i dag, så blir svaret sikrere.` : klar ? `<b>${tall.ja} løpesko</b> er på lager i din størrelse${fraFot ? `, regnet fra foten din på ${String(valg.fotCm).replace('.', ',')} cm` : ''}. De med passformråd står først.`
+    $('v-svar').innerHTML = bareEu ? `<b>${tall.ja} løpesko</b> er på lager i ${visEu(bareEu)}. Vi har ikke regnet om mellom merkene. Velg skoen du har i dag, så blir svaret sikrere.` : klar ? `<b>${tall.ja || 'Ingen'} løpesko</b> er på lager i din størrelse${fraFot ? `, regnet fra foten din på ${String(valg.fotCm).replace('.', ',')} cm` : ''}.${tall.ja ? ' De med passformråd står først.' : ''}`
       : 'Fortell hvilken løpesko du har i dag, så regner vi om og viser bare skoene som finnes i din størrelse.';
     $('v-alle').hidden = !klar; $('v-alle').textContent = vis ? 'Vis bare skoene i min størrelse' : 'Vis også skoene som ikke er i min størrelse';
   }
@@ -107,8 +111,9 @@ export function startKalk() {
   function regn() {
     const tom = !$('k-merke').value; $('k-modell').disabled = $('k-str').disabled = tom;
     if (tom) { $('k-svar').textContent = 'Velg skoen du har, så regner vi ut størrelsen.'; return; }
-    const r = storrelseIMerke({ merke: $('k-merke').value, modell: $('k-modell').value, str: Number($('k-str').value), passform: 'passe' }, m, { modell, kjonn: $('k-kjonn').value });
-    if (r) vis(r); else $('k-svar').textContent = 'Vi har ikke dametabellen til begge merkene, så her regner vi ikke om.';
+    const min = { merke: $('k-merke').value, modell: $('k-modell').value, str: Number($('k-str').value), passform: 'passe' }, til = { modell, kjonn: $('k-kjonn').value };
+    const r = storrelseIMerke(min, m, til);
+    if (r) vis(r); else $('k-svar').textContent = ingenSvarTekst(ingenSvar(min, m, til), m, til.kjonn);
   }
   f.addEventListener('change', (e) => {
     if (e.target.id === 'k-merke') { fyllModell($('k-modell'), $('k-merke').value); str($('k-str').value); }
@@ -121,6 +126,9 @@ export function startKalk() {
   const enkel = rettKjonn && !valg.fotCm && min && (min.passform || 'passe') === 'passe' && !min.flere?.length && [...$('k-merke').options].some((o) => o.value === merke && merke);
   if (enkel) { $('k-merke').value = merke; fyllModell($('k-modell'), merke, min.modell); str(min.str); } else fyllModell($('k-modell'), '');
   regn();
+  // Skjemaet står tomt fordi vi ikke kan svare for den profilen løperen har lagret. Da sier vi hvorfor, og at ingenting er borte.
+  const harProfil = valg.fotCm || min?.merke, grunn = !enkel && harProfil && ingenSvar(valg.fotCm ? { fotMm: valg.fotCm * 10, passform: 'passe' } : min, m, { modell, kjonn: valg.kjonn || 'herre' });
+  if (grunn) $('k-svar').textContent = `${ingenSvarTekst(grunn, m, valg.kjonn)} ${valg.fotCm ? 'Fotmålet ditt' : 'Skoen din'} er fortsatt lagret.`;
   const r = !enkel && rettKjonn && dinStr(valg, m, modell);
   if (r) vis(r, valg.fotCm ? `Regnet fra foten din på ${String(valg.fotCm).replace('.', ',')} cm.` : `Regnet fra ${MERKENAVN[merke]} ${visEu(min.str)}${{ liten: ', som er litt for liten', stor: ', som er litt for stor' }[min.passform] || ''}${min.flere?.length ? ' og de andre skoene dine' : ''}.`);
 }

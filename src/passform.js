@@ -78,6 +78,8 @@ export const visStr = (n) => String(n).replace('.', ',');
 
 // En halv størrelse er rundt 4 mm fotlengde.
 const HALV_MM = 4.2;
+// Skiller skoene løperen har lagt inn mer enn en hel størrelse, sier vi fra i stedet for å skjule det i et snitt.
+const SPRIK_MM = 2 * HALV_MM + 0.1;
 
 /** Fotlengden størrelsen er laget for, eller null hvis vi mangler merkets tabell. */
 export function fotlengde(merke, eu, kjonn) {
@@ -96,9 +98,16 @@ export function modellAvvik(merke, modell = '', kjonn) {
   const m = modell.toLowerCase();
   const rad = MERKERAD.find((j) => j.merke === merke?.toLowerCase() && (!j.kjonn || j.kjonn === kjonn) && j.re.test(m));
   if (rad) return rad.halve;
-  const treff = (MODELLJUSTERING[merke?.toLowerCase()] ?? [])
-    .find((j) => m.includes(j.modell) && (!j.kjonn || j.kjonn === kjonn));
-  return treff?.halve ?? 0;
+  return justeringFor(merke, m, kjonn)?.halve ?? 0;
+}
+const justeringFor = (merke, modell, kjonn) => (MODELLJUSTERING[merke?.toLowerCase()] ?? [])
+  .find((j) => modell.includes(j.modell) && (!j.kjonn || j.kjonn === kjonn));
+
+/** Kommer justeringen fra en forhandler og ikke fra merket? Da er svaret et anslag, og vi sier hvem rådet kommer fra. */
+export function fraForhandler(merke, modell = '', kjonn) {
+  const m = modell.toLowerCase();
+  if (MERKERAD.some((j) => j.merke === merke?.toLowerCase() && (!j.kjonn || j.kjonn === kjonn) && j.re.test(m))) return false;
+  return Boolean(justeringFor(merke, m, kjonn)?.forhandler);
 }
 
 /**
@@ -116,12 +125,12 @@ export function fotFraSko(minSko, kjonn) {
     const mm = fotlengde(s?.merke, s?.str, kjonn);
     if (mm == null) return null;
     const halve = (s.passform === 'liten' ? 1 : s.passform === 'stor' ? -1 : 0) - modellAvvik(s.merke, s.modell, kjonn);
-    return { mm: mm + halve * HALV_MM, anslag: Boolean(FOTLENGDE[s.merke.toLowerCase()]?.anslag) };
+    return { mm: mm + halve * HALV_MM, anslag: Boolean(FOTLENGDE[s.merke.toLowerCase()]?.anslag), forhandler: fraForhandler(s.merke, s.modell, kjonn) };
   }).filter(Boolean);
   if (!alle.length) return null;
   const sikre = alle.filter((x) => !x.anslag);
   const bruk = sikre.length ? sikre : alle;
-  return { mm: bruk.reduce((sum, x) => sum + x.mm, 0) / bruk.length, anslag: !sikre.length, antall: alle.length };
+  return { mm: bruk.reduce((sum, x) => sum + x.mm, 0) / bruk.length, anslag: !sikre.length, antall: alle.length, ...(bruk.some((x) => x.forhandler) ? { forhandler: true } : {}), ...(Math.max(...alle.map((x) => x.mm)) - Math.min(...alle.map((x) => x.mm)) > SPRIK_MM ? { sprik: true } : {}) };
 }
 
 /**
@@ -135,12 +144,38 @@ export function avvikFor(minSko, merke, modell, kjonn) {
 }
 const brukerHoka = (s) => Boolean(s?.hokaFraFor || [s, ...(s?.flere ?? [])].some((x) => x?.merke?.toLowerCase() === 'hoka'));
 
-export function storrelseIMerke(minSko, malMerke, { modell, kjonn } = {}) {
+export function storrelseIMerke(minSko, malMerke, valg = {}) {
+  const r = regnUt(minSko, malMerke, valg);
+  return r && !r.utenfor ? r : null;
+}
+
+/**
+ * Hvorfor vi ikke har noe svar: 'stor' eller 'liten' når foten ligger utenfor merkets tabell, 'dame' eller 'tabell'
+ * når vi mangler tabellen, og 'skoen' når vi ikke kan regne fra skoen løperen har. Null når det finnes et svar.
+ */
+export function ingenSvar(minSko, malMerke, valg = {}) {
+  const r = regnUt(minSko, malMerke, valg);
+  if (r) return r.utenfor ?? null;
+  const m = FOTLENGDE[malMerke?.toLowerCase()];
+  return !m ? 'tabell' : valg.kjonn === 'dame' && m.bareHerre ? 'dame' : 'skoen';
+}
+
+/** Årsaken som en hel setning. */
+export function ingenSvarTekst(grunn, malMerke, kjonn = 'herre') {
+  const n = MERKENAVN[malMerke?.toLowerCase()] ?? malMerke;
+  return { stor: `Foten din er lengre enn den største størrelsen vi har fra ${n} til ${kjonn}. Derfor foreslår vi ingen størrelse.`,
+    liten: `Foten din er kortere enn den minste størrelsen vi har fra ${n} til ${kjonn}. Derfor foreslår vi ingen størrelse.`,
+    dame: `Vi har ikke dametabellen fra ${n}, så vi kan ikke regne ut størrelsen.`,
+    tabell: `Vi har ikke en tabell vi kan bruke fra ${n}, så vi kan ikke regne ut størrelsen.`,
+    skoen: 'Vi kan ikke regne om fra skoen du har. Velg en annen sko, eller mål foten.' }[grunn] ?? '';
+}
+
+function regnUt(minSko, malMerke, { modell, kjonn } = {}) {
   if (minSko?.fotMm == null && minSko?.flere?.length) {
     const f = fotFraSko(minSko, kjonn);
     if (!f) return null;
-    const r = storrelseIMerke({ fotMm: f.mm, passform: 'passe', hokaFraFor: brukerHoka(minSko) }, malMerke, { modell, kjonn });
-    return r && { ...r, anslag: r.anslag || f.anslag };
+    const r = regnUt({ fotMm: f.mm, passform: 'passe', hokaFraFor: brukerHoka(minSko) }, malMerke, { modell, kjonn });
+    return r && (r.utenfor ? r : { ...r, anslag: Boolean(r.anslag || f.anslag || f.forhandler || f.sprik) });
   }
   const fot = minSko?.fotMm ?? fotlengde(minSko?.merke, minSko?.str, kjonn);
   const tabell = FOTLENGDE[malMerke?.toLowerCase()];
@@ -148,10 +183,15 @@ export function storrelseIMerke(minSko, malMerke, { modell, kjonn } = {}) {
   const halve = (minSko.passform === 'liten' ? 1 : minSko.passform === 'stor' ? -1 : 0)
     - modellAvvik(minSko.merke, minSko.modell, kjonn) + avvikFor(minSko, malMerke, modell, kjonn);
   const mal = fot + halve * HALV_MM;
-  const [eu, mm] = Object.entries((kjonn === 'dame' && tabell.dame) || tabell.mm).map(([k, v]) => [Number(k), v])
-    .reduce((best, x) => (Math.abs(x[1] - mal) < Math.abs(best[1] - mal) - 0.01 ? x : best));
+  const rader = Object.entries((kjonn === 'dame' && tabell.dame) || tabell.mm).map(([k, v]) => [Number(k), v]).sort((a, b) => a[1] - b[1]);
+  // Utenfor tabellen gir vi ingen størrelse. Grensen er et halvt steg forbi ytterste rad: lenger ute ville neste størrelse passet bedre, om merket hadde hatt den.
+  const [forst, andre] = rader, [nestSist, sist] = rader.slice(-2);
+  if (mal > sist[1] + (sist[1] - nestSist[1]) / 2 + 0.01) return { utenfor: 'stor' };
+  if (mal < forst[1] - (andre[1] - forst[1]) / 2 - 0.01) return { utenfor: 'liten' };
+  const [eu, mm] = rader.reduce((best, x) => (Math.abs(x[1] - mal) < Math.abs(best[1] - mal) - 0.01 ? x : best));
   // Anslag når enten skoen brukeren har eller merket det regnes til mangler offisiell fotlengde.
-  const anslag = Boolean(tabell.anslag || (minSko?.fotMm == null && FOTLENGDE[minSko?.merke?.toLowerCase()]?.anslag));
+  const anslag = Boolean(tabell.anslag || (minSko?.fotMm == null && FOTLENGDE[minSko?.merke?.toLowerCase()]?.anslag)
+    || fraForhandler(malMerke, modell, kjonn) || (minSko?.fotMm == null && fraForhandler(minSko?.merke, minSko?.modell, kjonn)));
   return { eu: Math.round(eu * 100) / 100, mm, kilde: tabell.kilde, anslag };
 }
 
@@ -185,7 +225,7 @@ const BREDDENAVN = ['normal', 'bred', 'ekstra bred'];
  */
 export function breddeForFot(merke, eu, breddeMm, kjonn) {
   const m = FOTLENGDE[merke?.toLowerCase()];
-  const tabell = (kjonn === 'dame' && m?.breddeDame) || m?.bredde;
+  const tabell = kjonn === 'dame' && !m?.breddeFelles ? m?.breddeDame : m?.bredde; // herrebredder sier ikke noe om damemodellen
   if (!tabell || !Number.isFinite(breddeMm)) return null;
   const [n, rad] = Object.entries(tabell).map(([k, v]) => [Number(k), v])
     .reduce((best, x) => (Math.abs(x[0] - eu) < Math.abs(best[0] - eu) ? x : best));

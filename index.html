@@ -163,7 +163,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
 <script type="module">
 import { MODELLKATALOG } from './data/modellkatalog.js';
 import { UNDERLAG, BRUK, passformFor } from './src/data/modeller.js';
-import { LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, fotFraSko, storrelseIMerke, storrelseForFot, storrelserFor, MERKER_MED_TABELL, MERKENAVN, avvikFor, visEu } from './src/passform.js';
+import { ingenSvar, ingenSvarTekst, fraForhandler, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, fotFraSko, storrelseIMerke, storrelseForFot, storrelserFor, MERKER_MED_TABELL, MERKENAVN, avvikFor, visEu } from './src/passform.js';
 import { iStorrelsen, ferske, slug } from './src/forsideliste.js';
 const LAGRING = 'skoop:valg';
 const $ = (id) => document.getElementById(id);
@@ -202,6 +202,7 @@ function knapper(id, liste, feltnavn) {
   });
 }
 
+const sprik = () => (p.modus === 'sko' && fotFraSko(sko(), p.kjonn)?.sprik ? '<p><b>Skoene dine peker mot ulike størrelser.</b> Det skiller mer enn en hel størrelse. Sjekk at størrelsene du la inn, er riktige.</p>' : '');
 const malNavn = () => `${navn(p.mal.merke)} ${p.mal.modell || ''}`.trim();
 const malSti = () => `guide/storrelse/${slug(p.mal.merke)}/${p.mal.modell ? `${slug(p.mal.modell)}/` : ''}`;
 /** Svaret for skoen løperen vurderer: størrelsen å prøve, og hva merket selv sier. */
@@ -209,15 +210,16 @@ function malsvar() {
   const { merke, modell } = p.mal, m = merke.toLowerCase(), hva = esc(malNavn());
   if (!klarNa()) return `<div class="svar"><p class="raadet">${p.modus === 'fot' ? 'Skriv inn fotlengden' : p.harSko ? 'Velg størrelsen på skoen du har' : 'Velg skoen du har'}, så regner vi ut hvilken størrelse du bør prøve i <b>${hva}</b>.</p></div>`;
   const raad = passformFor(`${merke} ${modell || ''} ${p.kjonn}`), r = p.modus === 'str' ? null : iModell(m, modell || '');
+  const grunn = !r && p.modus !== 'str' && ingenSvar(p.modus === 'fot' ? { fotMm: p.fotCm * 10, passform: 'passe' } : sko(), m, { modell, kjonn: p.kjonn });
   const inne = r && modell && avvikFor(p.modus === 'fot' ? {} : sko(), m, modell, p.kjonn);
   const passer = { liten: 'som er litt for liten', stor: 'som er litt for stor', passe: 'som passer akkurat' }[p.passform];
-  const hode = r ? `<h2>Prøv denne størrelsen først</h2><b class="du en">${brok(visEu(r.eu))}</b><p class="hvor">${hva}, ${p.kjonn}</p>`
-    : `<h2>${hva}</h2><p class="raadet">${p.modus === 'str' ? 'Vi kan ikke regne om bare fra en EU-størrelse. Velg skoen du har i dag, så finner vi størrelsen.' : fotFraSko(sko(), p.kjonn) || p.modus === 'fot' ? `Vi kan ikke regne ut størrelsen her, fordi vi ikke har ${p.kjonn === 'dame' ? 'dametabellen' : 'en tabell vi kan bruke'} fra ${esc(navn(merke))}. ${raad ? 'Følg merkets eget råd:' : 'Sjekk merkets egen størrelsesguide før du bestiller.'}` : 'Vi kan ikke regne om fra skoen du har. Velg en annen sko, eller mål foten.'}</p>`;
+  const hode = r ? `<h2>Prøv denne størrelsen først</h2><b class="du en">${r.anslag ? '<small>ca. </small>' : ''}${brok(visEu(r.eu))}</b><p class="hvor">${hva}, ${p.kjonn}</p>`
+    : `<h2>${hva}</h2><p class="raadet">${p.modus === 'str' ? 'Vi kan ikke regne om bare fra en EU-størrelse. Velg skoen du har i dag, så finner vi størrelsen.' : `${esc(ingenSvarTekst(grunn, m, p.kjonn))} ${['dame', 'tabell'].includes(grunn) ? (raad ? 'Følg merkets eget råd:' : 'Sjekk merkets egen størrelsesguide før du bestiller.') : ''}`}</p>`;
   const bred = p.modus === 'sko' ? anbefaling(sko())?.bredde : p.fotform.includes('bred');
   return `<div class="svar">${hode}
-    ${raad ? `<p class="raadet">${esc(raad.tekst)}.${inne ? ' <b>Det er regnet inn.</b>' : ''} <a href="${esc(raad.kilde)}" rel="nofollow noopener">Kilde</a></p>` : r ? `<p class="raadet">${inne ? `En norsk forhandler anbefaler en halv størrelse ${inne > 0 ? 'opp' : 'ned'} på denne modellen. <b>Det er regnet inn.</b>` : `Vi har ikke funnet et eget råd fra ${esc(navn(merke))} om størrelsen${modell ? ' på denne modellen' : ''}.`}</p>` : ''}
+    ${raad ? `<p class="raadet">${esc(raad.tekst)}.${inne ? ' <b>Det er regnet inn.</b>' : ''} <a href="${esc(raad.kilde)}" rel="nofollow noopener">Kilde</a></p>` : r ? `<p class="raadet">${fraForhandler(m, modell, p.kjonn) ? 'En norsk forhandler anbefaler en halv størrelse opp på denne modellen. <b>Det er regnet inn.</b>' : inne ? `${esc(navn(merke))} har endret størrelsene på denne modellen, og anbefaler en halv ned. <b>Det er regnet inn.</b>` : `Vi har ikke funnet et eget råd fra ${esc(navn(merke))} om størrelsen${modell ? ' på denne modellen' : ''}.`}</p>` : ''}
     ${bred ? '<p class="raadet"><b>Se etter bred utgave</b> i stedet for å gå opp i størrelse.</p>' : ''}
-    ${r ? `<p>${p.modus === 'fot' ? `Regnet fra foten din på ${String(p.fotCm).replace('.', ',')} cm.` : `Regnet fra ${esc(`${navn(p.merke)} ${p.modell || ''}`.trim())} ${esc(visEu(p.str))}, ${passer}${sko().flere.length ? ', og de andre skoene dine' : ''}.`}${r.anslag ? ' Det er et anslag, fordi ikke alle merker oppgir fotlengde selv.' : ''}</p>` : ''}
+    ${r ? `<p>${p.modus === 'fot' ? `Regnet fra foten din på ${String(p.fotCm).replace('.', ',')} cm.` : `Regnet fra ${esc(`${navn(p.merke)} ${p.modell || ''}`.trim())} ${esc(visEu(p.str))}, ${passer}${sko().flere.length ? ', og de andre skoene dine' : ''}.`}${r.anslag ? ` Det er et anslag, fordi ${fraForhandler(m, modell, p.kjonn) ? 'justeringen ikke kommer fra merket selv' : 'ikke alle merker oppgir fotlengde selv'}.` : ''}</p>` : ''}${sprik()}
     <p class="raadet"><a href="${malSti()}">Se mer om ${hva}</a></p></div>`;
 }
 const svaret = () => (p.mal ? malsvar() + (klarNa() && p.modus !== 'str' ? (p.andre ? baner() : '<button type="button" class="tekstknapp" id="p-andre">Vis størrelsen din i andre merker</button>') : '') : baner());
@@ -238,7 +240,12 @@ function baner() {
   const synlige = p.alle ? [...FORST, ...rest] : FORST.includes(m0) || fot || !rest.includes(m0) ? FORST : [m0, ...FORST];
   const alleRader = synlige.map(rad).join('');
   // Merker vi ikke kan regne om til, skal ikke bare forsvinne fra listen.
-  const uten = MERKER_MED_TABELL.filter((m) => !rad(m)), kan = MERKER_MED_TABELL.length - uten.length;
+  const manglerSvar = MERKER_MED_TABELL.filter((m) => !rad(m)), kan = MERKER_MED_TABELL.length - manglerSvar.length;
+  const grunn = (m) => ingenSvar(fot ? { fotMm: mm, passform: 'passe' } : sko(), m, { kjonn: p.kjonn });
+  const uten = manglerSvar.filter((m) => !['stor', 'liten'].includes(grunn(m))), utenfor = manglerSvar.filter((m) => !uten.includes(m));
+  const og = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} og ${l.at(-1)}` : l[0]);
+  const utenforTekst = utenfor.length ? `<p>Foten din er ${grunn(utenfor[0]) === 'stor' ? 'lengre enn den største' : 'kortere enn den minste'} størrelsen vi har til ${p.kjonn} fra ${esc(og(utenfor.map(navn)))}. Der foreslår vi ingen størrelse.</p>` : '';
+  if (!kan) return `<div class="svar"><h2>Vi har ingen størrelse å foreslå</h2><p>Foten din er ${grunn(utenfor[0]) === 'stor' ? 'lengre enn de største' : 'kortere enn de minste'} størrelsene vi har til ${p.kjonn} i alle merkene. ${fot ? 'Sjekk gjerne målet en gang til.' : 'Sjekk gjerne størrelsen en gang til.'}</p></div>`;
   const a = !fot && anbefaling(sko());
   const cm = (mm / 10).toFixed(1).replace('.', ',');
   let kryss = '';
@@ -250,8 +257,9 @@ function baner() {
   return `<div class="svar"><h2>${klarNa() ? 'Størrelsene å prøve først' : `Eksempel: passer ${esc(navn(p.merke))} ${esc(visEu(p.str))} deg, prøv disse først`}</h2><ul>${alleRader}</ul>
     <button type="button" class="tekstknapp" id="p-alle">${p.alle ? 'Vis færre merker' : `Vis alle ${kan} merkene vi kan regne om til`}</button>
     <p>${fot ? 'Regnet fra foten din på' : `${klarNa() ? 'Skoen din' : 'Skoen'} tilsvarer en fot på omtrent`} ${cm} cm. Ca. betyr anslag, fordi ikke alle merker oppgir fotlengde selv.</p>
+    ${utenforTekst}
     ${uten.length ? `<p>${esc(uten.map(navn).join(' og '))} er ikke med, fordi vi ikke har ${p.kjonn === 'dame' ? 'dametabellen' : 'tabellen'} deres.</p>` : ''}
-    ${sko().flere.length && !fot ? `<p>Regnet fra ${sko().flere.length + 1} sko. Merker med offisiell fotlengde teller mest.</p>` : ''}${a?.bredde ? '<p><b>Velg bred passform.</b> Vi viser brede modeller først i søket.</p>' : ''}${kryss}</div>`;
+    ${sko().flere.length && !fot ? `<p>Regnet fra ${sko().flere.length + 1} sko. Merker med offisiell fotlengde teller mest.</p>` : ''}${sprik()}${a?.bredde ? '<p><b>Velg bred passform.</b> Vi viser brede modeller først i søket.</p>' : ''}${kryss}</div>`;
 }
 
 let priser;
@@ -366,13 +374,13 @@ $('p-treff').onclick = (e) => {
   p.egen = p.harSko = true; p.merke = m; p.modell = b.dataset.n || ''; tilTabell(); tegn();
   if (!p.valgtStr) apneStr();
 };
-$('p-strl').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (plass < 0) { p.str = Number(b.dataset.s); p.valgtStr = true; } else p.flere[plass].str = Number(b.dataset.s); $('d-str').close(); tegn(); };
+$('p-strl').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (plass < 0) { p.str = Number(b.dataset.s); p.valgtStr = true; } else p.flere[plass].str = Number(b.dataset.s); $('d-str').close(); tegn(); lagre(); };
 $('p-kjonn').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.dataset.v === p.kjonn) return; p.kjonn = b.dataset.v; p.valgtStr = false; tilTabell(); strl(); tegn(); tabell(); $('p-kjonn').querySelector('[aria-pressed=true]').focus(); };
 $('p-pass').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; p.passform = b.dataset.v; tegn(); $('p-pass').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); };
 document.querySelectorAll('dialog').forEach((d) => { d.onclick = (e) => { if (e.target === d || e.target.closest('.lukk')) d.close(); }; });
 for (const id of ['p-kjonn2', 'p-kjonn3']) $(id).onchange = endre((v) => { p.kjonn = v; tilTabell(); tabell(); });
 $('p-dstr').onchange = endre((v) => { p.dstr = Number(v); });
-$('p-fotcm').oninput = (e) => { const cm = Number(e.target.value.replace(',', '.')); p.fotCm = cm >= 18 && cm <= 34 ? Math.round(cm * 10) / 10 : null; p.egen = p.egen || Boolean(p.fotCm); tegn(); };
+$('p-fotcm').oninput = (e) => { const cm = Number(e.target.value.replace(',', '.')); p.fotCm = cm >= 18 && cm <= 34 ? Math.round(cm * 10) / 10 : null; p.egen = p.egen || Boolean(p.fotCm); tegn(); lagre(); };
 $('p-nullstill').onclick = () => { glem(); Object.assign(p, START, { kjonn: 'herre', dstr: 44, plager: [], flere: [], fotform: [], fotCm: null, modus: 'sko', underlag: '', bruk: '', mal: null, andre: false, egen: false, harSko: false, valgtStr: false }); tilTabell(); $('p-underlag').value = ''; $('p-bruk').value = ''; $('p-fotcm').value = ''; tegn(); tabell(); };
 // «Start på nytt» må også glemme det som er lagret, ellers kommer den gamle skoen tilbake neste gang siden åpnes.
 // Bare det som handler om foten og skoen fjernes. Andre valg, som skjulte butikker, røres ikke.
@@ -380,7 +388,7 @@ function glem() {
   const ut = les();
   for (const k of ['minSko', 'str', 'kjonn', 'fotCm', 'breddeCm', 'bredde', 'underlag', 'bruk', 'malSko']) delete ut[k];
   for (const k of Object.keys(valg)) delete valg[k];
-  try { localStorage.setItem(LAGRING, JSON.stringify(ut)); } catch {}
+  try { localStorage.setItem(LAGRING, JSON.stringify(ut)); sessionStorage.removeItem('skoop:sml-str'); } catch {}
 }
 function lagre() {
   if (!klarNa()) { if (p.mal) try { localStorage.setItem(LAGRING, JSON.stringify({ ...les(), malSko: p.mal })); } catch {} return; }
