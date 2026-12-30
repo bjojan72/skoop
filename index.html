@@ -26,7 +26,7 @@ h2{font-size:clamp(27px,3.4vw,40px);line-height:1.1;margin:0 0 10px}
 header{background:light-dark(#fff,#132A6B)}
 .topp{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px}
 .logo{font-size:27px;font-weight:800;letter-spacing:-.06em;text-decoration:none;padding:8px 0}.logo span{color:light-dark(#1C44A8,#8FAEFF)}.logo span+span{color:light-dark(#0B7A66,#6FD9C4)}
-.topp nav{display:flex;gap:clamp(8px,2.9vw,30px);font-weight:600;font-size:clamp(12.5px,3.55vw,16px);letter-spacing:-.02em}.topp nav a{text-decoration:none;padding:13px 0}.topp nav a:hover{text-decoration:underline}
+.topp nav{display:flex;gap:clamp(8px,2.9vw,30px);font-weight:600;font-size:clamp(12.5px,3.55vw,16px);letter-spacing:-.02em}.topp nav a{text-decoration:none;padding:13px 0;min-width:24px;text-align:center;white-space:nowrap}.topp nav a:hover{text-decoration:underline}
 .bane{color:#fff;background:var(--blaa);overflow:hidden}.bunn{padding-bottom:28px}
 .bane figure{margin:0 -20px}.bane figure img{display:block;width:100%;height:auto;max-height:46vh;object-fit:cover;object-position:0 40%;padding-top:14px}
 .under{font-size:17px;margin:0 0 20px;color:#DCE5FB}
@@ -37,7 +37,7 @@ header{background:light-dark(#fff,#132A6B)}
 .felt::after{content:"";position:absolute;right:18px;bottom:25px;width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .felt.tom{background:#fff;color:#0B1020}.felt.tom small{color:#4B5670}.felt:disabled{cursor:default;color:#EAF0FF}
 .valg{display:flex;gap:8px}.valg button{flex:1;min-height:48px;border:0;border-radius:99px;background:var(--mork);color:#fff;font-size:15px;font-weight:600;padding:0 6px;cursor:pointer}
-.valg [aria-pressed=true]{background:#fff;color:#0B1020}
+.valg [aria-pressed=true]{background:#fff;color:#0B1020}.modus{margin-bottom:12px}
 .fire{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fire label{display:flex;flex-direction:column;justify-content:flex-end;font-weight:600;font-size:15px;line-height:1.3}
 .fire select,.fire input,.felter select,.ekstra select{display:block;width:100%;height:56px;margin-top:6px;padding:0 14px;font-weight:600;font-size:17px;border:0;border-radius:18px;appearance:none}
 .fire select,.fire input{color:#0B1020;background-color:#fff}.fire input::placeholder{color:#5B657C;font-weight:400}
@@ -81,7 +81,8 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;height:m
 .net.str{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.net.str button{text-align:center;padding:4px}.net [aria-pressed=true]{background:#1C44A8;color:#fff}
 .rad1{display:block;width:100%;margin-bottom:7px}.rad1 span{display:block;font-size:13.5px;font-weight:400;color:var(--soft)}
 .ark .valg button{background:var(--flate);color:var(--ink)}.ark .valg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media(max-width:350px){.svar ul{gap:12px 5px}.du{font-size:23px}.svar{padding:16px 14px}.topp nav{gap:7px;font-size:12px}.logo{font-size:23px}}
+@media(max-width:350px){.svar ul{gap:12px 5px}.du{font-size:23px}.svar{padding:16px 14px}.topp{flex-wrap:wrap;gap:0;padding-top:8px}.topp nav{width:100%;justify-content:space-between;font-size:14px}.logo{padding:0}.valg button{font-size:14px;padding:0 2px}}
+@media(max-width:819px) and (max-height:700px){.bane figure img{max-height:30vh}}
 @media(min-width:820px){.logo{font-size:36px}.topp{min-height:84px}
 .helt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:48px;align-items:start}.helt .tekst{grid-area:1/1}.helt figure{grid-area:1/2;margin:44px 0 0;background:#14337F;border-radius:30px;overflow:hidden}.bane figure img{max-height:none;padding:40px 0}
 h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font-size:14px}
@@ -113,6 +114,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
     <h1>Slutt å bomme på størrelsen</h1>
     <p class="under">Finn løpesko som passer foten din.</p>
     <form onsubmit="return false">
+      <p class="sp" id="p-modus-lbl">Hva vil du starte med?</p><div class="valg modus" id="p-modus" role="group" aria-labelledby="p-modus-lbl"></div>
       <div id="s-sko"><div class="to"><button type="button" class="felt" id="p-merke"><small>Skoen du har</small><b></b></button><button type="button" class="felt" id="p-str"><small>Størrelse</small><b></b></button></div>
       <div id="p-passfelt" hidden><p class="sp" id="p-pass-lbl">Hvordan passer den?</p><div class="valg" id="p-pass" role="group" aria-labelledby="p-pass-lbl"></div></div></div>
       <div id="s-fot" hidden><div class="fire"><label>Fotlengde i cm<input id="p-fotcm" type="text" inputmode="decimal" autocomplete="off" placeholder="Som 27,1"></label><label>Dame eller herre<select id="p-kjonn2"></select></label></div></div>
@@ -131,7 +133,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
   </div>
   <p class="liten">Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Sjekk også butikkens egne regler for retur.</p>
     </details>
-    <div class="vei"><span class="vei" id="p-modus" style="margin:0"></span><button type="button" class="tekstknapp" id="p-nullstill" hidden>Start på nytt</button></div>
+    <div class="vei"><button type="button" class="tekstknapp" id="p-nullstill" hidden>Start på nytt</button></div>
   </div>
 </div></section>
 <dialog id="d-sko" aria-labelledby="d-sko-t"><div class="ark"><div class="ho"><h2 id="d-sko-t">Hvilken sko har du?</h2><button type="button" class="lukk">Lukk</button></div><button type="button" class="tekstknapp tilbake" id="p-tilbake" hidden>Alle merker</button><input id="p-sok" type="search" placeholder="Skriv for eksempel Pegasus" aria-label="Søk etter skoen din" autocomplete="off"><div class="rull" id="p-treff"></div></div></dialog>
@@ -323,8 +325,8 @@ function tegn() {
   $('p-pass').innerHTML = PASS.map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="${p.passform === v}">${n}</button>`).join('');
   fyll('p-dstr', (STR.some((x) => x === p.dstr) ? STR : [...STR, p.dstr].sort((a, b) => a - b)).map((n) => [n, visEu(n)]), p.dstr);
   if (document.activeElement !== $('p-fotcm')) $('p-fotcm').value = p.fotCm ? String(p.fotCm).replace('.', ',') : '';
-  $('p-modus').innerHTML = [['sko', 'Regn fra en sko jeg har'], ['fot', 'Jeg vil heller måle foten'], ['str', 'Jeg vet bare størrelsen']].filter(([v]) => v !== p.modus).map(([v, t]) => `<button type="button" class="tekstknapp" data-v="${v}">${t}</button>`).join('');
-  $('p-modus').querySelectorAll('button').forEach((b) => b.onclick = () => { p.modus = b.dataset.v; if (p.modus === 'str') p.egen = true; tegn(); $(`s-${p.modus}`).querySelector('input,select,button').focus(); });
+  $('p-modus').innerHTML = [['sko', 'Skoen min'], ['fot', 'Fotmål'], ['str', 'Størrelse']].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === p.modus}">${t}</button>`).join('');
+  $('p-modus').querySelectorAll('button').forEach((b) => b.onclick = () => { if (p.modus === b.dataset.v) return; p.modus = b.dataset.v; if (p.modus === 'str') p.egen = true; tegn(); $(`s-${p.modus}`).querySelector('input,select,button').focus(); });
   $('p-svar').innerHTML = svaret();
   if ($('p-andre')) $('p-andre').onclick = () => { p.andre = true; tegn(); $('p-alle')?.focus({ preventScroll: true }); };
   $('p-mal').querySelector('small').textContent = p.mal ? 'Skoen du vurderer' : 'Valgfritt'; $('p-mal').querySelector('b').textContent = p.mal ? malNavn() : 'Velg sko';

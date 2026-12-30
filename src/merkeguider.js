@@ -815,7 +815,7 @@ const SKJEMASTIL = `.sml label { display: block; font-weight: 600; font-size: 14
 .sml button[aria-pressed=true] { background: light-dark(#E7ECF8, #1E2A44); border: 2px solid light-dark(#1C44A8, #7FA2FF); color: light-dark(#1C44A8, #A9C1FF); }
 `;
 const SMTSTIL = `.smt { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--kort); border-radius: 0; margin: 14px 0; font-variant-numeric: tabular-nums; }
-.smt th, .smt td { text-align: left; vertical-align: top; padding: 2px 12px 11px; overflow-wrap: anywhere; } .smt td { font-weight: 600; font-size: 16px; line-height: 1.4; }
+.smt th, .smt td { text-align: left; vertical-align: top; padding: 2px 12px 11px; overflow-wrap: break-word; } .smt td { font-weight: 600; font-size: 16px; line-height: 1.4; }
 .smt thead th { font: 700 16.4px/1.15 var(--tall); padding: 14px 12px; } .smt thead small { display: block; font: 600 14px Sora, sans-serif; color: var(--soft); }
 .smt tbody th { padding: 9px 12px 0; font-weight: 600; font-size: 14px; color: var(--soft); border-top: 1px solid var(--linje); }
 .smt .tom { color: var(--soft); font-weight: 500; }
@@ -904,15 +904,17 @@ ${bunn}
 function sammenlignside(data) {
   const tittel = 'Sammenlign løpesko side om side';
   const beskrivelse = `Velg to eller tre av ${data.length} løpesko og se størrelse, bredde, vekt, dropp og bruk side om side. Tallene er hentet fra merkenes egne sider.`;
-  const velger = (x, n) => `<fieldset id="${x}-felt"${x === 'c' ? ' class="lukket"' : ''}><legend>${n}</legend>${x === 'c' ? '<button type="button" id="leggtil">+ Legg til en tredje sko</button>' : ''}<label>Merke<select id="${x}-merke"></select></label><label>Modell<select id="${x}-modell"></select></label>${x === 'c' ? '<button type="button" id="fjern">Fjern sko 3</button>' : ''}</fieldset>`;
+  const velger = (x, n) => `<fieldset id="${x}-felt"${x === 'c' ? ' class="lukket"' : ''}><legend>${n}</legend>${x === 'c' ? '<button type="button" id="leggtil">+ Legg til en tredje sko</button>' : ''}<label>Merke<select id="${x}-merke"></select></label><label>Modell<select id="${x}-modell"></select></label><p class="helt" id="${x}-helt" hidden></p>${x === 'c' ? '<button type="button" id="fjern">Fjern sko 3</button>' : ''}</fieldset>`;
   return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'sammenlign/', brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Sammenlign løpesko', `${ADRESSE}/guide/sammenlign/`]] })}
 <style>
 .sml fieldset { border: 1.5px solid var(--linje); border-radius: 0; background: var(--kort); padding: 6px 12px 12px; margin: 0; }
 .sml legend { font: 700 15.6px/1 var(--tall); padding: 0 6px; }
-.sml .par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sml .par { display: grid; gap: 10px; } .sml .helt { margin: 8px 0 0; font-weight: 600; font-size: 15px; line-height: 1.35; }
 #c-felt { grid-column: 1 / -1; } #c-felt.lukket { border: 0; background: none; padding: 0; } #c-felt.lukket > :not(#leggtil), #c-felt:not(.lukket) > #leggtil { display: none; } #leggtil { width: 100%; } #fjern { margin-top: 10px; }
-@media (min-width: 640px) { .sml .par.tre { grid-template-columns: 1fr 1fr 1fr; } .par.tre #c-felt { grid-column: auto; } }
-.smt.tre th, .smt.tre td { padding-left: 8px; padding-right: 8px; hyphens: auto; } .smt.tre td { font-size: 15px; } .smt.tre thead th { font-size: 19px; hyphens: manual; }
+@media (min-width: 640px) { .sml .par { grid-template-columns: 1fr 1fr; } .sml .par.tre { grid-template-columns: 1fr 1fr 1fr; } .par.tre #c-felt { grid-column: auto; } }
+.smt.tre th, .smt.tre td { padding-left: 8px; padding-right: 8px; } .smt.tre td { font-size: 15px; } .smt.tre thead th { font-size: 18px; }
+/* Tre sko får plass til hele ordene. På mobil ruller tabellen for seg selv, ikke hele siden. */
+.smrull { overflow-x: auto; border-radius: 20px; margin: 0 0 14px; } .smrull .smt { margin: 0; } .sveip { margin: 0 0 8px; font-size: 15px; color: var(--soft); } @media (max-width: 639px) { .smrull .smt { min-width: 480px; } } @media (min-width: 640px) { .sveip { display: none; } }
 ${SKJEMASTIL}${SMTSTIL}</style>
 <main class="inn">
 <h1>Sammenlign løpesko</h1>
@@ -955,6 +957,7 @@ $('leggtil').addEventListener('click', () => { tredje(true); $('c-merke').focus(
 $('fjern').addEventListener('click', () => { $('c-merke').value = ''; modeller('c'); tredje(false); vis(); $('leggtil').focus(); });
 function vis() {
   for (const b of document.querySelectorAll('.kj button')) b.setAttribute('aria-pressed', b.dataset.k === kjonn);
+  helt();
   const a = finn($('a-modell').value), b = finn($('b-modell').value), c = finn($('c-modell').value), sko = [a, b, c].filter(Boolean), ut = $('ut');
   if (!data.length) return;
   if (!a || !b) { ut.innerHTML = '<p class="boks">Velg merke og modell for sko 1 og sko 2, så kommer sammenligningen her.</p>'; return; }
@@ -966,7 +969,7 @@ function vis() {
   const note = [rad.some((r) => r.includes(MANGLER)) ? '«Ikke funnet» betyr at merket ikke oppgir det, eller at vi ikke har lest det ennå.' : '', ulik ? 'Vektene kan gjelde ulike størrelser, så vi kårer ingen som lettest.' : ''].filter(Boolean).join(' ');
   ut.innerHTML = (kort.length ? '<h2>Kort fortalt</h2><ul>' + kort.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
     + '<h2>Størrelsen din</h2>' + (regnes ? '<div class="sml"><label><span id="strlbl"></span><select id="str"></select></label></div><p class="str" id="strsvar" aria-live="polite"></p>' : '<p>Vi regner ikke om størrelsen mellom disse, fordi ' + esc(sko.filter((s) => !kanRegnes(s, s)).map((s) => s.navn).filter((n, i, l) => l.indexOf(n) === i).join(' og ')) + ' ikke har en tabell vi kan regne om fra eller til. Se rådet fra merket under.</p>')
-    + '<h2>Side om side</h2><table class="smt' + (c ? ' tre' : '') + '"><thead><tr>' + sko.map((s) => '<th scope="col"><small>' + esc(s.navn) + '</small><a href="/guide/storrelse/' + s.id + '/">' + esc(s.modell) + '</a></th>').join('') + '</tr></thead><tbody>'
+    + '<h2>Side om side</h2>' + (c ? '<p class="sveip">Dra tabellen sidelengs for å se alle tre.</p><div class="smrull" tabindex="0" role="region" aria-label="Tabell med tre sko">' : '') + '<table class="smt' + (c ? ' tre' : '') + '"><thead><tr>' + sko.map((s) => '<th scope="col"><small>' + esc(s.navn) + '</small><a href="/guide/storrelse/' + s.id + '/">' + esc(s.modell) + '</a></th>').join('') + '</tr></thead><tbody>'
     + rad.map(([n, ...v]) => '<tr><th colspan="' + sko.length + '" scope="rowgroup">' + n + '</th></tr><tr>' + v.map(celle).join('') + '</tr>').join('') + '</tbody></table>'
     + '<p class="kildelinje">' + note + ' Trykk på modellnavnet for kilder og detaljer.</p><div class="sml"><button type="button" id="del">Del sammenligningen</button></div>';
   $('del').addEventListener('click', async () => {
@@ -983,6 +986,16 @@ function vis() {
   const regn = () => { $('strsvar').innerHTML = !$('str').value ? 'Velg størrelsen, så regner vi om.' : andre.map((s, i) => { const r = storrelseI(a, s, Number($('str').value), kjonn); return r ? 'Da er du nærmest <b>' + (r.anslag ? 'ca. ' : '') + visEu(r.eu) + '</b> i ' + esc(navn[i + 1]) + '.' : ingenSvarTekst(ingenSvar({ merke: a.merke, modell: a.modell, str: Number($('str').value), passform: 'passe' }, s.merke, { modell: s.modell, kjonn }), s.merke, kjonn); }).join('<br>'); };
   $('str').addEventListener('change', () => { if (!$('str').value) return; try { sessionStorage.setItem(husk, JSON.stringify({ k: nokkel(), str: Number($('str').value) })); } catch {} merkelapp(true); regn(); }); regn();
 }
+// Får ikke navnet plass i feltet, står det helt ut under.
+function helt() {
+  const maal = document.createElement('canvas').getContext('2d');
+  for (const s of ['a', 'b', 'c']) {
+    const felt = $(s + '-modell'), stil = getComputedStyle(felt), navn = felt.value ? felt.selectedOptions[0].textContent : '';
+    maal.font = stil.fontWeight + ' ' + stil.fontSize + ' ' + stil.fontFamily;
+    $(s + '-helt').textContent = navn; $(s + '-helt').hidden = !navn || maal.measureText(navn).width + 4 < felt.clientWidth - parseFloat(stil.paddingLeft) - parseFloat(stil.paddingRight);
+  }
+}
+addEventListener('resize', helt); document.fonts?.ready.then(helt);
 vis();
 </script>
 ${teaser('Funnet favoritten?', 'Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.')}

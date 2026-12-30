@@ -16,10 +16,13 @@ main h2 { line-height: 1.2; }
 .toppbar .logo { font: 800 27px/1.4 Sora, system-ui, sans-serif; letter-spacing: -.06em; color: var(--ink); text-decoration: none; margin: 0; }
 .toppbar .logo .o1 { color: light-dark(#1C44A8, #8FAEFF); } .toppbar .logo .o2 { color: light-dark(#0B7A66, #6FD9C4); }
 .toppbar .meny { display: flex; gap: clamp(8px, 2.9vw, 30px); }
-.toppbar .meny a { color: var(--ink); font: 600 clamp(12.5px, 3.55vw, 16px)/1.5 Sora, system-ui, sans-serif; letter-spacing: -.02em; text-decoration: none; padding: 13px 0; white-space: nowrap; }
+.toppbar .meny a { color: var(--ink); font: 600 clamp(12.5px, 3.55vw, 16px)/1.5 Sora, system-ui, sans-serif; letter-spacing: -.02em; text-decoration: none; padding: 13px 0; min-width: 24px; text-align: center; white-space: nowrap; }
 .toppbar .meny a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .toppbar .meny a[aria-current="page"] { color: var(--lenke); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .toppbar :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* På de smaleste mobilene får menyen sin egen linje, så ordene ikke går i hverandre. */
+@media (max-width: 350px) { .toppbar .inn { flex-wrap: wrap; gap: 0; padding-top: 8px; } .toppbar .meny { width: 100%; justify-content: space-between; } .toppbar .meny a { font-size: 14px; } }
 
 /* Tittel og ingress ligger på det blå feltet i full bredde, rett under menyen. */
 .inn, .inn2 { padding-left: 20px; padding-right: 20px; }
