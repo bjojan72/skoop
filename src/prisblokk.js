@@ -66,7 +66,7 @@ export function prisliste(priser, info) {
     const i = info(m);
     return `<article class="prissko" data-merke="${esc(i.merke)}" data-modell="${esc(i.modell)}"${i.lenke ? ' data-side="1"' : ''}><h3 class="skonavn">${esc(m.navn)}</h3>
 ${i.fakta ? `<p class="fakta">${esc(i.fakta)}</p>` : ''}<p class="passer" hidden></p>
-<p class="ikkestr"${i.merke ? ' hidden' : ''}>${i.merke ? 'Merket har ingen størrelse som passer i sin tabell.' : 'Vi har ikke størrelsestabellen til dette merket, så vi kan ikke regne ut størrelsen din. Sjekk butikkens størrelsesguide før du bestiller.'}</p>
+<p class="ikkestr"${i.merke ? ' hidden' : ''}>${i.merke ? 'Vi kan ikke regne om til denne størrelsen, så sjekk butikkens størrelsesguide før du bestiller.' : 'Vi har ikke størrelsestabellen til dette merket, så vi kan ikke regne ut størrelsen din. Sjekk butikkens størrelsesguide før du bestiller.'}</p>
 ${i.merke ? `<button type="button" class="passknapp">Passer denne meg?</button>
 <p class="etter" hidden>${i.lenke ? `<a href="${i.lenke}">Se råd om størrelse og passform</a>` : 'Regnet fra merkets vanlige tabell. Vi har ikke lest rådene for akkurat denne modellen ennå.'}</p>` : ''}
 <details><summary>Pris og størrelser på lager<span>${fraPris(m)}</span></summary>

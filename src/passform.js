@@ -32,7 +32,7 @@ export const LENGDE = PASSFORM.slice(0, 3);
 export const PLAGER = [
   ['ta', 'Tærne støter foran', 'Blå negler eller negler som faller av er vanlige tegn, ofte kalt løpetå. Det kan komme av både for kort og for løs sko. Sjekk at du har omtrent en tommelbredde foran den lengste tåen, og hold foten på plass med hællåsknyting. Hjelper ikke det, prøv en modell med romsligere tåboks eller en halv størrelse opp.'],
   ['foran', 'Trangt foran', 'Tær som sovner, svie under forfoten, liktorn og gnagsår mellom tærne er vanlige tegn. Velg bred passform i stedet for å gå opp en størrelse. Da blir ikke skoen for lang.'],
-  ['vrist', 'Trangt over vristen', 'Trykk eller nummenhet på oversiden av foten er vanlige tegn. Velg bred passform, og prøv å hoppe over ett hullpar når du knyter.'],
+  ['vrist', 'Trangt over vristen', 'Trykk eller nummenhet på oversiden av foten er vanlige tegn. Løsne lissene først, og snør med et åpent vindu der det trykker. Trykker det på sidene også, se etter bred passform.'],
   ['hael', 'Hælen glipper', 'Gnagsår bak på hælen er et vanlig tegn. Størrelsen er trolig riktig. Hællåsknyting i de øverste hullene holder foten på plass.'],
   ['ankel', 'Gnager ved ankelen', 'Det skyldes kragen på modellen, ikke størrelsen. Se etter modeller med lavere eller mykere krage.'],
   ['romslig', 'For romslig', 'Glir foten frem i skoen, kan det også gi blå negler. Se etter modeller med smalere lest i samme størrelse, og bruk hællåsknyting.'],
@@ -69,7 +69,7 @@ export function anbefaling(minSko, malMerke) {
   const til = malMerke ? (MERKEJUSTERING[malMerke.toLowerCase()] ?? 0) : fra;
   return {
     str: halv(minSko.str + (JUSTERING[minSko.passform] ?? 0) - fra + til),
-    bredde: plagerFor(minSko).some(([id]) => id === 'vrist' || id === 'foran') ? 'bred' : '',
+    bredde: plagerFor(minSko).some(([id]) => id === 'foran') ? 'bred' : '',
     rad: plagerFor(minSko).map(([, navn, rad]) => ({ navn, rad })),
   };
 }

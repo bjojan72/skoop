@@ -33,7 +33,7 @@ export const DUELLER = [
   { a: 'adidas/adizero-evo-sl', b: 'asics/novablast-6',
     ingress: 'To sko som tåler både hverdag og fart. Den ene har nylonplate, den andre har ingen plate oppgitt.',
     velgA: 'Du vil ha en sko med plate til fartsøktene, og litt mindre dropp.',
-    velgB: 'Du vil helst løpe uten plate, eller trenger én sko som også er ført opp til lange turer og maraton.' },
+    velgB: 'Du vil ha én sko til både hverdag, lange turer og maraton. Alt det oppgir Asics selv.' },
   { a: 'nike/vaporfly-4', b: 'adidas/adizero-adios-pro-4',
     ingress: 'To konkurransesko med karbon og samme dropp. Nike bruker en hel plate, Adidas bruker staver.',
     velgA: 'Lav vekt er viktigst for deg. Nike oppgir lavere vekt enn Adidas, selv om tallet deres gjelder en litt større størrelse.', vektForklart: true,

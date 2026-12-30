@@ -11,8 +11,8 @@ test('for små eller for store flytter en halv størrelse', () => {
   assert.equal(anbefaling({ str: 44, passform: 'stor' }).str, 43.5);
 });
 
-test('trang over vristen gir bred passform, samme lengde', () => {
-  { const a = anbefaling({ str: 44, passform: 'vrist' }); assert.deepEqual([a.str, a.bredde], [44, 'bred']); }
+test('trang over vristen endrer verken lengden eller bredden', () => {
+  { const a = anbefaling({ str: 44, passform: 'vrist' }); assert.deepEqual([a.str, a.bredde], [44, '']); }
 });
 
 test('tredjedelsstørrelser rundes til nærmeste halve', () => {
@@ -126,7 +126,7 @@ test('New Balance: anslag fra US-størrelsen for herre og dame', async () => {
   assert.equal(r.anslag, true);
 });
 
-test('Plager: endrer aldri størrelsen, og bare trangt foran eller over vristen gir bred passform', () => {
+test('Plager: endrer aldri størrelsen, og bare trangt foran gir bred passform', () => {
   const sko = { merke: 'Asics', str: 43.5, passform: 'passe' };
   for (const [id] of PLAGER) assert.equal(anbefaling({ ...sko, plager: [id] }).str, 43.5);
   assert.equal(anbefaling({ ...sko, plager: ['ta'] }).bredde, '');
@@ -136,8 +136,8 @@ test('Plager: endrer aldri størrelsen, og bare trangt foran eller over vristen 
   assert.equal(anbefaling(sko).rad.length, 0);
 });
 
-test('Plager: gammelt lagret valg «vrist» gir fortsatt bred passform', () => {
-  assert.equal(anbefaling({ str: 44, passform: 'vrist' }).bredde, 'bred');
+test('Plager: gammelt lagret valg «vrist» virker fortsatt, uten å bety bred fot', () => {
+  assert.equal(anbefaling({ str: 44, passform: 'vrist' }).bredde, '');
   assert.deepEqual(plagerFor({ passform: 'vrist' }).map(([id]) => id), ['vrist']);
   assert.equal(LENGDE.length, 3);
 });

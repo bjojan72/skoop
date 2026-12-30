@@ -108,9 +108,12 @@
 <script type="module">
 import { raderFor, kortFortalt, kortFortaltTre, vektLik, kanRegnes, storrelser, storrelseI, navnFor, MANGLER } from '/src/sammenlign.js';
 import { visEu } from '/src/passform.js';
+import { lesValg, dinStr } from '/src/prisvelger.js';
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-let kjonn = q.get('k') === 'dame' ? 'dame' : 'herre', str = null;
+const lagret = lesValg(), husk = 'skoop:sml-str';
+let kjonn = q.get('k') === 'dame' || (!q.has('k') && lagret.kjonn === 'dame') ? 'dame' : 'herre', str = null;
+try { str = Number(sessionStorage.getItem(husk)) || null; } catch {}
 const svar = await fetch('/guide/sammenlign/data.json').catch(() => null);
 const data = svar?.ok ? await svar.json() : [];
 if (!data.length) $('ut').textContent = 'Vi fikk ikke hentet skoene. Last siden på nytt.';
@@ -123,7 +126,7 @@ for (const s of ['a', 'b', 'c']) {
   $(s + '-merke').addEventListener('change', () => { modeller(s); vis(); });
   $(s + '-modell').addEventListener('change', vis);
 }
-for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; str = null; vis(); });
+for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; str = null; try { sessionStorage.removeItem(husk); } catch {} vis(); });
 const tredje = (pa) => { $('c-felt').classList.toggle('lukket', !pa); $('c-felt').parentElement.classList.toggle('tre', pa); };
 tredje(Boolean(start.c));
 $('leggtil').addEventListener('click', () => { tredje(true); $('c-merke').focus(); });
@@ -148,11 +151,12 @@ function vis() {
     try { if (navigator.share) await navigator.share({ title: navn.join(' mot '), url: location.href }); else { await navigator.clipboard.writeText(location.href); $('del').textContent = 'Lenken er kopiert'; } } catch { /* avbrutt */ }
   });
   if (!regnes) return;
-  const alle = storrelser(a, kjonn), mal = str ?? (kjonn === 'dame' ? 39 : 43);
+  // Rekkefølgen: størrelsen valgt her, så den vi regner ut fra lagret sko eller fot, så et vanlig utgangspunkt.
+  const alle = storrelser(a, kjonn), mal = str ?? dinStr({ ...lagret, kjonn }, a.merke, a.modell)?.eu ?? (kjonn === 'dame' ? 39 : 43);
   const valgt = alle.reduce((p, n) => (Math.abs(n - mal) < Math.abs(p - mal) ? n : p));
   $('str').innerHTML = alle.map((n) => '<option value="' + n + '"' + (n === valgt ? ' selected' : '') + '>' + visEu(n) + '</option>').join('');
   const regn = () => { $('strsvar').innerHTML = andre.map((s, i) => { const r = storrelseI(a, s, Number($('str').value), kjonn); return r ? 'Da er du nærmest <b>' + (r.anslag ? 'ca. ' : '') + visEu(r.eu) + '</b> i ' + esc(navn[i + 1]) + '.' : 'Vi har ingen ' + (kjonn === 'dame' ? 'dametabell' : 'tabell') + ' som dekker dette hos ' + esc(s.navn) + (kanRegnes(a, s) ? ' eller ' + esc(a.navn) : '') + '.'; }).join('<br>'); };
-  $('str').addEventListener('change', () => { str = Number($('str').value); regn(); }); regn();
+  $('str').addEventListener('change', () => { str = Number($('str').value); try { sessionStorage.setItem(husk, str); } catch {} regn(); }); regn();
 }
 vis();
 </script>

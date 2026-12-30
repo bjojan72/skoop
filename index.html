@@ -119,7 +119,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
     </form>
     <div id="p-svar" aria-live="polite"></div>
     <button type="button" class="ga" id="p-ga"><span></span><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4v14M5 12l6 6 6-6"/></svg></button>
-    <details class="sikrere" id="sikrere" hidden><summary>Gjør svaret sikrere</summary>
+    <details class="sikrere" id="sikrere" hidden><summary>Finjuster etter fot og løping</summary>
   <div class="felter">
     <div id="p-fotform-felt" hidden><p class="lbl" id="p-form-lbl">Har du noe av dette?</p><div class="ord" id="p-fotform" role="group" aria-labelledby="p-form-lbl"></div><p class="liten"><a href="guide/mal-foten/">Slik måler du foten</a></p></div>
     <label>Hvor løper du mest?<select id="p-underlag"></select></label>
@@ -215,6 +215,8 @@ function baner() {
   const rest = MERKER_MED_TABELL.filter((m) => !FORST.includes(m));
   const synlige = p.alle ? [...FORST, ...rest] : FORST.includes(m0) || fot || !rest.includes(m0) ? FORST : [m0, ...FORST];
   const alleRader = synlige.map(rad).join('');
+  // Merker vi ikke kan regne om til, skal ikke bare forsvinne fra listen.
+  const uten = MERKER_MED_TABELL.filter((m) => !rad(m)), kan = MERKER_MED_TABELL.length - uten.length;
   const a = !fot && anbefaling(sko());
   const cm = (mm / 10).toFixed(1).replace('.', ',');
   let kryss = '';
@@ -223,9 +225,10 @@ function baner() {
     if (fraSko && fraFot) kryss = Math.abs(fraSko.eu - fraFot.eu) <= 0.7 ? `<p><b>Målingen stemmer med skoen din.</b> Den gir ${esc(visEu(fraFot.eu))} i ${esc(navn(valg.minSko.merke))}.</p>`
       : `<p><b>Målingen og skoen din gir ulike svar.</b> Målingen gir ${esc(visEu(fraFot.eu))} i ${esc(navn(valg.minSko.merke))}, skoen du la inn tilsier ${esc(visEu(fraSko.eu))}. Mål gjerne en gang til.</p>`;
   }
-  return `<div class="svar"><h2>${klarNa() ? 'Da skal du ha' : `Eksempel: passer ${esc(navn(p.merke))} ${esc(visEu(p.str))} deg, skal du ha`}</h2><ul>${alleRader}</ul>
-    <button type="button" class="tekstknapp" id="p-alle">${p.alle ? 'Vis færre merker' : `Vis alle ${MERKER_MED_TABELL.length} merkene`}</button>
-    <p>${klarNa() ? 'Foten din er' : 'Regnet for en fot på'} ${fot ? '' : 'omtrent '}${cm} cm. Ca. betyr anslag, fordi ikke alle merker oppgir fotlengde selv.</p>
+  return `<div class="svar"><h2>${klarNa() ? 'Størrelsene å prøve først' : `Eksempel: passer ${esc(navn(p.merke))} ${esc(visEu(p.str))} deg, prøv disse først`}</h2><ul>${alleRader}</ul>
+    <button type="button" class="tekstknapp" id="p-alle">${p.alle ? 'Vis færre merker' : `Vis alle ${kan} merkene vi kan regne om til`}</button>
+    <p>${fot ? 'Regnet fra foten din på' : `${klarNa() ? 'Skoen din' : 'Skoen'} tilsvarer en fot på omtrent`} ${cm} cm. Ca. betyr anslag, fordi ikke alle merker oppgir fotlengde selv.</p>
+    ${uten.length ? `<p>${esc(uten.map(navn).join(' og '))} er ikke med, fordi vi ikke har ${p.kjonn === 'dame' ? 'dametabellen' : 'tabellen'} deres.</p>` : ''}
     ${sko().flere.length && !fot ? `<p>Regnet fra ${sko().flere.length + 1} sko. Merker med offisiell fotlengde teller mest.</p>` : ''}${a?.bredde ? '<p><b>Velg bred passform.</b> Vi viser brede modeller først i søket.</p>' : ''}${kryss}</div>`;
 }
 
@@ -293,9 +296,9 @@ function tegn() {
   $('p-flere').hidden = $('p-plagefelt').hidden = !paaSko; $('p-fotform-felt').hidden = p.modus !== 'fot';
   knapper('p-plager', PLAGER, 'plager');
   knapper('p-fotform', [['vrist', 'Høy vrist'], ['bred', 'Bred fot']], 'fotform');
-  $('p-fotform').insertAdjacentHTML('beforeend', p.fotform.length ? '<p class="liten" style="margin:4px 0 0">Da tar foten mer plass enn lengden viser. Se først etter bred passform. Har du en sko som sitter godt, er den et sikrere mål enn målebåndet. <a href="guide/bred-fot/">Løpesko for bred fot</a></p>' : '');
+  $('p-fotform').insertAdjacentHTML('beforeend', (p.fotform.includes('vrist') ? '<p class="liten" style="margin:4px 0 0">Lengden sier ikke noe om høyden over vristen, og den har vi ikke tall på. Se etter en sko du kan åpne godt, og snør den med et åpent vindu der det trykker. <a href="guide/hoy-vrist/">Løpesko for høy vrist</a></p>' : '') + (p.fotform.includes('bred') ? '<p class="liten" style="margin:4px 0 0">Se etter bred passform i stedet for å gå opp i størrelse. <a href="guide/bred-fot/">Løpesko for bred fot</a></p>' : ''));
   const rad = anbefaling(sko())?.rad ?? [];
-  $('p-rad').innerHTML = rad.length ? `<ul class="rader">${rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li>${esc(LEGERAD)}</li></ul>` : '';
+  $('p-rad').innerHTML = rad.length ? `<ul class="rader">${rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>').replace(/åpent vindu/, '<a href="guide/hoy-vrist/">$&</a>')}</li>`).join('')}<li>${esc(LEGERAD)}</li></ul>` : '';
   $('p-flere').innerHTML = '<p class="lbl">Har du flere løpesko?</p>' + p.flere.map((x, i) => `<div class="ekstra"><div class="ekstrahode"><b>Sko ${i + 2}</b><button type="button" class="tekstknapp" data-fjern="${i}" aria-label="Fjern sko ${i + 2}">Fjern</button></div><div class="rad"><button type="button" class="felt${x.merke ? '' : ' tom'}" data-sko="${i}"><small>Skoen du har</small><b>${x.merke ? esc(`${navn(x.merke)} ${x.modell || ''}`) : 'Velg sko'}</b></button><button type="button" class="felt" data-str="${i}"${x.merke ? '' : ' disabled'}><small>Størrelse</small><b>${x.merke ? esc(visEu(x.str)) : 'Velg'}</b></button><select data-i="${i}" data-felt="passform" aria-label="Hvordan passer den?">${alt(LENGDE, x.passform)}</select></div></div>`).join('')
     + (p.flere.length < 2 ? '<button type="button" class="tekstknapp" id="p-leggtil">Legg til en sko til</button>' : '');
   $('p-flere').querySelectorAll('select').forEach((el) => el.onchange = () => { p.flere[el.dataset.i].passform = el.value; p.egen = true; tegn(); $('p-flere').querySelector(`select[data-i="${el.dataset.i}"]`).focus(); });
@@ -339,7 +342,15 @@ document.querySelectorAll('dialog').forEach((d) => { d.onclick = (e) => { if (e.
 for (const id of ['p-kjonn2', 'p-kjonn3']) $(id).onchange = endre((v) => { p.kjonn = v; tilTabell(); tabell(); });
 $('p-dstr').onchange = endre((v) => { p.dstr = Number(v); });
 $('p-fotcm').oninput = (e) => { const cm = Number(e.target.value.replace(',', '.')); p.fotCm = cm >= 18 && cm <= 34 ? Math.round(cm * 10) / 10 : null; p.egen = p.egen || Boolean(p.fotCm); tegn(); };
-$('p-nullstill').onclick = () => { Object.assign(p, START, { plager: [], flere: [], fotform: [], fotCm: null, modus: 'sko', underlag: '', bruk: '', egen: false, harSko: false, valgtStr: false }); tilTabell(); $('p-underlag').value = ''; $('p-bruk').value = ''; tegn(); };
+$('p-nullstill').onclick = () => { glem(); Object.assign(p, START, { kjonn: 'herre', dstr: 44, plager: [], flere: [], fotform: [], fotCm: null, modus: 'sko', underlag: '', bruk: '', egen: false, harSko: false, valgtStr: false }); tilTabell(); $('p-underlag').value = ''; $('p-bruk').value = ''; $('p-fotcm').value = ''; tegn(); tabell(); };
+// «Start på nytt» må også glemme det som er lagret, ellers kommer den gamle skoen tilbake neste gang siden åpnes.
+// Bare det som handler om foten og skoen fjernes. Andre valg, som skjulte butikker, røres ikke.
+function glem() {
+  const ut = les();
+  for (const k of ['minSko', 'str', 'kjonn', 'fotCm', 'breddeCm', 'bredde', 'underlag', 'bruk']) delete ut[k];
+  for (const k of Object.keys(valg)) delete valg[k];
+  try { localStorage.setItem(LAGRING, JSON.stringify(ut)); } catch {}
+}
 function lagre() {
   if (!klarNa()) return;
   // Legger til ved siden av det som er lagret fra før, sletter aldri gamle valg.

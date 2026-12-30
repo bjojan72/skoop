@@ -78,29 +78,14 @@
 <form class="kalk" id="kalk" data-merke="saucony" data-modell="Ride 18" onsubmit="return false">
   <div class="felt">
     <p class="hel gruppe">Skoen du har</p>
-    <label>Merke<select id="k-merke"><option value="adidas">Adidas</option><option value="altra">Altra</option><option value="asics">Asics</option><option value="brooks">Brooks</option><option value="cmp">CMP</option><option value="craft">Craft</option><option value="diadora">Diadora</option><option value="hoka">Hoka</option><option value="icebug">Icebug</option><option value="inov8">inov8</option><option value="la sportiva">La Sportiva</option><option value="merrell">Merrell</option><option value="mizuno">Mizuno</option><option value="new balance">New Balance</option><option value="nike">Nike</option><option value="nnormal">NNormal</option><option value="on">On</option><option value="puma">Puma</option><option value="salming">Salming</option><option value="salomon">Salomon</option><option value="under armour">Under Armour</option><option value="saucony">Saucony</option></select></label>
+    <label>Merke<select id="k-merke"><option value="">Velg merke</option><option value="adidas">Adidas</option><option value="altra">Altra</option><option value="asics">Asics</option><option value="brooks">Brooks</option><option value="cmp">CMP</option><option value="craft">Craft</option><option value="diadora">Diadora</option><option value="hoka">Hoka</option><option value="icebug">Icebug</option><option value="inov8">inov8</option><option value="la sportiva">La Sportiva</option><option value="merrell">Merrell</option><option value="mizuno">Mizuno</option><option value="new balance">New Balance</option><option value="nike">Nike</option><option value="nnormal">NNormal</option><option value="on">On</option><option value="puma">Puma</option><option value="salming">Salming</option><option value="salomon">Salomon</option><option value="under armour">Under Armour</option><option value="saucony">Saucony</option></select></label>
     <label>Dame eller herre<select id="k-kjonn"><option value="herre">Herre</option><option value="dame">Dame</option></select></label>
     <label class="hel">Modell<select id="k-modell"></select></label>
     <label class="hel">Størrelsen på lappen<select id="k-str"></select></label>
   </div>
   <output id="k-svar" aria-live="polite"></output>
 </form>
-<script type="module">
-import { storrelseIMerke, visEu } from '/src/passform.js';
-import { fyllModell, fyllStr } from '/src/modellvalg.js';
-const f = document.getElementById('kalk'), $ = (id) => document.getElementById(id);
-function regn() {
-  const r = storrelseIMerke({ merke: $('k-merke').value, modell: $('k-modell').value, str: Number($('k-str').value), passform: 'passe' }, f.dataset.merke, { modell: f.dataset.modell, kjonn: $('k-kjonn').value });
-  $('k-svar').innerHTML = r ? 'Din størrelse i ' + f.dataset.modell + ': <b>' + (r.anslag ? 'ca. ' : '') + visEu(r.eu) + '</b>' : 'Vi har ikke dametabellen til begge merkene, så her regner vi ikke om.';
-}
-const str = (onsket) => fyllStr($('k-str'), $('k-merke').value, $('k-kjonn').value, onsket);
-f.addEventListener('change', (e) => {
-  if (e.target.id === 'k-merke') { fyllModell($('k-modell'), $('k-merke').value); str($('k-str').value); }
-  if (e.target.id === 'k-kjonn') str();
-  regn();
-});
-fyllModell($('k-modell'), $('k-merke').value); str(); regn();
-</script>
+<script type="module">import { startKalk } from '/src/prisvelger.js'; startKalk();</script>
 <p class="kildelinje">Regnet fra merkenes egne størrelsestabeller. Forutsetter at skoen du har, passer akkurat. <a href="/">Størrelsesverktøyet</a> regner også med sko som er litt for små eller store.</p>
 
 <h3>Herre: fra andre merker til Ride 18</h3>
@@ -148,7 +133,7 @@ fyllModell($('k-modell'), $('k-merke').value); str(); regn();
 <tr><td style="font:600 16px Sora,sans-serif">Salming</td><td>ca. 38</td><td>ca. 39</td><td>ca. 40</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Salomon</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 40</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Under Armour</td><td>ca. 38</td><td>ca. 39</td><td>ca. 40</td></tr></table></div>
-<p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at merket ikke lager den størrelsen.</p>
+<p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at vi ikke har en omregning for den størrelsen.</p>
 
 <h2>Hva er Ride 18 laget for?</h2>
 <ul class="merkelapper"><li>Asfalt, grus og mølle</li><li>Daglig trening</li></ul>

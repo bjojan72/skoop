@@ -334,7 +334,7 @@ const tallNo = (n) => n.toLocaleString('nb-NO', { maximumFractionDigits: 1 });
 const storForbokstav = (s) => `${s[0].toUpperCase()}${s.slice(1)}`;
 const vekttekst = (x) => `${tallNo(x.vekt)} g${x.str ? ` (${x.str})` : ''}`;
 
-// Over 40 mm under hælen er for tykt for gateløp i junior og senior. Knappen åpnes med trykk, og med mus når man holder over.
+// Over 40 mm under hælen er for tykt for gateløp etter forbundets regler. Knappen åpnes med trykk, og med mus når man holder over.
 const tykkSaale = (r) => spesifikasjoner(r).some((x) => x.hael > 40);
 const SAALEVARSEL = `<span class="info"><button type="button" popovertarget="saaleinfo" aria-label="Såle over 40 mm: hva betyr det?">!</button></span>`;
 const SAALEINFO = `<style>
@@ -343,7 +343,7 @@ const SAALEINFO = `<style>
 .infoboks { position: fixed; inset: auto; margin: 0; width: min(320px, calc(100vw - 24px)); box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--linje); border-radius: 0; background: var(--kort); color: var(--ink); font-size: 16px; line-height: 1.45; }
 .infoboks p { margin: 6px 0; font-size: 16px; }
 </style>
-<div id="saaleinfo" class="infoboks" popover><b>Sålen er over 40 mm</b><p>Grensen i gateløp er 40 mm for junior og senior. På bane, ute og inne, er den 20 mm.</p><p>Løper du i veteranklasse, i fjelløp eller i terrengultra, gjelder ikke grensen.</p><a href="/guide/finn-lopesko/#saalegrense">Les mer om reglene</a></div>
+<div id="saaleinfo" class="infoboks" popover><b>Sålen er over 40 mm</b><p>Grensen i gateløp er 40 mm. På bane, ute og inne, er den 20 mm.</p><p>I fjelløp, motbakkeløp og terrengultra er det ingen grense. Skal du konkurrere, sjekk reglene for løpet og klassen din.</p><a href="/guide/finn-lopesko/#saalegrense">Les mer om reglene</a></div>
 <script>
 (() => { const b = document.querySelector('.info button'), i = document.getElementById('saaleinfo'); let t, mus = false;
 if (!i.showPopover) { i.hidden = true; b.onclick = () => { i.hidden = !i.hidden; }; return; }
@@ -476,33 +476,18 @@ ${altraform(r)}${skala ? `<h2>Er ${esc(r.modell)} smal eller bred?</h2>\n<p><b>$
 <form class="kalk" id="kalk" data-merke="${esc(m)}" data-modell="${esc(r.modell)}" onsubmit="return false">
   <div class="felt">
     <p class="hel gruppe">Skoen du har</p>
-    <label>Merke<select id="k-merke">${andre.map((x) => `<option value="${esc(x)}">${esc(MERKENAVN[x])}</option>`).join('')}<option value="${esc(m)}">${esc(navn)}</option></select></label>
+    <label>Merke<select id="k-merke"><option value="">Velg merke</option>${andre.map((x) => `<option value="${esc(x)}">${esc(MERKENAVN[x])}</option>`).join('')}<option value="${esc(m)}">${esc(navn)}</option></select></label>
     <label>Dame eller herre<select id="k-kjonn">${kjonnene.map((k) => `<option value="${k}">${k[0].toUpperCase()}${k.slice(1)}</option>`).join('')}</select></label>
     <label class="hel">Modell<select id="k-modell"></select></label>
     <label class="hel">Størrelsen på lappen<select id="k-str"></select></label>
   </div>
   <output id="k-svar" aria-live="polite"></output>
 </form>
-<script type="module">
-import { storrelseIMerke, visEu } from '/src/passform.js';
-import { fyllModell, fyllStr } from '/src/modellvalg.js';
-const f = document.getElementById('kalk'), $ = (id) => document.getElementById(id);
-function regn() {
-  const r = storrelseIMerke({ merke: $('k-merke').value, modell: $('k-modell').value, str: Number($('k-str').value), passform: 'passe' }, f.dataset.merke, { modell: f.dataset.modell, kjonn: $('k-kjonn').value });
-  $('k-svar').innerHTML = r ? 'Din størrelse i ' + f.dataset.modell + ': <b>' + (r.anslag ? 'ca. ' : '') + visEu(r.eu) + '</b>' : 'Vi har ikke dametabellen til begge merkene, så her regner vi ikke om.';
-}
-const str = (onsket) => fyllStr($('k-str'), $('k-merke').value, $('k-kjonn').value, onsket);
-f.addEventListener('change', (e) => {
-  if (e.target.id === 'k-merke') { fyllModell($('k-modell'), $('k-merke').value); str($('k-str').value); }
-  if (e.target.id === 'k-kjonn') str();
-  regn();
-});
-fyllModell($('k-modell'), $('k-merke').value); str(); regn();
-</script>
+<script type="module">import { startKalk } from '/src/prisvelger.js'; startKalk();</script>
 <p class="kildelinje">Regnet fra merkenes egne størrelsestabeller${justert.length ? `, og justert en halv størrelse fordi ${fraForhandler ? 'en norsk forhandler' : esc(navn)} anbefaler det for denne modellen${justert.length < kjonnene.length ? ` (${esc(justert[0])})` : ''}` : ''}. Forutsetter at skoen du har, passer akkurat. <a href="/">Størrelsesverktøyet</a> regner også med sko som er litt for små eller store.</p>
 
 ${kjonnene.map((k) => `<h3>${k === 'herre' ? 'Herre' : 'Dame'}: fra andre merker til ${esc(r.modell)}</h3>\n${tabell(k)}`).join('\n')}
-<p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at merket ikke lager den størrelsen.</p>`}
+<p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at vi ikke har en omregning for den størrelsen.</p>`}
 
 ${prisblokk(PRISER, `${r.merke} ${r.modell}`)}${lapper.length ? `<h2>Hva er ${esc(r.modell)} laget for?</h2>
 <ul class="merkelapper">${lapper.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
@@ -634,6 +619,7 @@ function parside(par) {
 </form>
 <script type="module">
 import { storrelseIMerke, modellAvvik, avvikFor, visEu, MERKENAVN } from '/src/passform.js';
+import { lesValg } from '/src/prisvelger.js';
 import { fyllModell, fyllStr } from '/src/modellvalg.js';
 const PAR = ${JSON.stringify(par)}, $ = (id) => document.getElementById(id);
 const SIDER = ${JSON.stringify(Object.fromEntries(par.map((m) => [m, Object.fromEntries(parmodeller(m))])))};
@@ -663,7 +649,12 @@ function regn() {
 $('k-fra').onchange = () => { modeller(); str($('k-str').value); regn(); };
 $('k-kjonn').onchange = () => { str(); regn(); };
 $('k-str').onchange = $('k-pass').onchange = $('k-modell').onchange = $('k-ny').onchange = regn;
-modeller(); str(); regn();
+modeller(); str();
+// Har løperen lagt inn en sko fra ett av de to merkene, starter vi med den.
+const lagret = lesValg(), min = lagret.minSko, eget = String(min?.merke || '').toLowerCase();
+if (lagret.kjonn) { $('k-kjonn').value = lagret.kjonn; str(); }
+if (PAR.includes(eget)) { $('k-fra').value = eget; modeller(); fyllModell($('k-modell'), eget, min.modell); str(min.str); if (min.passform) $('k-pass').value = min.passform; }
+regn();
 </script>
 
 <h2>Alle størrelsene</h2>
@@ -936,9 +927,12 @@ ${duelliste(data)}
 <script type="module">
 import { raderFor, kortFortalt, kortFortaltTre, vektLik, kanRegnes, storrelser, storrelseI, navnFor, MANGLER } from '/src/sammenlign.js';
 import { visEu } from '/src/passform.js';
+import { lesValg, dinStr } from '/src/prisvelger.js';
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-let kjonn = q.get('k') === 'dame' ? 'dame' : 'herre', str = null;
+const lagret = lesValg(), husk = 'skoop:sml-str';
+let kjonn = q.get('k') === 'dame' || (!q.has('k') && lagret.kjonn === 'dame') ? 'dame' : 'herre', str = null;
+try { str = Number(sessionStorage.getItem(husk)) || null; } catch {}
 const svar = await fetch('/guide/sammenlign/data.json').catch(() => null);
 const data = svar?.ok ? await svar.json() : [];
 if (!data.length) $('ut').textContent = 'Vi fikk ikke hentet skoene. Last siden på nytt.';
@@ -951,7 +945,7 @@ for (const s of ['a', 'b', 'c']) {
   $(s + '-merke').addEventListener('change', () => { modeller(s); vis(); });
   $(s + '-modell').addEventListener('change', vis);
 }
-for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; str = null; vis(); });
+for (const b of document.querySelectorAll('.kj button')) b.addEventListener('click', () => { kjonn = b.dataset.k; str = null; try { sessionStorage.removeItem(husk); } catch {} vis(); });
 const tredje = (pa) => { $('c-felt').classList.toggle('lukket', !pa); $('c-felt').parentElement.classList.toggle('tre', pa); };
 tredje(Boolean(start.c));
 $('leggtil').addEventListener('click', () => { tredje(true); $('c-merke').focus(); });
@@ -976,11 +970,12 @@ function vis() {
     try { if (navigator.share) await navigator.share({ title: navn.join(' mot '), url: location.href }); else { await navigator.clipboard.writeText(location.href); $('del').textContent = 'Lenken er kopiert'; } } catch { /* avbrutt */ }
   });
   if (!regnes) return;
-  const alle = storrelser(a, kjonn), mal = str ?? (kjonn === 'dame' ? 39 : 43);
+  // Rekkefølgen: størrelsen valgt her, så den vi regner ut fra lagret sko eller fot, så et vanlig utgangspunkt.
+  const alle = storrelser(a, kjonn), mal = str ?? dinStr({ ...lagret, kjonn }, a.merke, a.modell)?.eu ?? (kjonn === 'dame' ? 39 : 43);
   const valgt = alle.reduce((p, n) => (Math.abs(n - mal) < Math.abs(p - mal) ? n : p));
   $('str').innerHTML = alle.map((n) => '<option value="' + n + '"' + (n === valgt ? ' selected' : '') + '>' + visEu(n) + '</option>').join('');
   const regn = () => { $('strsvar').innerHTML = andre.map((s, i) => { const r = storrelseI(a, s, Number($('str').value), kjonn); return r ? 'Da er du nærmest <b>' + (r.anslag ? 'ca. ' : '') + visEu(r.eu) + '</b> i ' + esc(navn[i + 1]) + '.' : 'Vi har ingen ' + (kjonn === 'dame' ? 'dametabell' : 'tabell') + ' som dekker dette hos ' + esc(s.navn) + (kanRegnes(a, s) ? ' eller ' + esc(a.navn) : '') + '.'; }).join('<br>'); };
-  $('str').addEventListener('change', () => { str = Number($('str').value); regn(); }); regn();
+  $('str').addEventListener('change', () => { str = Number($('str').value); try { sessionStorage.setItem(husk, str); } catch {} regn(); }); regn();
 }
 vis();
 </script>
@@ -1056,7 +1051,7 @@ ${valg('sorter', 'Sorter', '', SORTER)}
 </ul>
 <h2 id="saalegrense">Hvor tykk såle er lov i løp?</h2>
 <p>I gateløp er grensen <b>40 mm</b>. På bane, ute og inne, er den <b>20 mm</b>. I fjelløp, motbakkeløp og terrengultra er det ingen grense. <a href="https://www.friidrett.no/nyheter/2024/endringer-i-skoreglementet-fra-1.-november-2024" rel="nofollow noopener">Kilde: friidrett.no</a></p>
-<p>Løper du i veteranklasse, fra 40 år, kan du bruke den skoen du vil. Reglene er laget for dem som konkurrerer i junior og senior.</p>
+<p>Skal du konkurrere, sjekk skomodellen og reglene for løpet og klassen din. Tallene her er merkenes egne mål og ingen godkjenning.</p>
 <p>Merkets eget tall er en god pekepinn, men det er World Athletics som godkjenner sko. Jakter du på tid eller plassering, kan du <a href="https://certcheck.worldathletics.org" rel="nofollow noopener">sjekke skoen i listen deres</a>.</p>
 <script type="module">
 import { filtrer, FELT } from '/src/filter.js';
