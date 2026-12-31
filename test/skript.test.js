@@ -27,6 +27,13 @@ test('telleren sender aldri valgene til leseren, og personvernsiden forteller om
   assert.doesNotMatch(p, /ingen analyseverktøy/);
 });
 
+test('deleknappen er på alle sider, uten fremmede skript, og deler aldri størrelsen til leseren', async () => {
+  const s = await readFile('del.js', 'utf8');
+  assert.match(await readFile('popup.js', 'utf8'), /'\/del\.js'/);
+  assert.match(await readFile('index.html', 'utf8'), /src="\/del\.js"/);
+  assert.doesNotMatch(s, /localStorage|document\.cookie|connect\.facebook|location\.href/);
+});
+
 test('alle kjøpeguidene anbefaler løpebutikken først, med samme ord', async () => {
   const les = (sti) => readFile(new URL(`../${sti}/index.html`, import.meta.url), 'utf8');
   const rad = (await les('guide/bred-fot')).match(/<p class="butikkrad">.*<\/p>/)[0];

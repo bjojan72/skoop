@@ -24,6 +24,15 @@ dialog.skoop-pop .pophode button{min-height:44px;padding:0 16px;border:0;border-
 dialog.skoop-pop iframe{width:100%;height:calc(100% - 65px);border:0;display:block}`;
   document.head.appendChild(stil);
 
+  // Deleknappen, se del.js og del.css.
+  const delestil = document.createElement('link');
+  delestil.rel = 'stylesheet';
+  delestil.href = '/del.css';
+  const deleknapp = document.createElement('script');
+  deleknapp.src = '/del.js';
+  deleknapp.defer = true;
+  document.head.append(delestil, deleknapp);
+
   const erHjelpeside = url =>
     url.origin === location.origin &&
     /\/(guide\/(?!sammenlign|finn-lopesko)[^/]+|om|personvern)\/?$/.test(url.pathname.replace(/index\.html$/, ''));

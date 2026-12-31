@@ -1,0 +1,109 @@
+// Skoop: deleknappen på guidene, modellsidene og verktøyene. Utseendet ligger i del.css.
+// Lastes fra popup.js på alle undersider, og direkte fra forsiden.
+// Ingen skript fra Facebook eller andre: ingenting sendes noe sted før leseren selv velger en tjeneste.
+(() => {
+  // Sider som handler om oss og avtalene våre, trenger ingen deleknapp.
+  const UTEN_KNAPP = ['/personvern/', '/butikker/'];
+
+  // Dette får følge med i en delt adresse. Resten fjernes, så ingen deler sin egen størrelse uten å vite det.
+  const VALG_SOM_DELES = {
+    '/guide/sammenlign/': ['a', 'b', 'c', 'k'],
+    '/guide/finn-lopesko/': ['underlag', 'bruk', 'vekt', 'dropp', 'saale', 'plate', 'bredde', 'merke', 'sorter', 'k'],
+  };
+
+  const sti = location.pathname.replace(/index\.html$/, '');
+  if (UTEN_KNAPP.includes(sti)) return;
+
+  function adresse() {
+    const url = new URL(document.querySelector('link[rel="canonical"]')?.href || location.origin + sti);
+    const valgt = new URLSearchParams(location.search);
+    for (const navn of VALG_SOM_DELES[sti] || []) {
+      if (valgt.has(navn)) url.searchParams.set(navn, valgt.get(navn));
+    }
+    return url.href;
+  }
+
+  const tittel = () => document.title.replace(/ · Skoop$/, '');
+
+  const TJENESTER = [
+    { navn: 'Facebook', lenke: (url) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+    { navn: 'WhatsApp', lenke: (url) => `https://wa.me/?text=${encodeURIComponent(`${tittel()} ${url}`)}` },
+    { navn: 'E-post', lenke: (url) => `mailto:?subject=${encodeURIComponent(tittel())}&body=${encodeURIComponent(url)}` },
+  ];
+
+  // Mobilens egen delemeny viser appene leseren har installert. Den finnes ikke i alle nettlesere.
+  const harDelemeny = () => Boolean(navigator.share) && matchMedia('(pointer: coarse)').matches;
+
+  async function kopier(url, status) {
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Lenken er kopiert. Lim den inn der du vil.';
+    } catch {
+      status.textContent = `Kopier denne: ${url}`;
+    }
+  }
+
+  function lagMeny() {
+    const meny = document.createElement('dialog');
+    meny.className = 'delemeny';
+    meny.setAttribute('aria-labelledby', 'delemeny-tittel');
+    meny.innerHTML = `
+      <h2 id="delemeny-tittel">Del med en løpevenn</h2>
+      <button type="button" class="delevalg" data-kopier>Kopier lenke</button>
+      ${TJENESTER.map((t) => `<a class="delevalg" target="_blank" rel="noopener">${t.navn}</a>`).join('\n      ')}
+      <p class="delestatus" role="status"></p>
+      <p class="delehjelp">Instagram eller Strava? Kopier lenken og lim den inn i appen.</p>
+      <button type="button" class="delelukk">Lukk</button>`;
+    document.body.append(meny);
+
+    meny.querySelector('[data-kopier]').addEventListener('click', () => kopier(adresse(), meny.querySelector('.delestatus')));
+    meny.querySelector('.delelukk').addEventListener('click', () => meny.close());
+    meny.addEventListener('click', (e) => { if (e.target === meny) meny.close(); });
+    return meny;
+  }
+
+  let meny;
+  function visMeny() {
+    meny ??= lagMeny();
+    const url = adresse();
+    meny.querySelectorAll('a.delevalg').forEach((a, i) => { a.href = TJENESTER[i].lenke(url); });
+    meny.querySelector('.delestatus').textContent = '';
+    meny.showModal();
+  }
+
+  async function del() {
+    if (!harDelemeny()) return visMeny();
+    try {
+      await navigator.share({ title: tittel(), url: adresse() });
+    } catch (feil) {
+      // AbortError betyr at leseren ombestemte seg. Alt annet betyr at delemenyen ikke virket.
+      if (feil.name !== 'AbortError') visMeny();
+    }
+  }
+
+  function lagKnapp(tekst) {
+    const knapp = document.createElement('button');
+    knapp.type = 'button';
+    knapp.className = 'delknapp';
+    knapp.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>${tekst}`;
+    knapp.addEventListener('click', del);
+    return knapp;
+  }
+
+  function settInn() {
+    // Øverst, i det blå feltet under tittelen.
+    document.querySelector('main.inn > h1:first-child + :is(.ingress, .lede)')?.append(lagKnapp('Del'));
+
+    // Nederst, når leseren er ferdig.
+    const foran = document.querySelector('main .butikkrad') || document.querySelector('footer');
+    if (!foran) return;
+    const rad = document.createElement('div');
+    rad.className = 'delrad';
+    rad.innerHTML = '<p><b>Kjenner du en løper som trenger dette?</b></p>';
+    rad.append(lagKnapp('Del siden'));
+    foran.before(rad);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', settInn);
+  else settInn();
+})();

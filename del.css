@@ -1,0 +1,91 @@
+/* Deleknappen og delemenyen. Oppførselen ligger i del.js. */
+
+/* Knappen */
+.delknapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 99px;
+  background: #1C44A8;
+  color: #fff;
+  font: 600 16px/1 Sora, system-ui, sans-serif;
+  cursor: pointer;
+}
+.delknapp svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.delknapp:focus-visible,
+.delevalg:focus-visible,
+.delelukk:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Øverst i det blå feltet */
+:is(.ingress, .lede) .delknapp {
+  display: flex;
+  margin-top: 18px;
+  background: #fff;
+  color: #1C44A8;
+}
+
+/* Nederst på siden */
+.delrad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin: 36px 0 24px;
+}
+.delrad p { margin: 0; }
+
+/* Menyen */
+.delemeny {
+  width: min(400px, calc(100vw - 32px));
+  padding: 24px;
+  border: 0;
+  border-radius: 26px;
+  background: light-dark(#fff, #101A42);
+  color: light-dark(#0B1020, #F1F3F8);
+  font: 400 16px/1.5 Sora, system-ui, sans-serif;
+}
+.delemeny::backdrop { background: rgb(0 0 0 / .55); }
+.delemeny h2 { margin: 0 0 16px; font-size: 22px; line-height: 1.2; }
+.delemeny p { margin: 0; }
+.delevalg,
+.delelukk {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  margin: 0 0 8px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 16px;
+  background: light-dark(#EDF1FB, #2B3D7C);
+  color: inherit;
+  font: 600 16px/1 Sora, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.delevalg:hover { text-decoration: underline; text-underline-offset: 4px; }
+.delestatus { font-weight: 600; overflow-wrap: anywhere; }
+.delestatus:not(:empty) { padding: 6px 0; }
+.delehjelp { padding: 4px 0 14px; font-size: 14px; color: light-dark(#4B5670, #B9C4E4); }
+.delelukk {
+  justify-content: center;
+  margin: 0;
+  border-radius: 99px;
+  background: light-dark(#0B1020, #F1F3F8);
+  color: light-dark(#fff, #0B1020);
+}
