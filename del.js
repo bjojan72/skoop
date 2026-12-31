@@ -25,10 +25,16 @@
 
   const tittel = () => document.title.replace(/ · Skoop$/, '');
 
+  // Våre egne strekikoner, tegnet i et rutenett på 24 x 24.
+  const ikon = (strek) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${strek}"/></svg>`;
+  const IKON_DEL = ikon('M12 15V3M7 8l5-5 5 5M5 13v7h14v-7');
+  const IKON_LENKE = ikon('M10 14a4 4 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.5 1.5M14 10a4 4 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.5-1.5');
+  const IKON_EPOST = ikon('M3 6h18v13H3zM3 7l9 7 9-7');
+
   const TJENESTER = [
     { navn: 'Facebook', lenke: (url) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
     { navn: 'WhatsApp', lenke: (url) => `https://wa.me/?text=${encodeURIComponent(`${tittel()} ${url}`)}` },
-    { navn: 'E-post', lenke: (url) => `mailto:?subject=${encodeURIComponent(tittel())}&body=${encodeURIComponent(url)}` },
+    { navn: 'E-post', ikon: IKON_EPOST, lenke: (url) => `mailto:?subject=${encodeURIComponent(tittel())}&body=${encodeURIComponent(url)}` },
   ];
 
   // Mobilens egen delemeny viser appene leseren har installert. Den finnes ikke i alle nettlesere.
@@ -49,8 +55,8 @@
     meny.setAttribute('aria-labelledby', 'delemeny-tittel');
     meny.innerHTML = `
       <h2 id="delemeny-tittel">Del med en løpevenn</h2>
-      <button type="button" class="delevalg" data-kopier>Kopier lenke</button>
-      ${TJENESTER.map((t) => `<a class="delevalg" target="_blank" rel="noopener">${t.navn}</a>`).join('\n      ')}
+      <button type="button" class="delevalg" data-kopier>${IKON_LENKE}Kopier lenke</button>
+      ${TJENESTER.map((t) => `<a class="delevalg" target="_blank" rel="noopener">${t.ikon || ''}${t.navn}</a>`).join('\n      ')}
       <p class="delestatus" role="status"></p>
       <p class="delehjelp">Instagram eller Strava? Kopier lenken og lim den inn i appen.</p>
       <button type="button" class="delelukk">Lukk</button>`;
@@ -85,7 +91,7 @@
     const knapp = document.createElement('button');
     knapp.type = 'button';
     knapp.className = 'delknapp';
-    knapp.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>${tekst}`;
+    knapp.innerHTML = IKON_DEL + tekst;
     knapp.addEventListener('click', del);
     return knapp;
   }
