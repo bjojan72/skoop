@@ -25,3 +25,4 @@ Hver linje er en commit vi kan gå tilbake til. Angre alt etter et punkt: `git r
 - 2026-12-28 forside-gul: `6b98c801`
 - 2026-12-29 for-modellvalg: `6fb3d3a6`
 - 2026-12-29 for-merke-til-merke: `b083d085`
+- 2026-12-31 modellmal: `e087441e`
