@@ -31,19 +31,28 @@
   const IKON_LENKE = ikon('M10 14a4 4 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.5 1.5M14 10a4 4 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.5-1.5');
   const IKON_EPOST = ikon('M3 6h18v13H3zM3 7l9 7 9-7');
 
+  // Offisielle filer. Hvor de er hentet, og reglene for bruk, står i docs/LOGOER.md.
+  const logo = (fil) => `<img src="/grafikk/logoer/${fil}" alt="" width="40" height="40">`;
+
+  // Instagram har ingen delelenke for nettsider. Der kopierer vi lenken, og sier hva leseren gjør videre.
   const TJENESTER = [
-    { navn: 'Facebook', lenke: (url) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
-    { navn: 'WhatsApp', lenke: (url) => `https://wa.me/?text=${encodeURIComponent(`${tittel()} ${url}`)}` },
-    { navn: 'E-post', ikon: IKON_EPOST, lenke: (url) => `mailto:?subject=${encodeURIComponent(tittel())}&body=${encodeURIComponent(url)}` },
+    { navn: 'E-post', bilde: IKON_EPOST, lenke: (url) => `mailto:?subject=${encodeURIComponent(tittel())}&body=${encodeURIComponent(url)}` },
+    { navn: 'Facebook', bilde: logo('facebook.png'), lenke: (url) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+    { navn: 'WhatsApp', bilde: logo('whatsapp.svg'), lenke: (url) => `https://wa.me/?text=${encodeURIComponent(`${tittel()} ${url}`)}` },
+    { navn: 'Instagram', bilde: logo('instagram.png'), kopiert: 'Lenken er kopiert. Åpne Instagram og lim den inn.' },
   ];
+
+  const tjenesteknapp = (t) => (t.lenke
+    ? `<a data-tjeneste="${t.navn}" target="_blank" rel="noopener" aria-label="${t.navn}" title="${t.navn}">${t.bilde}</a>`
+    : `<button type="button" data-tjeneste="${t.navn}" aria-label="${t.navn}, kopier lenken" title="${t.navn}">${t.bilde}</button>`);
 
   // Mobilens egen delemeny viser appene leseren har installert. Den finnes ikke i alle nettlesere.
   const harDelemeny = () => Boolean(navigator.share) && matchMedia('(pointer: coarse)').matches;
 
-  async function kopier(url, status) {
+  async function kopier(url, status, beskjed = 'Lenken er kopiert. Lim den inn der du vil.') {
     try {
       await navigator.clipboard.writeText(url);
-      status.textContent = 'Lenken er kopiert. Lim den inn der du vil.';
+      status.textContent = beskjed;
     } catch {
       status.textContent = `Kopier denne: ${url}`;
     }
@@ -56,13 +65,17 @@
     meny.innerHTML = `
       <h2 id="delemeny-tittel">Del med en løpevenn</h2>
       <button type="button" class="delevalg" data-kopier>${IKON_LENKE}Kopier lenke</button>
-      ${TJENESTER.map((t) => `<a class="delevalg" target="_blank" rel="noopener">${t.ikon || ''}${t.navn}</a>`).join('\n      ')}
+      <div class="deletjenester">${TJENESTER.map(tjenesteknapp).join('')}</div>
       <p class="delestatus" role="status"></p>
-      <p class="delehjelp">Instagram eller Strava? Kopier lenken og lim den inn i appen.</p>
+      <p class="delehjelp">Vil du dele på Strava? Kopier lenken og lim den inn i en økt.</p>
       <button type="button" class="delelukk">Lukk</button>`;
     document.body.append(meny);
 
-    meny.querySelector('[data-kopier]').addEventListener('click', () => kopier(adresse(), meny.querySelector('.delestatus')));
+    const status = meny.querySelector('.delestatus');
+    meny.querySelector('[data-kopier]').addEventListener('click', () => kopier(adresse(), status));
+    for (const t of TJENESTER.filter((x) => x.kopiert)) {
+      meny.querySelector(`[data-tjeneste="${t.navn}"]`).addEventListener('click', () => kopier(adresse(), status, t.kopiert));
+    }
     meny.querySelector('.delelukk').addEventListener('click', () => meny.close());
     meny.addEventListener('click', (e) => { if (e.target === meny) meny.close(); });
     return meny;
@@ -72,7 +85,9 @@
   function visMeny() {
     meny ??= lagMeny();
     const url = adresse();
-    meny.querySelectorAll('a.delevalg').forEach((a, i) => { a.href = TJENESTER[i].lenke(url); });
+    for (const t of TJENESTER.filter((x) => x.lenke)) {
+      meny.querySelector(`[data-tjeneste="${t.navn}"]`).href = t.lenke(url);
+    }
     meny.querySelector('.delestatus').textContent = '';
     meny.showModal();
   }

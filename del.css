@@ -26,6 +26,7 @@
 }
 .delknapp:focus-visible,
 .delevalg:focus-visible,
+.deletjenester > :focus-visible,
 .delelukk:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 3px;
@@ -74,6 +75,7 @@
 .delelukk {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   width: 100%;
   min-height: 50px;
@@ -88,11 +90,39 @@
   cursor: pointer;
 }
 .delevalg:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Logoene ligger alltid på hvitt, slik eierne krever, også i mørk visning. */
+.deletjenester {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0;
+}
+.deletjenester > * {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #0B1020;
+  cursor: pointer;
+}
+.deletjenester img { display: block; width: 40px; height: 40px; object-fit: contain; }
+.deletjenester svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .delestatus { font-weight: 600; overflow-wrap: anywhere; }
 .delestatus:not(:empty) { padding: 6px 0; }
 .delehjelp { padding: 4px 0 14px; font-size: 14px; color: light-dark(#4B5670, #B9C4E4); }
 .delelukk {
-  justify-content: center;
   margin: 0;
   border-radius: 99px;
   background: light-dark(#0B1020, #F1F3F8);
