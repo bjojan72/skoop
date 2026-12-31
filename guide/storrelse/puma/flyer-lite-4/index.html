@@ -39,6 +39,7 @@
 </style>
 <script src="/popup.js"></script>
 <link rel="stylesheet" href="/topp.css">
+<link rel="stylesheet" href="/guide/modell.css">
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
 <meta name="theme-color" content="#132A6B" media="(prefers-color-scheme: dark)">
@@ -64,20 +65,19 @@
   </nav>
 </div></div>
 
-<main class="inn">
+<main class="inn modell">
 <h1>Puma Flyer Lite 4: størrelse og passform</h1>
-<p class="ingress">Hvilken størrelse skal du ha i Puma Flyer Lite 4? Her er det Puma selv sier om modellen, og størrelsen regnet ut fra skoen du bruker i dag.</p>
+<p class="ingress">Velg skoen du har i dag, så regner vi ut hvilken størrelse du bør prøve.</p>
 
+<div class="mgrid">
+<div>
 <h2>Er Flyer Lite 4 liten eller stor i størrelsen?</h2>
-<p>Puma gir ikke noe eget størrelsesråd for Flyer Lite 4 på produktsiden sin. Da gjelder Pumas vanlige størrelsestabell, som du finner i <a href="/guide/storrelse/puma/">Puma størrelsesguide</a>.</p>
-
-
-
-<h2>Din størrelse i Flyer Lite 4</h2>
-<p>Velg merke, modell og størrelse på en løpesko som passer deg i dag.</p>
+<p class="msvar">Puma gir ikke noe eget størrelsesråd for Flyer Lite 4 på produktsiden sin.</p>
+<p>Da gjelder Pumas vanlige størrelsestabell, som du finner i <a href="/guide/storrelse/puma/">Puma størrelsesguide</a>.</p>
 <form class="kalk" id="kalk" data-merke="puma" data-modell="Flyer Lite 4" onsubmit="return false">
+  <h2>Din størrelse i Flyer Lite 4</h2>
+  <p>Velg en løpesko som passer deg i dag.</p>
   <div class="felt">
-    <p class="hel gruppe">Skoen du har</p>
     <label>Merke<select id="k-merke"><option value="">Velg merke</option><option value="adidas">Adidas</option><option value="altra">Altra</option><option value="asics">Asics</option><option value="brooks">Brooks</option><option value="cmp">CMP</option><option value="craft">Craft</option><option value="diadora">Diadora</option><option value="hoka">Hoka</option><option value="icebug">Icebug</option><option value="inov8">inov8</option><option value="la sportiva">La Sportiva</option><option value="merrell">Merrell</option><option value="mizuno">Mizuno</option><option value="new balance">New Balance</option><option value="nike">Nike</option><option value="nnormal">NNormal</option><option value="on">On</option><option value="salming">Salming</option><option value="salomon">Salomon</option><option value="saucony">Saucony</option><option value="under armour">Under Armour</option><option value="puma">Puma</option></select></label>
     <label>Dame eller herre<select id="k-kjonn"><option value="herre">Herre</option><option value="dame">Dame</option></select></label>
     <label class="hel">Modell<select id="k-modell"></select></label>
@@ -87,8 +87,20 @@
 </form>
 <script type="module">import { startKalk } from '/src/prisvelger.js'; startKalk();</script>
 <p class="kildelinje">Regnet fra merkenes egne størrelsestabeller. Forutsetter at skoen du har, passer akkurat. <a href="/">Størrelsesverktøyet</a> regner også med sko som er litt for små eller store.</p>
+</div>
+<div class="mfakta">
+<h2>Kort fortalt</h2>
+<ul class="merkelapper" aria-label="Laget for"><li>Daglig trening</li><li>Nøytral (uten pronasjonsstøtte)</li></ul>
+<p class="kildelinje">Hentet fra Pumas egen omtale av modellen. <a href="https://eu.puma.com/no/en/pd/flyer-lite-4-running-shoes-unisex/313499" rel="nofollow noopener">Kilde: eu.puma.com</a>. <a href="/guide/pronasjon/">Hva betyr nøytral og stabil?</a></p>
+<div class="rull"><table class="tabell tett spes">
+<tr><th scope="row">Dropp</th><td>10 mm</td></tr></table></div>
+<p class="kildelinje">Dropp er hvor mye høyere hælen ligger enn forfoten. <a href="https://eu.puma.com/no/en/pd/flyer-lite-4-running-shoes-unisex/313499" rel="nofollow noopener">Kilde: eu.puma.com</a></p>
+<p><a href="/guide/sammenlign/?a=puma/flyer-lite-4">Sammenlign Flyer Lite 4 med en annen sko</a></p>
+</div>
+</div>
 
-<h3>Herre: fra andre merker til Flyer Lite 4</h3>
+<h2>Fra andre merker til Flyer Lite 4</h2>
+<details class="mapne"><summary>Herre, størrelse 42 til 44</summary>
 <div class="rull"><table class="tabell tett"><tr><th>Du bruker</th><th>42</th><th>43</th><th>44</th></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Adidas</td><td>ca. 41</td><td>ca. 42</td><td>ca. 43</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Altra</td><td>ca. 41</td><td>ca. 42,5</td><td>ca. 43</td></tr>
@@ -110,8 +122,8 @@
 <tr><td style="font:600 16px Sora,sans-serif">Salming</td><td>ca. 41</td><td>ca. 42</td><td>ca. 43</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Salomon</td><td>ca. 41</td><td>ca. 42,5</td><td>ca. 44</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Saucony</td><td>ca. 41</td><td>ca. 42,5</td><td>ca. 43</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Under Armour</td><td>ca. 41</td><td>ca. 42,5</td><td>ca. 43</td></tr></table></div>
-<h3>Dame: fra andre merker til Flyer Lite 4</h3>
+<tr><td style="font:600 16px Sora,sans-serif">Under Armour</td><td>ca. 41</td><td>ca. 42,5</td><td>ca. 43</td></tr></table></div></details>
+<details class="mapne"><summary>Dame, størrelse 38 til 40</summary>
 <div class="rull"><table class="tabell tett"><tr><th>Du bruker</th><th>38</th><th>39</th><th>40</th></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Adidas</td><td>ca. 37,5</td><td>ca. 38</td><td>ca. 39</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Altra</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39</td></tr>
@@ -132,19 +144,10 @@
 <tr><td style="font:600 16px Sora,sans-serif">Salming</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Salomon</td><td>ca. 37</td><td>ca. 38</td><td>ca. 39</td></tr>
 <tr><td style="font:600 16px Sora,sans-serif">Saucony</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Under Armour</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39</td></tr></table></div>
+<tr><td style="font:600 16px Sora,sans-serif">Under Armour</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39</td></tr></table></div></details>
 <p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at vi ikke har en omregning for den størrelsen.</p>
 
-<h2>Hva er Flyer Lite 4 laget for?</h2>
-<ul class="merkelapper"><li>Daglig trening</li><li>Nøytral (uten pronasjonsstøtte)</li></ul>
-<p class="kildelinje">Hentet fra Pumas egen omtale av modellen. <a href="https://eu.puma.com/no/en/pd/flyer-lite-4-running-shoes-unisex/313499" rel="nofollow noopener">Kilde: eu.puma.com</a>. <a href="/guide/pronasjon/">Hva betyr nøytral og stabil?</a></p>
-
-<h2>Hvor mye dropp har Flyer Lite 4?</h2>
-<div class="rull"><table class="tabell tett spes">
-<tr><th scope="row">Dropp</th><td>10 mm</td></tr></table></div>
-<p class="kildelinje">Dropp er hvor mye høyere hælen ligger enn forfoten. <a href="https://eu.puma.com/no/en/pd/flyer-lite-4-running-shoes-unisex/313499" rel="nofollow noopener">Kilde: eu.puma.com</a></p>
-<a class="teaser" href="/guide/sammenlign/?a=puma/flyer-lite-4"><span><b>Usikker på valget?</b> Sammenlign Flyer Lite 4 med en annen sko.</span><i>→</i></a>
-
+<div class="mtekst">
 <h2>Tre råd før du bestiller</h2>
 <ul>
   <li>Gå ut fra en løpesko du allerede har og vet passer. Det treffer bedre enn å måle foten alene.</li>
@@ -152,8 +155,10 @@
   <li>Prøv skoene inne først, så kan de returneres. Se <a href="/guide/passform/">Slik skal en løpesko sitte</a>.</li>
 </ul>
 
-<h2>Andre modeller fra Puma</h2>
-<ul class="modelliste"><li><a href="/guide/storrelse/puma/darter-pro-2/">Darter Pro 2</a></li><li><a href="/guide/storrelse/puma/dasher-lite-sliptech/">Dasher Lite SLIPTECH</a></li><li><a href="/guide/storrelse/puma/deviate-nitro-3/">Deviate NITRO 3</a></li><li><a href="/guide/storrelse/puma/deviate-nitro-4/">Deviate NITRO 4</a></li><li><a href="/guide/storrelse/puma/deviate-nitro-elite-3/">Deviate NITRO Elite 3</a></li><li><a href="/guide/storrelse/puma/deviate-nitro-elite-4/">Deviate NITRO Elite 4</a></li><li><a href="/guide/storrelse/puma/deviate-nitro-elite-trail/">Deviate NITRO Elite Trail</a></li><li><a href="/guide/storrelse/puma/deviate-pure-nitro/">Deviate Pure NITRO</a></li><li><a href="/guide/storrelse/puma/electrify-nitro-3/">Electrify NITRO 3</a></li><li><a href="/guide/storrelse/puma/evospeed-brush-7/">evoSPEED Brush 7</a></li><li><a href="/guide/storrelse/puma/evospeed-haraka-8/">evoSPEED Haraka 8</a></li><li><a href="/guide/storrelse/puma/evospeed-haraka-8-spikeless/">evoSPEED Haraka 8 Spikeless</a></li><li><a href="/guide/storrelse/puma/evospeed-long-distance/">evoSPEED Long Distance</a></li><li><a href="/guide/storrelse/puma/evospeed-long-distance-nitro-elite-3/">evoSPEED Long Distance NITRO Elite 3</a></li><li><a href="/guide/storrelse/puma/evospeed-nitro-elite-3-mid-distance/">evoSPEED NITRO Elite 3 Mid Distance</a></li><li><a href="/guide/storrelse/puma/evospeed-prep-sprint-3-5/">evoSPEED Prep Sprint 3.5</a></li><li><a href="/guide/storrelse/puma/evospeed-sprint-14-5/">evoSPEED Sprint 14.5</a></li><li><a href="/guide/storrelse/puma/evospeed-star-9/">evoSPEED Star 9</a></li><li><a href="/guide/storrelse/puma/fast-fwd-nitro-elite/">Fast-FWD NITRO Elite</a></li><li><a href="/guide/storrelse/puma/fast-fwd-nitro-elite-2/">Fast-FWD NITRO Elite 2</a></li><li><a href="/guide/storrelse/puma/fast-r-nitro-elite-2/">Fast-R NITRO Elite 2</a></li><li><a href="/guide/storrelse/puma/fast-r-nitro-elite-3/">Fast-R NITRO Elite 3</a></li><li><a href="/guide/storrelse/puma/fast-rb-nitro-elite-2/">Fast-RB NITRO Elite 2</a></li><li><a href="/guide/storrelse/puma/fast-trac-nitro-4/">Fast-Trac NITRO 4</a></li><li><a href="/guide/storrelse/puma/flare-pro-trail-2/">Flare Pro Trail 2</a></li><li><a href="/guide/storrelse/puma/flexfocus-lite-2/">FlexFocus Lite 2</a></li><li><a href="/guide/storrelse/puma/flyer-lite-3/">Flyer Lite 3</a></li><li><a href="/guide/storrelse/puma/foreverrun-nitro-3/">ForeverRun NITRO 3</a></li><li><a href="/guide/storrelse/puma/hyrox-activate-nitro/">HYROX Activate NITRO</a></li><li><a href="/guide/storrelse/puma/hyrox-deviate-nitro-4/">HYROX Deviate NITRO 4</a></li><li><a href="/guide/storrelse/puma/hyrox-deviate-nitro-elite-4/">HYROX Deviate NITRO Elite 4</a></li><li><a href="/guide/storrelse/puma/hyrox-velocity-nitro-5/">HYROX Velocity NITRO 5</a></li><li><a href="/guide/storrelse/puma/long-distance-nitro-elite-3/">Long Distance NITRO Elite 3</a></li><li><a href="/guide/storrelse/puma/long-distance-nitro-elite-3-pro/">Long Distance NITRO Elite 3 PRO</a></li><li><a href="/guide/storrelse/puma/magmax-nitro-2/">MagMax NITRO 2</a></li><li><a href="/guide/storrelse/puma/magnify-nitro-2/">Magnify NITRO 2</a></li><li><a href="/guide/storrelse/puma/magnify-nitro-3/">Magnify NITRO 3</a></li><li><a href="/guide/storrelse/puma/maxima-pro/">Maxima Pro</a></li><li><a href="/guide/storrelse/puma/maxstride-lite/">MaxStride Lite</a></li><li><a href="/guide/storrelse/puma/pounce-lite/">Pounce Lite</a></li><li><a href="/guide/storrelse/puma/pounce-lite-2/">Pounce Lite 2</a></li><li><a href="/guide/storrelse/puma/pounce-lite-2-pure-tex-trail/">Pounce Lite 2 PURE-TEX Trail</a></li><li><a href="/guide/storrelse/puma/pounce-lite-2-trail/">Pounce Lite 2 Trail</a></li><li><a href="/guide/storrelse/puma/scend-pro/">Scend Pro</a></li><li><a href="/guide/storrelse/puma/scend-pro-2/">Scend Pro 2</a></li><li><a href="/guide/storrelse/puma/skyrocket-lite-2/">Skyrocket Lite 2</a></li><li><a href="/guide/storrelse/puma/skyrocket-lite-trail/">Skyrocket Lite Trail</a></li><li><a href="/guide/storrelse/puma/velocity-nitro-3/">Velocity NITRO 3</a></li><li><a href="/guide/storrelse/puma/velocity-nitro-4/">Velocity NITRO 4</a></li><li><a href="/guide/storrelse/puma/velocity-nitro-5/">Velocity NITRO 5</a></li><li><a href="/guide/storrelse/puma/velocity-nitro-5-gtx/">Velocity NITRO 5 GTX</a></li><li><a href="/guide/storrelse/puma/velocity-nitro-trail/">Velocity NITRO Trail</a></li><li><a href="/guide/storrelse/puma/voyage-nitro-4/">Voyage NITRO 4</a></li></ul>
+</div>
+
+<details class="mapne"><summary>Andre modeller fra Puma (53)</summary>
+<ul class="modelliste"><li><a href="/guide/storrelse/puma/darter-pro-2/">Darter Pro 2</a></li><li><a href="/guide/storrelse/puma/dasher-lite-sliptech/">Dasher Lite SLIPTECH</a></li><li><a href="/guide/storrelse/puma/deviate-nitro-3/">Deviate NITRO 3</a></li><li><a href="/guide/storrelse/puma/deviate-nitro-4/">Deviate NITRO 4</a></li><li><a href="/guide/storrelse/puma/deviate-nitro-elite-3/">Deviate NITRO Elite 3</a></li><li><a href="/guide/storrelse/puma/deviate-nitro-elite-4/">Deviate NITRO Elite 4</a></li><li><a href="/guide/storrelse/puma/deviate-nitro-elite-trail/">Deviate NITRO Elite Trail</a></li><li><a href="/guide/storrelse/puma/deviate-pure-nitro/">Deviate Pure NITRO</a></li><li><a href="/guide/storrelse/puma/electrify-nitro-3/">Electrify NITRO 3</a></li><li><a href="/guide/storrelse/puma/evospeed-brush-7/">evoSPEED Brush 7</a></li><li><a href="/guide/storrelse/puma/evospeed-haraka-8/">evoSPEED Haraka 8</a></li><li><a href="/guide/storrelse/puma/evospeed-haraka-8-spikeless/">evoSPEED Haraka 8 Spikeless</a></li><li><a href="/guide/storrelse/puma/evospeed-long-distance/">evoSPEED Long Distance</a></li><li><a href="/guide/storrelse/puma/evospeed-long-distance-nitro-elite-3/">evoSPEED Long Distance NITRO Elite 3</a></li><li><a href="/guide/storrelse/puma/evospeed-nitro-elite-3-mid-distance/">evoSPEED NITRO Elite 3 Mid Distance</a></li><li><a href="/guide/storrelse/puma/evospeed-prep-sprint-3-5/">evoSPEED Prep Sprint 3.5</a></li><li><a href="/guide/storrelse/puma/evospeed-sprint-14-5/">evoSPEED Sprint 14.5</a></li><li><a href="/guide/storrelse/puma/evospeed-star-9/">evoSPEED Star 9</a></li><li><a href="/guide/storrelse/puma/fast-fwd-nitro-elite/">Fast-FWD NITRO Elite</a></li><li><a href="/guide/storrelse/puma/fast-fwd-nitro-elite-2/">Fast-FWD NITRO Elite 2</a></li><li><a href="/guide/storrelse/puma/fast-r-nitro-elite-2/">Fast-R NITRO Elite 2</a></li><li><a href="/guide/storrelse/puma/fast-r-nitro-elite-3/">Fast-R NITRO Elite 3</a></li><li><a href="/guide/storrelse/puma/fast-rb-nitro-elite-2/">Fast-RB NITRO Elite 2</a></li><li><a href="/guide/storrelse/puma/fast-trac-nitro-4/">Fast-Trac NITRO 4</a></li><li><a href="/guide/storrelse/puma/flare-pro-trail-2/">Flare Pro Trail 2</a></li><li><a href="/guide/storrelse/puma/flexfocus-lite-2/">FlexFocus Lite 2</a></li><li><a href="/guide/storrelse/puma/flyer-lite-3/">Flyer Lite 3</a></li><li><a href="/guide/storrelse/puma/foreverrun-nitro-3/">ForeverRun NITRO 3</a></li><li><a href="/guide/storrelse/puma/hyrox-activate-nitro/">HYROX Activate NITRO</a></li><li><a href="/guide/storrelse/puma/hyrox-deviate-nitro-4/">HYROX Deviate NITRO 4</a></li><li><a href="/guide/storrelse/puma/hyrox-deviate-nitro-elite-4/">HYROX Deviate NITRO Elite 4</a></li><li><a href="/guide/storrelse/puma/hyrox-velocity-nitro-5/">HYROX Velocity NITRO 5</a></li><li><a href="/guide/storrelse/puma/long-distance-nitro-elite-3/">Long Distance NITRO Elite 3</a></li><li><a href="/guide/storrelse/puma/long-distance-nitro-elite-3-pro/">Long Distance NITRO Elite 3 PRO</a></li><li><a href="/guide/storrelse/puma/magmax-nitro-2/">MagMax NITRO 2</a></li><li><a href="/guide/storrelse/puma/magnify-nitro-2/">Magnify NITRO 2</a></li><li><a href="/guide/storrelse/puma/magnify-nitro-3/">Magnify NITRO 3</a></li><li><a href="/guide/storrelse/puma/maxima-pro/">Maxima Pro</a></li><li><a href="/guide/storrelse/puma/maxstride-lite/">MaxStride Lite</a></li><li><a href="/guide/storrelse/puma/pounce-lite/">Pounce Lite</a></li><li><a href="/guide/storrelse/puma/pounce-lite-2/">Pounce Lite 2</a></li><li><a href="/guide/storrelse/puma/pounce-lite-2-pure-tex-trail/">Pounce Lite 2 PURE-TEX Trail</a></li><li><a href="/guide/storrelse/puma/pounce-lite-2-trail/">Pounce Lite 2 Trail</a></li><li><a href="/guide/storrelse/puma/scend-pro/">Scend Pro</a></li><li><a href="/guide/storrelse/puma/scend-pro-2/">Scend Pro 2</a></li><li><a href="/guide/storrelse/puma/skyrocket-lite-2/">Skyrocket Lite 2</a></li><li><a href="/guide/storrelse/puma/skyrocket-lite-trail/">Skyrocket Lite Trail</a></li><li><a href="/guide/storrelse/puma/velocity-nitro-3/">Velocity NITRO 3</a></li><li><a href="/guide/storrelse/puma/velocity-nitro-4/">Velocity NITRO 4</a></li><li><a href="/guide/storrelse/puma/velocity-nitro-5/">Velocity NITRO 5</a></li><li><a href="/guide/storrelse/puma/velocity-nitro-5-gtx/">Velocity NITRO 5 GTX</a></li><li><a href="/guide/storrelse/puma/velocity-nitro-trail/">Velocity NITRO Trail</a></li><li><a href="/guide/storrelse/puma/voyage-nitro-4/">Voyage NITRO 4</a></li></ul></details>
 <p class="butikkrad"><b>Vi anbefaler alltid løpebutikken først.</b> Der får du prøve skoen, med hjelp av folk som kan faget. Har du allerede bestemt deg for å kjøpe på nett, hjelper Skoop deg å treffe på størrelsen. <a href="/om/#butikk">Les mer</a></p>
 <aside class="teaser stor skjul-innebygd"><div><h2>Finn sko som passer foten din</h2><p>Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.</p></div><div class="tk"><a class="tknapp" href="/">Finn størrelsen min</a><a class="tlenke" href="/guide/finn-lopesko/">Se alle løpesko</a></div></aside>
 <footer>Guidene er skrevet av Skoop og er generelle råd, ikke medisinske. Har du vondt når du løper, snakk med en fysioterapeut. <a href="/om/">Om Skoop</a> · <a href="/personvern/">Personvern</a><div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>

@@ -705,3 +705,17 @@ test('bredde: herremål brukes aldri for dame, og to sko som spriker, varsles', 
   assert.equal(storrelseIMerke(sko(47 + 1 / 3), 'nike', { kjonn: 'herre' }).anslag, true);
   assert.equal(fotFraSko(sko(44), 'herre').sprik, undefined);
 });
+
+test('alle modellsidene bruker samme mal: rådet først, så størrelsen, så fakta', async () => {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const rot = new URL('../guide/storrelse/', import.meta.url);
+  const sider = (await readdir(rot, { recursive: true })).filter((x) => /^[^/]+\/[^/]+\/index\.html$/.test(x));
+  assert.ok(sider.length > 600);
+  for (const f of sider) {
+    const html = await readFile(new URL(f, rot), 'utf8');
+    assert.ok(html.includes('href="/guide/modell.css"'), f);
+    const [raad, storrelse, fakta] = [/liten eller stor i størrelsen\?<\/h2>/, /id="kalk"|egen størrelsestabell<\/h2>|Hvilke størrelser lages/, /<h2>Kort fortalt<\/h2>/].map((x) => html.search(x));
+    assert.ok(raad > 0 && raad < storrelse && storrelse < fakta, f);
+    assert.doesNotMatch(html, /<p class="msvar">\s*<\/p>|undefined|NaN/, f);
+  }
+});

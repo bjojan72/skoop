@@ -39,6 +39,7 @@
 </style>
 <script src="/popup.js"></script>
 <link rel="stylesheet" href="/topp.css">
+<link rel="stylesheet" href="/guide/modell.css">
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
 <meta name="theme-color" content="#132A6B" media="(prefers-color-scheme: dark)">
@@ -64,20 +65,18 @@
   </nav>
 </div></div>
 
-<main class="inn">
+<main class="inn modell">
 <h1>Craft Atmosfär 1: størrelse og passform</h1>
-<p class="ingress">Hvilken størrelse skal du ha i Craft Atmosfär 1? Her er det Craft selv sier om modellen, og størrelsen regnet ut fra skoen du bruker i dag.</p>
+<p class="ingress">Velg skoen du har i dag, så regner vi ut hvilken størrelse du bør prøve.</p>
 
+<div class="mgrid">
+<div>
 <h2>Er Atmosfär 1 liten eller stor i størrelsen?</h2>
-<div class="raad"><p><b>Craft skriver at modellen har smal hæl og romslig forfot.</b></p><p class="kildelinje">Craft skriver: «Craft Endurance Fit™ har en smal hælkappe, sikker passform rundt mellomfoten og en romslig forfot.» <a href="https://www.craftsportswear.com/no/atmosfar-1-m-white-contrast-blue-c17703-100l" rel="nofollow noopener">Kilde: craftsportswear.com</a></p></div>
-
-
-
-<h2>Din størrelse i Atmosfär 1</h2>
-<p>Velg merke, modell og størrelse på en løpesko som passer deg i dag.</p>
+<p class="msvar"><b>Craft skriver at modellen har smal hæl og romslig forfot.</b></p><p class="kildelinje">Craft skriver: «Craft Endurance Fit™ har en smal hælkappe, sikker passform rundt mellomfoten og en romslig forfot.» <a href="https://www.craftsportswear.com/no/atmosfar-1-m-white-contrast-blue-c17703-100l" rel="nofollow noopener">Kilde: craftsportswear.com</a></p>
 <form class="kalk" id="kalk" data-merke="craft" data-modell="Atmosfär 1" onsubmit="return false">
+  <h2>Din størrelse i Atmosfär 1</h2>
+  <p>Velg en løpesko som passer deg i dag.</p>
   <div class="felt">
-    <p class="hel gruppe">Skoen du har</p>
     <label>Merke<select id="k-merke"><option value="">Velg merke</option><option value="adidas">Adidas</option><option value="altra">Altra</option><option value="asics">Asics</option><option value="brooks">Brooks</option><option value="cmp">CMP</option><option value="diadora">Diadora</option><option value="hoka">Hoka</option><option value="icebug">Icebug</option><option value="inov8">inov8</option><option value="la sportiva">La Sportiva</option><option value="merrell">Merrell</option><option value="mizuno">Mizuno</option><option value="new balance">New Balance</option><option value="nike">Nike</option><option value="nnormal">NNormal</option><option value="on">On</option><option value="puma">Puma</option><option value="salming">Salming</option><option value="salomon">Salomon</option><option value="saucony">Saucony</option><option value="under armour">Under Armour</option><option value="craft">Craft</option></select></label>
     <label>Dame eller herre<select id="k-kjonn"><option value="herre">Herre</option><option value="dame">Dame</option></select></label>
     <label class="hel">Modell<select id="k-modell"></select></label>
@@ -87,59 +86,11 @@
 </form>
 <script type="module">import { startKalk } from '/src/prisvelger.js'; startKalk();</script>
 <p class="kildelinje">Regnet fra merkenes egne størrelsestabeller. Forutsetter at skoen du har, passer akkurat. <a href="/">Størrelsesverktøyet</a> regner også med sko som er litt for små eller store.</p>
-
-<h3>Herre: fra andre merker til Atmosfär 1</h3>
-<div class="rull"><table class="tabell tett"><tr><th>Du bruker</th><th>42</th><th>43</th><th>44</th></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Adidas</td><td>ca. 41,5</td><td>ca. 42</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Altra</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Asics</td><td>ca. 41,5</td><td>–</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Brooks</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">CMP</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Diadora</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Hoka</td><td>ca. 41,5</td><td>ca. 42</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Icebug</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">inov8</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">La Sportiva</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Merrell</td><td>ca. 41,5</td><td>ca. 42</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Mizuno</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">New Balance</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Nike</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">NNormal</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">On</td><td>ca. 40,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Puma</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Salming</td><td>ca. 41,5</td><td>ca. 42</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Salomon</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 44</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Saucony</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Under Armour</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr></table></div>
-<h3>Dame: fra andre merker til Atmosfär 1</h3>
-<div class="rull"><table class="tabell tett"><tr><th>Du bruker</th><th>38</th><th>39</th><th>40</th></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Adidas</td><td>ca. 37,5</td><td>ca. 38</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Altra</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Brooks</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">CMP</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Diadora</td><td>ca. 38</td><td>ca. 39,5</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Hoka</td><td>ca. 37,5</td><td>ca. 38</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Icebug</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">inov8</td><td>ca. 37,5</td><td>–</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">La Sportiva</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Merrell</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Mizuno</td><td>ca. 38</td><td>ca. 39,5</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">New Balance</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Nike</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">NNormal</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">On</td><td>ca. 37</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Puma</td><td>ca. 38</td><td>ca. 39,5</td><td>ca. 40</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Salming</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Salomon</td><td>ca. 37</td><td>ca. 38</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Saucony</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
-<tr><td style="font:600 16px Sora,sans-serif">Under Armour</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr></table></div>
-<p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at vi ikke har en omregning for den størrelsen.</p>
-
-<h2>Hva er Atmosfär 1 laget for?</h2>
-<ul class="merkelapper"><li>Asfalt, grus og mølle</li><li>Rolige turer</li><li>Lange turer og maraton</li><li>Daglig trening</li></ul>
+</div>
+<div class="mfakta">
+<h2>Kort fortalt</h2>
+<ul class="merkelapper" aria-label="Laget for"><li>Asfalt, grus og mølle</li><li>Rolige turer</li><li>Lange turer og maraton</li><li>Daglig trening</li></ul>
 <p class="kildelinje">Hentet fra Crafts egen omtale av modellen. <a href="https://www.craftsportswear.com/no/atmosfar-1-m-white-contrast-blue-c17703-100l" rel="nofollow noopener">Kilde: craftsportswear.com</a></p>
-
-<h2>Hva veier Atmosfär 1, og hvor mye dropp har den?</h2>
 <div class="rull"><table class="tabell tett spes"><tr><th></th><th>Herre</th><th>Dame</th></tr>
 <tr><th scope="row">Vekt per sko</th><td>240 g<small>UK 8</small></td><td>224 g<small>UK 6</small></td></tr>
 <tr><th scope="row">Dropp</th><td>6 mm</td><td>6 mm</td></tr>
@@ -164,8 +115,59 @@ for (const x of [b, i]) { x.addEventListener('pointerenter', (e) => e.pointerTyp
 b.addEventListener('click', (e) => { if (mus) { e.preventDefault(); mus = false; } });
 addEventListener('scroll', () => i.matches(':popover-open') && i.hidePopover(), { passive: true }); })();
 </script>
-<a class="teaser" href="/guide/sammenlign/?a=craft/atmosfar-1"><span><b>Usikker på valget?</b> Sammenlign Atmosfär 1 med en annen sko.</span><i>→</i></a>
+<p><a href="/guide/sammenlign/?a=craft/atmosfar-1">Sammenlign Atmosfär 1 med en annen sko</a></p>
+</div>
+</div>
 
+<h2>Fra andre merker til Atmosfär 1</h2>
+<details class="mapne"><summary>Herre, størrelse 42 til 44</summary>
+<div class="rull"><table class="tabell tett"><tr><th>Du bruker</th><th>42</th><th>43</th><th>44</th></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Adidas</td><td>ca. 41,5</td><td>ca. 42</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Altra</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Asics</td><td>ca. 41,5</td><td>–</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Brooks</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">CMP</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Diadora</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Hoka</td><td>ca. 41,5</td><td>ca. 42</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Icebug</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">inov8</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">La Sportiva</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Merrell</td><td>ca. 41,5</td><td>ca. 42</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Mizuno</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">New Balance</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Nike</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">NNormal</td><td>ca. 42</td><td>ca. 43</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">On</td><td>ca. 40,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Puma</td><td>ca. 42</td><td>ca. 43,5</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Salming</td><td>ca. 41,5</td><td>ca. 42</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Salomon</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 44</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Saucony</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Under Armour</td><td>ca. 41,5</td><td>ca. 43</td><td>ca. 43,5</td></tr></table></div></details>
+<details class="mapne"><summary>Dame, størrelse 38 til 40</summary>
+<div class="rull"><table class="tabell tett"><tr><th>Du bruker</th><th>38</th><th>39</th><th>40</th></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Adidas</td><td>ca. 37,5</td><td>ca. 38</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Altra</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Brooks</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">CMP</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Diadora</td><td>ca. 38</td><td>ca. 39,5</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Hoka</td><td>ca. 37,5</td><td>ca. 38</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Icebug</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">inov8</td><td>ca. 37,5</td><td>–</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">La Sportiva</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Merrell</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Mizuno</td><td>ca. 38</td><td>ca. 39,5</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">New Balance</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Nike</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">NNormal</td><td>ca. 38</td><td>ca. 38,5</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">On</td><td>ca. 37</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Puma</td><td>ca. 38</td><td>ca. 39,5</td><td>ca. 40</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Salming</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Salomon</td><td>ca. 37</td><td>ca. 38</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Saucony</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr>
+<tr><td style="font:600 16px Sora,sans-serif">Under Armour</td><td>ca. 37,5</td><td>ca. 38,5</td><td>ca. 39,5</td></tr></table></div></details>
+<p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv. Strek betyr at vi ikke har en omregning for den størrelsen.</p>
+
+<div class="mtekst">
 <h2>Tre råd før du bestiller</h2>
 <ul>
   <li>Gå ut fra en løpesko du allerede har og vet passer. Det treffer bedre enn å måle foten alene.</li>
@@ -173,8 +175,10 @@ addEventListener('scroll', () => i.matches(':popover-open') && i.hidePopover(), 
   <li>Prøv skoene inne først, så kan de returneres. Se <a href="/guide/passform/">Slik skal en løpesko sitte</a>.</li>
 </ul>
 
-<h2>Andre modeller fra Craft</h2>
-<ul class="modelliste"><li><a href="/guide/storrelse/craft/adv-nordic-trail/">ADV Nordic Trail</a></li><li><a href="/guide/storrelse/craft/ctm-ultra-carbon-2/">CTM Ultra Carbon 2</a></li><li><a href="/guide/storrelse/craft/ctm-ultra-carbon-race-rebel/">CTM Ultra Carbon Race Rebel</a></li><li><a href="/guide/storrelse/craft/endurance-2/">Endurance 2</a></li><li><a href="/guide/storrelse/craft/endurance-3/">Endurance 3</a></li><li><a href="/guide/storrelse/craft/endurance-trail/">Endurance Trail</a></li><li><a href="/guide/storrelse/craft/kype-gravel/">Kype Gravel</a></li><li><a href="/guide/storrelse/craft/kype-pro/">Kype PRO</a></li><li><a href="/guide/storrelse/craft/nordic-trail-2/">Nordic Trail 2</a></li><li><a href="/guide/storrelse/craft/nordlite-speed-2/">Nordlite Speed 2</a></li><li><a href="/guide/storrelse/craft/nordlite-tempo/">Nordlite Tempo</a></li><li><a href="/guide/storrelse/craft/nordlite-ultra-2/">Nordlite Ultra 2</a></li><li><a href="/guide/storrelse/craft/nordlite-ultra-pro/">Nordlite Ultra Pro</a></li><li><a href="/guide/storrelse/craft/nordlite-ultra-pro-matryx/">Nordlite Ultra Pro Matryx</a></li><li><a href="/guide/storrelse/craft/ol-norway-endurance-2/">OL Norway Endurance 2</a></li><li><a href="/guide/storrelse/craft/ol-norway-pure-trail-x/">OL Norway Pure Trail X</a></li><li><a href="/guide/storrelse/craft/pacer/">Pacer</a></li><li><a href="/guide/storrelse/craft/pacer-2/">Pacer 2</a></li><li><a href="/guide/storrelse/craft/repel/">Repel</a></li><li><a href="/guide/storrelse/craft/trail-elite/">Trail Elite</a></li><li><a href="/guide/storrelse/craft/v150-engineered/">V150 Engineered</a></li><li><a href="/guide/storrelse/craft/vild-1/">Vild 1</a></li><li><a href="/guide/storrelse/craft/xplor-2/">Xplor 2</a></li><li><a href="/guide/storrelse/craft/xplor-pro/">Xplor Pro</a></li><li><a href="/guide/storrelse/craft/xplor-pro-matryx/">Xplor Pro Matryx</a></li></ul>
+</div>
+
+<details class="mapne"><summary>Andre modeller fra Craft (25)</summary>
+<ul class="modelliste"><li><a href="/guide/storrelse/craft/adv-nordic-trail/">ADV Nordic Trail</a></li><li><a href="/guide/storrelse/craft/ctm-ultra-carbon-2/">CTM Ultra Carbon 2</a></li><li><a href="/guide/storrelse/craft/ctm-ultra-carbon-race-rebel/">CTM Ultra Carbon Race Rebel</a></li><li><a href="/guide/storrelse/craft/endurance-2/">Endurance 2</a></li><li><a href="/guide/storrelse/craft/endurance-3/">Endurance 3</a></li><li><a href="/guide/storrelse/craft/endurance-trail/">Endurance Trail</a></li><li><a href="/guide/storrelse/craft/kype-gravel/">Kype Gravel</a></li><li><a href="/guide/storrelse/craft/kype-pro/">Kype PRO</a></li><li><a href="/guide/storrelse/craft/nordic-trail-2/">Nordic Trail 2</a></li><li><a href="/guide/storrelse/craft/nordlite-speed-2/">Nordlite Speed 2</a></li><li><a href="/guide/storrelse/craft/nordlite-tempo/">Nordlite Tempo</a></li><li><a href="/guide/storrelse/craft/nordlite-ultra-2/">Nordlite Ultra 2</a></li><li><a href="/guide/storrelse/craft/nordlite-ultra-pro/">Nordlite Ultra Pro</a></li><li><a href="/guide/storrelse/craft/nordlite-ultra-pro-matryx/">Nordlite Ultra Pro Matryx</a></li><li><a href="/guide/storrelse/craft/ol-norway-endurance-2/">OL Norway Endurance 2</a></li><li><a href="/guide/storrelse/craft/ol-norway-pure-trail-x/">OL Norway Pure Trail X</a></li><li><a href="/guide/storrelse/craft/pacer/">Pacer</a></li><li><a href="/guide/storrelse/craft/pacer-2/">Pacer 2</a></li><li><a href="/guide/storrelse/craft/repel/">Repel</a></li><li><a href="/guide/storrelse/craft/trail-elite/">Trail Elite</a></li><li><a href="/guide/storrelse/craft/v150-engineered/">V150 Engineered</a></li><li><a href="/guide/storrelse/craft/vild-1/">Vild 1</a></li><li><a href="/guide/storrelse/craft/xplor-2/">Xplor 2</a></li><li><a href="/guide/storrelse/craft/xplor-pro/">Xplor Pro</a></li><li><a href="/guide/storrelse/craft/xplor-pro-matryx/">Xplor Pro Matryx</a></li></ul></details>
 <p class="butikkrad"><b>Vi anbefaler alltid løpebutikken først.</b> Der får du prøve skoen, med hjelp av folk som kan faget. Har du allerede bestemt deg for å kjøpe på nett, hjelper Skoop deg å treffe på størrelsen. <a href="/om/#butikk">Les mer</a></p>
 <aside class="teaser stor skjul-innebygd"><div><h2>Finn sko som passer foten din</h2><p>Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.</p></div><div class="tk"><a class="tknapp" href="/">Finn størrelsen min</a><a class="tlenke" href="/guide/finn-lopesko/">Se alle løpesko</a></div></aside>
 <footer>Guidene er skrevet av Skoop og er generelle råd, ikke medisinske. Har du vondt når du løper, snakk med en fysioterapeut. <a href="/om/">Om Skoop</a> · <a href="/personvern/">Personvern</a><div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>

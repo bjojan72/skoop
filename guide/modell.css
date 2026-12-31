@@ -1,0 +1,49 @@
+/* Modellsidene (guide/storrelse/<merke>/<modell>/). Lastes etter topp.css. Bygges av modellside() i src/merkeguider.js. */
+
+main.modell > :not(h1:first-child, .ingress) { max-width: 1160px; }
+main.modell .tabell { max-width: none; }
+main.modell .spes { width: 100%; }
+main.modell > .rull .spes { max-width: 760px; }
+
+/* Svaret og omregneren til venstre, «Kort fortalt» til høyre. Under hverandre på mobil. */
+.mgrid > div > h2:first-child { margin-top: 0; }
+.msvar { font-size: 20px; line-height: 1.4; margin: 0 0 6px; }
+.msvar + .kildelinje { margin-top: 0; }
+.mtekst { max-width: 760px; }
+
+main.modell .kalk { margin: 28px 0 12px; padding: 22px 20px; }
+.kalk h2:first-child { margin: 0 0 6px; }
+main.modell .kalk output { margin-top: 18px; }
+main.modell .kalk output b { display: block; font-size: 38px; letter-spacing: -.04em; line-height: 1.2; }
+
+.mfakta { margin-top: 40px; }
+.mfakta .merkelapper { margin: 0 0 12px; }
+.mfakta .merkelapper li { margin: 0; }
+.mnyere { margin: 28px 0 16px; }
+
+/* Tabeller og lister leseren kan åpne. */
+.mapne { border-top: 1px solid var(--linje); }
+.mapne:last-of-type { border-bottom: 1px solid var(--linje); }
+.mapne summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 58px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.mapne summary::-webkit-details-marker { display: none; }
+.mapne summary::after { content: "+"; font: 500 26px/1 Sora, sans-serif; }
+.mapne[open] summary::after { content: "\2212"; }
+
+@media (min-width: 900px) {
+  .mgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0 64px;
+    align-items: start;
+  }
+  .mfakta { margin-top: 0; }
+  .mapne .modelliste { columns: 4; }
+}
