@@ -95,15 +95,22 @@ export function yttersaaleform(piksler, bredde, hoyde, naer = 40) {
   return hel.map((_, x) => ({ topp: snitt(rundt(hel, x, 3).map((r) => r.topp)), dypest: Math.max(...rundt(hel, x, 3).map((r) => r.topp)), bunn: snitt(rundt(lavest, x, naer / 2)) }));
 }
 
-/** Tegner alle skoene som nettopp er lagt inn på siden. */
+const pause = () => new Promise((f) => setTimeout(f));
+
+/** Tegner alle skoene som nettopp er lagt inn på siden. Én om gangen, med pust imellom, så siden svarer mens vi tegner. Så vises alle samtidig. */
 export async function tegnSkoopsko(rot) {
-  await Promise.all([...rot.querySelectorAll('.skoopsko canvas')].map(async (c) => {
-    const { type, topp, farge } = c.dataset, hoyde = { hael: Number(c.dataset.hael), forfot: Number(c.dataset.forfot) };
-    const lag = await Promise.all(TYPER[type].lag.map((l) => last(`skoop-${type}-${l}`)));
-    tegn(c, { lag, bunn: TYPER[type].bunn, hoyde, topp: Number(topp), farge: FARGER[farge] });
-    if (c.isConnected) voks(c.parentElement);
-    c.parentElement.classList.add('klar');
-  })).catch(() => { for (const d of rot.querySelectorAll('.skoopsko .tegning')) d.remove(); });
+  const alle = [...rot.querySelectorAll('.skoopsko canvas')];
+  const tegnAlle = async () => {
+    const lagene = await Promise.all(alle.map((c) => Promise.all(TYPER[c.dataset.type].lag.map((l) => last(`skoop-${c.dataset.type}-${l}`)))));
+    for (const [i, c] of alle.entries()) {
+      const { type, topp, farge } = c.dataset, hoyde = { hael: Number(c.dataset.hael), forfot: Number(c.dataset.forfot) };
+      await pause();
+      if (!c.isConnected) return; // Leseren har valgt en annen sko i mellomtiden.
+      tegn(c, { lag: lagene[i], bunn: TYPER[type].bunn, hoyde, topp: Number(topp), farge: FARGER[farge] });
+    }
+    for (const c of alle) { voks(c.parentElement); c.parentElement.classList.add('klar'); }
+  };
+  await tegnAlle().catch(() => { for (const d of rot.querySelectorAll('.skoopsko .tegning')) d.remove(); });
 }
 
 /** lag er bildene bakfra og fram: overdel, skum og eventuelt yttersåle med knaster. */

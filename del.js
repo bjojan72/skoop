@@ -125,6 +125,14 @@
     foran.before(rad);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', settInn);
-  else settInn();
+  // Knappen settes inn først når del.css er hentet, ellers får den feil høyde og siden hopper. Svikter del.css, kommer knappen likevel.
+  function settInnMedStil() {
+    const stil = document.querySelector('link[href="/del.css"]');
+    if (!stil || stil.sheet) { settInn(); return; }
+    stil.addEventListener('load', settInn, { once: true });
+    stil.addEventListener('error', settInn, { once: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', settInnMedStil);
+  else settInnMedStil();
 })();
