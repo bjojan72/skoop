@@ -440,7 +440,7 @@ test('Bredder: kjente modeller, gyldige bredder, merkets egen side og ingen dobb
   const { BREDDER } = await import('../data/bredder.js');
   const { MODELLKATALOG } = await import('../data/modellkatalog.js');
   const kjente = new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`)), sett = new Set();
-  const VERT = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', Asics: 'asics.com', Brooks: 'brooksrunning.com', Hoka: 'hoka.com', 'New Balance': /newbalance\.(com|co\.uk|no|com\.hk|com\.sg)$/, On: 'on.com', Salomon: 'salomon.com', Saucony: 'saucony.com' };
+  const VERT = { 'La Sportiva': 'lasportiva.com', inov8: 'inov8.com', Asics: 'asics.com', Brooks: 'brooksrunning.com', Hoka: 'hoka.com', 'New Balance': /newbalance\.(com|co\.uk|no|com\.hk|com\.sg)$/, Nike: 'nike.com', On: 'on.com', Salomon: 'salomon.com', Saucony: 'saucony.com' };
   for (const x of BREDDER) {
     const id = `${x.merke}|${x.modell}|${x.kjonn}`;
     assert.ok(kjente.has(`${x.merke}|${x.modell}`), `ukjent modell: ${id}`);

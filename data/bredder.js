@@ -1,4 +1,4 @@
-// Hvilke bredder merket selv viser for modellen, lest på merkets egne produktsider 27. desember 2026.
+// Hvilke bredder merket selv viser for modellen, lest på merkets egne sider 27. desember 2026. Nike er lest 1. januar 2027.
 // Bare modeller der merket viser mer enn vanlig bredde. En modell som mangler her, kan likevel finnes i flere bredder.
 // kjonn null: siden gjelder samme sko for herre og dame. Verdien er breddekoden, tom når merket ikke oppgir noen.
 // Altra ligger i ALTRA_FORM i modellpassform.js.
@@ -180,4 +180,12 @@ export const BREDDER = [
   {"merke":"Hoka","modell":"Bondi 8","kjonn":"dame","bredder":{"normal":"","bred":""},"kilde":"https://hoka-au-api.hoka.com/bondi-8/white/"},
   {"merke":"Hoka","modell":"Bondi 8","kjonn":"herre","bredder":{"normal":"","bred":""},"kilde":"https://hoka-au-api.hoka.com/bondi-8/white/"},
   {"merke":"Hoka","modell":"Mach 6","kjonn":"dame","bredder":{"normal":"","bred":""},"kilde":"https://www.hoka.com/en/gb/mach-6/8.5/"},
+  {"merke":"Nike","modell":"Pegasus 42","kjonn":"herre","bredder":{"normal":"","bred":""},"kilde":"https://www.nike.com/t/pegasus-42-mens-road-running-shoes-wide-S1bYkOza/IR1228-100"},
+  {"merke":"Nike","modell":"Pegasus 42","kjonn":"dame","bredder":{"normal":"","bred":""},"kilde":"https://www.nike.com/t/pegasus-42-womens-road-running-shoes-wide-VCB6baKU/IH1847-001"},
+  {"merke":"Nike","modell":"Structure 26","kjonn":"herre","bredder":{"normal":"","bred":""},"kilde":"https://www.nike.com/t/structure-26-mens-road-running-shoes-wide-M4sx9fru/HQ2588-102"},
+  {"merke":"Nike","modell":"Structure 26","kjonn":"dame","bredder":{"normal":"","bred":""},"kilde":"https://www.nike.com/t/structure-26-womens-road-running-shoes-wide-Z4kCQRR6/HQ2589-113"},
+  {"merke":"Nike","modell":"Vomero 18","kjonn":"herre","bredder":{"normal":"","bred":""},"kilde":"https://www.nike.com/t/vomero-18-mens-road-running-shoes-wide-NzWnvcC8/IF0514-101"},
+  {"merke":"Nike","modell":"Vomero 18","kjonn":"dame","bredder":{"normal":"","bred":""},"kilde":"https://www.nike.com/t/vomero-18-womens-road-running-shoes-wide-7rbVWb/IF0515-113"},
+  {"merke":"Nike","modell":"Vomero Plus","kjonn":"herre","bredder":{"normal":"","bred":""},"kilde":"https://www.nike.com/t/vomero-plus-mens-road-running-shoes-wide-5npsVBwT/IH3251-001"},
+  {"merke":"Nike","modell":"Vomero Plus","kjonn":"dame","bredder":{"normal":"","bred":""},"kilde":"https://www.nike.com/t/vomero-plus-womens-road-running-shoes-wide-8AH6updi/IH3252-112"},
 ];

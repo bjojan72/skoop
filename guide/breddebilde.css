@@ -1,0 +1,13 @@
+/* Foten sett ovenfra i guiden om bred fot: én størrelse lagt oppå en annen. */
+.breddebilde { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 10px; }
+.breddebilde figure { margin: 0; padding: 18px 10px 16px; border-radius: 22px; background: var(--flate); text-align: center; }
+.breddebilde svg { display: block; width: 100%; max-width: 210px; margin: 0 auto 10px; }
+.breddebilde .stor { fill: #56967E; }
+.breddebilde .liten44 { fill: #fff; stroke: #132A6B; stroke-width: 1.2; }
+.breddebilde .maal { fill: none; stroke: #132A6B; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.breddebilde text { font: 700 15px Sora, sans-serif; text-anchor: middle; fill: #132A6B; }
+.breddebilde .str { font-size: 24px; letter-spacing: -.03em; }
+.breddebilde b, .breddebilde span { display: block; }
+.breddebilde b { font-size: 17px; line-height: 1.3; }
+.breddebilde span { font-size: 15px; line-height: 1.4; color: var(--soft); }
+.bildetekst { font-size: 15px; color: var(--soft); }
