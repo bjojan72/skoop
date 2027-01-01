@@ -21,6 +21,6 @@ export function iStorrelsen(priser, beregn, kjonn) {
     const i = skoinfo(m), r = i && beregn(i.merke, i.modell);
     if (!r) return null;
     const treff = m.varianter.filter((v) => v.lager && [kjonn, 'unisex', 'ukjent'].includes(v.kjonn) && v.str.some((s) => Math.abs(s.eu - r.eu) < 0.1));
-    return treff.length ? { navn: m.navn, lenke: i.lenke, eu: r.eu, anslag: r.anslag, pris: Math.min(...treff.map((v) => v.pris)) } : null;
+    return treff.length ? { navn: m.navn, egen: Boolean(m.egen), lenke: i.lenke, eu: r.eu, anslag: r.anslag, pris: Math.min(...treff.map((v) => v.pris)) } : null;
   }).filter(Boolean).sort((a, b) => a.pris - b.pris || a.navn.localeCompare(b.navn, 'nb'));
 }

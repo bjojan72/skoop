@@ -64,8 +64,8 @@ export function prisliste(priser, info) {
   const fraPris = (m) => { const p = m.varianter.filter((v) => v.lager).map((v) => v.pris); return `${new Set(p).size > 1 ? 'fra ' : ''}${Math.min(...p)}&nbsp;kr`; };
   const kort = (m) => {
     const i = info(m);
-    return `<article class="prissko" data-merke="${esc(i.merke)}" data-modell="${esc(i.modell)}"${i.lenke ? ' data-side="1"' : ''}><h3 class="skonavn">${esc(m.navn)}</h3>
-${i.fakta ? `<p class="fakta">${esc(i.fakta)}</p>` : ''}<p class="passer" hidden></p>
+    return `<article class="prissko" data-merke="${esc(i.merke)}" data-modell="${esc(i.modell)}"${i.lenke ? ' data-side="1"' : ''}${i.underlag?.length ? ` data-underlag="${i.underlag.join(' ')}"` : ''}${i.bruk?.length ? ` data-bruk="${i.bruk.join(' ')}"` : ''}><h3 class="skonavn">${esc(m.navn)}</h3>
+${i.fakta ? `<p class="fakta">${esc(i.fakta)}</p>` : ''}<p class="passer" hidden></p>${i.underlag?.length && i.bruk?.length ? '' : '<p class="fakta ukjentbruk" hidden>Vi mangler opplysninger om hva slags løping den passer til.</p>'}
 <p class="ikkestr"${i.merke ? ' hidden' : ''}>${i.merke ? 'Vi kan ikke regne om til denne størrelsen, så sjekk butikkens størrelsesguide før du bestiller.' : 'Vi har ikke størrelsestabellen til dette merket, så vi kan ikke regne ut størrelsen din. Sjekk butikkens størrelsesguide før du bestiller.'}</p>
 ${i.merke ? `<button type="button" class="passknapp">Passer denne meg?</button>
 <p class="etter" hidden>${i.lenke ? `<a href="${i.lenke}">Se råd om størrelse og passform</a>` : 'Regnet fra merkets vanlige tabell. Vi har ikke lest rådene for akkurat denne modellen ennå.'}</p>` : ''}
@@ -77,6 +77,8 @@ ${varianterader(m, priser.butikk, 'h4')}</details></article>`;
 <form class="dinsko" id="dinsko" onsubmit="return false"><h2>Hvilken løpesko har du i dag?</h2>
 <div class="fire"><label>Merke<select id="v-merke"></select></label><label>Dame eller herre<select id="v-kjonn"></select></label><label style="grid-column:1/-1">Modell<select id="v-modell"></select></label><label>Størrelsen på lappen<select id="v-str"></select></label><label>Hvordan passer den?<select id="v-pass"></select></label></div></form>
 <p id="v-svar" aria-live="polite"></p>
+<div id="v-loping" hidden><p></p><button type="button" class="tekstknapp"></button></div>
+<p id="v-bred" hidden>Du har valgt bred passform. Butikken oppgir ikke bredden, så listen er ikke sortert på det. <a href="/guide/finn-lopesko/?bredde=bred">Se modellene som lages i bred</a></p>
 <div id="prisliste">
 ${inne.map(kort).join('\n')}
 </div>

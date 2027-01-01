@@ -2,6 +2,8 @@
 import { fyllModell, fyllStr } from './modellvalg.js';
 import { ingenSvar, ingenSvarTekst, storrelseIMerke, storrelseForFot, storrelserFor, anbefaling, MERKER_MED_TABELL, MERKENAVN, visEu, LENGDE } from './passform.js';
 
+import { passerLopingen, lopingTekst } from './loping.js';
+
 const LAGRING = 'skoop:valg';
 export const lesValg = () => { try { return JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch { return {}; } };
 
@@ -49,6 +51,10 @@ export function startListe() {
   s.merke = String(s.merke || '').toLowerCase(); if (!MERKER_MED_TABELL.includes(s.merke)) s.merke = '';
   if (!LENGDE.some(([v]) => v === s.passform)) s.passform = 'passe';
   let fraFot = Boolean(valg.fotCm), vis = false, spurt = null;
+  // Underlag og bruk fra forsiden. Skoene vi mangler opplysninger om, legges etter de som passer, i stedet for å bli borte.
+  const loping = lopingTekst(valg), ord = (t) => (t ? t.split(' ') : []);
+  const passer = (el) => (loping ? passerLopingen({ underlag: ord(el.dataset.underlag), bruk: ord(el.dataset.bruk) }, valg) : true);
+  let brukLoping = Boolean(loping);
   // Løperen har bare oppgitt en EU-størrelse. Da viser vi butikkens egne tall, og sier at de ikke er regnet om.
   let bareEu = !fraFot && !valg.minSko && valg.str?.length === 1 ? Number(valg.str[0]) : null;
   if (bareEu) s.str = bareEu;
@@ -59,17 +65,21 @@ export function startListe() {
     fyllModell($('v-modell'), s.merke, s.modell); $('v-modell').disabled = !s.merke;
     $('v-kjonn').innerHTML = alt([['herre', 'Herre'], ['dame', 'Dame']], s.kjonn);
     const l = storrelserFor(s.merke, s.kjonn).filter((x) => x >= 35 && x <= 50); s.str = naermest(l, s.str);
-    $('v-str').innerHTML = alt(l.map((n) => [n, visEu(n)]), s.str);
+    const utenSko = !s.merke && !bareEu;
+    $('v-str').innerHTML = utenSko ? '<option>Velg</option>' : alt(l.map((n) => [n, visEu(n)]), s.str); $('v-str').disabled = $('v-pass').disabled = utenSko;
     $('v-pass').innerHTML = alt([['passe', 'Akkurat'], ['liten', 'Litt for liten'], ['stor', 'Litt for stor']], s.passform);
     const na = fraFot ? { ...valg, kjonn: s.kjonn } : { kjonn: s.kjonn, minSko: s.merke ? { ...s } : null };
     const klar = fraFot || Boolean(bareEu) || Boolean(s.merke), tall = { ja: 0, nei: 0, annet: 0, ukjent: 0 };
-    const plass = new Map([[skille, 2]]);
+    const plass = new Map([[skille, 2]]), lop = { ja: 0, ukjent: 0, nei: 0 };
     for (const el of sko) {
       const svar = vurder(el, !klar ? null : bareEu ? (el.dataset.merke ? { eu: bareEu } : null) : dinStr(na, el.dataset.merke, el.dataset.modell), s.kjonn, Boolean(bareEu)); tall[svar]++;
       const iKjonn = raderI(el).some((x) => [s.kjonn, 'unisex', 'ukjent'].includes(x.k));
       el.hidden = klar && !vis && el !== spurt && (svar === 'nei' || svar === 'annet' || (svar === 'ukjent' && !iKjonn));
+      const p = passer(el); if (svar === 'ja') lop[p === null ? 'ukjent' : p ? 'ja' : 'nei']++;
+      if (klar && brukLoping && !vis && el !== spurt && p === false) el.hidden = true;
+      const ukjent = el.querySelector('.ukjentbruk'); if (ukjent) ukjent.hidden = !(klar && brukLoping && p === null);
       el.querySelectorAll('.kjrad').forEach((r) => { r.hidden = klar && !vis && ![s.kjonn, 'unisex', 'ukjent'].includes(r.dataset.k); });
-      plass.set(el, el === spurt ? -1 : klar ? (svar === 'ja' ? (el.dataset.side ? 0 : 1) : svar === 'ukjent' ? 3 : 4) : (el.dataset.side ? 0 : 1));
+      plass.set(el, el === spurt ? -1 : klar ? (svar === 'ja' ? (brukLoping && p !== true ? 1.5 : el.dataset.side ? 0 : 1) : svar === 'ukjent' ? 3 : 4) : (el.dataset.side ? 0 : 1));
       if (el.querySelector('.passknapp')) { el.querySelector('.passknapp').hidden = klar; el.querySelector('.etter').hidden = !klar || svar === 'ukjent'; }
       el.querySelector('.ikkestr').hidden = el.dataset.merke ? !(klar && svar === 'ukjent') : false;
       const forst = el.querySelector('.sjekkforst'); if (forst) forst.hidden = klar;
@@ -80,6 +90,10 @@ export function startListe() {
     skille.hidden = !klar || !sko.some((el) => !el.hidden && el.querySelector('.passer').dataset.svar === 'ukjent');
     $('v-svar').innerHTML = bareEu ? `<b>${tall.ja} løpesko</b> er på lager i ${visEu(bareEu)}. Vi har ikke regnet om mellom merkene. Velg skoen du har i dag, så blir svaret sikrere.` : klar ? `<b>${tall.ja || 'Ingen'} løpesko</b> er på lager i din størrelse${fraFot ? `, regnet fra foten din på ${String(valg.fotCm).replace('.', ',')} cm` : ''}.${tall.ja ? ' De med passformråd står først.' : ''}`
       : 'Fortell hvilken løpesko du har i dag, så regner vi om og viser bare skoene som finnes i din størrelse.';
+    $('v-bred').hidden = !klar || !(fraFot ? valg.fotform?.includes('bred') : valg.bredde === 'bred');
+    const felt = $('v-loping'); felt.hidden = !klar || !loping || vis;
+    felt.querySelector('p').innerHTML = brukLoping ? `<b>${lop.ja || 'Ingen'} av dem passer til ${loping}.</b>${lop.ukjent ? ` ${lop.ukjent} til står etterpå, fordi vi mangler opplysninger om dem.` : ''}` : `Viser alle, ikke bare for ${loping}.`;
+    felt.querySelector('button').textContent = brukLoping ? 'Vis alle i min størrelse' : `Vis bare for ${loping}`;
     $('v-alle').hidden = !klar; $('v-alle').textContent = vis ? 'Vis bare skoene i min størrelse' : 'Vis også skoene som ikke er i min størrelse';
   }
   const endre = (id, f) => { $(id).onchange = (e) => {
@@ -98,9 +112,13 @@ export function startListe() {
   endre('v-merke', (v) => { s.merke = v; s.modell = ''; }); endre('v-modell', (v) => { s.modell = v; }); endre('v-kjonn', (v) => { s.kjonn = v; }); endre('v-str', (v) => { s.str = Number(v); }); endre('v-pass', (v) => { s.passform = v; });
   // Vi trenger skoen løperen har før vi kan svare. Skoen det ble spurt om, legges øverst med svaret.
   sko.forEach((el) => { for (const k of el.querySelectorAll('.passknapp, .sjekkforst')) k.onclick = () => { spurt = el; tegn(); $('v-svar').innerHTML = `Velg skoen du har i dag, så svarer vi for <b>${el.querySelector('.skonavn').innerHTML}</b>.`; $('dinsko').scrollIntoView({ block: 'start' }); $('v-merke').focus({ preventScroll: true }); }; });
+  $('v-loping').querySelector('button').onclick = () => { brukLoping = !brukLoping; tegn(); };
   $('v-alle').onclick = () => { vis = !vis; tegn(); };
   tegn();
 }
+
+/** Skoen som står i omregneren på modellsiden. */
+const iSkjema = () => { const v = (id) => document.getElementById(id).value; return { merke: v('k-merke'), modell: v('k-modell'), str: Number(v('k-str')), passform: v('k-pass') }; };
 
 /** Omregneren på modellsiden. Bruker skoen eller foten som er lagret. Uten den spør vi, i stedet for å gjette på en sko. */
 export function startKalk() {
@@ -109,9 +127,9 @@ export function startKalk() {
   const vis = (r, fra) => { $('k-svar').innerHTML = `Prøv denne størrelsen først i ${modell}: <b>${ca(r)}</b>${fra ? `<br><small>${fra}</small>` : ''}`; };
   const str = (onsket) => ($('k-merke').value ? fyllStr($('k-str'), $('k-merke').value, $('k-kjonn').value, onsket) : $('k-str').replaceChildren());
   function regn() {
-    const tom = !$('k-merke').value; $('k-modell').disabled = $('k-str').disabled = tom;
+    const tom = !$('k-merke').value; $('k-modell').disabled = $('k-str').disabled = $('k-pass').disabled = tom;
     if (tom) { $('k-svar').textContent = 'Velg skoen du har, så regner vi ut størrelsen.'; return; }
-    const min = { merke: $('k-merke').value, modell: $('k-modell').value, str: Number($('k-str').value), passform: 'passe' }, til = { modell, kjonn: $('k-kjonn').value };
+    const min = iSkjema(), til = { modell, kjonn: $('k-kjonn').value };
     const r = storrelseIMerke(min, m, til);
     if (r) vis(r); else $('k-svar').textContent = ingenSvarTekst(ingenSvar(min, m, til), m, til.kjonn);
   }
@@ -122,9 +140,9 @@ export function startKalk() {
   });
   const rettKjonn = !valg.kjonn || [...$('k-kjonn').options].some((o) => o.value === valg.kjonn);
   if (valg.kjonn && rettKjonn) $('k-kjonn').value = valg.kjonn;
-  // Skjemaet kan bare vise én sko som passer akkurat. Ellers viser vi svaret fra det som er lagret, og lar skjemaet stå tomt.
-  const enkel = rettKjonn && !valg.fotCm && min && (min.passform || 'passe') === 'passe' && !min.flere?.length && [...$('k-merke').options].some((o) => o.value === merke && merke);
-  if (enkel) { $('k-merke').value = merke; fyllModell($('k-modell'), merke, min.modell); str(min.str); } else fyllModell($('k-modell'), '');
+  // Skjemaet viser én sko. Har løperen lagret flere, vises den første, og svaret under er regnet fra alle til noe endres.
+  const iFeltene = rettKjonn && !valg.fotCm && min && [...$('k-merke').options].some((o) => o.value === merke && merke), enkel = iFeltene && !min.flere?.length;
+  if (iFeltene) { $('k-merke').value = merke; fyllModell($('k-modell'), merke, min.modell); str(min.str); if (LENGDE.some(([v]) => v === min.passform)) $('k-pass').value = min.passform; } else fyllModell($('k-modell'), '');
   regn();
   // Skjemaet står tomt fordi vi ikke kan svare for den profilen løperen har lagret. Da sier vi hvorfor, og at ingenting er borte.
   const harProfil = valg.fotCm || min?.merke, grunn = !enkel && harProfil && ingenSvar(valg.fotCm ? { fotMm: valg.fotCm * 10, passform: 'passe' } : min, m, { modell, kjonn: valg.kjonn || 'herre' });
@@ -137,7 +155,7 @@ export function startKalk() {
 export function startModell() {
   const f = document.getElementById('kalk'), blokk = document.querySelector('.kjop'); if (!f || !blokk) return;
   const $ = (id) => document.getElementById(id), valg = lesValg(), m = f.dataset.merke, modell = f.dataset.modell;
-  const fraSkjema = () => vurder(blokk, storrelseIMerke({ merke: $('k-merke').value, modell: $('k-modell').value, str: Number($('k-str').value), passform: 'passe' }, m, { modell, kjonn: $('k-kjonn').value }), $('k-kjonn').value);
+  const fraSkjema = () => vurder(blokk, storrelseIMerke(iSkjema(), m, { modell, kjonn: $('k-kjonn').value }), $('k-kjonn').value);
   f.addEventListener('change', fraSkjema);
   const lagret = dinStr(valg, m, modell);
   if (lagret) vurder(blokk, lagret, valg.kjonn || 'herre');

@@ -480,17 +480,18 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
 
   const omregner = `<form class="kalk" id="kalk" data-merke="${esc(m)}" data-modell="${esc(r.modell)}" onsubmit="return false">
   <h2>Din størrelse i ${esc(r.modell)}</h2>
-  <p>Velg en løpesko som passer deg i dag.</p>
+  <p>Velg en løpesko du har i dag.</p>
   <div class="felt">
     <label>Merke<select id="k-merke"><option value="">Velg merke</option>${andre.map((x) => `<option value="${esc(x)}">${esc(MERKENAVN[x])}</option>`).join('')}<option value="${esc(m)}">${esc(navn)}</option></select></label>
     <label>Dame eller herre<select id="k-kjonn">${kjonnene.map((k) => `<option value="${k}">${storForbokstav(k)}</option>`).join('')}</select></label>
     <label class="hel">Modell<select id="k-modell"></select></label>
-    <label class="hel">Størrelsen på lappen<select id="k-str"></select></label>
+    <label>Størrelsen på lappen<select id="k-str"></select></label>
+    <label>Passformen<select id="k-pass"><option value="passe">Akkurat</option><option value="liten">Litt for liten</option><option value="stor">Litt for stor</option></select></label>
   </div>
   <output id="k-svar" aria-live="polite"></output>
 </form>
 <script type="module">import { startKalk } from '/src/prisvelger.js'; startKalk();</script>
-<p class="kildelinje">Regnet fra merkenes egne størrelsestabeller${justert.length ? `, og justert en halv størrelse fordi ${fraForhandler ? 'en norsk forhandler' : esc(navn)} anbefaler det for denne modellen${justert.length < kjonnene.length ? ` (${esc(justert[0])})` : ''}` : ''}. Forutsetter at skoen du har, passer akkurat. <a href="/">Størrelsesverktøyet</a> regner også med sko som er litt for små eller store.</p>`;
+<p class="kildelinje">Regnet fra merkenes egne størrelsestabeller${justert.length ? `, og justert en halv størrelse fordi ${fraForhandler ? 'en norsk forhandler' : esc(navn)} anbefaler det for denne modellen${justert.length < kjonnene.length ? ` (${esc(justert[0])})` : ''}` : ''}. Har du flere løpesko eller et fotmål, kan du legge det inn i <a href="/">størrelsesverktøyet</a>.</p>`;
   // Merker vi ikke regner om for, viser sin egen tabell eller bare størrelsene skoen lages i.
   const storrelsen = bar ? bareStorrelser(r, m) : egen ? `<h2>${esc(genitiv(navn))} egen størrelsestabell</h2>\n${egne.length ? '<p>Rådet over går foran tabellen.</p>\n' : ''}${egenTabell(m)}\n<p>${esc(ikkeOmregning(navn))}</p>` : omregner;
 
@@ -641,7 +642,7 @@ function parside(par) {
     <label>Dame eller herre<select id="k-kjonn"><option value="herre">Herre</option><option value="dame">Dame</option></select></label>
     <label class="hel">Modell<select id="k-modell"></select></label>
     <label>Størrelsen på lappen<select id="k-str"></select></label>
-    <label>Hvordan passer den?<select id="k-pass"><option value="passe">Akkurat</option><option value="liten">Litt liten</option><option value="stor">Litt stor</option></select></label>
+    <label>Passformen<select id="k-pass"><option value="passe">Akkurat</option><option value="liten">Litt liten</option><option value="stor">Litt stor</option></select></label>
     <p class="hel gruppe">Skoen du vil ha</p>
     <label class="hel">Modell fra <span id="k-til">${esc(nb)}</span><select id="k-ny"></select></label>
   </div>
@@ -734,7 +735,7 @@ function prisside() {
     const r = m.egen && MODELLER.find((x) => `${x.merke} ${x.modell}` === m.navn), merke = MERKER_MED_TABELL.find((x) => m.navn.toLowerCase().startsWith(`${x} `)) || '';
     const e = r ? egenskaperFor(m.navn) || {} : {};
     const fakta = r ? [...(e.underlag || []).map((v) => etikett(UNDERLAG, v)), ...(e.bruk || []).map((v) => etikett(BRUK, v)), ...(r.stotte ? [STOTTE[r.stotte]] : [])].join(' · ') : '';
-    return { lenke: r ? `/guide/storrelse/${modellsti(r)}` : null, merke, modell: m.navn.slice(merke.length).trim(), fakta };
+    return { lenke: r ? `/guide/storrelse/${modellsti(r)}` : null, merke, modell: m.navn.slice(merke.length).trim(), fakta, underlag: e.underlag, bruk: e.bruk };
   };
   const { html, inne } = prisliste(PRISER, info);
   const beskrivelse = `Se pris og størrelser på lager for ${PRISER.modeller.length} løpesko hos ${PRISER.butikk}. Velg din størrelse, og se bare skoene som finnes i den.`;

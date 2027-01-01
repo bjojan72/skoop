@@ -165,9 +165,10 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
 </main>
 <script type="module">
 import { MODELLKATALOG } from './data/modellkatalog.js';
-import { UNDERLAG, BRUK, passformFor } from './src/data/modeller.js';
+import { UNDERLAG, BRUK, passformFor, egenskaperFor } from './src/data/modeller.js';
 import { ingenSvar, ingenSvarTekst, fraForhandler, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, fotFraSko, storrelseIMerke, storrelseForFot, storrelserFor, MERKER_MED_TABELL, MERKENAVN, avvikFor, visEu } from './src/passform.js';
 import { iStorrelsen, ferske, slug } from './src/forsideliste.js';
+import { passerLopingen } from './src/loping.js';
 const LAGRING = 'skoop:valg';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -177,7 +178,7 @@ const STR = []; for (let n = 35; n <= 49; n += 0.5) STR.push(n);
 const START = { merke: 'Hoka', modell: '', str: 44.67, passform: 'passe', plager: [], flere: [] };
 const les = () => { try { return JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch { return {}; } };
 const valg = les();
-const p = { ...START, ...(valg.minSko || {}), kjonn: valg.kjonn || 'herre', fotCm: valg.fotCm || null, fotform: [], underlag: valg.underlag || '', bruk: valg.bruk || '', alle: false, mal: valg.malSko?.merke ? valg.malSko : null };
+const p = { ...START, ...(valg.minSko || {}), kjonn: valg.kjonn || 'herre', fotCm: valg.fotCm || null, fotform: Array.isArray(valg.fotform) ? valg.fotform : [], underlag: valg.underlag || '', bruk: valg.bruk || '', alle: false, mal: valg.malSko?.merke ? valg.malSko : null };
 for (const k of ['plager', 'flere']) if (!Array.isArray(p[k])) p[k] = [];
 if (p.passform === 'vrist') { p.passform = 'passe'; if (!p.plager.includes('vrist')) p.plager.push('vrist'); }
 if (!p.passform) p.passform = 'passe';
@@ -277,8 +278,11 @@ async function lager() {
   if (klar) { try { priser ??= await (await fetch('data/butikkpriser.json')).json(); if (ferske(priser)) l = iStorrelsen(priser, iModell, p.kjonn); } catch {} }
   if (klar !== klarNa()) return;
   const mal = p.mal?.modell && p.modus !== 'str' && l.find((x) => x.lenke === malSti());
+  // Samme regel som i lagerlisten, så tallet på knappen stemmer med det løperen ser der.
+  const loper = p.underlag || p.bruk, egnet = loper ? l.filter((x) => passerLopingen(x.egen ? egenskaperFor(x.navn) : null, p)).length : 0;
+  const antall = loper ? `${egnet || 'Ingen'} av ${l.length} passer løpingen din` : `${l.length} i din størrelse, fra ${l[0]?.pris} kr`;
   g.dataset.til = mal ? mal.lenke : l.length ? 'guide/priser/' : 'sok/'; g.classList.toggle('klar', klar);
-  if (klar) g.querySelector('span').innerHTML = mal ? `Se ${esc(p.mal.modell)} på lager<small>${mal.anslag ? 'ca. ' : ''}${esc(visEu(mal.eu))} for ${p.kjonn}, ${mal.pris} kr</small>` : l.length ? `Se skoene som er på lager<small>${l.length} i din størrelse, fra ${l[0].pris} kr</small>` : 'Se modellene i din størrelse';
+  if (klar) g.querySelector('span').innerHTML = mal ? `Se ${esc(p.mal.modell)} på lager<small>${mal.anslag ? 'ca. ' : ''}${esc(visEu(mal.eu))} for ${p.kjonn}, ${mal.pris} kr</small>` : l.length ? `${p.mal?.modell ? 'Se andre sko på lager' : 'Se skoene som er på lager'}<small>${antall}</small>` : 'Se modellene i din størrelse';
 }
 
 const KATALOG = [...new Set(MODELLKATALOG.map((r) => `${r.merke}|${r.modell}`))].map((x) => x.split('|')).sort((a, b) => a.join(' ').localeCompare(b.join(' '), 'nb'));
@@ -354,8 +358,8 @@ function tegn() {
 $('p-tips').textContent = PLAGETIPS;
 fyll('p-underlag', UNDERLAG.map(([v, t]) => [v, v ? t : 'Alle underlag']), p.underlag);
 fyll('p-bruk', BRUK.map(([v, t]) => [v, v ? t : 'All slags løping']), p.bruk);
-$('p-underlag').onchange = (e) => { p.underlag = e.target.value; lagre(); };
-$('p-bruk').onchange = (e) => { p.bruk = e.target.value; lagre(); };
+$('p-underlag').onchange = (e) => { p.underlag = e.target.value; lagre(); lager(); };
+$('p-bruk').onchange = (e) => { p.bruk = e.target.value; lagre(); lager(); };
 const endre = (f) => (e) => { f(e.target.value); endret(); e.target.focus({ preventScroll: true }); };
 const tilTabell = () => { p.str = naermest(storrelserFor(p.merke, p.kjonn), p.str); };
 $('p-merke').onclick = () => apneSko(); $('p-str').onclick = () => apneStr(); $('p-mal').onclick = () => apneSko(MAL); $('p-tilbake').onclick = () => { merkeNa = ''; $('p-sok').value = ''; treff(); }; $('p-sok').oninput = treff;
@@ -389,7 +393,7 @@ $('p-nullstill').onclick = () => { glem(); Object.assign(p, START, { kjonn: 'her
 // Bare det som handler om foten og skoen fjernes. Andre valg, som skjulte butikker, røres ikke.
 function glem() {
   const ut = les();
-  for (const k of ['minSko', 'str', 'kjonn', 'fotCm', 'breddeCm', 'bredde', 'underlag', 'bruk', 'malSko']) delete ut[k];
+  for (const k of ['minSko', 'str', 'kjonn', 'fotCm', 'fotform', 'breddeCm', 'bredde', 'underlag', 'bruk', 'malSko']) delete ut[k];
   for (const k of Object.keys(valg)) delete valg[k];
   try { localStorage.setItem(LAGRING, JSON.stringify(ut)); sessionStorage.removeItem('skoop:sml-str'); } catch {}
 }
@@ -400,7 +404,7 @@ function lagre() {
   // Legger til ved siden av det som er lagret fra før, sletter aldri gamle valg.
   const ut = { ...les(), underlag: p.underlag, bruk: p.bruk, kjonn: p.kjonn, malSko: p.mal };
   if (p.modus === 'str') Object.assign(ut, { str: [p.dstr], minSko: null, fotCm: null, bredde: '' });
-  else if (p.modus === 'fot') ut.fotCm = p.fotCm;
+  else if (p.modus === 'fot') Object.assign(ut, { fotCm: p.fotCm, fotform: p.fotform });
   else { const minSko = sko(), a = anbefaling(minSko); Object.assign(ut, { minSko, str: [a.str], bredde: a.bredde, fotCm: null }); }
   try { localStorage.setItem(LAGRING, JSON.stringify(ut)); } catch {}
 }
