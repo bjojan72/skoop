@@ -1,0 +1,24 @@
+/* Størrelsesverktøyet som andre kan legge inn hos seg. Egen skrift, så ingenting hentes fra andre enn oss. */
+@font-face { font-family: Sora; src: url(/verktoy/sora.woff2) format('woff2'); font-weight: 400 800; font-display: swap; }
+:root { --bunn: #1C44A8; --felt: #fff; --blekk: #0B1020; --flate: #EDF1FB; --tall: #1C44A8; }
+:root[data-tema="mork"] { --bunn: #132A6B; --felt: #0A1130; --blekk: #F1F3F8; --flate: #2B3D7C; --tall: #fff; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bunn); color: #fff; font: 16px/1.45 Sora, system-ui, sans-serif; }
+form { padding: 24px 20px 0; max-width: 640px; margin: auto; }
+h1 { margin: 0 0 16px; font-size: clamp(22px, 6vw, 28px); line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
+fieldset { border: 0; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+label { font-size: 14px; color: #DCE5FB; }
+select { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 0 10px; border: 0; border-radius: 16px; background: var(--felt); color: var(--blekk); font: 600 16px Sora, system-ui, sans-serif; text-overflow: ellipsis; }
+select { appearance: none; padding-right: 30px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 7px 7px; background-position: calc(100% - 19px) 50%, calc(100% - 13px) 50%; background-repeat: no-repeat; }
+select:disabled { opacity: .6; }
+select:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+output { display: flex; flex-direction: column; justify-content: center; min-height: 104px; padding: 12px 18px; border-radius: 20px; background: var(--flate); color: var(--blekk); }
+output b { font-size: 40px; line-height: 1.15; letter-spacing: -.04em; color: var(--tall); }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 640px; margin: auto; padding: 14px 20px 18px; }
+footer p { margin: 0; font-size: 13px; color: #DCE5FB; text-align: right; }
+.logo { flex: none; display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-size: 27px; font-weight: 800; letter-spacing: -.06em; text-decoration: none; }
+/* Bokstavene skal stå i full bredde, også på smale sider. */
+.logo span { min-width: auto; color: #A9BEF5; } .logo span + span { color: #7FD9BD; }
+/* Smale spalter: litt tettere, så alt får plass i høyden på 610 piksler. */
+@media (max-width: 330px) { form { padding: 16px 14px 0; } h1 { font-size: 20px; margin-bottom: 12px; } fieldset { gap: 8px; margin-bottom: 14px; } footer { padding: 10px 14px 12px; gap: 10px; } footer p { font-size: 12px; } }

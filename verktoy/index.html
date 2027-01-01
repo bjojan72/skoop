@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://skooper.no/verktoy/">
+<title>Størrelseshjelp til nettsiden din · Skoop</title>
+<meta name="description" content="Legg størrelseshjelpen fra Skoop inn på din egen nettside. Gratis, uten registrering og uten sporing. Kopier koden, og lim den inn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../guide/guide.css">
+<script src="/popup.js"></script>
+<link rel="stylesheet" href="/topp.css">
+<link rel="stylesheet" href="/verktoy/kopiside.css">
+<link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-180.png">
+<meta name="theme-color" content="#132A6B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1C44A8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skoop">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:title" content="Størrelseshjelp til nettsiden din">
+<meta property="og:description" content="Legg størrelseshjelpen fra Skoop inn på din egen nettside. Gratis, uten registrering og uten sporing. Kopier koden, og lim den inn.">
+<meta property="og:url" content="https://skooper.no/verktoy/">
+<meta property="og:image" content="https://skooper.no/delebilde.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="toppbar kompakt"><div class="inn">
+  <a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a>
+  <nav class="meny" aria-label="Hovedmeny">
+    <a href="/sok/">Størrelse</a>
+    <a href="/guide/">Løpeguider</a>
+    <a href="/guide/finn-lopesko/">Alle sko</a>
+    <a href="/om/">Om</a>
+  </nav>
+</div></div>
+<main class="inn">
+<h1>Størrelseshjelp til nettsiden din</h1>
+<p class="ingress">Har du en blogg, en løpeklubb eller en side om trening? Gi leserne dine hjelp til å finne riktig størrelse når de bytter løpeskomerke. Det er gratis.</p>
+
+<h2>Velg utseende</h2>
+<div class="farger" role="group" aria-label="Utseende">
+  <button type="button" data-tema="" aria-pressed="true">Lys</button>
+  <button type="button" data-tema="mork" aria-pressed="false">Mørk</button>
+</div>
+<div class="prove"><iframe id="prove" src="/verktoy/storrelse/" title="Finn løpeskostørrelsen din i et annet merke" width="100%" height="610"></iframe></div>
+
+<h2><label for="kode">Kopier koden</label></h2>
+<textarea id="kode" readonly rows="3" spellcheck="false"></textarea>
+<button type="button" class="kopier" id="kopier">Kopier koden</button>
+<p class="kvittering" id="kvittering" role="status"></p>
+
+<h2>Slik legger du den inn</h2>
+<ol>
+  <li>Åpne siden din for redigering, og legg til et felt eller en blokk for HTML.</li>
+  <li>Lim inn koden.</li>
+  <li>Lagre, og prøv den på mobilen også.</li>
+</ol>
+<p>Vises ikke verktøyet, tillater kanskje ikke nettsiden din innhold fra andre sider. Spør den som drifter den om de støtter iframe.</p>
+
+<h2>Godt å vite</h2>
+<ul>
+  <li><b>Ingen sporing.</b> Verktøyet setter ingen informasjonskapsler, og det lagrer og teller ingenting om leserne dine. Det hentes fra skooper.no, som ligger hos GitHub Pages. De mottar IP-adressen til leseren, slik alle nettsteder gjør.</li>
+  <li><b>Alltid oppdatert.</b> Når vi retter en størrelse eller legger til en modell, får siden din det også.</li>
+  <li><b>Et godt utgangspunkt, ikke en fasit.</b> Størrelsene er regnet fra merkenes egne størrelsestabeller. Føtter er forskjellige, og det beste er alltid å prøve skoen i en løpebutikk.</li>
+</ul>
+
+<h2>Spørsmål?</h2>
+<p>Skriv til <a href="mailto:hei@skooper.no">hei@skooper.no</a>. Fortell gjerne hvor du bruker verktøyet.</p>
+
+<footer><a href="/om/">Om Skoop</a> · <a href="/personvern/">Personvern</a> · <a href="/guide/">Løpeguider</a><div style="margin-top:.6em;opacity:.75">© 2027 Skoop · skooper.no</div></footer>
+</main>
+<script type="module">import { startKopiside } from '/src/kopiside.js'; startKopiside();</script>
+</body>
+</html>
