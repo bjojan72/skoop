@@ -261,7 +261,7 @@ function merkeside(m) {
   const sammenlign = andre.map((x) => [x, prover.map((eu) => storrelseIMerke({ merke: m, str: eu, passform: 'passe' }, x, { kjonn: 'herre' }))]);
   const ca = (r) => (r ? `${r.anslag ? 'ca. ' : ''}${visEu(r.eu)}` : 'mangler');
   const tabell = (liste) => `<div class="rull"><table class="tabell"><tr><th>EU-størrelse</th><th>${t.anslag ? 'Laget for fot, ca.' : 'Laget for fot'}</th></tr>${liste.map(([eu, mm]) => `<tr><td>${esc(visEu(eu))}</td><td>${cm(mm)} cm</td></tr>`).join('')}</table></div>`;
-  const tittel = `${navn} størrelsesguide for løpesko`;
+  const tittel = `${navn} størrelsesguide: fra cm til EU-størrelse`;
   const beskrivelse = `Hvilken størrelse skal du ha i ${navn}? Se hvilken fotlengde hver ${navn}-størrelse er laget for, og hva størrelsen din tilsvarer i ${andre.length} andre merker.`;
   return `${hode({ tittel, beskrivelse, sti: `${slug(m)}/`, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`]] })}
 <main class="inn">
@@ -425,6 +425,30 @@ async function settInnBreddeliste(sti, typer) {
   await writeFile(fil, ny);
 }
 
+// Tittelen og teksten som vises i Google. De lover bare det siden faktisk svarer på, og viser tallene med en gang.
+function soketekst(r, { full, navn, svar, spes, lapper, egen, bar }) {
+  const og = (x) => x.join(', ').replace(/, ([^,]*)$/, ' og $1');
+  const vekt = spes.filter((x) => x.vekt !== null), dropp = [...new Set(spes.filter((x) => x.dropp !== null).map((x) => x.dropp))];
+  const bredder = breddeinfo(r), brede = bredder.filter((x) => 'bred' in x.bredder || 'ekstra' in x.bredder);
+  const emner = ['størrelse', bredder.length && 'bredde', vekt.length && 'vekt', dropp.length && 'dropp'].filter(Boolean);
+  const tittel = `${full}: ${emner.length > 1 ? og(emner) : 'størrelse og passform'}`;
+  const tall = [
+    vekt.length ? `Vekt ${og(vekt.map((x) => `${tallNo(x.vekt)} g${x.kjonn ? ` ${x.kjonn}` : ''}`))}` : '',
+    dropp.length === 1 && !spes.some((x) => x.utregnet) ? `${vekt.length ? 'dropp' : 'Dropp'} ${tallNo(dropp[0])} mm` : '',
+  ].filter(Boolean).join(', ');
+  const maal = bar ? `Se hvilke størrelser ${r.modell} lages i.` : egen ? `Se hva ${navn} selv sier om størrelsen.` : 'Finn størrelsen din ut fra skoen du har i dag.';
+  const biter = [
+    svar,
+    brede.length ? `Finnes i bred utgave${brede.length === 1 && brede[0].kjonn ? ` til ${brede[0].kjonn}` : ''}.` : '',
+    tall ? `${tall}.` : '',
+    lapper.length ? `Laget for: ${lapper.slice(0, 3).map((x) => x[0].toLowerCase() + x.slice(1)).join(', ')}.` : '',
+  ].filter(Boolean);
+  // Google viser omtrent 155 tegn. Det viktigste står først, og det som ikke får plass, faller bort.
+  const start = svar ? '' : `${full}. `;
+  const med = biter.reduce((t, x) => (`${start}${t}${x} ${maal}`.length <= 158 || !t ? `${t}${x} ` : t), '');
+  return { tittel, beskrivelse: `${start}${med}${maal}`.slice(0, 300) };
+}
+
 // Modellsidene: svaret og omregneren øverst, fakta ved siden av, og tabeller leseren kan åpne. Stilen ligger i guide/modell.css.
 function modellside(r) {
   const m = nokkel(r.merke), navn = MERKENAVN[m], full = `${navn} ${r.modell}`;
@@ -449,15 +473,14 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
   const fraForhandler = justert.some((k) => avForhandler(m, r.modell, k));
   const hokaDame = m === 'hoka' && !egne.length && modellAvvik(m, r.modell, 'dame') < 0;
   const lapper = [...(e.underlag || []).map((v) => etikett(UNDERLAG, v)), ...(e.bruk || []).map((v) => etikett(BRUK, v)), ...(r.stotte ? [STOTTE[r.stotte]] : [])];
-  const tittel = `${full}: størrelse og passform`;
   const svar = egne.length ? `${like ? '' : `${egne[0][0][0].toUpperCase()}${egne[0][0].slice(1)}: `}${egne[0][1].tekst}.` : null;
-  const beskrivelse = `${svar ? `${svar} ` : ''}${egen ? `Se hva ${navn} selv sier om størrelse og passform på ${full}, og hva modellen er laget for.` : `Se hvilken størrelse du skal ha i ${full} ut fra skoen du bruker i dag, og hva modellen er laget for.`}`.slice(0, 300);
   const faq = [
     ...(svar ? [[`Er ${full} liten eller stor i størrelsen?`, `${svar} Rådet kommer fra ${genitiv(navn)} egen produktside.`]] : []),
     ...(skala ? [[`Er ${full} smal eller bred?`, `Passformen er ${skala}. 1 er smalest og 5 er bredest.`]] : []),
     ...(lapper.length ? [[`Hva er ${full} laget for?`, `${lapper.join(', ')}.`]] : []),
   ];
   const spes = spesifikasjoner(r);
+  const { tittel, beskrivelse } = soketekst(r, { full, navn, svar, spes, lapper, egen, bar });
   const svarPer = (f) => spes.map((x) => [x, f(x)]).filter(([, v]) => v).map(([x, v]) => `${x.kjonn ? `${storForbokstav(x.kjonn)}: ` : ''}${v}`).join('. ');
   const vekter = svarPer((x) => (x.vekt === null ? null : vekttekst(x)));
   const dropper = [...new Set(spes.filter((x) => x.dropp !== null).map((x) => x.dropp))];
