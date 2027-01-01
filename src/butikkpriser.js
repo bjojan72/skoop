@@ -1,5 +1,6 @@
 // Henter pris og lager fra Sportsmagasinet (Circlewise) og lagrer løpeskoene i data/butikkpriser.json.
 // Kjør: npm run butikkpriser   Adressen ligger bare i miljøvariabelen FEED_SPORTSMAGASINET, aldri i koden eller loggen.
+import { VIS_PRISER } from './brytere.js';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { BUTIKKMODELLER } from '../data/butikkmodeller.js';
@@ -102,7 +103,8 @@ function variant({ kjonn, farge: f, str }) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const adresse = process.env.FEED_SPORTSMAGASINET;
-  if (!adresse) console.log('FEED_SPORTSMAGASINET er ikke satt. Prisene står urørt.');
+  if (!VIS_PRISER) console.log('Priser er slått av i src/brytere.js. Ingenting hentes.');
+  else if (!adresse) console.log('FEED_SPORTSMAGASINET er ikke satt. Prisene står urørt.');
   else {
     try {
       let xml;

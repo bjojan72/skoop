@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { dinStr, paaLager } from '../src/prisvelger.js';
 import { storrelseIMerke } from '../src/passform.js';
+import { VIS_PRISER } from '../src/brytere.js';
 
 test('størrelsen regnes fra skoen løperen har, og gjettes ikke uten sko eller tabell', () => {
   const minSko = { merke: 'Nike', str: 44.5, passform: 'passe' };
@@ -17,7 +18,7 @@ test('bare riktig kjønn og riktig størrelse teller som på lager', () => {
   assert.equal(paaLager(r, 43, 'herre').length, 0);
   assert.equal(paaLager(r, 43.33, 'herre').length, 1);
 });
-test('lenkene til butikken kommer etter spørsmålet om passform', async () => {
+test('lenkene til butikken kommer etter spørsmålet om passform', { skip: !VIS_PRISER }, async () => {
   const h = await readFile('guide/priser/index.html', 'utf8');
   for (const [a] of h.matchAll(/<article class="prissko"[\s\S]*?<\/article>/g)) {
     assert.ok(!a.slice(0, a.indexOf('<details>')).includes('trackmytarget'));

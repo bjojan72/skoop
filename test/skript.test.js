@@ -1,3 +1,4 @@
+import { VIS_PRISER } from '../src/brytere.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -37,7 +38,7 @@ test('deleknappen er på alle sider, uten fremmede skript, og deler aldri størr
 test('alle kjøpeguidene anbefaler løpebutikken først, med samme ord', async () => {
   const les = (sti) => readFile(new URL(`../${sti}/index.html`, import.meta.url), 'utf8');
   const rad = (await les('guide/bred-fot')).match(/<p class="butikkrad">.*<\/p>/)[0];
-  for (const g of ['velg-lopesko', 'forste-lopesko', 'bred-fot', 'smal-fot', 'pronasjon', 'underlag', 'herre-dame', 'hoy-vrist', 'karbonsko', 'to-par', 'vask', 'sko-ved-plager', 'piggsko', 'vinterlop', 'vinterstorrelse', 'finn-lopesko', 'priser', 'sammenlign', 'stabile-lopesko', 'sma-i-storrelsen', 'storrelse', 'storrelse/hoka', 'storrelse/hoka/arahi-8']) {
+  for (const g of ['velg-lopesko', 'forste-lopesko', 'bred-fot', 'smal-fot', 'pronasjon', 'underlag', 'herre-dame', 'hoy-vrist', 'karbonsko', 'to-par', 'vask', 'sko-ved-plager', 'piggsko', 'vinterlop', 'vinterstorrelse', 'finn-lopesko', ...(VIS_PRISER ? ['priser'] : []), 'sammenlign', 'stabile-lopesko', 'sma-i-storrelsen', 'storrelse', 'storrelse/hoka', 'storrelse/hoka/arahi-8']) {
     assert.equal((await les(`guide/${g}`)).split(rad).length, 2, g);
   }
 });

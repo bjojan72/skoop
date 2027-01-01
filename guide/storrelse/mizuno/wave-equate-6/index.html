@@ -98,26 +98,6 @@
 </div>
 </div>
 
-<style>
-.kjop { border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); margin: 34px 0 30px; padding: 18px 0 16px; } .kjop[hidden] { display: none; }
-.kjop h2 { margin: 0 0 4px; } .kjrad { display: grid; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--linje); } .kjrad[hidden] { display: none; }
-.kjrad h3, .kjrad h4 { margin: 0; font-size: 18px; } .kjrad .pris { font-size: 30px; font-weight: 850; font-stretch: 120%; margin: 2px 0 0; line-height: 1.1; }
-.lager { margin: 0 0 6px; font-size: 15px; color: var(--soft); } .strl { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; } .strl li { margin: 0; padding: 0; }
-.strl a { display: grid; place-items: center; min-width: 48px; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 700; font-size: 16px; text-decoration: none; } .strl a.valgt, .strl a:hover { background: var(--ink); color: var(--bg, #fff); }
-.kjknapp { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 4px 18px; background: #1C44A8; color: #fff !important; font-weight: 750; text-decoration: none; } .kjknapp small { font-weight: 500; font-size: 14px; white-space: nowrap; }
-.usjekket .kjknapp { background: none; color: var(--ink) !important; border: 1.5px solid var(--linje); font-weight: 600; }
-.utsolgt { margin: 14px 0 0; color: var(--soft); }
-.passer { margin: 10px 0 12px; padding: 12px 14px; border-left: 5px solid var(--ink); background: light-dark(#F3F1EC, #26282A); font-size: 17px; } .passer[hidden] { display: none; } .passer[data-svar="ja"] { border-color: #1C44A8; background: light-dark(#E7ECF8, #1E2A44); }
-@media (min-width: 700px) { .kjrad { grid-template-columns: 170px 1fr; } .kjknapp { grid-column: 1 / -1; } }</style>
-<section class="kjop" data-hentet="2027-01-01"><h2>Hvor får du tak i den?</h2>
-<p class="passer" aria-live="polite" hidden></p>
-<p>Vi har pris fra én butikk så langt, så sjekk gjerne flere steder.</p>
-<div class="kjrad" data-k="dame" data-pris="1500" data-s="36.5"><div><h3>Dame</h3><p class="pris">1500&nbsp;kr</p></div>
-<div><p class="lager">På lager i størrelse</p><ul class="strl"><li><a href="https://c.trackmytarget.com/?a=r97361&amp;i=lde2a4&amp;r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-equate-6-dame-11-600088%3Fsm_farge%3D2965" data-eu="36.5" rel="sponsored nofollow noopener">36,5</a></li></ul></div>
-<a class="kjknapp" href="https://c.trackmytarget.com/?a=r97361&amp;i=lde2a4&amp;r=https%3A%2F%2Fsportsmagasinet.no%2Fmizuno-wave-equate-6-dame-11-600088%3Fsm_farge%3D2965" rel="sponsored nofollow noopener">Se dame hos Sportsmagasinet<small>Annonselenke</small></a></div>
-<p class="kildelinje">Pris og lager hentet 1. januar 2027, og kan ha endret seg siden. Frakt er ikke regnet med. Størrelsene og knappene er annonselenker. Kjøper du etter å ha trykket på en, får Skoop provisjon. <a href="/guide/priser/">Alle løpesko med pris</a></p></section>
-<script>for (const e of document.querySelectorAll('[data-hentet]')) if (Date.now() - Date.parse(e.dataset.hentet) > 4 * 864e5) { e.hidden = true; const g = document.getElementById('gamle-priser'); if (g) g.hidden = false; }</script>
-<script type="module">import { startModell } from '/src/prisvelger.js'; startModell();</script>
 <h2>Fra andre merker til Wave Equate 6</h2>
 <details class="mapne"><summary>Herre, størrelse 42 til 44</summary>
 <div class="rull"><table class="tabell tett"><tr><th>Du bruker</th><th>42</th><th>43</th><th>44</th></tr>

@@ -158,15 +158,15 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
     <li><a href="guide/gnagsar/">Hvor gnager det?</a></li>
     <li><a href="guide/haellas/">Hællås når hælen glipper</a></li>
     <li><a href="guide/bred-fot/">Løpesko for bred fot</a></li>
-    <li><a href="guide/priser/">Løpesko på lager i din størrelse</a></li>
+    <li><a href="guide/sma-i-storrelsen/">Modeller som er små i størrelsen</a></li>
   </ol>
   <p class="lenker"><a href="guide/">Se alle guidene</a><a href="guide/storrelse/">Størrelsen i 25 merker, fra Adidas til VJ</a></p>
   <div class="apent">
     <div><b>Ingen bannerreklame</b><p>Bare hjelp til å finne skoen som passer foten din og løpingen din.</p></div>
-    <div><b>Åpent om penger</b><p>Noen sider har annonselenker til butikker, og de er alltid merket. Kjøper du via en av dem, får vi provisjon. Det koster deg ingenting, og det påvirker aldri rådene.</p></div>
+    <div><b>Gratis, og drevet på frivillig basis</b><p>Skoop har ingen annonselenker, og vi tjener ingen penger på siden.</p></div>
     <div><b>Personvern</b><p>Ingen konto. Vi teller besøk, men sporer deg ikke. Skoen din og størrelsen din ligger bare i nettleseren din.</p></div>
   </div>
-  <footer>Skoop er uavhengig og drives av en løper i Norge. Vi er ikke tilknyttet skomerkene.<br><a href="om/">Om Skoop</a> · <a href="butikker/">For butikker</a> · <a href="personvern/">Personvern</a> · <a href="mailto:hei@skooper.no">hei@skooper.no</a><br>© 2026 Skoop</footer>
+  <footer>Skoop er uavhengig og drives av en løper i Norge. Vi er ikke tilknyttet skomerkene.<br><a href="om/">Om Skoop</a> · <a href="personvern/">Personvern</a> · <a href="mailto:hei@skooper.no">hei@skooper.no</a><br>© 2026 Skoop</footer>
 </div></section>
 </main>
 <script type="module">
@@ -174,6 +174,7 @@ import { MODELLKATALOG } from './data/modellkatalog.js';
 import { UNDERLAG, BRUK, passformFor, egenskaperFor } from './src/data/modeller.js';
 import { ingenSvar, ingenSvarTekst, fraForhandler, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, fotFraSko, storrelseIMerke, storrelseForFot, storrelserFor, MERKER_MED_TABELL, MERKENAVN, avvikFor, visEu } from './src/passform.js';
 import { iStorrelsen, ferske, slug } from './src/forsideliste.js';
+import { VIS_PRISER } from './src/brytere.js';
 import { passerLopingen } from './src/loping.js';
 const LAGRING = 'skoop:valg';
 const $ = (id) => document.getElementById(id);
@@ -281,7 +282,7 @@ function iModell(merke, modell) {
 // Bare antall og pris fra. Selve listen ligger på guide/priser/, der størrelsen er valgt fra før.
 async function lager() {
   const g = $('p-ga'), klar = klarNa(); let l = [];
-  if (klar) { try { priser ??= await (await fetch('data/butikkpriser.json')).json(); if (ferske(priser)) l = iStorrelsen(priser, iModell, p.kjonn); } catch {} }
+  if (klar && VIS_PRISER) { try { priser ??= await (await fetch('data/butikkpriser.json')).json(); if (ferske(priser)) l = iStorrelsen(priser, iModell, p.kjonn); } catch {} }
   if (klar !== klarNa()) return;
   const mal = p.mal?.modell && p.modus !== 'str' && l.find((x) => x.lenke === malSti());
   // Samme regel som i lagerlisten, så tallet på knappen stemmer med det løperen ser der.

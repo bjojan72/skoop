@@ -49,6 +49,10 @@ Lagrede valg i nettleseren (størrelse, passform) skal aldri slettes av en endri
 
 Aldri lenker til skooper.no eller private prosjekter som Jan Rune kan komme til å åpne på jobben, uten tydelig merking «mobildata eller hjemme».
 
+## Priser og butikklenker
+
+Slått av med `VIS_PRISER` i `src/brytere.js`. Nettsiden omtaler bare det som er ute, aldri det vi jobber med. Skriv ikke «ikke-kommersiell» om Skoop.
+
 ## Ny butikkfeed
 
 Last ned feeden til en fil utenfor kodelageret og kjør `npm run feedsjekk -- <fil>`. Den viser format, kolonner, antall løpesko og størrelser vi ikke forstår. Ukjent format (JSON eller annen XML) listes felt for felt, og trenger en ny leser i `src/feeds`. Butikker med `epostLenker: false` i `config/butikker.js` får aldri direkte lenke i prisvarsel på e-post.

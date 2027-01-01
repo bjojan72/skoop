@@ -12,6 +12,7 @@ import { passformFor, egenskaperFor, UNDERLAG, BRUK } from './data/modeller.js';
 import { VEKT, DROPP, PLATE, SAALE, BREDDE, SORTER } from './filter.js';
 import { raderFor, kortFortalt, vektLik, storrelser, storrelseI, navnFor, MANGLER } from './sammenlign.js';
 import { prisblokk, prisliste, PRISSTIL, norskDato } from './prisblokk.js';
+import { VIS_PRISER } from './brytere.js';
 import { DUELLER } from '../data/dueller.js';
 import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, storrelserFor, visEu, modellAvvik, avvikFor, fraForhandler as avForhandler } from './passform.js';
 
@@ -523,7 +524,7 @@ ${fakta}
 </div>
 </div>
 
-${altraform(r)}${smalEllerBred}${prisblokk(PRISER, `${r.merke} ${r.modell}`)}${breddeseksjon(r, navn)}${fraAndre}
+${altraform(r)}${smalEllerBred}${VIS_PRISER ? prisblokk(PRISER, `${r.merke} ${r.modell}`) : ''}${breddeseksjon(r, navn)}${fraAndre}
 <div class="mtekst">
 <h2>Tre råd før du bestiller</h2>
 <ul>
@@ -728,6 +729,20 @@ ${bunn}
 </html>
 `;
 }
+
+// Siden ligger i bokmerker og søk. Når den er slått av, sendes leseren videre i stedet for å møte en feilside.
+const videre = (til, navn) => `<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Skoop</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${ADRESSE}${til}">
+<meta http-equiv="refresh" content="0; url=${til}">
+</head>
+<body><p>Siden er flyttet. Gå til <a href="${til}">${navn}</a>.</p></body>
+</html>
+`;
 
 // Alle løpeskoene butikken fører, også de vi ikke har egen modellside for.
 function prisside() {
@@ -1199,7 +1214,7 @@ await writeFile(new URL('guide/finn-lopesko/index.html', ROT), finnside(smldata)
 await mkdir(new URL('guide/stabile-lopesko/', ROT), { recursive: true });
 await writeFile(new URL('guide/stabile-lopesko/index.html', ROT), stabilside());
 await mkdir(new URL('guide/priser/', ROT), { recursive: true });
-await writeFile(new URL('guide/priser/index.html', ROT), prisside());
+await writeFile(new URL('guide/priser/index.html', ROT), VIS_PRISER ? prisside() : videre('/guide/finn-lopesko/', 'Alle sko'));
 await mkdir(new URL('guide/sma-i-storrelsen/', ROT), { recursive: true });
 await writeFile(new URL('guide/sma-i-storrelsen/index.html', ROT), smaside());
 await settInnBreddeliste('guide/bred-fot/index.html', ['bred', 'ekstra']);

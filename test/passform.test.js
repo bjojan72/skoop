@@ -1,3 +1,4 @@
+import { VIS_PRISER } from '../src/brytere.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { anbefaling, MERKEJUSTERING, plagerFor, PLAGER, LENGDE } from '../src/passform.js';
@@ -638,7 +639,7 @@ test('fra merke til merke: hvert par har én side, og svaret er det samme som p�
 test('alle steder man velger skoen man har, kan man også velge modellen', async () => {
   const { readFile } = await import('node:fs/promises');
   const les = (f) => readFile(new URL(`../${f}`, import.meta.url), 'utf8');
-  for (const [f, id] of [['sok/index.html', 'ms-modell'], ['guide/priser/index.html', 'v-modell'], ['guide/storrelse/hoka/clifton-10/index.html', 'k-modell'], ['guide/omregning/adidas-og-salomon/index.html', 'k-modell']]) assert.ok((await les(f)).includes(`id="${id}"`), f);
+  for (const [f, id] of [['sok/index.html', 'ms-modell'], ...(VIS_PRISER ? [['guide/priser/index.html', 'v-modell']] : []), ['guide/storrelse/hoka/clifton-10/index.html', 'k-modell'], ['guide/omregning/adidas-og-salomon/index.html', 'k-modell']]) assert.ok((await les(f)).includes(`id="${id}"`), f);
   assert.ok((await les('index.html')).includes('Hvilken modell fra'));
 });
 test('Hokas endrede damemodeller: ny hos Hoka får vanlig størrelse, Hoka-brukere en halv ned', async () => {
