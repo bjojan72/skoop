@@ -947,6 +947,7 @@ function sammenlignside(data) {
 .smrull { overflow-x: auto; border-radius: 20px; margin: 0 0 14px; } .smrull .smt { margin: 0; } .sveip { margin: 0 0 8px; font-size: 15px; color: var(--soft); } @media (max-width: 639px) { .smrull .smt { min-width: 480px; } } @media (min-width: 640px) { .sveip { display: none; } }
 ${SKJEMASTIL}${SMTSTIL}</style>
 <link rel="stylesheet" href="/guide/skoopsko.css">
+<link rel="stylesheet" href="/guide/saalehoyder.css">
 <main class="inn">
 <h1>Sammenlign løpesko</h1>
 <p class="ingress">Velg to eller tre sko og se størrelse, bredde, vekt og dropp side om side.</p>
@@ -961,6 +962,7 @@ ${duelliste(data)}
 <script type="module">
 import { raderFor, kortFortalt, kortFortaltTre, vektLik, kanRegnes, storrelser, storrelseI, navnFor, MANGLER } from '/src/sammenlign.js';
 import { skoopsko, tegnSkoopsko } from '/src/skoopsko.js';
+import { huskApen, saalehoyder, tegnSmaa } from '/src/saalehoyder.js';
 import { ingenSvar, ingenSvarTekst, visEu } from '/src/passform.js';
 import { lesValg, dinStr } from '/src/prisvelger.js';
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
@@ -1004,11 +1006,11 @@ function vis() {
   const note = [rad.some((r) => r.includes(MANGLER)) ? '«Ikke funnet» betyr at merket ikke oppgir det, eller at vi ikke har lest det ennå.' : '', ulik ? 'Vektene kan gjelde ulike størrelser, så vi kårer ingen som lettest.' : ''].filter(Boolean).join(' ');
   ut.innerHTML = (kort.length ? '<h2>Kort fortalt</h2><ul>' + kort.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
     + '<h2>Størrelsen din</h2>' + (regnes ? '<div class="sml"><label><span id="strlbl"></span><select id="str"></select></label></div><p class="str" id="strsvar" aria-live="polite"></p>' : '<p>Vi regner ikke om størrelsen mellom disse, fordi ' + 'vi mangler ' + (kjonn === 'dame' ? 'dametabellen' : 'tabellen') + ' fra ' + esc(sko.filter((s) => !kanRegnes(s, s, kjonn)).map((s) => s.navn).filter((n, i, l) => l.indexOf(n) === i).join(' og ')) + '. Se rådet fra merket under. <a href="/">Finn størrelsen din fra en annen sko eller fotmål</a></p>')
-    + skoopsko(sko, kjonn, location.hostname === 'localhost')
+    + skoopsko(sko, kjonn, location.hostname === 'localhost') + saalehoyder(sko, kjonn)
     + '<h2>Side om side</h2>' + (c ? '<p class="sveip">Dra tabellen sidelengs for å se alle tre.</p><div class="smrull" tabindex="0" role="region" aria-label="Tabell med tre sko">' : '') + '<table class="smt' + (c ? ' tre' : '') + '"><thead><tr>' + sko.map((s) => '<th scope="col"><small>' + esc(s.navn) + '</small><a href="/guide/storrelse/' + s.id + '/">' + esc(s.modell) + '</a></th>').join('') + '</tr></thead><tbody>'
     + rad.map(([n, ...v]) => '<tr><th colspan="' + sko.length + '" scope="rowgroup">' + n + '</th></tr><tr>' + v.map(celle).join('') + '</tr>').join('') + '</tbody></table>'
     + '<p class="kildelinje">' + note + ' Trykk på modellnavnet for kilder og detaljer.</p><div class="sml"><button type="button" id="del">Del sammenligningen</button></div>';
-  tegnSkoopsko(ut);
+  tegnSkoopsko(ut).then(() => tegnSmaa(ut)); huskApen(ut);
   $('del').addEventListener('click', async () => {
     try { if (navigator.share) await navigator.share({ title: navn.join(' mot '), url: location.href }); else { await navigator.clipboard.writeText(location.href); $('del').textContent = 'Lenken er kopiert'; } } catch { /* avbrutt */ }
   });
