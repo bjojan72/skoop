@@ -1,5 +1,6 @@
 // Bygger en størrelsesguide per merke i guide/storrelse/<merke>/ fra de samme tabellene som omregneren bruker.
 // Kjør: npm run merkeguider. Sidene skal aldri redigeres for hånd.
+import { sisteEndring } from './sidelogg.js';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { FOTLENGDE, EGNE_TABELLER, UTEN_TABELL } from '../data/fotlengde.js';
 import { STORRELSESTABELLER } from '../data/storrelsestabeller.js';
@@ -45,15 +46,15 @@ const STABILSTIL = `
 .stabil h3 { margin: 22px 0 4px; } .stabil ul { margin: 0; padding: 0; list-style: none; }
 .stabil li { padding: 11px 0; border-bottom: 1px solid var(--linje); } .stabil li span { display: block; color: var(--soft); font-size: 15px; margin-top: 2px; }
 .stabil li .str { color: light-dark(#1C44A8, #A9C1FF); }`;
-function hode({ tittel, beskrivelse, sti, brod, faq, mappe = 'guide/storrelse/', stil = '' }) {
+function hode({ tittel, beskrivelse, sti, brod, mappe = 'guide/storrelse/', stil = '' }) {
   const url = `${ADRESSE}/${mappe}${sti}`;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Article', headline: tittel, description: beskrivelse, inLanguage: 'nb', mainEntityOfPage: url,
-      image: `${ADRESSE}/delebilde.png`, author: { '@type': 'Organization', name: 'Skoop' },
+      // Modellsidene har ikke bilde av skoen, og da oppgir vi ikke et annet bilde i stedet.
+      ...(mappe === 'guide/' ? { image: `${ADRESSE}/delebilde.png` } : {}), author: { '@type': 'Organization', name: 'Skoop', url: `${ADRESSE}/om/` },
       publisher: { '@type': 'Organization', name: 'Skoop', logo: { '@type': 'ImageObject', url: `${ADRESSE}/ikon-180.png` } } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: brod.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ];
-  if (faq?.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   return `<!DOCTYPE html>
 <html lang="nb">
 <head>
@@ -62,9 +63,8 @@ function hode({ tittel, beskrivelse, sti, brod, faq, mappe = 'guide/storrelse/',
 <link rel="canonical" href="${url}">
 <title>${esc(tittel)} · Skoop</title>
 <meta name="description" content="${esc(beskrivelse)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="/skrift/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/skrift/sora.css">
 <link rel="stylesheet" href="/guide/guide.css">
 <style>${mappe === 'guide/' ? STABILSTIL : ''}
 .rull { overflow-x: auto; margin: 8px 0 20px; }
@@ -79,7 +79,7 @@ function hode({ tittel, beskrivelse, sti, brod, faq, mappe = 'guide/storrelse/',
 .tabell.tett th, .tabell.tett td { padding: 9px 8px; }
 .tabell.tett td:first-child { white-space: normal; }
 .tabell.tett td { font-size: 16px; }
-.spes { width: auto; min-width: min(100%, 340px); } .spes th[scope=row] { font-size: 16px; } .tabell.spes td, .tabell.spes td:first-child { font: 600 17px Sora, sans-serif; white-space: normal; vertical-align: top; } .spes small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); white-space: nowrap; }
+.spes { width: auto; min-width: min(100%, 340px); } .spes th[scope=row] { font-size: 16px; } .tabell.spes td, .tabell.spes td:first-child { font: 600 17px Sora, SoraReserve, sans-serif; white-space: normal; vertical-align: top; } .spes small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); white-space: nowrap; }
 .merkelapper { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; padding: 0; list-style: none; }
 .merkelapper li { padding: 7px 12px; border-radius: 0; background: var(--kort); border: 1.5px solid var(--linje); font-weight: 600; font-size: 15px; }
 .raad { border-left: 4px solid light-dark(#1C44A8, #7FA2FF); background: light-dark(#E7ECF8, #1E2A44); padding: 14px 16px; border-radius: 0; margin: 12px 0; }
@@ -89,8 +89,8 @@ function hode({ tittel, beskrivelse, sti, brod, faq, mappe = 'guide/storrelse/',
 .kalk { background: var(--kort); border: 1.5px solid var(--linje); border-radius: 0; padding: 16px; margin: 12px 0 22px; }
 .kalk .felt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .kalk label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); }
-.kalk select { width: 100%; min-height: 48px; margin-top: 4px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--bg, #fff); color: var(--ink); font: 600 17px Sora, sans-serif; padding: 0 10px; }
-.kalk .hel { grid-column: 1 / -1; } .kalk .gruppe { margin: 0; font: 700 18px/1.3 Sora, sans-serif; } .kalk label + .gruppe { margin-top: 10px; }
+.kalk select { width: 100%; min-height: 48px; margin-top: 4px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--bg, #fff); color: var(--ink); font: 600 17px Sora, SoraReserve, sans-serif; padding: 0 10px; }
+.kalk .hel { grid-column: 1 / -1; } .kalk .gruppe { margin: 0; font: 700 18px/1.3 Sora, SoraReserve, sans-serif; } .kalk label + .gruppe { margin-top: 10px; }
 .kalk output { display: block; margin-top: 14px; font-size: 17px; } .kalk output b { font: 700 23.4px/1 var(--tall); }
 </style>
 <script src="/popup.js"></script>
@@ -183,7 +183,7 @@ function egenMerkeside(m) {
 ${merkerad(navn)}
 <h2>Smal eller bred?</h2>
 <p>${esc(navn)} gir skoene et tall fra 1 til 5. 1 er smalest, 5 er bredest.</p>
-<div class="rull"><table class="tabell tett"><tr><th>Modell</th><th>Passform</th></tr>${skala.map(([modell, n]) => `<tr><td style="font:600 16px Sora,sans-serif">${finn(modell) ? `<a href="/guide/storrelse/${modellsti(finn(modell))}">${esc(modell)}</a>` : esc(modell)}</td><td>${n} av 5</td></tr>`).join('')}</table></div>
+<div class="rull"><table class="tabell tett"><tr><th>Modell</th><th>Passform</th></tr>${skala.map(([modell, n]) => `<tr><td style="font:600 16px Sora, SoraReserve, sans-serif">${finn(modell) ? `<a href="/guide/storrelse/${modellsti(finn(modell))}">${esc(modell)}</a>` : esc(modell)}</td><td>${n} av 5</td></tr>`).join('')}</table></div>
 
 <h2>${esc(genitiv(navn))} egen størrelsestabell</h2>
 ${egenTabell(m)}
@@ -221,7 +221,7 @@ function bareMerkeside(m) {
 
 ${merkerad(navn)}
 <h2>Størrelsene hver modell lages i</h2>
-<div class="rull"><table class="tabell tett"><tr><th>Modell</th><th>EU-størrelser</th></tr>${modellerFor(m).map((x) => `<tr><td style="font:600 16px Sora,sans-serif"><a href="/guide/storrelse/${modellsti(x)}">${esc(x.modell)}</a></td><td>${esc(t.storrelser[x.modell])}</td></tr>`).join('')}</table></div>
+<div class="rull"><table class="tabell tett"><tr><th>Modell</th><th>EU-størrelser</th></tr>${modellerFor(m).map((x) => `<tr><td style="font:600 16px Sora, SoraReserve, sans-serif"><a href="/guide/storrelse/${modellsti(x)}">${esc(x.modell)}</a></td><td>${esc(t.storrelser[x.modell])}</td></tr>`).join('')}</table></div>
 <p>Flere av modellene finnes også hos søstermerket <a href="/guide/storrelse/${slug(t.makker)}/">${esc(makker)}</a>, i andre størrelser og med egne råd.</p>
 <p class="kildelinje">${esc(navn)} har ikke noen størrelsestabell på nettsiden sin. Derfor regner vi ikke om fra andre merker. <a href="${esc(t.kildeUrl)}" rel="nofollow noopener">Kilde: ${esc(vert(t.kildeUrl))}</a></p>
 
@@ -283,7 +283,7 @@ ${merkerad(navn)}${m === 'altra' ? altraformer() : ''}
 <h2>${esc(navn)} mot andre merker</h2>
 <p>Passer ${esc(navn)} i størrelsen øverst, er dette størrelsen som ligger nærmest i de andre merkene.${sammenlign.some(([, r]) => r.some((x) => x?.anslag)) ? ' «ca.» betyr at tallet er et anslag.' : ''}</p>
 <div class="rull"><table class="tabell"><tr><th>${esc(navn)}</th>${prover.map((eu) => `<th>${esc(visEu(eu))}</th>`).join('')}</tr>
-${sammenlign.map(([x, r]) => `<tr><td style="font:600 16px Sora,sans-serif">${parFor(m, x) ? `<a href="/guide/omregning/${parsti(parFor(m, x))}">${esc(MERKENAVN[x])}</a>` : esc(MERKENAVN[x])}</td>${r.map((y) => `<td>${esc(ca(y))}</td>`).join('')}</tr>`).join('\n')}</table></div>
+${sammenlign.map(([x, r]) => `<tr><td style="font:600 16px Sora, SoraReserve, sans-serif">${parFor(m, x) ? `<a href="/guide/omregning/${parsti(parFor(m, x))}">${esc(MERKENAVN[x])}</a>` : esc(MERKENAVN[x])}</td>${r.map((y) => `<td>${esc(ca(y))}</td>`).join('')}</tr>`).join('\n')}</table></div>
 <p>Tabellen forutsetter at skoen din passer akkurat. Er den litt for liten eller litt for stor, regner <a href="/">størrelsesverktøyet</a> med det.</p>
 
 <h2>Tre råd før du bestiller</h2>
@@ -340,7 +340,7 @@ const vekttekst = (x) => `${tallNo(x.vekt)} g${x.str ? ` (${x.str})` : ''}`;
 const tykkSaale = (r) => spesifikasjoner(r).some((x) => x.hael > 40);
 const SAALEVARSEL = `<span class="info"><button type="button" popovertarget="saaleinfo" aria-label="Såle over 40 mm: hva betyr det?">!</button></span>`;
 const SAALEINFO = `<style>
-.info button { width: 26px; height: 26px; min-height: 0; padding: 0; margin: 0 0 0 4px; border: 0; border-radius: 0; background: var(--bane); color: #fff; font: 700 17px/26px Sora, sans-serif; text-align: center; cursor: pointer; position: relative; vertical-align: 1px; }
+.info button { width: 26px; height: 26px; min-height: 0; padding: 0; margin: 0 0 0 4px; border: 0; border-radius: 0; background: var(--bane); color: #fff; font: 700 17px/26px Sora, SoraReserve, sans-serif; text-align: center; cursor: pointer; position: relative; vertical-align: 1px; }
 .info button::after { content: ""; position: absolute; inset: -10px; }
 .infoboks { position: fixed; inset: auto; margin: 0; width: min(320px, calc(100vw - 24px)); box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--linje); border-radius: 0; background: var(--kort); color: var(--ink); font-size: 16px; line-height: 1.45; }
 .infoboks p { margin: 6px 0; font-size: 16px; }
@@ -426,6 +426,7 @@ async function settInnBreddeliste(sti, typer) {
 }
 
 // Tittelen og teksten som vises i Google. De lover bare det siden faktisk svarer på, og viser tallene med en gang.
+const SOKETEKSTER = new Map();
 function soketekst(r, { full, navn, svar, spes, lapper, egen, bar }) {
   const og = (x) => x.join(', ').replace(/, ([^,]*)$/, ' og $1');
   const vekt = spes.filter((x) => x.vekt !== null), dropp = [...new Set(spes.filter((x) => x.dropp !== null).map((x) => x.dropp))];
@@ -446,7 +447,11 @@ function soketekst(r, { full, navn, svar, spes, lapper, egen, bar }) {
   // Google viser omtrent 155 tegn. Det viktigste står først, og det som ikke får plass, faller bort.
   const start = svar ? '' : `${full}. `;
   const med = biter.reduce((t, x) => (`${start}${t}${x} ${maal}`.length <= 158 || !t ? `${t}${x} ` : t), '');
-  return { tittel, beskrivelse: `${start}${med}${maal}`.slice(0, 300) };
+  // To modeller kan ha samme råd. Da nevner den andre modellen seg selv, så ingen sider har lik tekst i Google.
+  let beskrivelse = `${start}${med}${maal}`.slice(0, 300);
+  if ((SOKETEKSTER.get(beskrivelse) ?? full) !== full) beskrivelse = `${full}. ${beskrivelse}`.slice(0, 300);
+  SOKETEKSTER.set(beskrivelse, full);
+  return { tittel, beskrivelse };
 }
 
 // Modellsidene: svaret og omregneren øverst, fakta ved siden av, og tabeller leseren kan åpne. Stilen ligger i guide/modell.css.
@@ -460,13 +465,13 @@ function modellside(r) {
   const egne = raad.filter(([, p]) => p && !p.generelt);
   const generelle = raad.filter(([, p]) => p?.generelt);
   const like = egne.length === kjonnene.length && egne.every(([, p]) => p.tekst === egne[0][1].tekst);
-  const raadblokk = (liste, sammen) => (sammen ? [[null, liste[0][1]]] : liste).map(([k, p]) => `<p class="msvar"><b>${k ? `${k[0].toUpperCase()}${k.slice(1)}: ` : ''}${esc(p.tekst)}.</b></p><p class="kildelinje">${esc(navn)} skriver: «${esc(p.sitat)}» <a href="${esc(p.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(p.kilde))}</a></p>`).join('\n');
+  const raadblokk = (liste, sammen) => (sammen ? [[null, liste[0][1]]] : liste).map(([k, p]) => `<p class="msvar"><b>${k ? `${k[0].toUpperCase()}${k.slice(1)}: ` : ''}${esc(p.tekst)}.</b></p><p class="kildelinje">${esc(navn)} skriver: «${esc(p.sitat)}» <a href="${esc(p.kilde)}" rel="nofollow noopener">Kilde${k ? ` ${k}` : ''}: ${esc(vert(p.kilde))}</a></p>`).join('\n');
   const andre = MERKER_MED_TABELL.filter((x) => x !== m);
   const prov = { herre: [42, 43, 44], dame: [38, 39, 40] };
   const ca = (x) => (x ? `${x.anslag ? 'ca. ' : ''}${visEu(x.eu)}` : '–');
   const celler = (k, x) => prov[k].map((n) => storrelseIMerke({ merke: x, str: n, passform: 'passe' }, m, { modell: r.modell, kjonn: k }));
   const tabell = (k) => `<div class="rull"><table class="tabell tett"><tr><th>Du bruker</th>${prov[k].map((n) => `<th>${n}</th>`).join('')}</tr>
-${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="font:600 16px Sora,sans-serif">${esc(MERKENAVN[x])}</td>${celler(k, x).map((y) => `<td>${esc(ca(y))}</td>`).join('')}</tr>`).join('\n')}</table></div>`;
+${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="font:600 16px Sora, SoraReserve, sans-serif">${esc(MERKENAVN[x])}</td>${celler(k, x).map((y) => `<td>${esc(ca(y))}</td>`).join('')}</tr>`).join('\n')}</table></div>`;
   const justert = kjonnene.filter((k) => avvikFor(null, m, r.modell, k));
   // Noen justeringer i MODELLJUSTERING kommer fra en forhandler, ikke fra merket. Da skal ikke siden si at merket anbefaler det.
   // Damemodellene Hoka har endret, står på Hokas egen størrelsesside selv når produktsiden mangler rådet.
@@ -474,18 +479,8 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
   const hokaDame = m === 'hoka' && !egne.length && modellAvvik(m, r.modell, 'dame') < 0;
   const lapper = [...(e.underlag || []).map((v) => etikett(UNDERLAG, v)), ...(e.bruk || []).map((v) => etikett(BRUK, v)), ...(r.stotte ? [STOTTE[r.stotte]] : [])];
   const svar = egne.length ? `${like ? '' : `${egne[0][0][0].toUpperCase()}${egne[0][0].slice(1)}: `}${egne[0][1].tekst}.` : null;
-  const faq = [
-    ...(svar ? [[`Er ${full} liten eller stor i størrelsen?`, `${svar} Rådet kommer fra ${genitiv(navn)} egen produktside.`]] : []),
-    ...(skala ? [[`Er ${full} smal eller bred?`, `Passformen er ${skala}. 1 er smalest og 5 er bredest.`]] : []),
-    ...(lapper.length ? [[`Hva er ${full} laget for?`, `${lapper.join(', ')}.`]] : []),
-  ];
   const spes = spesifikasjoner(r);
   const { tittel, beskrivelse } = soketekst(r, { full, navn, svar, spes, lapper, egen, bar });
-  const svarPer = (f) => spes.map((x) => [x, f(x)]).filter(([, v]) => v).map(([x, v]) => `${x.kjonn ? `${storForbokstav(x.kjonn)}: ` : ''}${v}`).join('. ');
-  const vekter = svarPer((x) => (x.vekt === null ? null : vekttekst(x)));
-  const dropper = [...new Set(spes.filter((x) => x.dropp !== null).map((x) => x.dropp))];
-  if (vekter) faq.push([`Hva veier ${full}?`, `${vekter}. Vekten er per sko, slik ${navn} oppgir den.`]);
-  if (dropper.length === 1) faq.push([`Hvor mye dropp har ${full}?`, `${tallNo(dropper[0])} mm. Dropp er hvor mye høyere hælen ligger enn forfoten.`]);
   const naboer = modellerFor(m).filter((x) => x !== r);
   const nyere = naboer.find((x) => x.modell === `${r.modell} 2`);
   const fakta = spesseksjon(r, navn).replace(/^<h2>.*<\/h2>\n/, '');
@@ -520,15 +515,15 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
   const storrelsen = bar ? bareStorrelser(r, m) : egen ? `<h2>${esc(genitiv(navn))} egen størrelsestabell</h2>\n${egne.length ? '<p>Rådet over går foran tabellen.</p>\n' : ''}${egenTabell(m)}\n<p>${esc(ikkeOmregning(navn))}</p>` : omregner;
 
   const laget = lapper.length ? `<ul class="merkelapper" aria-label="Laget for">${lapper.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
-<p class="kildelinje">Hentet fra ${esc(genitiv(navn))} egen omtale av modellen. <a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a>${r.stotte ? '. <a href="/guide/pronasjon/">Hva betyr nøytral og stabil?</a>' : ''}${r.stotte === 'stabil' ? ' <a href="/guide/stabile-lopesko/">Se alle stabile løpesko</a>' : ''}</p>` : '';
-  const smalEllerBred = skala ? `<h2>Er ${esc(r.modell)} smal eller bred?</h2>\n<p><b>${esc(skala)}.</b> 1 er smalest og 5 er bredest.</p>\n<p class="kildelinje"><a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(r.kilde))}</a></p>\n` : '';
+<p class="kildelinje">Hentet fra ${esc(genitiv(navn))} egen omtale av modellen. <a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde for omtalen: ${esc(vert(r.kilde))}</a>${r.stotte ? '. <a href="/guide/pronasjon/">Hva betyr nøytral og stabil?</a>' : ''}${r.stotte === 'stabil' ? ' <a href="/guide/stabile-lopesko/">Se alle stabile løpesko</a>' : ''}</p>` : '';
+  const smalEllerBred = skala ? `<h2>Er ${esc(r.modell)} smal eller bred?</h2>\n<p><b>${esc(skala)}.</b> 1 er smalest og 5 er bredest.</p>\n<p class="kildelinje"><a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde for omtalen: ${esc(vert(r.kilde))}</a></p>\n` : '';
 
   const fraAndre = egen ? '' : `<h2>Fra andre merker til ${esc(r.modell)}</h2>
 ${kjonnene.map((k) => `<details class="mapne"><summary>${storForbokstav(k)}, størrelse ${prov[k][0]} til ${prov[k].at(-1)}</summary>\n${tabell(k)}</details>`).join('\n')}
 <p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv${fraForhandler ? ', eller fordi justeringen kommer fra en forhandler' : ''}. Strek betyr at vi ikke har en omregning for den størrelsen.</p>
 `;
 
-  return `${hode({ tittel, beskrivelse, sti: modellsti(r), faq, stil: '/guide/modell.css', brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`], [r.modell, `${ADRESSE}/guide/storrelse/${modellsti(r)}`]] })}
+  return `${hode({ tittel, beskrivelse, sti: modellsti(r), stil: '/guide/modell.css', brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Størrelsesguider', `${ADRESSE}/guide/storrelse/`], [navn, `${ADRESSE}/guide/storrelse/${slug(m)}/`], [r.modell, `${ADRESSE}/guide/storrelse/${modellsti(r)}`]] })}
 <main class="inn modell">
 <h1>${esc(full)}: størrelse og passform</h1>
 <p class="ingress">${egen ? `Her er det ${esc(navn)} selv sier om modellen, og ${bar ? 'hvilke størrelser den lages i' : 'merkets egen størrelsestabell'}.` : 'Velg skoen du har i dag, så regner vi ut hvilken størrelse du bør prøve.'}</p>
@@ -650,10 +645,9 @@ function parside(par) {
   const tittel = `${na} og ${nb}: størrelsen din i begge merker`;
   const svartekst = svar.map(([k, t]) => `${storForbokstav(k)}: ${t}.`).join(' ');
   const beskrivelse = `${svartekst} Se tabellen for alle størrelser, begge veier.`;
-  const sporsmal = (fra, til) => { const k = parsvar(fra, til, 'herre'); return [`Hvilken størrelse skal jeg ha i ${MERKENAVN[til]} hvis jeg bruker ${MERKENAVN[fra]}?`, `For herre: ${k}, regnet fra merkenes egne størrelsestabeller. Det forutsetter at skoen du har, passer akkurat.`]; };
   const sti = `omregning/${parsti(par)}`;
   const andre = PAR.filter((x) => x !== par && (x.includes(a) || x.includes(b)));
-  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti, faq: [sporsmal(a, b), sporsmal(b, a)], brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Fra merke til merke', `${ADRESSE}/guide/omregning/`], [navn, `${ADRESSE}/guide/${sti}`]] })}
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Fra merke til merke', `${ADRESSE}/guide/omregning/`], [navn, `${ADRESSE}/guide/${sti}`]] })}
 <main class="inn">
 <h1>Fra ${esc(na)} til ${esc(nb)}: hvilken størrelse?</h1>
 <p class="ingress">${esc(svartekst)}</p>
@@ -784,7 +778,7 @@ function prisside() {
 <p>Start med skoen du har, så ser du hvilke som finnes i din størrelse. Dette er én butikk, så vi vet ikke om prisen er den laveste. Vi legger til flere når avtalene er klare.</p>
 <style>${PRISSTIL}
 .dinsko { background: light-dark(#1B1E24, #262B35); color: #fff; padding: 22px 20px 24px; margin: 0 0 18px; } .dinsko h2 { margin: 0 0 6px; color: #fff; }
-.fire { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; max-width: 560px; margin-top: 14px; } .fire label { display: flex; flex-direction: column; justify-content: flex-end; margin: 0; font-weight: 600; font-size: 16px; line-height: 1.3; color: #fff; } .fire select { display: block; width: 100%; height: 54px; margin-top: 5px; font: 700 18px Sora, sans-serif; color: #17181A !important; background-color: #fff !important; border-color: #fff !important; border-radius: 0; } .fire option { color: #17181A; background: #fff; }
+.fire { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; max-width: 560px; margin-top: 14px; } .fire label { display: flex; flex-direction: column; justify-content: flex-end; margin: 0; font-weight: 600; font-size: 16px; line-height: 1.3; color: #fff; } .fire select { display: block; width: 100%; height: 54px; margin-top: 5px; font: 700 18px Sora, SoraReserve, sans-serif; color: #17181A !important; background-color: #fff !important; border-color: #fff !important; border-radius: 0; } .fire option { color: #17181A; background: #fff; }
 #prisliste { display: flex; flex-direction: column; } #v-svar { font-size: 18px; }
 .prissko { border-top: 3px solid var(--ink); padding: 18px 0 20px; } .prissko[hidden] { display: none; } .skonavn { margin: 0; font-size: 23px; } .fakta, .ikkestr { margin: 4px 0 8px; color: var(--soft); font-size: 15.5px; } .ikkestr[hidden] { display: none; }
 .etter { margin: 4px 0 8px; font-size: 16px; } .etter[hidden], .passknapp[hidden] { display: none; } .passknapp { font: inherit; border: 0; cursor: pointer; display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; margin: 6px 0 10px; background: #1C44A8; color: #fff !important; font-weight: 750; text-decoration: none; }
@@ -802,11 +796,7 @@ function smaside() {
   const merker = [...new Set(SMA.map(([r]) => merkenavn(r)))], teller = (m) => SMA.filter(([r]) => merkenavn(r) === m).length;
   const topp = [...merker].sort((a, c) => teller(c) - teller(a)).slice(0, 3);
   const beskrivelse = `${SMA.length} løpesko fra ${merker.length} merker som er små i størrelsen, ifølge merkene selv. Se hvor du bør gå opp en halv, og hvilke sko som er store.`;
-  const faq = [
-    ['Hvilke løpesko er små i størrelsen?', `${merker.map((m) => `${m}: ${SMA.filter(([r]) => merkenavn(r) === m).map(([r]) => r.modell).join(', ')}`).join('. ')}.`],
-    ['Hvilke løpesko er store i størrelsen?', `${STORE.map(([r]) => `${merkenavn(r)} ${r.modell}`).join(', ')}.`],
-  ];
-  return `${hode({ tittel: 'Løpesko som er små i størrelsen: her bør du gå opp', beskrivelse, mappe: 'guide/', sti: 'sma-i-storrelsen/', faq, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Løpesko som er små i størrelsen', `${ADRESSE}/guide/sma-i-storrelsen/`]] })}
+  return `${hode({ tittel: 'Løpesko som er små i størrelsen: her bør du gå opp', beskrivelse, mappe: 'guide/', sti: 'sma-i-storrelsen/', brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Løpesko som er små i størrelsen', `${ADRESSE}/guide/sma-i-storrelsen/`]] })}
 <main class="inn">
 <h1>Løpesko som er små i størrelsen</h1>
 <p class="ingress">${SMA.length} modeller der merket selv sier at skoen er liten, eller at du bør gå opp en halv. Og ${STORE.length} der du bør gå motsatt vei.</p>
@@ -841,11 +831,7 @@ function stabilside() {
   ].map(([t, f]) => [t, STABILE.filter(f).sort((a, b) => merkenavn(a).localeCompare(merkenavn(b), 'nb') || a.modell.localeCompare(b.modell, 'nb', { numeric: true }))]).filter(([, l]) => l.length);
   const tittel = 'Stabile løpesko: modellene, merke for merke';
   const beskrivelse = `${antall} stabile løpesko fra ${merker.length} merker, samlet på ett sted. For deg som overpronerer og vil ha støtte, med bruk og størrelsesråd for modellene.`;
-  const faq = [
-    ['Hva er en stabil løpesko?', 'En stabil løpesko har støtte som hjelper foten når den ruller for mye innover, det som kalles overpronasjon. En nøytral sko har ikke slik støtte.'],
-    ['Hvilke stabile løpesko finnes?', `${merker.map((m) => `${m}: ${av(m).map((r) => r.modell).join(', ')}`).join('. ')}.`],
-  ];
-  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'stabile-lopesko/', faq, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Stabile løpesko', `${ADRESSE}/guide/stabile-lopesko/`]] })}
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'stabile-lopesko/', brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Stabile løpesko', `${ADRESSE}/guide/stabile-lopesko/`]] })}
 <main class="inn">
 <h1>Stabile løpesko</h1>
 <p class="ingress">${antall} modeller fra ${merker.length} merker, samlet på ett sted. For deg som overpronerer og vil ha støtte.</p>
@@ -878,14 +864,16 @@ ${bunn}
 `;
 }
 const SKJEMASTIL = `.sml label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); margin-top: 6px; }
-.sml select { width: 100%; min-height: 48px; margin-top: 3px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--bg); color: var(--ink); font: 600 16px Sora, sans-serif; padding: 0 8px; text-overflow: ellipsis; }
+.sml select { width: 100%; min-height: 48px; margin-top: 3px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--bg); color: var(--ink); font: 600 16px Sora, SoraReserve, sans-serif; padding: 0 8px; text-overflow: ellipsis; }
 .sml .kj { display: flex; gap: 8px; margin: 0 0 12px; }
-.sml button { min-height: 46px; padding: 0 18px; border-radius: 0; border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink); font: 600 16px Sora, sans-serif; cursor: pointer; }
+.sml button { min-height: 46px; padding: 0 18px; border-radius: 0; border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink); font: 600 16px Sora, SoraReserve, sans-serif; cursor: pointer; }
 .sml button[aria-pressed=true] { background: light-dark(#E7ECF8, #1E2A44); border: 2px solid light-dark(#1C44A8, #7FA2FF); color: light-dark(#1C44A8, #A9C1FF); }
 `;
-const SMTSTIL = `.smt { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--kort); border-radius: 0; margin: 14px 0; font-variant-numeric: tabular-nums; }
+// Plassen under velgeren holdes av til sammenligningen er tegnet, så listen under ikke hopper.
+const SMTSTIL = `#ut:empty { min-height: 100vh; }
+.smt { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--kort); border-radius: 0; margin: 14px 0; font-variant-numeric: tabular-nums; }
 .smt th, .smt td { text-align: left; vertical-align: top; padding: 2px 12px 11px; overflow-wrap: break-word; } .smt td { font-weight: 600; font-size: 16px; line-height: 1.4; }
-.smt thead th { font: 700 16.4px/1.15 var(--tall); padding: 14px 12px; } .smt thead small { display: block; font: 600 14px Sora, sans-serif; color: var(--soft); }
+.smt thead th { font: 700 16.4px/1.15 var(--tall); padding: 14px 12px; } .smt thead small { display: block; font: 600 14px Sora, SoraReserve, sans-serif; color: var(--soft); }
 .smt tbody th { padding: 9px 12px 0; font-weight: 600; font-size: 14px; color: var(--soft); border-top: 1px solid var(--linje); }
 .smt .tom { color: var(--soft); font-weight: 500; }
 .str { font-size: 17px; } .str b { font: 700 23.4px/1 var(--tall); }
@@ -918,7 +906,7 @@ function duellside(data, d) {
   const punkter = [...felles, ...KJ.flatMap((k, i) => kort[i].filter((x) => !felles.includes(x)).map((x) => `${storForbokstav(k)}: ${x}`))];
   const rad = KJ.map((k) => raderFor([a, b], k)), bareEn = ['Støtte', 'Underlag', 'Laget for'];
   const celle = (v) => `<td${v === MANGLER ? ' class="tom"' : ''}>${esc(v)}</td>`;
-  const tabell = (r) => `<table class="smt"><thead><tr>${[a, b].map((s) => `<th scope="col"><small>${esc(s.navn)}</small><a href="/guide/storrelse/${s.id}/">${esc(s.modell)}</a></th>`).join('')}</tr></thead><tbody>${r.map(([n, ...v]) => `<tr><th colspan="2" scope="rowgroup">${n}</th></tr><tr>${v.map(celle).join('')}</tr>`).join('')}</tbody></table>`;
+  const tabell = (r) => `<table class="smt"><thead><tr>${[a, b].map((s) => `<th scope="col"><small>${esc(s.navn)}</small><a href="/guide/storrelse/${s.id}/">${esc(s.modell)}</a></th>`).join('')}</tr></thead>${r.map(([n, ...v]) => `<tbody><tr><th colspan="2" scope="rowgroup">${n}</th></tr><tr>${v.map(celle).join('')}</tr></tbody>`).join('')}</table>`;
   const ulik = KJ.some((k) => a[k].vekt && b[k].vekt && !vektLik(a, b, a[k], b[k]));
   // Hoka har endret EU-størrelsene på noen damemodeller, og rådet er ulikt for nye og gamle kunder. Da viser vi rådet, ikke et tall.
   const endret = [a, b].filter((s) => s.dame.raad === HOKADAME);
@@ -932,9 +920,8 @@ function duellside(data, d) {
   const anslag = omregning.some((x) => x.includes('ca. '));
   const tittel = `${na} eller ${nb}?`;
   const beskrivelse = `${d.ingress} Se størrelse, bredde, vekt og dropp side om side.`;
-  const faq = [[`Hva er forskjellen på ${na} og ${nb}?`, punkter.join(' ')], [`Når bør du velge ${na}?`, d.velgA], [`Når bør du velge ${nb}?`, d.velgB]];
   const sti = `sammenlign/${duellsti(d)}`;
-  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti, faq, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Sammenlign løpesko', `${ADRESSE}/guide/sammenlign/`], [`${ka} mot ${kb}`, `${ADRESSE}/guide/${sti}`]] })}
+  return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti, brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Sammenlign løpesko', `${ADRESSE}/guide/sammenlign/`], [`${ka} mot ${kb}`, `${ADRESSE}/guide/${sti}`]] })}
 <style>
 ${SMTSTIL}</style>
 <main class="inn">
@@ -1046,8 +1033,8 @@ function vis() {
   ut.innerHTML = (kort.length ? '<h2>Kort fortalt</h2><ul>' + kort.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
     + '<h2>Størrelsen din</h2>' + (regnes ? '<div class="sml"><label><span id="strlbl"></span><select id="str"></select></label></div><p class="str" id="strsvar" aria-live="polite"></p>' : '<p>Vi regner ikke om størrelsen mellom disse, fordi ' + 'vi mangler ' + (kjonn === 'dame' ? 'dametabellen' : 'tabellen') + ' fra ' + esc(sko.filter((s) => !kanRegnes(s, s, kjonn)).map((s) => s.navn).filter((n, i, l) => l.indexOf(n) === i).join(' og ')) + '. Se rådet fra merket under. <a href="/">Finn størrelsen din fra en annen sko eller fotmål</a></p>')
     + skoopsko(sko, kjonn, location.hostname === 'localhost') + saalehoyder(sko, kjonn)
-    + '<h2>Side om side</h2>' + (c ? '<p class="sveip">Dra tabellen sidelengs for å se alle tre.</p><div class="smrull" tabindex="0" role="region" aria-label="Tabell med tre sko">' : '') + '<table class="smt' + (c ? ' tre' : '') + '"><thead><tr>' + sko.map((s) => '<th scope="col"><small>' + esc(s.navn) + '</small><a href="/guide/storrelse/' + s.id + '/">' + esc(s.modell) + '</a></th>').join('') + '</tr></thead><tbody>'
-    + rad.map(([n, ...v]) => '<tr><th colspan="' + sko.length + '" scope="rowgroup">' + n + '</th></tr><tr>' + v.map(celle).join('') + '</tr>').join('') + '</tbody></table>'
+    + '<h2>Side om side</h2>' + (c ? '<p class="sveip">Dra tabellen sidelengs for å se alle tre.</p><div class="smrull" tabindex="0" role="region" aria-label="Tabell med tre sko">' : '') + '<table class="smt' + (c ? ' tre' : '') + '"><thead><tr>' + sko.map((s) => '<th scope="col"><small>' + esc(s.navn) + '</small><a href="/guide/storrelse/' + s.id + '/">' + esc(s.modell) + '</a></th>').join('') + '</tr></thead>'
+    + rad.map(([n, ...v]) => '<tbody><tr><th colspan="' + sko.length + '" scope="rowgroup">' + n + '</th></tr><tr>' + v.map(celle).join('') + '</tr></tbody>').join('') + '</table>'
     + '<p class="kildelinje">' + note + ' Trykk på modellnavnet for kilder og detaljer.</p><div class="sml"><button type="button" id="del">Del sammenligningen</button></div>';
   tegnSkoopsko(ut).then(() => tegnSmaa(ut)); huskApen(ut);
   $('del').addEventListener('click', async () => {
@@ -1098,11 +1085,11 @@ ${SKJEMASTIL}.finn .valgene { display: grid; grid-template-columns: 1fr 1fr; gap
 .topplinje p { margin: 0; font: 700 18.7px/1.1 var(--tall); }
 .skoliste { list-style: none; margin: 8px 0 0; padding: 0; background: var(--kort); border-radius: 0; }
 .skoliste li { margin: 0; display: flex; align-items: center; } .skoliste a { flex: 1; min-width: 0; }
-.vs { flex: none; min-height: 44px; margin-right: 10px; padding: 0 12px; border: 1.5px solid var(--linje); border-radius: 0; background: none; color: var(--ink); font: 600 14px Sora, sans-serif; cursor: pointer; }
+.vs { flex: none; min-height: 44px; margin-right: 10px; padding: 0 12px; border: 1.5px solid var(--linje); border-radius: 0; background: none; color: var(--ink); font: 600 14px Sora, SoraReserve, sans-serif; cursor: pointer; }
 .vs[aria-pressed=true] { background: light-dark(#1C44A8, #7FA2FF); border-color: transparent; color: light-dark(#fff, #0E1730); }
 #vslinje { position: sticky; bottom: 10px; z-index: 5; margin-top: 12px; padding: 12px; border-radius: 0; background: var(--kort); border: 1.5px solid light-dark(#1C44A8, #7FA2FF); }
 #vslinje[hidden], #vslinje [hidden] { display: none !important; }
-#vsvalg { display: flex; gap: 6px; } #vsvalg button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 4px; border: 0; border-radius: 0; background: var(--bg); color: var(--ink); font: 600 13px/1.25 Sora, sans-serif; text-align: left; cursor: pointer; } #vsvalg button { padding: 6px 8px; } #vsvalg span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+#vsvalg { display: flex; gap: 6px; } #vsvalg button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 4px; border: 0; border-radius: 0; background: var(--bg); color: var(--ink); font: 600 13px/1.25 Sora, SoraReserve, sans-serif; text-align: left; cursor: pointer; } #vsvalg button { padding: 6px 8px; } #vsvalg span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 #vsga { display: block; margin-top: 8px; padding: 13px; border-radius: 0; background: light-dark(#1C44A8, #7FA2FF); color: light-dark(#fff, #0E1730); font-weight: 700; text-align: center; text-decoration: none; }
 #vshint { margin: 8px 0 0; font-size: 15px; color: var(--soft); text-align: center; }
 .skoliste li + li { border-top: 1px solid var(--linje); }
@@ -1281,12 +1268,18 @@ const inn = linjer.findIndex((l) => l.includes('</urlset>'));
 const nye = ['', ...GUIDER.map((m) => `${slug(m)}/`), ...[...sett].sort()].map((s) => `  <url><loc>${ADRESSE}/guide/storrelse/${s}</loc></url>`);
 linjer.splice(inn, 0, ...['', ...PAR.map(parsti)].map((s) => `  <url><loc>${ADRESSE}/guide/omregning/${s}</loc></url>`), ...DUELLER.map((d) => `  <url><loc>${ADRESSE}/guide/sammenlign/${duellsti(d)}</loc></url>`), ...nye);
 // lastmod er datoen som står synlig på siden («Oppdatert»). Sider uten dato får ingen lastmod, så nattjobben aldri later som noe er nytt.
+// Sider uten synlig dato får datoen fra sideloggen, som bare flyttes når innholdet endres.
+const loggsti = new URL('guide/sidelogg.json', ROT), logg = JSON.parse(await readFile(loggsti, 'utf8').catch(() => '{}')), nylogg = {};
+const idag = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Oslo' }), bareMal = process.argv.includes('--bare-mal');
 const medDato = await Promise.all(linjer.map(async (l) => {
   const sti = l.match(/<loc>https:\/\/skooper\.no\/(.*?)<\/loc>/)?.[1];
   if (sti === undefined) return l;
-  const dato = (await readFile(new URL(`${sti}index.html`, ROT), 'utf8')).match(/Oppdatert <time datetime="(\d{4}-\d\d-\d\d)"/)?.[1];
+  const html = await readFile(new URL(`${sti}index.html`, ROT), 'utf8'), synlig = html.match(/Oppdatert <time datetime="(\d{4}-\d\d-\d\d)"/)?.[1];
+  nylogg[sti] = sisteEndring(logg[sti], html, idag, { bareMal });
+  const dato = synlig ?? nylogg[sti][1];
   return l.replace(/<lastmod>.*?<\/lastmod>/, '').replace('</loc>', `</loc>${dato ? `<lastmod>${dato}</lastmod>` : ''}`);
 }));
 await writeFile(new URL('sitemap.xml', ROT), medDato.join('\n'));
+await writeFile(loggsti, `{\n${Object.keys(nylogg).sort().map((k) => `${JSON.stringify(k)}:${JSON.stringify(nylogg[k])}`).join(',\n')}\n}\n`);
 console.log(`Modellsider: ${sett.size} modeller til guide/storrelse/<merke>/<modell>/`);
 console.log(`Størrelsesguider: ${GUIDER.length} merker til guide/storrelse/`);

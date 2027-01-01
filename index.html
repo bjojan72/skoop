@@ -9,13 +9,12 @@
 <link rel="canonical" href="https://skooper.no/">
 <title>Skoop – løpesko som passer foten din</title>
 <meta name="description" content="Fortell hvilken løpesko du har og hvordan den passer. Skoop regner ut riktig størrelse og bredde i andre merker.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="/skrift/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/skrift/sora.css">
 <style>
 :root{color-scheme:light dark;--blaa:light-dark(#1C44A8,#132A6B);--mork:#315CC6;--natt:#0B1020;--bg:light-dark(#fff,#0A1130);--ink:light-dark(#0B1020,#F1F3F8);--soft:light-dark(#4B5670,#B9C4E4);--flate:light-dark(#EDF1FB,#2B3D7C);--lenke:light-dark(#1C44A8,#A9C1FF)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font:400 16px/1.55 Sora,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+body{margin:0;font:400 16px/1.55 Sora, SoraReserve, system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
 .w{max-width:1160px;margin:0 auto;padding:0 20px}
 a{color:inherit;text-underline-offset:4px}button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -57,7 +56,7 @@ background:linear-gradient(105deg,transparent 43%,#ffffff59 47%,#fffffff2 50%,#f
 .svar ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
 .du{display:block;color:#1C44A8;font-size:27px;font-weight:700;letter-spacing:-.05em;line-height:1.1;white-space:nowrap}.du small{font-size:.5em;margin-left:2px;letter-spacing:0}.svar li{font-size:13px;line-height:1.3}
 .svar .en{font-size:52px;margin:6px 0 2px}.svar .hvor{font-size:17px;font-weight:600;margin:0}.svar .raadet{font-size:15.5px;line-height:1.45}.svar a{color:#1C44A8}
-.svar p{font-size:14px;margin:10px 0 0}.svar .tekstknapp{margin-top:4px}
+.svar.venter{min-height:278px}.svar p{font-size:14px;margin:10px 0 0}.svar .tekstknapp{margin-top:4px}
 .ga{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;background:#0B1020;color:#fff;border:0;border-radius:20px;min-height:62px;padding:0 20px;font-size:17px;font-weight:600;cursor:pointer;text-align:left}.ga:hover{background:#fff;color:#0B1020}.ga small{display:block;font-size:14px;font-weight:400;line-height:1.35}.ga span{padding:10px 0;line-height:1.3}.ga.klar svg{transform:rotate(-90deg)}
 .sikrere{--flate:#315CC6;--ink:#fff;--soft:#DCE5FB;--lenke:#fff;--bg:#315CC6;margin-top:10px;color:#fff}.sikrere summary{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 20px;border-radius:20px;background:var(--mork);font-size:17px;font-weight:600;cursor:pointer;list-style:none}.sikrere summary::-webkit-details-marker{display:none}.sikrere summary::after{content:"+";font-size:27px;font-weight:500;line-height:1}.sikrere[open] summary::after{content:"–"}.sikrere .felter{padding:22px 0 8px}.sikrere .ord button[aria-pressed=true]{color:#0B1020}
 .felter{display:grid;gap:22px 48px}.felter label,.lbl{display:block;font-weight:600;font-size:16px;margin:0}
@@ -121,15 +120,36 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
     <h1>Slutt å bomme på størrelsen</h1>
     <p class="under">Finn løpesko som passer foten din.</p>
     <form onsubmit="return false">
-      <p class="sp" id="p-modus-lbl">Hva vil du starte med?</p><div class="valg modus" id="p-modus" role="group" aria-labelledby="p-modus-lbl"></div>
-      <div id="s-sko"><div class="to"><button type="button" class="felt" id="p-merke"><small>Skoen du har</small><b></b></button><button type="button" class="felt" id="p-str"><small>Størrelse</small><b></b></button></div>
-      <div id="p-passfelt" hidden><p class="sp" id="p-pass-lbl">Hvordan passer den?</p><div class="valg" id="p-pass" role="group" aria-labelledby="p-pass-lbl"></div></div></div>
+      <p class="sp" id="p-modus-lbl">Hva vil du starte med?</p><div class="valg modus" id="p-modus" role="group" aria-labelledby="p-modus-lbl"><button type="button" data-v="sko" aria-pressed="true">Skoen min</button><button type="button" data-v="fot" aria-pressed="false">Fotmål</button><button type="button" data-v="str" aria-pressed="false">Størrelse</button></div>
+      <div id="s-sko"><div class="to"><button type="button" class="felt tom" id="p-merke"><small>Skoen du har</small><b>Velg sko</b></button><button type="button" class="felt" id="p-str" disabled><small>Størrelse</small><b>Velg</b></button></div>
+      <div id="p-passfelt" hidden><p class="sp" id="p-pass-lbl">Hvordan passer den?</p><div class="valg" id="p-pass" role="group" aria-labelledby="p-pass-lbl"><button type="button" data-v="liten" aria-pressed="false">Litt liten</button><button type="button" data-v="passe" aria-pressed="true">Akkurat</button><button type="button" data-v="stor" aria-pressed="false">Litt stor</button></div></div></div>
       <div id="s-fot" hidden><div class="fire"><label>Fotlengde i cm<input id="p-fotcm" type="text" inputmode="decimal" autocomplete="off" placeholder="Som 27,1"></label><label>Dame eller herre<select id="p-kjonn2"></select></label></div></div>
       <div id="s-str" hidden><div class="fire"><label>Størrelsen du bruker<select id="p-dstr"></select></label><label>Dame eller herre<select id="p-kjonn3"></select></label></div></div>
-      <p class="sp" id="p-mal-lbl">Hvilken sko vurderer du?</p><button type="button" class="felt" id="p-mal" aria-describedby="p-mal-lbl"><small></small><b></b></button>
+      <p class="sp" id="p-mal-lbl">Hvilken sko vurderer du?</p><button type="button" class="felt" id="p-mal" aria-describedby="p-mal-lbl"><small>Valgfritt</small><b>Velg sko</b></button>
     </form>
-    <div id="p-svar" aria-live="polite"></div>
-    <button type="button" class="ga" id="p-ga"><span></span><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4v14M5 12l6 6 6-6"/></svg></button>
+    <div id="p-svar" aria-live="polite"><div class="svar"><h2>Eksempel: passer Hoka 44 2/3 deg, prøv disse først</h2><ul><li><b class="du">44,5</b>Nike</li><li><b class="du">44 <small>2/3</small></b>Hoka</li><li><b class="du">44 <small>2/3</small></b>Adidas</li><li><b class="du">44</b>Salomon</li><li><b class="du">44,5</b>Asics, ca.</li><li><b class="du">44,5</b>Brooks, ca.</li><li><b class="du">44,5</b>Saucony, ca.</li><li><b class="du">44,5</b>New Balance, ca.</li></ul>
+    <button type="button" class="tekstknapp">Vis alle 22 merkene vi kan regne om til</button>
+    <p>Skoen tilsvarer en fot på omtrent 27,7 cm. Ca. betyr anslag, fordi ikke alle merker oppgir fotlengde selv.</p></div></div>
+    <button type="button" class="ga" id="p-ga"><span>Start med skoen din</span><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4v14M5 12l6 6 6-6"/></svg></button>
+    <script>
+    // Kjøres før siden tegnes første gang. HTML-en over er startvisningen for en ny løper. Har løperen lagret noe,
+    // settes riktige felter fram med en gang, så siden ikke hopper når resten av koden er lastet. Svaret regnes ut etterpå.
+    (() => {
+      let v; try { v = JSON.parse(localStorage.getItem('skoop:valg')); } catch {}
+      if (!v) return;
+      const $ = (id) => document.getElementById(id), tekst = (id, t) => { $(id).querySelector('b').textContent = t; };
+      const modus = v.fotCm ? 'fot' : v.minSko ? 'sko' : v.str?.length === 1 ? 'str' : '';
+      if (v.malSko?.merke) { $('p-mal').querySelector('small').textContent = 'Skoen du vurderer'; tekst('p-mal', `${v.malSko.merke} ${v.malSko.modell || ''}`); }
+      if (!modus && !v.malSko) return;
+      if (modus) {
+        for (const m of ['sko', 'fot', 'str']) { $(`s-${m}`).hidden = m !== modus; $('p-modus').querySelector(`[data-v=${m}]`).setAttribute('aria-pressed', m === modus); }
+        if (modus === 'sko') { $('p-passfelt').hidden = false; $('p-merke').className = 'felt'; tekst('p-merke', v.minSko.merke === 'annet' ? 'Et annet merke' : `${v.minSko.merke} ${v.minSko.modell || ''}`); }
+        if (modus === 'fot') $('p-fotcm').value = String(v.fotCm).replace('.', ',');
+        $('p-ga').querySelector('span').textContent = 'Se modellene i din størrelse';
+      }
+      $('p-svar').innerHTML = '<div class="svar venter"><h2>Regner ut størrelsen din …</h2></div>';
+    })();
+    </script>
     <details class="sikrere" id="sikrere" hidden><summary>Finjuster etter fot og løping</summary>
   <div class="felter">
     <div id="p-fotform-felt" hidden><p class="lbl" id="p-form-lbl">Har du noe av dette?</p><div class="ord" id="p-fotform" role="group" aria-labelledby="p-form-lbl"></div><p class="liten"><a href="guide/mal-foten/">Slik måler du foten</a></p></div>
@@ -146,7 +166,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
 <dialog id="d-sko" aria-labelledby="d-sko-t"><div class="ark"><div class="ho"><h2 id="d-sko-t">Hvilken sko har du?</h2><button type="button" class="lukk">Lukk</button></div><button type="button" class="tekstknapp tilbake" id="p-tilbake" hidden>Alle merker</button><input id="p-sok" type="search" placeholder="Skriv for eksempel Pegasus" aria-label="Søk etter skoen din" autocomplete="off"><div class="rull" id="p-treff"></div></div></dialog>
 <dialog id="d-str" aria-labelledby="d-str-t"><div class="ark"><div class="ho"><h2 id="d-str-t">Størrelsen på lappen</h2><button type="button" class="lukk">Lukk</button></div><div class="valg" id="p-kjonn" role="group" aria-label="Dame eller herre"></div><div class="rull"><div class="net str" id="p-strl"></div></div></div></dialog>
 
-<section class="w jeg"><div><h2>Hvorfor jeg startet Skoop</h2><p>Jeg begynte å løpe først i godt voksen alder. Mine første løpesko satt som et skudd. Så begynte feilkjøpene: numne føtter, blå tå og gnagsår.</p><p>Det var ikke skoene det var noe galt med. De passet bare ikke føttene mine. Derfor startet jeg Skoop.</p><p><b>Grunnleggeren av Skoop</b></p><p><a href="om/#historien">Les hele historien</a></p></div><img class="tegnet" src="grafikk/skoop-to-fotter.webp" width="1100" height="880" loading="lazy" alt="To føtter sett ovenfra, med to ulike løpesko: en grønn på den venstre og en korallrød på den høyre"></section>
+<section class="w jeg"><div><h2>Hvorfor jeg startet Skoop</h2><p>Jeg begynte å løpe først i godt voksen alder. Mine første løpesko satt som et skudd. Så begynte feilkjøpene: numne føtter, blå tå og gnagsår.</p><p>Det var ikke skoene det var noe galt med. De passet bare ikke føttene mine. Derfor startet jeg Skoop.</p><p><b>Grunnleggeren av Skoop</b></p><p><a href="om/#historien">Les hele historien</a></p></div><img class="tegnet" src="grafikk/skoop-to-fotter.webp" srcset="grafikk/skoop-to-fotter-500.webp 500w, grafikk/skoop-to-fotter-750.webp 750w, grafikk/skoop-to-fotter.webp 1100w" sizes="(min-width:1160px) 660px, (min-width:820px) 60vw, calc(100vw - 40px)" width="1100" height="880" loading="lazy" alt="To føtter sett ovenfra, med to ulike løpesko: en grønn på den venstre og en korallrød på den høyre"></section>
 
 <section class="w liste"><h2>Lette sko for asfalt</h2>
   <div id="tab"></div>

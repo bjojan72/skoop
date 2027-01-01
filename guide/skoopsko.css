@@ -9,7 +9,7 @@
 .skoopsko canvas, .skoopsko svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .skoopsko svg path { fill: none; stroke: #132A6B; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 .skoopsko svg .sikte { stroke-width: 5; stroke-dasharray: 4 15; }
-.skoopsko svg text { font: 700 68px Sora, sans-serif; letter-spacing: -.03em; fill: #132A6B; }
+.skoopsko svg text { font: 700 68px Sora, SoraReserve, sans-serif; letter-spacing: -.03em; fill: #132A6B; }
 /* Lys kant rundt piler og tall, så de synes på alle skofarger og på den mørke yttersålen. */
 .skoopsko svg g { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px #fff); }
 .skoopsko svg text { stroke: #fff; stroke-width: 14; stroke-linejoin: round; paint-order: stroke; }

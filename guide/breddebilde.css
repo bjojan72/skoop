@@ -5,7 +5,7 @@
 .breddebilde .stor { fill: #56967E; }
 .breddebilde .liten44 { fill: #fff; stroke: #132A6B; stroke-width: 1.2; }
 .breddebilde .maal { fill: none; stroke: #132A6B; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.breddebilde text { font: 700 15px Sora, sans-serif; text-anchor: middle; fill: #132A6B; }
+.breddebilde text { font: 700 15px Sora, SoraReserve, sans-serif; text-anchor: middle; fill: #132A6B; }
 .breddebilde .str { font-size: 24px; letter-spacing: -.03em; }
 .breddebilde b, .breddebilde span { display: block; }
 .breddebilde b { font-size: 17px; line-height: 1.3; }

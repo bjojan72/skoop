@@ -34,7 +34,7 @@ main.modell .kalk output b { display: block; font-size: 38px; letter-spacing: -.
   list-style: none;
 }
 .mapne summary::-webkit-details-marker { display: none; }
-.mapne summary::after { content: "+"; font: 500 26px/1 Sora, sans-serif; }
+.mapne summary::after { content: "+"; font: 500 26px/1 Sora, SoraReserve, sans-serif; }
 .mapne[open] summary::after { content: "\2212"; }
 
 @media (min-width: 900px) {

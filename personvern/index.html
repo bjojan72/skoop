@@ -6,9 +6,8 @@
 <title>Personvern · Skoop</title>
 <meta name="description" content="Hva Skoop lagrer og ikke lagrer: du trenger ingen konto, valgene dine blir i nettleseren din, og vi teller bare antall besøk.">
 <link rel="canonical" href="https://skooper.no/personvern/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="/skrift/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/skrift/sora.css">
 <style>
   :root {
     color-scheme: light dark;
@@ -16,10 +15,10 @@
     --bg: light-dark(#FFFFFF, #141517); --kort: light-dark(#F4F3F0, #1F2124);
     --ink: light-dark(#17181A, #F2F1EE); --soft: light-dark(#5A5D61, #A9ACB1);
     --linje: light-dark(#C9CBCE, #3A3D41);
-    --tall: Sora, system-ui, sans-serif;
+    --tall: Sora, SoraReserve, system-ui, sans-serif;
   }
   * { box-sizing: border-box; min-width: 0; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Sora, system-ui, sans-serif; overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Sora, SoraReserve, system-ui, sans-serif; overflow-x: clip; }
   a { color: inherit; }
   .bane { background: var(--bane); color: #fff; position: relative; overflow: hidden; }
   .bane svg.linjer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -57,7 +56,7 @@
   .varsel form { display: grid; gap: 12px; }
   .varsel label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; color: var(--soft); }
   .felt2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .varsel select, .varsel input[type=number], .varsel input[type=email] { font: 500 17px/1.2 Sora, sans-serif; color: var(--ink); background: var(--bg);
+  .varsel select, .varsel input[type=number], .varsel input[type=email] { font: 500 17px/1.2 Sora, SoraReserve, sans-serif; color: var(--ink); background: var(--bg);
     border: 1.5px solid var(--linje); border-radius: 0; padding: 10px; min-height: 46px; width: 100%; }
   .varsel .kr { display: flex; align-items: center; gap: 6px; color: var(--ink); }
   .varsel .hel { display: flex; align-items: center; gap: 8px; color: var(--ink); }
@@ -69,7 +68,7 @@
   footer { color: var(--soft); font-size: 13px; padding: 4px 2px 40px; max-width: 70ch; }
   .tellevalg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .tellevalg[hidden] { display: none; }
-  #telleknapp { min-height: 48px; padding: 0 20px; border: 0; border-radius: 16px; background: #1C44A8; color: #fff; font: 600 16px/1.2 Sora, system-ui, sans-serif; cursor: pointer; }
+  #telleknapp { min-height: 48px; padding: 0 20px; border: 0; border-radius: 16px; background: #1C44A8; color: #fff; font: 600 16px/1.2 Sora, SoraReserve, system-ui, sans-serif; cursor: pointer; }
 </style>
 <script src="/popup.js"></script>
 <link rel="stylesheet" href="/topp.css">
@@ -109,7 +108,7 @@
     <h2>Hvem som er ansvarlig</h2>
     <p>Skoop drives av Jan Rune Bjørkeng, Norge, som er behandlingsansvarlig for opplysningene som er nevnt her. Kontakt: <a href="mailto:hei@skooper.no">hei@skooper.no</a>.</p>
     <h2>Teknisk drift</h2>
-    <p>Nettstedet ligger hos GitHub Pages, og skriftene hentes fra Google Fonts. Begge mottar IP-adressen din når siden lastes, slik alle nettsteder gjør. Vi har ikke tilgang til disse loggene og bruker dem ikke.</p>
+    <p>Nettstedet ligger hos GitHub Pages, som mottar IP-adressen din når siden lastes, slik alle nettsteder gjør. Vi har ikke tilgang til disse loggene og bruker dem ikke.</p>
     <h2 id="telling">Telling av besøk</h2>
     <p>Vi teller besøk for å se hvilke sider som er til nytte, og hvor mange som bruker Skoop. Grunnlaget er vår berettigede interesse i å vite det.</p>
     <p><b>Hva vi sender.</b> Hvilken side du åpner, og hvilket nettsted du kom fra. Vi sender aldri skoen din, størrelsen din eller andre valg.</p>

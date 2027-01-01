@@ -174,7 +174,7 @@ ${topp(demo, '../../', `<h1>${esc(tittel)}</h1>
     </ul>
   </section>
   <section class="boks sitter" id="sitter" hidden></section>
-  <footer>Prisene er hentet ${datoTekst(dato)} og kan ha endret seg. Lenkene kan være affiliatelenker. Kjøper du noe, kan Skoop få en liten provisjon. Det koster deg ingenting og påvirker aldri rekkefølgen.<div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
+  <footer>Prisene er hentet ${datoTekst(dato)} og kan ha endret seg. Lenkene kan være affiliatelenker. Kjøper du noe, kan Skoop få en liten provisjon. Det koster deg ingenting og påvirker aldri rekkefølgen.<div style="margin-top:.6em">© 2026 Skoop · skooper.no</div></footer>
 </main>
 </body>
 </html>
@@ -317,9 +317,8 @@ function topp(demo, rot, innhold) {
 </header>`;
 }
 
-const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
+const STIL = `<link rel="preload" href="/skrift/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/skrift/sora.css">
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
 <meta name="theme-color" content="#132A6B" media="(prefers-color-scheme: dark)">
@@ -332,10 +331,10 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
     --bg: light-dark(#FFFFFF, #141517); --kort: light-dark(#F4F3F0, #1F2124);
     --ink: light-dark(#17181A, #F2F1EE); --soft: light-dark(#5A5D61, #A9ACB1);
     --linje: light-dark(#C9CBCE, #3A3D41);
-    --tall: Sora, system-ui, sans-serif;
+    --tall: Sora, SoraReserve, system-ui, sans-serif;
   }
   * { box-sizing: border-box; min-width: 0; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Sora, system-ui, sans-serif; overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Sora, SoraReserve, system-ui, sans-serif; overflow-x: clip; }
   a { color: inherit; }
   .bane { background: var(--bane); color: #fff; position: relative; overflow: hidden; }
   .bane svg.linjer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -343,7 +342,7 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .topplinje { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .logo { font: 700 18.7px/1 var(--tall); text-decoration: none; }
   .sorter { display: flex; align-items: center; gap: 10px; font-weight: 600; margin: 0 0 14px; }
-  .sorter select { flex: 1; max-width: 280px; min-height: 48px; padding: 0 12px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--kort); color: var(--ink); font: 500 16px Sora, system-ui, sans-serif; }
+  .sorter select { flex: 1; max-width: 280px; min-height: 48px; padding: 0 12px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--kort); color: var(--ink); font: 500 16px Sora, SoraReserve, system-ui, sans-serif; }
   .fra small { display: block; text-align: right; color: light-dark(#1C44A8, #7FA2FF); font-weight: 600; font-size: 14px; }
   #flat .fra { text-align: right; flex: none; }
   .lenker { display: flex; gap: 12px; align-items: center; font-weight: 600; font-size: 14px; }
@@ -372,7 +371,7 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .din p { margin: 0; }
   .din-etikett { font-weight: 600; color: light-dark(#1C44A8, #A9C1FF); }
   .din-linje { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 6px 0 14px; }
-  .din-str { font: 700 40.6px/1 var(--tall); white-space: nowrap; } .din-str small { font: 600 18px/1 Sora, sans-serif; color: var(--soft); }
+  .din-str { font: 700 40.6px/1 var(--tall); white-space: nowrap; } .din-str small { font: 600 18px/1 Sora, SoraReserve, sans-serif; color: var(--soft); }
   .din-pris { text-align: right; } .din-pris b { display: block; font: 700 21.8px/1.1 var(--tall); } .din-pris small { color: var(--soft); font-size: 14px; }
   .din-knapp { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 0; background: #1C44A8; color: #fff; font: 700 17.2px/1 var(--tall); text-decoration: none; }
   .din-knapp.lys { background: var(--kort); color: var(--ink); border: 1.5px solid light-dark(#1C44A8, #7FA2FF); font-size: 19px; min-height: 48px; }
@@ -381,16 +380,16 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .din-etikett + .din-liten { margin: 4px 0 12px !important; }
   .sitter h2 { margin: 0 0 4px; } .sitter p { margin: 0 0 12px; color: var(--soft); font-size: 15px; }
   .sitter label { display: block; font-weight: 600; margin: 0 0 6px; }
-  .sitter select { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 0; border: 1.5px solid var(--linje); background: var(--bg); color: var(--ink); font: 600 17px Sora, sans-serif; margin-bottom: 14px; }
+  .sitter select { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 0; border: 1.5px solid var(--linje); background: var(--bg); color: var(--ink); font: 600 17px Sora, SoraReserve, sans-serif; margin-bottom: 14px; }
   .sitter-valg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .sitter-valg button, .sitter-apne { min-height: 48px; border-radius: 0; border: 1.5px solid var(--linje); background: var(--bg); color: var(--ink); font: 600 16px Sora, sans-serif; cursor: pointer; }
+  .sitter-valg button, .sitter-apne { min-height: 48px; border-radius: 0; border: 1.5px solid var(--linje); background: var(--bg); color: var(--ink); font: 600 16px Sora, SoraReserve, sans-serif; cursor: pointer; }
   .sitter-apne { width: 100%; }
   .sitter-valg button[aria-pressed="true"] { border-color: light-dark(#1C44A8, #7FA2FF); background: light-dark(#E7ECF8, #1E2A44); color: light-dark(#1C44A8, #A9C1FF); }
   .sitter-valg button:disabled { opacity: .45; cursor: default; }
   .sitter .takk { margin: 12px 0 0; color: light-dark(#1C44A8, #A9C1FF); font-weight: 600; }
   .sitter .fjern { background: none; border: 0; padding: 0; color: var(--soft); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
   tr.din-rad td { background: light-dark(#E7ECF8, #1E2A44); }
-  .din-merke { display: block; margin-top: 4px; font: 600 11px/1 Sora, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: light-dark(#1C44A8, #A9C1FF); }
+  .din-merke { display: block; margin-top: 4px; font: 600 11px/1 Sora, SoraReserve, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: light-dark(#1C44A8, #A9C1FF); }
   tr[id^="str-"] { scroll-margin-top: 108px; }
   .tag { font-size: 12px; font-weight: 600; color: var(--bane); }
   .til { display: inline-block; white-space: nowrap; background: var(--ink); color: var(--kort); text-decoration: none;
@@ -408,7 +407,7 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .varsel form { display: grid; gap: 12px; }
   .varsel label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; color: var(--soft); }
   .felt2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .varsel select, .varsel input[type=number], .varsel input[type=email] { font: 500 17px/1.2 Sora, sans-serif; color: var(--ink); background: var(--bg);
+  .varsel select, .varsel input[type=number], .varsel input[type=email] { font: 500 17px/1.2 Sora, SoraReserve, sans-serif; color: var(--ink); background: var(--bg);
     border: 1.5px solid var(--linje); border-radius: 0; padding: 10px; min-height: 46px; width: 100%; }
   .varsel .kr { display: flex; align-items: center; gap: 6px; color: var(--ink); }
   .varsel .hel { display: flex; align-items: center; gap: 8px; color: var(--ink); }

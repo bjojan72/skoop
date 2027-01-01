@@ -6,9 +6,8 @@
 <link rel="canonical" href="https://skooper.no/guide/omregning/">
 <title>Løpesko: størrelsen din fra merke til merke · Skoop</title>
 <meta name="description" content="Fra Adidas til Hoka, fra Nike til Salomon. Se hvilken størrelse du skal ha når du bytter merke, med 28 ferdige omregninger.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="/skrift/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/skrift/sora.css">
 <link rel="stylesheet" href="/guide/guide.css">
 <style>
 .valg { background: var(--kort); border: 1.5px solid var(--linje); border-radius: 0; margin: 0 0 8px; padding: 0 14px; }
@@ -34,7 +33,7 @@
 .tabell.tett th, .tabell.tett td { padding: 9px 8px; }
 .tabell.tett td:first-child { white-space: normal; }
 .tabell.tett td { font-size: 16px; }
-.spes { width: auto; min-width: min(100%, 340px); } .spes th[scope=row] { font-size: 16px; } .tabell.spes td, .tabell.spes td:first-child { font: 600 17px Sora, sans-serif; white-space: normal; vertical-align: top; } .spes small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); white-space: nowrap; }
+.spes { width: auto; min-width: min(100%, 340px); } .spes th[scope=row] { font-size: 16px; } .tabell.spes td, .tabell.spes td:first-child { font: 600 17px Sora, SoraReserve, sans-serif; white-space: normal; vertical-align: top; } .spes small { display: block; font-weight: 500; font-size: 14px; color: var(--soft); white-space: nowrap; }
 .merkelapper { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; padding: 0; list-style: none; }
 .merkelapper li { padding: 7px 12px; border-radius: 0; background: var(--kort); border: 1.5px solid var(--linje); font-weight: 600; font-size: 15px; }
 .raad { border-left: 4px solid light-dark(#1C44A8, #7FA2FF); background: light-dark(#E7ECF8, #1E2A44); padding: 14px 16px; border-radius: 0; margin: 12px 0; }
@@ -44,8 +43,8 @@
 .kalk { background: var(--kort); border: 1.5px solid var(--linje); border-radius: 0; padding: 16px; margin: 12px 0 22px; }
 .kalk .felt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .kalk label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); }
-.kalk select { width: 100%; min-height: 48px; margin-top: 4px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--bg, #fff); color: var(--ink); font: 600 17px Sora, sans-serif; padding: 0 10px; }
-.kalk .hel { grid-column: 1 / -1; } .kalk .gruppe { margin: 0; font: 700 18px/1.3 Sora, sans-serif; } .kalk label + .gruppe { margin-top: 10px; }
+.kalk select { width: 100%; min-height: 48px; margin-top: 4px; border: 1.5px solid var(--linje); border-radius: 0; background: var(--bg, #fff); color: var(--ink); font: 600 17px Sora, SoraReserve, sans-serif; padding: 0 10px; }
+.kalk .hel { grid-column: 1 / -1; } .kalk .gruppe { margin: 0; font: 700 18px/1.3 Sora, SoraReserve, sans-serif; } .kalk label + .gruppe { margin-top: 10px; }
 .kalk output { display: block; margin-top: 14px; font-size: 17px; } .kalk output b { font: 700 23.4px/1 var(--tall); }
 </style>
 <script src="/popup.js"></script>
@@ -62,7 +61,7 @@
 <meta property="og:url" content="https://skooper.no/guide/omregning/">
 <meta property="og:image" content="https://skooper.no/delebilde.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Løpesko: størrelsen din fra merke til merke","description":"Fra Adidas til Hoka, fra Nike til Salomon. Se hvilken størrelse du skal ha når du bytter merke, med 28 ferdige omregninger.","inLanguage":"nb","mainEntityOfPage":"https://skooper.no/guide/omregning/","image":"https://skooper.no/delebilde.png","author":{"@type":"Organization","name":"Skoop"},"publisher":{"@type":"Organization","name":"Skoop","logo":{"@type":"ImageObject","url":"https://skooper.no/ikon-180.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skoop","item":"https://skooper.no/"},{"@type":"ListItem","position":2,"name":"Løpeguider","item":"https://skooper.no/guide/"},{"@type":"ListItem","position":3,"name":"Fra merke til merke","item":"https://skooper.no/guide/omregning/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Løpesko: størrelsen din fra merke til merke","description":"Fra Adidas til Hoka, fra Nike til Salomon. Se hvilken størrelse du skal ha når du bytter merke, med 28 ferdige omregninger.","inLanguage":"nb","mainEntityOfPage":"https://skooper.no/guide/omregning/","image":"https://skooper.no/delebilde.png","author":{"@type":"Organization","name":"Skoop","url":"https://skooper.no/om/"},"publisher":{"@type":"Organization","name":"Skoop","logo":{"@type":"ImageObject","url":"https://skooper.no/ikon-180.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skoop","item":"https://skooper.no/"},{"@type":"ListItem","position":2,"name":"Løpeguider","item":"https://skooper.no/guide/"},{"@type":"ListItem","position":3,"name":"Fra merke til merke","item":"https://skooper.no/guide/omregning/"}]}]</script>
 </head>
 <body>
 <div class="toppbar kompakt"><div class="inn">
@@ -97,7 +96,7 @@
 <ul class="merkevalg"><li><a href="/guide/omregning/nike-og-new-balance/" aria-label="New Balance og Nike">Nike</a></li><li><a href="/guide/omregning/hoka-og-new-balance/" aria-label="New Balance og Hoka">Hoka</a></li><li><a href="/guide/omregning/adidas-og-new-balance/" aria-label="New Balance og Adidas">Adidas</a></li><li><a href="/guide/omregning/salomon-og-new-balance/" aria-label="New Balance og Salomon">Salomon</a></li><li><a href="/guide/omregning/asics-og-new-balance/" aria-label="New Balance og Asics">Asics</a></li><li><a href="/guide/omregning/brooks-og-new-balance/" aria-label="New Balance og Brooks">Brooks</a></li><li><a href="/guide/omregning/saucony-og-new-balance/" aria-label="New Balance og Saucony">Saucony</a></li></ul>
 <p class="butikkrad"><b>Vi anbefaler alltid løpebutikken først.</b> Der får du prøve skoen, med hjelp av folk som kan faget. Har du allerede bestemt deg for å kjøpe på nett, hjelper Skoop deg å treffe på størrelsen. <a href="/om/#butikk">Les mer</a></p>
 <aside class="teaser stor skjul-innebygd"><div><h2>Finn størrelsen din</h2><p>Si hvilken sko du har i dag og hvordan den passer. Skoop regner om og viser størrelsen din i hvert merke.</p></div><div class="tk"><a class="tknapp" href="/">Finn størrelsen min</a><a class="tlenke" href="/">Finn størrelsen din</a></div></aside>
-<footer>Guidene er skrevet av Skoop og er generelle råd, ikke medisinske. Har du vondt når du løper, snakk med en fysioterapeut. <a href="/om/">Om Skoop</a> · <a href="/personvern/">Personvern</a><div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
+<footer>Guidene er skrevet av Skoop og er generelle råd, ikke medisinske. Har du vondt når du løper, snakk med en fysioterapeut. <a href="/om/">Om Skoop</a> · <a href="/personvern/">Personvern</a><div style="margin-top:.6em">© 2026 Skoop · skooper.no</div></footer>
 </main>
 </body>
 </html>

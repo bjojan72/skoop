@@ -11,7 +11,7 @@
 .saalehoyder li canvas { width: 100%; height: auto; }
 .saalehoyder li canvas[height="0"] { display: none; }
 /* Samme nummer ved navnet og nederst i stolpen, så fargen aldri er det eneste kjennetegnet. */
-.saalehoyder i { font: 700 15px/1 Sora, sans-serif; color: #0B1020; display: flex; justify-content: center; }
+.saalehoyder i { font: 700 15px/1 Sora, SoraReserve, sans-serif; color: #0B1020; display: flex; justify-content: center; }
 .saalehoyder li i { flex: none; width: 26px; height: 26px; border-radius: 50%; align-items: center; }
 .saalehoyder .grupper { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; align-items: end; max-width: 520px; margin-inline: auto; }
 /* Linjen går ubrutt under begge gruppene: samme bakke for alle. */

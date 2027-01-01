@@ -5,7 +5,7 @@
   --kort: light-dark(#EDF1FB, #2B3D7C) !important; --flate: light-dark(#EDF1FB, #2B3D7C); --linje: light-dark(#D6DDEC, #2C3A6B) !important;
   --felt: light-dark(#1C44A8, #132A6B); --lenke: light-dark(#1C44A8, #A9C1FF); --natt: light-dark(#0B1020, #101A42);
 }
-body { font-family: Sora, system-ui, sans-serif; line-height: 1.6; }
+body { font-family: Sora, SoraReserve, system-ui, sans-serif; line-height: 1.6; }
 h1, h2, h3 { font-weight: 700 !important; letter-spacing: -.035em; text-wrap: balance; }
 main h2 { line-height: 1.2; }
 
@@ -13,10 +13,10 @@ main h2 { line-height: 1.2; }
 /* I mørk visning har menyen samme dype blå som feltet under, så toppen er én flate. */
 .toppbar { background: light-dark(#fff, #132A6B); color: var(--ink); }
 .toppbar .inn { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 66px; padding: 0 20px; }
-.toppbar .logo { font: 800 27px/1.4 Sora, system-ui, sans-serif; letter-spacing: -.06em; color: var(--ink); text-decoration: none; margin: 0; }
+.toppbar .logo { font: 800 27px/1.4 Sora, SoraReserve, system-ui, sans-serif; letter-spacing: -.06em; color: var(--ink); text-decoration: none; margin: 0; }
 .toppbar .logo .o1 { color: light-dark(#1C44A8, #8FAEFF); } .toppbar .logo .o2 { color: light-dark(#0B7A66, #6FD9C4); }
 .toppbar .meny { display: flex; gap: clamp(8px, 2.9vw, 30px); }
-.toppbar .meny a { color: var(--ink); font: 600 clamp(12.5px, 3.55vw, 16px)/1.5 Sora, system-ui, sans-serif; letter-spacing: -.02em; text-decoration: none; padding: 13px 0; min-width: 24px; text-align: center; white-space: nowrap; }
+.toppbar .meny a { color: var(--ink); font: 600 clamp(12.5px, 3.55vw, 16px)/1.5 Sora, SoraReserve, system-ui, sans-serif; letter-spacing: -.02em; text-decoration: none; padding: 13px 0; min-width: 24px; text-align: center; white-space: nowrap; }
 .toppbar .meny a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .toppbar .meny a[aria-current="page"] { color: var(--lenke); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .toppbar :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
@@ -31,6 +31,8 @@ main.inn > h1:first-child, main.inn > h1:first-child + .ingress { background: va
 main.inn > h1:first-child { padding: 28px 0 14px; }
 main.inn > h1:first-child + .ingress { color: #DCE5FB; font-size: 17px; margin-top: -1px; padding: 0 0 30px; margin-bottom: 28px; }
 main.inn > h1:first-child + :not(.ingress) { margin-top: 28px; }
+/* Plassen til deleknappen, til del.js har satt den inn: 44 px knapp og 18 px luft over. */
+.med-delknapp main.inn > h1:first-child + :is(.ingress, .lede):not(:has(.delknapp))::after { content: ""; display: block; height: 62px; }
 .bane { background: var(--felt) !important; } .bane > svg { display: none; }
 .bane .inn { max-width: 1160px; padding: 12px 20px 26px; } .inn2 { max-width: 1160px; }
 @media (min-width: 700px) { .toppbar .inn { min-height: 84px; } .toppbar .logo { font-size: 36px; } main.inn > h1:first-child { padding-top: 48px; } main.inn > h1:first-child + .ingress { font-size: 19px; padding-bottom: 46px; } }
@@ -43,7 +45,7 @@ main .kort { gap: 10px; } main .kort a { padding: 16px 18px; } main .kort b { fo
 main .boks { padding: 18px 20px; } main .raad { padding: 16px 18px; } main .valg { padding: 0 18px; } main .kalk { padding: 18px; }
 main .teaser { background: var(--flate); color: var(--ink); border: 0; border-radius: 20px; padding: 15px 18px; font-size: 16px; }
 main .teaser.stor { background: var(--natt); color: #fff; border-radius: 26px; padding: 28px 24px; }
-main .teaser .tknapp { background: #fff; color: #0B1020; border-radius: 99px; font: 600 16px Sora, system-ui, sans-serif; padding: 0 22px; }
+main .teaser .tknapp { background: #fff; color: #0B1020; border-radius: 99px; font: 600 16px Sora, SoraReserve, system-ui, sans-serif; padding: 0 22px; }
 main .dinsko { background: var(--felt); border-radius: 26px; }
 main .merkevalg a, main .merkelapper li { background: var(--flate); border: 0; border-radius: 99px; padding-left: 17px; padding-right: 17px; }
 main .merkevalg a[aria-current] { background: var(--ink); color: var(--bg); }

@@ -6,9 +6,8 @@
 <title>Løpesko i din størrelse · Skoop</title>
 <meta name="description" content="Finn løpesko som passer foten din, i riktig størrelse hos hvert merke.">
 <link rel="canonical" href="https://skooper.no/sok/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="/skrift/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/skrift/sora.css">
 <style>
   :root {
     color-scheme: light dark;
@@ -16,10 +15,10 @@
     --bg: light-dark(#FFFFFF, #141517); --kort: light-dark(#F4F3F0, #1F2124);
     --ink: light-dark(#17181A, #F2F1EE); --soft: light-dark(#5A5D61, #A9ACB1);
     --linje: light-dark(#C9CBCE, #3A3D41); --valgt: light-dark(#17181A, #F2F1EE); --valgt-tekst: light-dark(#fff, #16181D);
-    --tall: Sora, system-ui, sans-serif;
+    --tall: Sora, SoraReserve, system-ui, sans-serif;
   }
   * { box-sizing: border-box; min-width: 0; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Sora, system-ui, sans-serif; overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Sora, SoraReserve, system-ui, sans-serif; overflow-x: clip; }
   a { color: inherit; }
 
   /* Toppen: et stykke løpebane med hvite banelinjer */
@@ -28,22 +27,22 @@
   .bane .inn { position: relative; max-width: 1100px; margin: 0 auto; padding: 12px 16px 16px; }
   .topplinje { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 0; }
   .logo { font: 700 18.7px/1 var(--tall); letter-spacing: .2px; text-decoration: none; }
-  .demo { font: 600 13px/1 Sora, sans-serif; background: #fff; color: var(--bane-mork); padding: 5px 9px; border-radius: 0; }
+  .demo { font: 600 13px/1 Sora, SoraReserve, sans-serif; background: #fff; color: var(--bane-mork); padding: 5px 9px; border-radius: 0; }
   .bane h1 { font: 700 clamp(23.4px, 5.8vw, 40.6px)/1.02 var(--tall); margin: 6px 0 4px; }
   .bane .tillit { display: flex; align-items: flex-start; line-height: 1.35; font-size: 14px; margin-top: 8px; opacity: .95; }
   .bane .tillit .ikon { width: 17px; height: 17px; flex: none; margin: 1px 5px 0 0; }
-  .lapp small { display: block; font: 600 11px/1 Sora, system-ui, sans-serif; color: var(--soft); margin-top: 2px; }
-  .fane small { margin-left: 7px; font: 500 13px Sora, sans-serif; color: var(--soft); }
+  .lapp small { display: block; font: 600 11px/1 Sora, SoraReserve, system-ui, sans-serif; color: var(--soft); margin-top: 2px; }
+  .fane small { margin-left: 7px; font: 500 13px Sora, SoraReserve, sans-serif; color: var(--soft); }
   .fane[aria-pressed="true"] small { color: inherit; opacity: .8; }
   .lapp[aria-pressed="true"] small { color: #fff; opacity: .85; }
   .lapp.ingen { opacity: .45; }
   .brikker { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
   .brikker:empty { display: none; }
-  .nullstill { display: block; width: 100%; min-height: 46px; margin: 16px 0 0; border: 1.5px solid var(--linje); border-radius: 0; background: none; color: var(--ink); font: 600 15.5px Sora, system-ui, sans-serif; cursor: pointer; }
+  .nullstill { display: block; width: 100%; min-height: 46px; margin: 16px 0 0; border: 1.5px solid var(--linje); border-radius: 0; background: none; color: var(--ink); font: 600 15.5px Sora, SoraReserve, system-ui, sans-serif; cursor: pointer; }
   .nullstill[hidden] { display: none; }
   .brikke:last-child:not(:first-child) { border-style: dashed; }
   .brikke { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 12px; border-radius: 0; border: 1.5px solid var(--linje);
-    background: var(--kort); color: var(--ink); font: 600 14px Sora, system-ui, sans-serif; cursor: pointer; }
+    background: var(--kort); color: var(--ink); font: 600 14px Sora, SoraReserve, system-ui, sans-serif; cursor: pointer; }
   .brikke .ikon { width: 14px; height: 14px; margin: 0; stroke-width: 2.6; color: var(--soft); }
   @media (min-width: 700px) { .brikker { display: none; } }
   .bane p { margin: 0; opacity: .92; }
@@ -55,7 +54,7 @@
   .rad { display: flex; flex-wrap: wrap; gap: 8px; }
 
   /* Valg som ordentlige knapper. Valgt knapp er blågrønn med hake, synlig i både lys og mørk modus. */
-  .fane { font: 600 16px/1.15 Sora, sans-serif; background: var(--bg); border: 1.5px solid var(--linje); border-radius: 0;
+  .fane { font: 600 16px/1.15 Sora, SoraReserve, sans-serif; background: var(--bg); border: 1.5px solid var(--linje); border-radius: 0;
     color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 44px; }
   .fane[aria-pressed="true"] { background: #1C44A8; border-color: #1C44A8; color: #fff; }
   .fane[aria-pressed="true"]::before { content: "✓"; font-weight: 800; margin-right: 6px; }
@@ -79,8 +78,8 @@
   .oppdatert:empty { display: none; }
   .oppdatert .ikon { width: 16px; height: 16px; flex: none; }
   .sorter { display: inline-flex; align-items: center; color: var(--ink); }
-  .sorter .sr, .merkeliste .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .sorter select { min-height: 44px; font: 600 15px Sora, system-ui, sans-serif; color: var(--ink); background: var(--kort); border: 1.5px solid var(--linje); border-radius: 0; padding: 0 8px; cursor: pointer; }
+  .sorter .sr, .merkeliste .sr, .fane .sr, .lapp .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sorter select { min-height: 44px; font: 600 15px Sora, SoraReserve, system-ui, sans-serif; color: var(--ink); background: var(--kort); border: 1.5px solid var(--linje); border-radius: 0; padding: 0 8px; cursor: pointer; }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; padding-bottom: 32px; }
 
@@ -116,10 +115,10 @@
   .flere .liten { color: var(--soft); font-size: 13px; }
   .kjop { white-space: nowrap; font: 700 13.3px/1 var(--tall); text-decoration: none; background: var(--ink); color: var(--kort); padding: 8px 10px; border-radius: 0; }
   .knapper { display: flex; align-items: center; gap: 8px; }
-  .skjul { background: none; border: 0; color: var(--soft); font: 600 13px/1 Sora, sans-serif; cursor: pointer; padding: 8px 4px; text-decoration: underline; }
+  .skjul { background: none; border: 0; color: var(--soft); font: 600 13px/1 Sora, SoraReserve, sans-serif; cursor: pointer; padding: 8px 4px; text-decoration: underline; }
   .skjulte { color: var(--soft); font-size: 14px; margin: -4px 2px 10px; }
   .skjulte:empty { display: none; }
-  .skjulte button { background: none; border: 0; padding: 0; color: var(--bane); font: 600 14px/1.4 Sora, sans-serif; cursor: pointer; text-decoration: underline; }
+  .skjulte button { background: none; border: 0; padding: 0; color: var(--bane); font: 600 14px/1.4 Sora, SoraReserve, sans-serif; cursor: pointer; text-decoration: underline; }
   .tom { background: var(--kort); border-radius: 0; padding: 22px; color: var(--soft); grid-column: 1 / -1; }
   footer { color: var(--soft); font-size: 13px; padding: 0 2px 40px; max-width: 70ch; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -137,7 +136,7 @@
   .profil[hidden] { display: none; }
   .profil .lbl2 { font-size: 13px; opacity: .75; }
   .profil b { font: 700 17.2px/1.1 var(--tall); display: block; }
-  .profil button { min-height: 40px; padding: 0 14px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; border-radius: 0; font: 600 15px Sora, system-ui, sans-serif; cursor: pointer; }
+  .profil button { min-height: 40px; padding: 0 14px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; border-radius: 0; font: 600 15px Sora, SoraReserve, system-ui, sans-serif; cursor: pointer; }
   .minsko.start { border-left-color: #16181D; }
   /* Har vi alt størrelsen, ligger skjemaet bak Endre-knappen og tar ikke plass over skoene. */
   .minsko:not(.start):not([open]) { display: none; }
@@ -159,7 +158,7 @@
   @media (max-width: 699px) {
     .filterknapp { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left;
       background: var(--kort); color: var(--ink); border: 1.5px solid var(--linje); border-radius: 0; padding: 12px 16px;
-      font: 16px/1.3 Sora, system-ui, sans-serif; cursor: pointer; min-height: 56px; }
+      font: 16px/1.3 Sora, SoraReserve, system-ui, sans-serif; cursor: pointer; min-height: 56px; }
     .filterknapp b { display: block; font: 700 15.6px/1.1 var(--tall); }
     .filterknapp #filter-opps { color: var(--soft); font-size: 14px; }
     .filterknapp .ft { flex: 1; }
@@ -174,7 +173,7 @@
     .arktopp { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--kort);
       padding: 14px 0 10px; border-bottom: 1px solid var(--linje); margin-bottom: 14px; z-index: 1; }
     .arktopp b { font: 700 18.7px/1 var(--tall); }
-    .arktopp button { background: none; border: 0; color: var(--bane); font: 600 16px Sora, system-ui, sans-serif; min-height: 44px; padding: 0 4px; cursor: pointer; }
+    .arktopp button { background: none; border: 0; color: var(--bane); font: 600 16px Sora, SoraReserve, system-ui, sans-serif; min-height: 44px; padding: 0 4px; cursor: pointer; }
     .arkvis { display: block; position: sticky; bottom: 0; width: 100%; margin-top: 18px; min-height: 52px; border: 0; border-radius: 0;
       background: var(--ink); color: var(--kort); font: 700 15.6px/1 var(--tall); cursor: pointer; }
   }
@@ -229,8 +228,14 @@
   .utenpris .barepris { display: none; }
   .utenpris .kort { grid-template-columns: 1fr; padding: 16px; }
   .utenpris #flere { margin: 0 auto 32px; } #flere[hidden] { display: none; }
+  /* Til skoene er hentet: startvisningen ligger fast, og det som kommer under, vises først når det er klart. */
+  .profil button .ikon { flex: none; }
+  .laster main { min-height: 100vh; } .laster :is(.filterknapp, .velger, .resultat, .delrad, footer) { visibility: hidden; }
+  @media (max-width: 699px) { .kjent #antall { min-height: 3.2em; } }
+  .bredmerknad { margin: 4px 0 14px; color: var(--soft); font-size: 15px; }
   .fakta { color: var(--soft); font-size: 14.5px; margin-top: 3px; }
 </style>
+<link rel="preload" href="/guide/sammenlign/data.json" as="fetch" crossorigin>
 <script src="/popup.js"></script>
 <link rel="stylesheet" href="/topp.css">
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
@@ -246,7 +251,7 @@
 <meta property="og:image" content="https://skooper.no/delebilde.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="utenpris">
+<body class="utenpris laster">
 <div class="toppbar kompakt"><div class="inn">
   <a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a>
   <nav class="meny" aria-label="Hovedmeny">
@@ -275,8 +280,8 @@
     <div><span class="lbl2">Din fot</span><b id="profil-tekst"></b><span class="lbl2" id="profil-sko"></span></div>
     <button type="button" id="profil-endre"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 013 3L8 18.5 4 20z"/></svg>Endre</button>
   </div>
-  <details class="minsko" id="minsko">
-    <summary id="ms-tittel">Finn størrelsen din ut fra løpesko du har</summary>
+  <details class="minsko start" id="minsko" open>
+    <summary id="ms-tittel">Start her: hvilken løpesko bruker du nå?</summary>
     <p class="hjelp">Fortell oss om et par du løper i nå. Da regner vi ut hvilken størrelse og passform du bør se etter.</p>
     <div class="felt">
       <label class="hel">Merke<select id="ms-merke"></select></label>
@@ -284,10 +289,10 @@
       <label class="hel">Størrelsen på lappen<select id="ms-str"></select></label>
     </div>
     <div class="lbl">Hvordan passer de?</div>
-    <div class="rad" id="ms-passform"></div>
+    <div class="rad" id="ms-passform"><button type="button" class="fane" data-i="0" aria-pressed="false">Passer akkurat</button><button type="button" class="fane" data-i="1" aria-pressed="false">Litt for små</button><button type="button" class="fane" data-i="2" aria-pressed="false">Litt for store</button></div>
     <div class="lbl">Er det noe som plager? <span style="font-weight:500">Valgfritt, velg flere</span></div>
-    <div class="rad" id="ms-plager"></div>
-    <p class="kilde" id="ms-tips" style="margin:4px 0 0"></p>
+    <div class="rad" id="ms-plager"><button type="button" class="fane" data-i="0" aria-pressed="false">Tærne støter foran</button><button type="button" class="fane" data-i="1" aria-pressed="false">Trangt foran</button><button type="button" class="fane" data-i="2" aria-pressed="false">Trangt over vristen</button><button type="button" class="fane" data-i="3" aria-pressed="false">Hælen glipper</button><button type="button" class="fane" data-i="4" aria-pressed="false">Gnager ved ankelen</button><button type="button" class="fane" data-i="5" aria-pressed="false">For romslig</button></div>
+    <p class="kilde" id="ms-tips" style="margin:4px 0 0">Blå negler eller løpetå? Velg «Tærne støter foran». Tær som sovner? Velg «Trangt foran».</p>
     <ul class="radliste" id="ms-rad" aria-live="polite"></ul>
     <p class="svar" id="ms-svar" aria-live="polite"></p>
     <div class="felt"><label>Eller skriv inn fotlengden din (cm)<input id="ms-fot" type="text" inputmode="decimal" autocomplete="off" placeholder="for eksempel 27,2"></label>
@@ -295,6 +300,21 @@
     <p class="kilde"><a href="../guide/mal-foten/">Slik måler du foten</a></p>
     <div id="ms-merker"></div>
   </details>
+
+  <script>
+  // Kjøres før siden tegnes første gang. HTML-en over er startvisningen for en ny løper. Har løperen lagret en sko
+  // eller et fotmål, vises fotprofilen med en gang, så siden ikke hopper når resten av koden er lastet.
+  (() => {
+    let v; try { v = JSON.parse(localStorage.getItem('skoop:valg') || localStorage.getItem('lopesko-radar:valg')); } catch {}
+    if (!v?.fotCm && !v?.minSko?.passform) return;
+    const $ = (id) => document.getElementById(id);
+    document.body.classList.add('kjent');
+    $('minsko').open = false; $('minsko').classList.remove('start'); $('profil').hidden = false;
+    $('profil-tekst').textContent = v.minSko ? 'Størrelsen din' : `Fotlengde ${String(v.fotCm).replace('.', ',')} cm`;
+    if (v.minSko?.merke && v.minSko.merke !== 'annet') $('profil-sko').textContent = `Ut fra ${v.minSko.merke} ${v.minSko.modell || ''}`;
+    $('antall').textContent = 'Henter løpesko i din størrelse …';
+  })();
+  </script>
 
   <button type="button" class="filterknapp" id="filterknapp" aria-controls="velger" aria-expanded="false">
     <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/></svg><span class="ft"><b>Filtre</b><span id="filter-opps"></span></span><span class="fe" aria-hidden="true"><svg class="ikon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
@@ -314,7 +334,7 @@
     </details>
     <div class="lbl">Passform</div>
     <div class="rad" id="bredde"></div>
-    <div class="lbl">Steget ditt <span style="font-weight:500;opacity:.8">For deg som kjenner pronasjonen din.</span> <a href="../guide/pronasjon/" style="font-weight:600;white-space:nowrap">Hva betyr ordene?</a></div>
+    <div class="lbl">Steget ditt <span style="font-weight:500">For deg som kjenner pronasjonen din.</span> <a href="../guide/pronasjon/" style="font-weight:600;white-space:nowrap">Hva betyr ordene?</a></div>
     <div class="rad" id="steg"></div>
     <p class="plagetips" id="stegtekst" style="margin:6px 0 0"></p>
     <div class="lbl">Underlag</div>
@@ -330,12 +350,13 @@
   <div class="resultat"><h2 id="overskrift">Resultater</h2><label class="sorter barepris"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3.5-3.5M7 20l3.5-3.5M17 20V4M17 4l-3.5 3.5M17 4l3.5 3.5"/></svg><span class="sr">Sorter etter</span><select id="sorter"></select></label></div>
   <p class="oppdatert" id="oppdatert"></p>
   <p class="skjulte" id="skjulte" aria-live="polite"></p>
+  <p class="bredmerknad" id="bredmerknad" hidden>Vi viser bare modeller der vi har funnet en bred utgave hos merket. Andre kan også finnes i bred.</p>
   <div class="grid" id="grid"></div>
   <button type="button" class="nullstill" id="flere" hidden></button>
 
   <footer>
     Valgene dine lagres bare i denne nettleseren.
-  <div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
+  <div style="margin-top:.6em">© 2026 Skoop · skooper.no</div></footer>
 </main>
 
 <script type="module">
@@ -369,7 +390,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   if (!Array.isArray(valg.merker)) valg.merker = [];
   let data = { tilbud: [] };
   // Ingen butikker ennå: da viser vi modellene i katalogen med størrelsen din, aldri oppdiktede priser.
-  let modeller = null, antallVist = 30;
+  let modeller = null, antallVist = 30, hentet = false;
   const etikett = (liste, v) => liste.find(([k]) => k === v)?.[1];
   const bred = (x) => Boolean(x.bredder?.some((b) => b === 'bred' || b === 'ekstra'));
   function treffModeller() {
@@ -397,7 +418,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
 
   function knapper(el, klasse, liste, erPa, klikk) {
     el.innerHTML = liste.map(([v, t, n], i) =>
-      `<button type="button" class="${klasse}${n === 0 ? ' ingen' : ''}" data-i="${i}" aria-pressed="${erPa(v)}"${n != null ? ` aria-label="${esc(t)}, ${n} sko"` : ''}>${esc(t)}${n != null ? `<small>${n}</small>` : ''}</button>`).join('');
+      `<button type="button" class="${klasse}${n === 0 ? ' ingen' : ''}" data-i="${i}" aria-pressed="${erPa(v)}">${esc(t)}${n != null ? `<small aria-hidden="true">${n}</small><span class="sr">, ${n} sko</span>` : ''}</button>`).join('');
     el.querySelectorAll('button').forEach((b) => b.onclick = () => { klikk(liste[b.dataset.i][0]); lagre(); tegn(); });
   }
 
@@ -531,6 +552,8 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   function tegn() {
     tegnMinSko();
     tegnProfil();
+    // Filtrene og listen tegnes først når skoene er hentet. Da viser vi aldri en tom liste som om ingen passer.
+    if (!hentet) return;
     knapper($('kjonn'), 'fane', KJONN, (v) => valg.kjonn === v, (v) => { valg.kjonn = v; });
     knapper($('storrelser'), 'lapp', [...new Set([...STORRELSER, ...valg.str])].sort((a, b) => a - b).map((s) => [s, visStr(s), antallI(s)]), (v) => valg.str.includes(v),
       (v) => { valg.str = valg.str.includes(v) ? valg.str.filter((x) => x !== v) : [...valg.str, v].sort((a, b) => a - b); });
@@ -560,7 +583,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     }
     const harFot = Boolean(valg.minSko || valg.fotCm);
     $('tittel').textContent = modeller ? 'Løpesko i din størrelse' : valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
-    $('antall').textContent = modeller ? (harFot ? `${liste.length} løpesko, med størrelsen din regnet ut for hvert merke.${valg.bredde === 'bred' && !utvidet ? ' Vi viser bare modeller der vi har funnet en bred utgave hos merket. Andre kan også finnes i bred.' : ''}` : 'Si hvilken sko du har, så regner vi ut størrelsen din i hvert merke.')
+    $('antall').textContent = modeller ? (harFot ? `${liste.length} løpesko, med størrelsen din regnet ut for hvert merke.` : 'Si hvilken sko du har, så regner vi ut størrelsen din i hvert merke.')
       : !valg.str.length ? 'Velg størrelse, så skooper vi inn de beste prisene.'
       : liste.length ? `Vi har skoopet inn ${liste.length} løpesko ${malStr({ merke: 'hoka' }) !== valg.str ? 'i din størrelse, regnet ut for hvert merke' : `i størrelse ${valg.str.map(visStr).join(' og ')}`}`
       : valg.merker.length ? 'Ingen løpesko fra merkene du har valgt akkurat nå.' : 'Ingen løpesko i størrelsen din akkurat nå.';
@@ -592,6 +615,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     $('skjulte').innerHTML = valg.skjult.length && !modeller
       ? `Skjult: ${valg.skjult.map(esc).join(', ')} · <button type="button" id="visalle">Vis alle butikker</button>` : '';
     if ($('visalle')) $('visalle').onclick = () => { valg.skjult = []; lagre(); tegn(); };
+    $('bredmerknad').hidden = !modeller || valg.bredde !== 'bred' || utvidet;
     $('grid').innerHTML = (utvidet ? `<div class="tom">Ingen modeller i bred passform${modeller ? ' med disse valgene' : ` i ${valg.str.map(visStr).join(' og ')} akkurat nå`}. Her er alle${modeller ? '' : ' i størrelsen din'}. Se etter modeller med romslig tåboks, og sjekk om butikken har en Wide-utgave.</div>` : '')
       + (liste.length ? modeller ? liste.slice(0, antallVist).map(modellkort).join('') : liste.map(kort).join('')
       : `<div class="tom">Vi fant ingenting å skoope inn i dine valg akkurat nå. ${valg.merker.length ? 'Prøv et merke til, eller en annen størrelse.' : 'Prøv en størrelse til, eller velg «Alle» under passform.'}</div>`);
@@ -711,8 +735,9 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     data = d; $('demo').hidden = !d.demo;
     if (!d.tilbud.length) { modeller = await (await fetch('/guide/sammenlign/data.json')).json(); }
     document.body.classList.toggle('utenpris', Boolean(modeller));
+    hentet = true; document.body.classList.remove('laster');
     tegn();
-  }).catch(() => { $('grid').innerHTML = '<div class="tom">Klarte ikke å hente skoene. Prøv igjen litt senere.</div>'; });
+  }).catch(() => { document.body.classList.remove('laster'); $('antall').textContent = 'Si hvilken sko du har, så regner vi ut størrelsen din i hvert merke.'; $('grid').innerHTML = '<div class="tom">Klarte ikke å hente skoene. Prøv igjen litt senere.</div>'; });
   tegn();
 }
 </script>
