@@ -411,7 +411,11 @@ function lagre() {
   // Legger til ved siden av det som er lagret fra før, sletter aldri gamle valg.
   const ut = { ...les(), underlag: p.underlag, bruk: p.bruk, kjonn: p.kjonn, malSko: p.mal };
   if (p.modus === 'str') Object.assign(ut, { str: [p.dstr], minSko: null, fotCm: null, bredde: '' });
-  else if (p.modus === 'fot') Object.assign(ut, { fotCm: p.fotCm, fotform: p.fotform });
+  else if (p.modus === 'fot') {
+    // Bred fot blir breddefilteret på søkesiden. Høy vrist er noe annet og gjør det ikke. Et filter løperen har satt selv der, røres ikke.
+    const varBred = les().fotform?.includes?.('bred');
+    Object.assign(ut, { fotCm: p.fotCm, fotform: p.fotform, bredde: p.fotform.includes('bred') ? 'bred' : varBred ? '' : ut.bredde ?? '' });
+  }
   else { const minSko = sko(), a = anbefaling(minSko); Object.assign(ut, { minSko, str: [a.str], bredde: a.bredde, fotCm: null }); }
   try { localStorage.setItem(LAGRING, JSON.stringify(ut)); } catch {}
 }

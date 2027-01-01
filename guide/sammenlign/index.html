@@ -147,7 +147,7 @@ function vis() {
   if (!data.length) return;
   if (!a || !b) { ut.innerHTML = '<p class="boks">Velg merke og modell for sko 1 og sko 2, så kommer sammenligningen her.</p>'; return; }
   if (new Set(sko).size < sko.length) { ut.innerHTML = '<p class="boks">Du har valgt samme sko to ganger. Bytt den ene.</p>'; return; }
-  history.replaceState(null, '', '?a=' + a.id + '&b=' + b.id + (c ? '&c=' + c.id : '') + (kjonn === 'dame' ? '&k=dame' : ''));
+  history.replaceState(null, '', '?a=' + a.id + '&b=' + b.id + (c ? '&c=' + c.id : '') + '&k=' + kjonn);
   // Mangler vi tabellen til sko 1, regner vi fra den første skoen vi har tabell til.
   const fra = sko.find((s) => kanRegnes(s, s, kjonn)) ?? a, andre = sko.filter((s) => s !== fra); fraId = fra.id;
   const navn = navnFor(sko), na = navn[sko.indexOf(fra)], kort = c ? kortFortaltTre(sko, kjonn) : kortFortalt(a, b, kjonn), rad = raderFor(sko, kjonn);

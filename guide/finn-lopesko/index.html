@@ -141,9 +141,11 @@
 <p>Merkets eget tall er en god pekepinn, men det er World Athletics som godkjenner sko. Jakter du på tid eller plassering, kan du <a href="https://certcheck.worldathletics.org" rel="nofollow noopener">sjekke skoen i listen deres</a>.</p>
 <script type="module">
 import { filtrer, FELT } from '/src/filter.js';
+import { lesValg } from '/src/prisvelger.js';
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search), STEG = 25;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-let kjonn = q.get('k') === 'dame' ? 'dame' : 'herre', antall = STEG;
+// Lenken bestemmer først. Uten et valg i lenken gjelder det løperen har lagret fra før.
+let kjonn = q.get('k') === 'dame' || (!q.has('k') && lesValg().kjonn === 'dame') ? 'dame' : 'herre', antall = STEG;
 for (const f of [...FELT, 'sorter']) if ([...$(f).options].some((o) => o.value === q.get(f))) $(f).value = q.get(f);
 const svar = await fetch('/guide/sammenlign/data.json').catch(() => null);
 const data = svar?.ok ? await svar.json() : [];
@@ -163,7 +165,7 @@ function visValgte(hint = '') {
   $('vsvalg').innerHTML = valgte.map((id) => { const s = data.find((x) => x.id === id); return '<button type="button" data-id="' + id + '" aria-label="Fjern ' + esc(s.navn + ' ' + s.modell) + '"><span>' + esc(s.modell) + '</span>×</button>'; }).join('');
   $('vsga').hidden = valgte.length < 2;
   $('vsga').textContent = 'Sammenlign ' + valgte.length + ' sko';
-  if (valgte.length > 1) $('vsga').href = '/guide/sammenlign/?' + valgte.map((id, i) => 'abc'[i] + '=' + id).join('&') + (kjonn === 'dame' ? '&k=dame' : '');
+  if (valgte.length > 1) $('vsga').href = '/guide/sammenlign/?' + valgte.map((id, i) => 'abc'[i] + '=' + id).join('&') + '&k=' + kjonn;
   $('vshint').textContent = hint || (valgte.length === 1 ? 'Velg en sko til.' : valgte.length === 2 ? 'Du kan velge én til.' : '');
   $('vshint').hidden = !$('vshint').textContent;
 }
@@ -181,8 +183,8 @@ function vis() {
   const valg = Object.fromEntries(FELT.map((f) => [f, $(f).value])), { treff, mangler } = filtrer(data, kjonn, valg, $('sorter').value);
   const p = new URLSearchParams(Object.entries(valg).filter(([, v]) => v));
   if ($('sorter').value !== 'vekt') p.set('sorter', $('sorter').value);
-  if (kjonn === 'dame') p.set('k', 'dame');
-  history.replaceState(null, '', p.size ? '?' + p : location.pathname);
+  p.set('k', kjonn);
+  history.replaceState(null, '', '?' + p);
   $('antall').textContent = treff.length ? treff.length + (treff.length === 1 ? ' sko passer' : ' sko') : 'Ingen sko passer. Prøv å ta bort ett valg.';
   $('nullstill').hidden = !FELT.some((f) => valg[f]);
   $('liste').innerHTML = treff.slice(0, antall).map(linje).join('');

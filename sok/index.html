@@ -560,7 +560,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     }
     const harFot = Boolean(valg.minSko || valg.fotCm);
     $('tittel').textContent = modeller ? 'Løpesko i din størrelse' : valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
-    $('antall').textContent = modeller ? (harFot ? `${liste.length} løpesko, med størrelsen din regnet ut for hvert merke.` : 'Si hvilken sko du har, så regner vi ut størrelsen din i hvert merke.')
+    $('antall').textContent = modeller ? (harFot ? `${liste.length} løpesko, med størrelsen din regnet ut for hvert merke.${valg.bredde === 'bred' && !utvidet ? ' Vi viser bare modeller der vi har funnet en bred utgave hos merket. Andre kan også finnes i bred.' : ''}` : 'Si hvilken sko du har, så regner vi ut størrelsen din i hvert merke.')
       : !valg.str.length ? 'Velg størrelse, så skooper vi inn de beste prisene.'
       : liste.length ? `Vi har skoopet inn ${liste.length} løpesko ${malStr({ merke: 'hoka' }) !== valg.str ? 'i din størrelse, regnet ut for hvert merke' : `i størrelse ${valg.str.map(visStr).join(' og ')}`}`
       : valg.merker.length ? 'Ingen løpesko fra merkene du har valgt akkurat nå.' : 'Ingen løpesko i størrelsen din akkurat nå.';
