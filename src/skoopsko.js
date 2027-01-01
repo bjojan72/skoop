@@ -2,6 +2,7 @@
 // Skoen er vår egen tegning. Den brukes bare til forklaring, aldri i et butikktilbud.
 import { BAKKE, FARGER, FORFOT, HAEL, PER_MM, TYPER } from '../data/skoopsko.js';
 import { MANGLER, navnFor, tall } from './sammenlign.js';
+import { voks } from './skoopsko-vekst.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const mm = (v) => (v == null ? MANGLER : `${tall(v)} mm`);
@@ -100,6 +101,7 @@ export async function tegnSkoopsko(rot) {
     const { type, topp, farge } = c.dataset, hoyde = { hael: Number(c.dataset.hael), forfot: Number(c.dataset.forfot) };
     const lag = await Promise.all(TYPER[type].lag.map((l) => last(`skoop-${type}-${l}`)));
     tegn(c, { lag, bunn: TYPER[type].bunn, hoyde, topp: Number(topp), farge: FARGER[farge] });
+    if (c.isConnected) voks(c.parentElement);
     c.parentElement.classList.add('klar');
   })).catch(() => { for (const d of rot.querySelectorAll('.skoopsko .tegning')) d.remove(); });
 }

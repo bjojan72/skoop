@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { BAKKE, FORFOT, HAEL, PER_MM, TYPER } from '../data/skoopsko.js';
 import { SPESIFIKASJONER } from '../data/spesifikasjoner.js';
 import { fargelegg, flytt, hoyder, piler, skoopsko, typeFor, typeTilVisning, yttersaaleform } from '../src/skoopsko.js';
+import { START_MM, vekst } from '../src/skoopsko-vekst.js';
 
 const typer = Object.fromEntries(JSON.parse(readFileSync(new URL('../guide/sammenlign/data.json', import.meta.url))).map((s) => [`${s.navn} ${s.modell}`, s.type]));
 const evo = { type: 'trening', navn: 'Adidas', modell: 'Adizero Evo SL', herre: { hael: 38, dropp: 6 }, dame: { hael: 36, dropp: 6 } };
@@ -64,4 +65,16 @@ test('yttersålens form finnes i hver kolonne', () => {
   const p = new Uint8ClampedArray(9 * 4 * 4);
   for (let x = 1; x < 8; x++) for (let r = 2; r < 4; r++) p[(r * 9 + x) * 4 + 3] = 255;
   assert.deepEqual(yttersaaleform(p, 9, 4, 2), Array(9).fill({ topp: 2, dypest: 2, bunn: 3 }));
+});
+
+test('sålen vokser fra samme lave høyde, og de høyeste vokser lengst', () => {
+  const lav = vekst(32, 28, 100), hoy = vekst(42, 34, 100);
+  assert.equal(lav.del * 32, START_MM); assert.equal(hoy.del * 42, START_MM);
+  assert.ok(hoy.tid > lav.tid && hoy.tid <= 850);
+  // Overdelen og sålen møtes ved kanten i begge ender av bildet, også ved start.
+  for (const v of [lav, hoy]) {
+    const h = BAKKE + 12 - 100, hoyre = v.ned + (Math.tan((v.vinkel * Math.PI) / 180) * 1340 / h) * 100;
+    for (const [kant, ned] of [[v.kant[0], v.ned], [v.kant[1], hoyre]]) assert.ok(Math.abs(kant + ned - (v.bakke - (v.bakke - kant) * v.del)) < 1e-9);
+  }
+  assert.equal(vekst(15, 15, 100).ned, 0);
 });
