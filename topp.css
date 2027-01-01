@@ -48,6 +48,8 @@ main .dinsko { background: var(--felt); border-radius: 26px; }
 main .merkevalg a, main .merkelapper li { background: var(--flate); border: 0; border-radius: 99px; padding-left: 17px; padding-right: 17px; }
 main .merkevalg a[aria-current] { background: var(--ink); color: var(--bg); }
 main .foto img { border-radius: 26px; }
+/* Tegningene av Skoop-skoene har gjennomsiktig bakgrunn. */
+main .foto .tegnet { background: var(--flate); }
 /* Eget bilde rett under det blå feltet: helt ut i kanten på mobil. */
 main.inn > .ingress:has(+ .topp-foto) { margin-bottom: 0 !important; padding-bottom: 24px !important; }
 main .topp-foto { margin: 0 -20px 26px; } main .topp-foto img { max-height: 460px; object-fit: cover; border-radius: 0; } main .topp-foto figcaption { padding: 0 20px; }
