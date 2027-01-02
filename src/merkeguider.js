@@ -518,6 +518,16 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
 <p class="kildelinje">Hentet fra ${esc(genitiv(navn))} egen omtale av modellen. <a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde for omtalen: ${esc(vert(r.kilde))}</a>${r.stotte ? '. <a href="/guide/pronasjon/">Hva betyr nøytral og stabil?</a>' : ''}${r.stotte === 'stabil' ? ' <a href="/guide/stabile-lopesko/">Se alle stabile løpesko</a>' : ''}</p>` : '';
   const smalEllerBred = skala ? `<h2>Er ${esc(r.modell)} smal eller bred?</h2>\n<p><b>${esc(skala)}.</b> 1 er smalest og 5 er bredest.</p>\n<p class="kildelinje"><a href="${esc(r.kilde)}" rel="nofollow noopener">Kilde for omtalen: ${esc(vert(r.kilde))}</a></p>\n` : '';
 
+  // Sko merket selv lager for snø og is, sender leseren videre til vinterguidene.
+  const vinterraad = (e.underlag || []).includes('vinter') ? `<div class="mtekst">
+<h2>Skal du løpe på snø og is?</h2>
+<ul>
+  <li>Bruker du tykke ullsokker, må skoen ha plass til dem. Se <a href="/guide/vinterstorrelse/">Hvilken størrelse i vintersko og piggsko?</a></li>
+  <li>Usikker på om du trenger pigger? Se <a href="/guide/piggsko/">Piggsko, brodder eller pigge skoene selv?</a></li>
+  <li>Råd om feste, slaps og mørke finner du i <a href="/guide/vinterlop/">Løpesko for vinteren</a>.</li>
+</ul>
+</div>
+` : '';
   const fraAndre = egen ? '' : `<h2>Fra andre merker til ${esc(r.modell)}</h2>
 ${kjonnene.map((k) => `<details class="mapne"><summary>${storForbokstav(k)}, størrelse ${prov[k][0]} til ${prov[k].at(-1)}</summary>\n${tabell(k)}</details>`).join('\n')}
 <p class="kildelinje">«ca.» betyr at tallet er et anslag, fordi merket ikke oppgir fotlengde selv${fraForhandler ? ', eller fordi justeringen kommer fra en forhandler' : ''}. Strek betyr at vi ikke har en omregning for den størrelsen.</p>
@@ -542,7 +552,7 @@ ${fakta}
 </div>
 </div>
 
-${altraform(r)}${smalEllerBred}${VIS_PRISER ? prisblokk(PRISER, `${r.merke} ${r.modell}`) : ''}${breddeseksjon(r, navn)}${fraAndre}
+${altraform(r)}${vinterraad}${smalEllerBred}${VIS_PRISER ? prisblokk(PRISER, `${r.merke} ${r.modell}`) : ''}${breddeseksjon(r, navn)}${fraAndre}
 <div class="mtekst">
 <h2>Tre råd før du bestiller</h2>
 <ul>
