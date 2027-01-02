@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://skooper.no/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://skooper.no/guide/</loc></url>
+  <url><loc>https://skooper.no/guide/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/bred-fot/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://skooper.no/guide/passform/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/bytte-lopesko/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://skooper.no/guide/haellas/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://skooper.no/guide/mal-foten/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://skooper.no/guide/haellas/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/mal-foten/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/pronasjon/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://skooper.no/guide/stabile-lopesko/</loc></url>
+  <url><loc>https://skooper.no/guide/stabile-lopesko/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/sma-i-storrelsen/</loc></url>
   <url><loc>https://skooper.no/guide/sammenlign/</loc></url>
   <url><loc>https://skooper.no/guide/finn-lopesko/</loc></url>
@@ -20,10 +20,10 @@
   <url><loc>https://skooper.no/guide/karbonsko/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://skooper.no/guide/to-par/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/vask/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://skooper.no/guide/sko-ved-plager/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://skooper.no/guide/sko-ved-plager/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/herre-dame/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://skooper.no/guide/velg-lopesko/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://skooper.no/guide/vinterlop/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://skooper.no/guide/vinterlop/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/piggsko/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://skooper.no/guide/vinterstorrelse/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://skooper.no/guide/smal-fot/</loc><lastmod>2026-12-29</lastmod></url>
@@ -31,36 +31,36 @@
   <url><loc>https://skooper.no/om/</loc></url>
   <url><loc>https://skooper.no/verktoy/</loc></url>
   <url><loc>https://skooper.no/personvern/</loc></url>
-  <url><loc>https://skooper.no/sok/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/nike-og-hoka/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/nike-og-adidas/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/nike-og-salomon/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/nike-og-asics/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/nike-og-brooks/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/nike-og-saucony/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/nike-og-new-balance/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/hoka-og-adidas/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/hoka-og-salomon/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/hoka-og-asics/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/hoka-og-brooks/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/hoka-og-saucony/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/hoka-og-new-balance/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/adidas-og-salomon/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/adidas-og-asics/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/adidas-og-brooks/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/adidas-og-saucony/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/adidas-og-new-balance/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/salomon-og-asics/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/salomon-og-brooks/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/salomon-og-saucony/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/salomon-og-new-balance/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/asics-og-brooks/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/asics-og-saucony/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/asics-og-new-balance/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/brooks-og-saucony/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/brooks-og-new-balance/</loc></url>
-  <url><loc>https://skooper.no/guide/omregning/saucony-og-new-balance/</loc></url>
+  <url><loc>https://skooper.no/sok/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/nike-og-hoka/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/nike-og-adidas/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/nike-og-salomon/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/nike-og-asics/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/nike-og-brooks/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/nike-og-saucony/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/nike-og-new-balance/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/hoka-og-adidas/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/hoka-og-salomon/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/hoka-og-asics/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/hoka-og-brooks/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/hoka-og-saucony/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/hoka-og-new-balance/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/adidas-og-salomon/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/adidas-og-asics/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/adidas-og-brooks/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/adidas-og-saucony/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/adidas-og-new-balance/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/salomon-og-asics/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/salomon-og-brooks/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/salomon-og-saucony/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/salomon-og-new-balance/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/asics-og-brooks/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/asics-og-saucony/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/asics-og-new-balance/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/brooks-og-saucony/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/brooks-og-new-balance/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/omregning/saucony-og-new-balance/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/sammenlign/hoka-clifton-11-mot-brooks-ghost-18/</loc></url>
   <url><loc>https://skooper.no/guide/sammenlign/hoka-clifton-11-mot-asics-gel-nimbus-29/</loc></url>
   <url><loc>https://skooper.no/guide/sammenlign/nike-pegasus-42-mot-brooks-ghost-18/</loc></url>
@@ -72,31 +72,31 @@
   <url><loc>https://skooper.no/guide/sammenlign/nike-vaporfly-4-mot-adidas-adizero-adios-pro-4/</loc></url>
   <url><loc>https://skooper.no/guide/sammenlign/hoka-speedgoat-7-mot-saucony-peregrine-16/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/adidas/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/altra/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/asics/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/brooks/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/cmp/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/craft/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/diadora/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/adidas/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/altra/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/asics/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/brooks/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/cmp/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/craft/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/diadora/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/storrelse/ezinne/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/hoka/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/icebug/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/inov8/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/la-sportiva/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/merrell/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/mizuno/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/new-balance/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/nike/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/nnormal/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/hoka/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/icebug/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/inov8/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/la-sportiva/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/merrell/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/mizuno/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/new-balance/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/nike/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/nnormal/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/storrelse/northug/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/on/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/puma/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/salming/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/salomon/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/saucony/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/under-armour/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/on/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/puma/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/salming/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/salomon/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/saucony/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/under-armour/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/adistar-4/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/adistar-5/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/adidas/adistar-byd-2/</loc></url>
@@ -727,30 +727,30 @@
   <url><loc>https://skooper.no/guide/storrelse/saucony/triumph-24/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/saucony/xodus-ultra-3/</loc></url>
   <url><loc>https://skooper.no/guide/storrelse/saucony/xodus-ultra-4/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/bold-race/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/bold-sugar/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/bold-xi/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/bold-race/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/bold-sugar/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/bold-xi/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/storrelse/vj/cryox/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/falcon/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/flow/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/fuzion-aerofly/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/fuzion-tempo/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/integrator-20/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/integrator-high/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/irock/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/irock4/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/lightspeed-2/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/lightspeed/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/maxx/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/maxx2/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/falcon/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/flow/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/fuzion-aerofly/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/fuzion-tempo/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/integrator-20/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/integrator-high/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/irock/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/irock4/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/lightspeed-2/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/lightspeed/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/maxx/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/maxx2/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/storrelse/vj/sarva-ace/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/storrelse/vj/sarva-devil5/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/storrelse/vj/sarva-icehero-2/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/speedhiker/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/ultra-2/</loc></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/ultra-3/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/speedhiker/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/ultra-2/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/ultra-3/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/storrelse/vj/ultra-winter/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/ultra/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/ultra/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://skooper.no/guide/storrelse/vj/xter/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://skooper.no/guide/storrelse/vj/xtrm-2/</loc></url>
+  <url><loc>https://skooper.no/guide/storrelse/vj/xtrm-2/</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>

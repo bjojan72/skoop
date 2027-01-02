@@ -152,7 +152,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
     </script>
     <details class="sikrere" id="sikrere" hidden><summary>Finjuster etter fot og løping</summary>
   <div class="felter">
-    <div id="p-fotform-felt" hidden><p class="lbl" id="p-form-lbl">Har du noe av dette?</p><div class="ord" id="p-fotform" role="group" aria-labelledby="p-form-lbl"></div><p class="liten"><a href="guide/mal-foten/">Slik måler du foten</a></p></div>
+    <div id="p-fotform-felt" hidden><p class="lbl" id="p-form-lbl">Har du noe av dette?</p><div class="ord" id="p-fotform" role="group" aria-labelledby="p-form-lbl"></div><p class="liten"><a href="guide/mal-foten/">Slik måler du foten til løpesko</a></p></div>
     <label>Hvor løper du mest?<select id="p-underlag"></select></label>
     <label>Hva slags løping?<select id="p-bruk"></select></label>
     <div id="p-flere"></div>
@@ -175,7 +175,7 @@ h1{margin:44px 0 10px}.bunn{padding-bottom:52px}.du{font-size:32px}.svar li{font
 
 <section class="gress"><div class="w"><h2>Når skoen gnager, glipper eller klemmer</h2>
   <ol>
-    <li><a href="guide/gnagsar/">Hvor gnager det?</a></li>
+    <li><a href="guide/gnagsar/">Gnagsår av løpesko: hvor gnager det?</a></li>
     <li><a href="guide/haellas/">Hællås når hælen glipper</a></li>
     <li><a href="guide/bred-fot/">Løpesko for bred fot</a></li>
     <li><a href="guide/sma-i-storrelsen/">Modeller som er små i størrelsen</a></li>
@@ -258,7 +258,7 @@ const svaret = () => (p.mal ? malsvar() + (klarNa() && p.modus !== 'str' ? (p.an
 function baner() {
   const fot = p.modus === 'fot';
   if (p.modus === 'str') return '<div class="svar"><p>Du får sko i denne størrelsen i alle merker. Merkene er ulike i størrelsen, så svaret blir sikrere fra en sko du har eller fra foten.</p></div>';
-  if (fot && !p.fotCm) return '<div class="svar"><p>Skriv inn lengden, så ser du størrelsen din i hvert merke. Mål den lengste foten, stående, om kvelden. <a href="guide/mal-foten/">Slik måler du foten</a></p></div>';
+  if (fot && !p.fotCm) return '<div class="svar"><p>Skriv inn lengden, så ser du størrelsen din i hvert merke. Mål den lengste foten, stående, om kvelden. <a href="guide/mal-foten/">Slik måler du foten til løpesko</a></p></div>';
   const mm = fot ? p.fotCm * 10 : fotFraSko(sko(), p.kjonn)?.mm;
   const m0 = p.merke.toLowerCase();
   if (mm == null) return `<div class="svar"><p><b>Vi kan ikke regne om fra ${p.merke === 'annet' ? 'dette merket' : `${esc(navn(p.merke))} i denne størrelsen`}.</b> Velg en annen sko som passer deg, eller mål foten.${MERKENAVN[m0] ? ` <a href="guide/storrelse/${esc(m0.replace(/ /g, '-'))}/">Se rådene ${esc(navn(p.merke))} selv gir</a>` : ''}</p></div>`;

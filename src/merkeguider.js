@@ -160,7 +160,7 @@ function egenTabell(m) {
   const omvendt = (x) => Object.fromEntries(Object.entries(x).map(([k, eu]) => [eu, k]));
   const herre = omvendt(us.tilEu), dame = omvendt(us.tilEuDame), v = (x) => (x ? x.replace('.', ',') : '–');
   return `<div class="rull"><table class="tabell tett"><tr><th>EU</th><th>Fotlengde</th><th>US herre</th><th>US dame</th></tr>${rader(t.mm).map(([eu, mm]) => `<tr><td>${esc(visEu(eu))}</td><td>${cm(mm)} cm</td><td>${v(herre[eu])}</td><td>${v(dame[eu])}</td></tr>`).join('')}</table></div>
-<p class="kildelinje">Fotlengden er målet på foten din, ikke på skoen. Er du mellom to størrelser, anbefaler ${esc(navn)} den største. <a href="${esc(t.kildeUrl)}" rel="nofollow noopener">Kilde: ${esc(t.kilde)}</a>${t.kildeUs ? `, og ${esc(t.kildeUs)} for de amerikanske størrelsene` : ''}. <a href="/guide/mal-foten/">Slik måler du foten</a>.</p>`;
+<p class="kildelinje">Fotlengden er målet på foten din, ikke på skoen. Er du mellom to størrelser, anbefaler ${esc(navn)} den største. <a href="${esc(t.kildeUrl)}" rel="nofollow noopener">Kilde: ${esc(t.kilde)}</a>${t.kildeUs ? `, og ${esc(t.kildeUs)} for de amerikanske størrelsene` : ''}. <a href="/guide/mal-foten/">Slik måler du foten til løpesko</a>.</p>`;
 }
 const SKALAORD = { 1: 'smaleste', 5: 'bredeste' };
 const skalatekst = (m, modell) => {
@@ -274,7 +274,7 @@ ${t.anslag
     ? t.anslagTekst ? `<p>${esc(t.anslagTekst)}</p>` : `<p>${esc(navn)} oppgir ikke selv hvilken fotlengde hver størrelse er laget for. Tallene under er <b>vårt anslag</b>, regnet fra ${esc(genitiv(navn))} egne amerikanske størrelser. De kan avvike med en halv størrelse.</p>`
     : `<p>${esc(navn)} oppgir selv hvilken fotlengde hver størrelse er laget for. Mål foten din, og velg størrelsen som ligger nærmest.</p>`}
 ${t.raad ? `<p><b>${esc(t.raad.tekst)}</b> Har du allerede en løpesko som passer, bruker du heller tabellen lenger ned. <a href="${esc(t.raad.kilde)}" rel="nofollow noopener">Kilde: ${esc(vert(t.raad.kilde))}</a></p>\n` : ''}${tabell(herre)}
-<p class="kildelinje">Kilde: ${esc(t.kilde)}. <a href="/guide/mal-foten/">Slik måler du foten</a>.</p>
+<p class="kildelinje">Kilde: ${esc(t.kilde)}. <a href="/guide/mal-foten/">Slik måler du foten til løpesko</a>.</p>
 ${dame ? `<h2>Dame</h2>\n<p>Damemodellene har egen tabell hos ${esc(navn)}:</p>\n${tabell(dame)}` : ''}
 ${likDame ? `<p>Tabellen gjelder både herre og dame. ${esc(navn)} bruker samme EU-størrelser og fotlengder for begge.</p>` : ''}
 ${t.bareHerre ? `<p>Vi har foreløpig bare herretabellen til ${esc(navn)}. Damestørrelsene legger vi inn når vi har dem fra merket selv.</p>` : ''}
@@ -542,7 +542,7 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
 <ul>
   <li>Bruker du tykke ullsokker, må skoen ha plass til dem. Se <a href="/guide/vinterstorrelse/">Hvilken størrelse i vintersko og piggsko?</a></li>
   <li>Usikker på om du trenger pigger? Se <a href="/guide/piggsko/">Piggsko, brodder eller pigge skoene selv?</a></li>
-  <li>Råd om feste, slaps og mørke finner du i <a href="/guide/vinterlop/">Løpesko for vinteren</a>.</li>
+  <li>Råd om feste, slaps og mørke finner du i <a href="/guide/vinterlop/">Løpesko til vinter, snø og is</a>.</li>
 </ul>
 </div>
 ` : '';
@@ -670,7 +670,7 @@ function parside(par) {
   const anslag = [a, b].filter((m) => FOTLENGDE[m].anslag).map((m) => MERKENAVN[m]);
   const mine = (l) => l.filter(([x]) => par.includes(nokkel(x.merke)));
   const liten = mine(SMA), stor = mine(STORE);
-  const tittel = `${na} og ${nb}: størrelsen din i begge merker`;
+  const tittel = `Løpesko fra ${na} til ${nb}: hvilken størrelse?`;
   const svartekst = svar.map(([k, t]) => `${storForbokstav(k)}: ${t}.`).join(' ');
   const beskrivelse = `${svartekst} Se tabellen for alle størrelser, begge veier.`;
   const sti = `omregning/${parsti(par)}`;
@@ -758,11 +758,11 @@ ${bunn}
 `;
 }
 function paroversikt() {
-  const tittel = 'Løpesko: størrelsen din fra merke til merke';
+  const tittel = 'Størrelse i løpesko: fra merke til merke';
   const beskrivelse = `Fra Adidas til Hoka, fra Nike til Salomon. Se hvilken størrelse du skal ha når du bytter merke, med ${PAR.length} ferdige omregninger.`;
   return `${hode({ tittel, beskrivelse, mappe: 'guide/', sti: 'omregning/', brod: [['Skoop', `${ADRESSE}/`], ['Løpeguider', `${ADRESSE}/guide/`], ['Fra merke til merke', `${ADRESSE}/guide/omregning/`]] })}
 <main class="inn">
-<h1>Fra merke til merke</h1>
+<h1>Størrelse i løpesko: fra merke til merke</h1>
 <p class="ingress">Samme nummer er ikke alltid samme lengde. Finn merket du har og merket du vil kjøpe.</p>
 <a class="teaser skjul-innebygd" href="/"><span><b>Finner du ikke merket?</b> På forsiden regner vi mellom ${MERKER_MED_TABELL.length} merker.</span><i>→</i></a>
 ${PARMERKER.map((m) => `<h2>${esc(MERKENAVN[m])}</h2>
@@ -881,7 +881,7 @@ ${merker.map((m) => `<section class="stabil"><h3>${esc(m)}</h3><ul>${av(m).map((
 <h2>Tre råd før du bestiller</h2>
 <ul>
   <li>Bytter du fra nøytral til stabil sko, ta de første turene korte og rolige.</li>
-  <li>Skoen skal kjennes behagelig fra første skritt. Trykker den under fotbuen, prøv en annen modell. Se <a href="/guide/gnagsar/">Hvor gnager det?</a></li>
+  <li>Skoen skal kjennes behagelig fra første skritt. Trykker den under fotbuen, prøv en annen modell. Se <a href="/guide/gnagsar/">Gnagsår av løpesko: hvor gnager det?</a></li>
   <li>Størrelsen varierer mellom merkene. Klikk på modellen for å se størrelsen din.</li>
 </ul>
 ${teaser('Stabile sko i din størrelse', 'Si hvilken sko du har i dag. Velg så «Overpronerer» i filteret, og se størrelsen din i hver modell.', '/sok/', 'Åpne filteret')}
