@@ -15,6 +15,7 @@ import { raderFor, kortFortalt, vektLik, storrelser, storrelseI, navnFor, MANGLE
 import { prisblokk, prisliste, PRISSTIL, norskDato } from './prisblokk.js';
 import { VIS_PRISER } from './brytere.js';
 import { DUELLER } from '../data/dueller.js';
+import { merkeTabeller } from './storrelsecm.js';
 import { MERKER_MED_TABELL, MERKENAVN, storrelseIMerke, storrelserFor, visEu, modellAvvik, avvikFor, fraForhandler as avForhandler } from './passform.js';
 
 // Alle merker med egen guide. VJ og andre i EGNE_TABELLER får side, men aldri omregning.
@@ -418,12 +419,15 @@ function breddeliste(typer) {
     }).join('')}</ul></details>`;
   }).join('\n');
 }
-async function settInnBreddeliste(sti, typer) {
+// Bytter ut det som står mellom <!-- navn --> og <!-- /navn --> i en håndskrevet guide.
+async function settInn(sti, navn, innhold) {
   const fil = new URL(sti, ROT), html = await readFile(fil, 'utf8');
-  const ny = html.replace(/(<!-- breddeliste -->)[\s\S]*?(<!-- \/breddeliste -->)/, (_, a, b) => `${a}\n${breddeliste(typer)}\n${b}`);
-  if (!ny.includes('<!-- breddeliste -->')) throw new Error(`Mangler merkelapp for breddeliste i ${sti}`);
-  await writeFile(fil, ny);
+  const fra = `<!-- ${navn} -->`, til = `<!-- /${navn} -->`;
+  const start = html.indexOf(fra), slutt = html.indexOf(til);
+  if (start < 0 || slutt < start) throw new Error(`Mangler merkelapp for ${navn} i ${sti}`);
+  await writeFile(fil, `${html.slice(0, start + fra.length)}\n${innhold}\n${html.slice(slutt)}`);
 }
+const settInnBreddeliste = (sti, typer) => settInn(sti, 'breddeliste', breddeliste(typer));
 
 // Tittelen og teksten som vises i Google. De lover bare det siden faktisk svarer på, og viser tallene med en gang.
 const SOKETEKSTER = new Map();
@@ -1260,6 +1264,7 @@ await mkdir(new URL('guide/sma-i-storrelsen/', ROT), { recursive: true });
 await writeFile(new URL('guide/sma-i-storrelsen/index.html', ROT), smaside());
 await settInnBreddeliste('guide/bred-fot/index.html', ['bred', 'ekstra']);
 await settInnBreddeliste('guide/smal-fot/index.html', ['smal']);
+await settInn('guide/storrelse-i-cm/index.html', 'cm-tabell', merkeTabeller());
 
 await mkdir(new URL('guide/storrelse/', ROT), { recursive: true });
 await writeFile(new URL('guide/storrelse/index.html', ROT), oversikt());

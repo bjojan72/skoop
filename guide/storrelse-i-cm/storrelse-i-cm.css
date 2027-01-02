@@ -1,0 +1,17 @@
+/* Listen over størrelser i guiden «Løpesko størrelse 35 til 48». Tabellene lages i src/storrelsecm.js. */
+.strliste { margin: 0 0 18px; border-bottom: 1px solid var(--linje); }
+.strliste details { border-top: 1px solid var(--linje); }
+.strliste summary {
+  display: grid;
+  grid-template-columns: 3.2em 1fr auto;
+  align-items: center;
+  min-height: 52px;
+  cursor: pointer;
+  list-style: none;
+}
+.strliste summary::-webkit-details-marker { display: none; }
+.strliste summary::after { content: "+"; font-size: 24px; line-height: 1; }
+.strliste [open] summary::after { content: "\2212"; }
+.strliste summary b { font-size: 18px; }
+.strliste table { margin: 0 0 18px; }
+.strliste td small { white-space: nowrap; }
