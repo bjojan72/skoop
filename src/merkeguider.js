@@ -1,5 +1,6 @@
 // Bygger en størrelsesguide per merke i guide/storrelse/<merke>/ fra de samme tabellene som omregneren bruker.
 // Kjør: npm run merkeguider. Sidene skal aldri redigeres for hånd.
+import { lopererfaring } from './lopererfaring.js';
 import { sisteEndring } from './sidelogg.js';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { FOTLENGDE, EGNE_TABELLER, UTEN_TABELL } from '../data/fotlengde.js';
@@ -564,7 +565,7 @@ ${kjonnene.map((k) => `<details class="mapne"><summary>${storForbokstav(k)}, st�
 <div>
 <h2>Er ${esc(r.modell)} liten eller stor i størrelsen?</h2>
 ${raadet}
-${storrelsen}
+${lopererfaring(r.merke, r.modell)}${storrelsen}
 </div>
 <div class="mfakta">
 <h2>Kort fortalt</h2>
