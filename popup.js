@@ -35,6 +35,15 @@ dialog.skoop-pop iframe{width:100%;height:calc(100% - 65px);border:0;display:blo
   deleknapp.defer = true;
   document.head.append(delestil, deleknapp);
 
+  // «Si fra» nederst på guidene og skosidene, se meldfra.js.
+  if (location.pathname.startsWith('/guide/')) {
+    const meldfra = document.createElement('script');
+    meldfra.src = '/meldfra.js';
+    meldfra.defer = true;
+    meldfra.async = false;
+    document.head.append(meldfra);
+  }
+
   const erHjelpeside = url =>
     url.origin === location.origin &&
     /\/(guide\/(?!sammenlign|finn-lopesko)[^/]+|om|personvern)\/?$/.test(url.pathname.replace(/index\.html$/, ''));

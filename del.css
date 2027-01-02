@@ -58,6 +58,16 @@
 }
 .delrad p { margin: 0; }
 
+/* «Si fra», se meldfra.js */
+.meldfra span { font-size: 15px; }
+/* Roligere enn deleknappen, så de to ikke konkurrerer. */
+.meldfra .delknapp,
+.meldfra .delknapp:hover {
+  background: light-dark(#EDF1FB, #2B3D7C);
+  color: light-dark(#1C44A8, #fff);
+  text-decoration: none;
+}
+
 /* Menyen */
 .delemeny {
   width: min(400px, calc(100vw - 32px));
