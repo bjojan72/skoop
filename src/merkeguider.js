@@ -1114,7 +1114,7 @@ ${SKJEMASTIL}.finn .valgene { display: grid; grid-template-columns: 1fr 1fr; gap
 </style>
 <main class="inn">
 <h1>Finn løpesko etter vekt, dropp og plate</h1>
-<p class="ingress">Velg det som er viktig for deg. Vi viser bare tall merkene selv oppgir. Trykk «Sammenlign» på to eller tre sko for å se dem side om side.</p>
+<p class="ingress">Velg det som er viktig for deg. Vi viser bare tall merkene selv oppgir. Trykk «Sammenlign» på to eller tre sko for å se dem side om side. Usikker på hva du trenger? Se <a href="/guide/velg-lopesko/">Slik velger du riktig løpesko</a>.</p>
 <form class="sml finn" onsubmit="return false">
 <div class="kj" role="group" aria-label="Sko for"><button type="button" data-k="herre" aria-pressed="true">Herre</button><button type="button" data-k="dame" aria-pressed="false">Dame</button></div>
 <div class="valgene">
