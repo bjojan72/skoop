@@ -454,6 +454,19 @@ function soketekst(r, { full, navn, svar, spes, lapper, egen, bar }) {
   return { tittel, beskrivelse };
 }
 
+// Et ferdig svar til sidene der merket ikke gir noe eget størrelsesråd. Tallene regnes ut, så de alltid er like tabellen på siden.
+// Er omregningen et anslag, eller mangler den, gir vi ikke noe ferdig svar.
+function ferdigSvar(m, modell, kjonnene) {
+  const fra = { herre: 44, dame: 38 };
+  const svar = {};
+  for (const kjonn of kjonnene) {
+    const til = storrelseIMerke({ merke: 'adidas', str: fra[kjonn], passform: 'passe' }, m, { modell, kjonn });
+    if (!til || til.anslag) return null;
+    svar[kjonn] = visEu(til.eu);
+  }
+  return svar;
+}
+
 // Modellsidene: svaret og omregneren øverst, fakta ved siden av, og tabeller leseren kan åpne. Stilen ligger i guide/modell.css.
 function modellside(r) {
   const m = nokkel(r.merke), navn = MERKENAVN[m], full = `${navn} ${r.modell}`;
@@ -480,7 +493,10 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
   const lapper = [...(e.underlag || []).map((v) => etikett(UNDERLAG, v)), ...(e.bruk || []).map((v) => etikett(BRUK, v)), ...(r.stotte ? [STOTTE[r.stotte]] : [])];
   const svar = egne.length ? `${like ? '' : `${egne[0][0][0].toUpperCase()}${egne[0][0].slice(1)}: `}${egne[0][1].tekst}.` : null;
   const spes = spesifikasjoner(r);
-  const { tittel, beskrivelse } = soketekst(r, { full, navn, svar, spes, lapper, egen, bar });
+  const ferdig = egen || m === 'adidas' || raad.some(([, p]) => p) || hokaDame ? null : ferdigSvar(m, r.modell, kjonnene);
+  const sok = soketekst(r, { full, navn, svar, spes, lapper, egen, bar });
+  const tittel = sok.tittel;
+  const beskrivelse = ferdig ? `Bruker du 44 i Adidas herre, tilsvarer det ${ferdig.herre} i ${full}. Regn om fra skoen du har i dag, og se bredde, vekt og dropp.` : sok.beskrivelse;
   const naboer = modellerFor(m).filter((x) => x !== r);
   const nyere = naboer.find((x) => x.modell === `${r.modell} 2`);
   const fakta = spesseksjon(r, navn).replace(/^<h2>.*<\/h2>\n/, '');
@@ -495,6 +511,8 @@ ${andre.filter((x) => celler(k, x).some(Boolean)).map((x) => `<tr><td style="fon
 <p class="kildelinje"><a href="https://www.hoka.com/en/al/sizing-information.html" rel="nofollow noopener">Kilde: Hokas størrelsesside</a></p>
 <p class="kildelinje">For herre har vi ikke funnet noe eget råd.</p>`
       : generelt ? `${generelt}\n<p class="kildelinje">Rådet gjelder ${generelle.length < kjonnene.length ? `${generelle[0][0]}sko fra ${esc(navn)}` : esc(navn)} generelt. ${ingenRaad}${vanligTabell ? ` ${vanligTabell}` : ''}</p>`
+        : ferdig ? `<p class="msvar"><b>Herre: 44 i Adidas tilsvarer ${ferdig.herre} i ${esc(r.modell)}.${ferdig.dame ? `<br>Dame: 38 i Adidas tilsvarer ${ferdig.dame} i ${esc(r.modell)}.` : ''}</b></p>
+<p>Det er regnet ut fra ${esc(genitiv(navn))} vanlige størrelsestabell, som du finner i <a href="/guide/storrelse/${slug(m)}/">${esc(navn)} størrelsesguide</a>. ${ingenRaad}</p>`
         : `<p class="msvar">${ingenRaad}</p>${vanligTabell ? `\n<p>${vanligTabell}</p>` : ''}`;
 
   const omregner = `<form class="kalk" id="kalk" data-merke="${esc(m)}" data-modell="${esc(r.modell)}" onsubmit="return false">
