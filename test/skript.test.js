@@ -38,7 +38,7 @@ test('deleknappen er på alle sider, uten fremmede skript, og deler aldri størr
 test('alle kjøpeguidene anbefaler løpebutikken først, med samme ord', async () => {
   const les = (sti) => readFile(new URL(`../${sti}/index.html`, import.meta.url), 'utf8');
   const rad = (await les('guide/bred-fot')).match(/<p class="butikkrad">.*<\/p>/)[0];
-  for (const g of ['velg-lopesko', 'kom-i-gang', 'forste-lopesko', 'bred-fot', 'smal-fot', 'pronasjon', 'underlag', 'herre-dame', 'hoy-vrist', 'karbonsko', 'to-par', 'vask', 'sko-ved-plager', 'piggsko', 'vinterlop', 'vinterstorrelse', 'storre-lopesko', 'finn-lopesko', ...(VIS_PRISER ? ['priser'] : []), 'sammenlign', 'stabile-lopesko', 'sma-i-storrelsen', 'storrelse', 'storrelse/hoka', 'storrelse/hoka/arahi-8']) {
+  for (const g of ['velg-lopesko', 'kom-i-gang', 'forste-lopesko', 'bred-fot', 'smal-fot', 'pronasjon', 'underlag', 'herre-dame', 'hoy-vrist', 'karbonsko', 'to-par', 'vask', 'sko-ved-plager', 'piggsko', 'vinterlop', 'vinterstorrelse', 'storre-lopesko', 'skjev-storta', 'finn-lopesko', ...(VIS_PRISER ? ['priser'] : []), 'sammenlign', 'stabile-lopesko', 'sma-i-storrelsen', 'storrelse', 'storrelse/hoka', 'storrelse/hoka/arahi-8']) {
     assert.equal((await les(`guide/${g}`)).split(rad).length, 2, g);
   }
 });
@@ -46,7 +46,7 @@ test('alle kjøpeguidene anbefaler løpebutikken først, med samme ord', async (
 test('alle håndskrevne guider har kilder nederst, og hver henvisning peker på en kilde', async () => {
   const les = (sti) => readFile(new URL(`../${sti}`, import.meta.url), 'utf8');
   const kart = await les('sitemap.xml');
-  for (const g of ['velg-lopesko', 'kom-i-gang', 'forste-lopesko', 'bred-fot', 'smal-fot', 'pronasjon', 'bytte-lopesko', 'haellas', 'mal-foten', 'passform', 'gnagsar', 'piggsko', 'vinterlop', 'vinterstorrelse', 'storre-lopesko', 'lopeteknikk', 'underlag', 'herre-dame', 'hoy-vrist', 'karbonsko', 'to-par', 'vask', 'sko-ved-plager']) {
+  for (const g of ['velg-lopesko', 'kom-i-gang', 'forste-lopesko', 'bred-fot', 'smal-fot', 'pronasjon', 'bytte-lopesko', 'haellas', 'mal-foten', 'passform', 'gnagsar', 'piggsko', 'vinterlop', 'vinterstorrelse', 'storre-lopesko', 'skjev-storta', 'lopeteknikk', 'underlag', 'herre-dame', 'hoy-vrist', 'karbonsko', 'to-par', 'vask', 'sko-ved-plager']) {
     const h = await les(`guide/${g}/index.html`), liste = h.match(/<h2 id="kilder">Kilder<\/h2>\s*<ol class="kilder">([\s\S]*?)<\/ol>/)?.[1];
     assert.ok(liste, `${g} mangler kilder`);
     const antall = (liste.match(/<li id="kilde\d+"><a href="(?:https:|\/)/g) || []).length;
