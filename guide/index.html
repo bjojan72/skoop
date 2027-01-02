@@ -74,7 +74,7 @@ main.inn > h1:first-child + .ingress:has(+ .gsok) { margin-bottom: 0; padding-bo
   <a href="bred-fot/" data-sok="bred vrist wide 2e 4e smal trang tåboks sko klemmer sidene"><b>Løpesko for bred fot</b><span>Breddekodene forklart, og hvordan du finner sko som ikke klemmer.</span></a>
   <a href="herre-dame/" data-sok="herresko damesko herre dame kvinne mann unisex forskjell bytte bred smal motsatt kjønn"><b>Herresko eller damesko: kan du bytte?</b><span>Hva som faktisk er forskjellig, og hvordan du finner størrelsen.</span></a>
   <a href="sma-i-storrelsen/" data-sok="små liten stor store halv størrelse opp ned størrelsen"><b>Løpesko som er små i størrelsen</b><span>Modellene der merket selv råder deg til å gå opp en halv, og de som er store.</span></a>
-  <a href="gnagsar/" data-sok="gnagsår blemmer vannblemme gnager hæl tær fotbue innersåle"><b>Hvor gnager det?</b><span>Stedet på foten forteller hva som er galt med skoen. Årsak og løsning, sted for sted.</span></a>
+  <a href="gnagsar/" data-sok="gnagsår sokker sokk løpesokker maraton langtur blemmer vannblemme gnager hæl tær fotbue innersåle"><b>Hvor gnager det?</b><span>Stedet på foten forteller hva som er galt med skoen. Årsak og løsning, sted for sted.</span></a>
   <a href="hoy-vrist/" data-sok="sko klemmer vondt presser høy vrist fotrygg trykk oppå foten lisser snøre snøring knyte vindu numme tær dovner prikker pløse fotbue"><b>Løpesko for høy vrist</b><span>Når det trykker oppå foten: snør bort trykket i tre steg, med tegninger.</span></a>
   <a href="smal-fot/" data-sok="smal narrow 2a glir hæl"><b>Løpesko for smal fot</b><span>Når foten glir i skoen: smale utgaver, knyting og hva du bør unngå.</span></a>
 </div></section>
@@ -110,7 +110,10 @@ main.inn > h1:first-child + .ingress:has(+ .gsok) { margin-bottom: 0; padding-bo
   const felt = document.getElementById('gsok'), tom = document.getElementById('gtom'), mod = document.getElementById('gmod');
   const kort = [...document.querySelectorAll('.gkat .kort a')], kat = [...document.querySelectorAll('.gkat')];
   let indeks = null, tekster = {};
-  const enkel = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // «føtter» og «føttene» regnes som «fot», så «brede føtter» finner guiden om bred fot.
+  const enkel = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/føtt(er|ene)/g, 'fot');
+  // Alt her handler om løpesko, så disse ordene skal ikke stoppe et treff: «gnagsår løpesko» er det samme som «gnagsår».
+  const FYLLORD = new Set(['løpesko', 'lopesko', 'joggesko', 'sko', 'for', 'til', 'med', 'av', 'og', 'i', 'pa', 'som']);
   // «tørke» og «tørking» skal finne «tørk»: endelsen kuttes når det er minst fire bokstaver igjen.
   const stamme = (o) => o.replace(/^(.{4,}?)(ene|ing|en|et|er|e)$/, '$1');
   // Alle ordene må stå i samme avsnitt, og treffe fra starten av et ord.
@@ -123,7 +126,8 @@ main.inn > h1:first-child + .ingress:has(+ .gsok) { margin-bottom: 0; padding-bo
   };
   for (const a of kort) a.dataset.om = a.querySelector('span').textContent;
   const vis = () => {
-    const ord = enkel(felt.value).split(/[^a-z0-9æø]+/).filter(Boolean).map(stamme);
+    const alle = enkel(felt.value).split(/[^a-z0-9æø]+/).filter(Boolean), viktige = alle.filter((o) => !FYLLORD.has(o));
+    const ord = (viktige.length ? viktige : alle).map(stamme);
     let treff = 0;
     for (const a of kort) {
       const span = a.querySelector('span');
@@ -132,8 +136,12 @@ main.inn > h1:first-child + .ingress:has(+ .gsok) { margin-bottom: 0; padding-bo
       const avsnitt = !stikk && finn(tekster[a.getAttribute('href')] || [], ord);
       if (avsnitt) { const [f, m, e] = utdrag(avsnitt, ord), merket = document.createElement('mark'); merket.textContent = m; span.replaceChildren(f, merket, e); }
       a.hidden = !stikk && !avsnitt; if (!a.hidden) treff++;
+      // Treff i tittelen kommer først, så treff i kortet, og til slutt treff inne i guiden.
+      const tittel = enkel(a.querySelector('b').textContent + ' ' + a.dataset.sok.split(' ')[0]);
+      a.rang = !ord.length ? 0 : ord.every((o) => tittel.includes(o)) ? 0 : stikk ? 1 : 2;
     }
     for (const k of kat) k.hidden = ![...k.querySelectorAll('a')].some((a) => !a.hidden);
+    for (const boks of document.querySelectorAll('.gkat .kort')) boks.append(...kort.filter((a) => boks.contains(a)).sort((x, y) => x.rang - y.rang));
     mod.replaceChildren();
     if (ord.length && indeks) {
       for (const m of indeks.filter((m) => ord.every((o) => enkel(m.t).includes(o))).slice(0, 8)) {
