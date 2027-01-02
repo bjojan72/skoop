@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="guide.css">
 <script src="/popup.js"></script>
 <link rel="stylesheet" href="/topp.css">
+<link rel="stylesheet" href="oversikt.css">
+<noscript><style>#gsokfelt { display: block !important; } .gsokrad { display: none; }</style></noscript>
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/ikon-180.png">
 <meta name="theme-color" content="#132A6B" media="(prefers-color-scheme: dark)">
@@ -23,24 +25,6 @@
 <meta property="og:url" content="https://skooper.no/guide/">
 <meta property="og:image" content="https://skooper.no/delebilde.png">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-.gsok { display: block; margin: 0; padding: 0 0 16px; background: var(--felt); box-shadow: 0 0 0 100vmax var(--felt); clip-path: inset(-1px -100vmax); }
-.gsok span { display: block; font-weight: 600; font-size: 15px; color: #fff; margin-bottom: 6px; }
-main .gsok #gsok { width: 100%; min-height: 56px; padding: 0 18px; border: 0; border-radius: 16px; background: #fff !important; color: #0B1020 !important; color-scheme: light; font: 500 17px Sora, SoraReserve, sans-serif; }
-main .gsok #gsok::placeholder { color: #5A6480; opacity: 1; }
-main .gsok #gsok:focus { outline: 3px solid #A9C0FF; outline-offset: 2px; }
-.soker .gsok { padding-bottom: 28px; margin-bottom: 24px; }
-.kort mark { background: none; color: inherit; font-weight: 700; }
-.gmeny { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0 0 24px; background: var(--felt); box-shadow: 0 0 0 100vmax var(--felt); clip-path: inset(-1px -100vmax); }
-main.inn > h1:first-child + .ingress:has(+ .gsok) { margin-bottom: 0; padding-bottom: 20px; }
-.gmeny a { display: flex; align-items: center; min-height: 52px; padding: 8px 14px; border-radius: 16px; background: #315CC6; color: #fff; font-weight: 600; font-size: 15px; line-height: 1.25; text-decoration: none; }
-.gmeny a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-@media (min-width: 640px) { .gmeny { grid-template-columns: repeat(4, 1fr); } }
-.gkat { scroll-margin-top: 80px; }
-.gkat h2 { margin: 28px 0 0; }
-.gkat .kort { margin: 10px 0 0; }
-[hidden] { display: none !important; }
-</style>
 </head>
 <body>
 <div class="toppbar kompakt"><div class="inn">
@@ -54,43 +38,60 @@ main.inn > h1:first-child + .ingress:has(+ .gsok) { margin-bottom: 0; padding-bo
 </div></div>
 <main class="inn">
 <h1>Løpeguider</h1>
-<p class="ingress">Finn sko som passer, få dem til å vare, og se hva forskningen sier om løpeteknikk.</p>
-<label class="gsok"><span>Søk i alle guidene</span><input id="gsok" type="search" placeholder="blå tær, piggsko, tørke sko" autocomplete="off" enterkeyhint="search"></label>
+<p class="ingress">Enten du er ny løper eller erfaren, finner du hjelp her. Lurer du på løpeteknikk, skoenes passform, riktig størrelse eller hva du bør ha på føttene om vinteren? Velg et emne, eller søk.</p>
+<div class="gsokrad"><button type="button" class="gsokknapp" id="gsokknapp" aria-expanded="false" aria-controls="gsokfelt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5 21 21"/></svg>Søk i guidene</button></div>
+<label class="gsok" id="gsokfelt" hidden><span class="skjult">Søk i alle guidene</span><input id="gsok" type="search" placeholder="blå tær, piggsko, tørke sko" autocomplete="off" enterkeyhint="search"></label>
 <nav class="gmeny" id="gmeny" aria-label="Guidene etter tema">
-  <a href="#storrelse-og-passform">Størrelse og passform</a>
-  <a href="#velg-sko">Velg riktig sko</a>
-  <a href="#vinter">Vinter</a>
-  <a href="#teknikk-og-stell">Teknikk, knyting og stell</a>
+  <a href="#ny-loper">Ny løper<small>3 guider</small></a>
+  <a href="#storrelse">Riktig størrelse<small>6 guider</small></a>
+  <a href="#passform">Passform<small>5 guider</small></a>
+  <a href="#vondt">Gnagsår, plager og teknikk<small>4 guider</small></a>
+  <a href="#velg-sko">Velg og ta vare på sko<small>8 guider</small></a>
+  <a href="#vinter">Vinter<small>3 guider</small></a>
 </nav>
 <figure class="foto topp-foto"><img class="tegnet" src="/grafikk/skoop-tre-sko.webp" width="1520" height="608" alt="Tre tegnede løpesko: en lilla terrengsko, en grønn treningssko og en korallrød konkurransesko"></figure>
 <p id="gtom" hidden>Ingen treff. Prøv et annet ord, eller tøm feltet for å se alle guidene.</p>
 <div id="gmod" class="kort" hidden></div>
-<section class="gkat" id="storrelse-og-passform"><h2>Størrelse og passform</h2>
+<section class="gkat" id="ny-loper"><h2>Ny løper</h2>
+<div class="kort">
+  <a href="kom-i-gang/" data-sok="kom i gang begynne å løpe nybegynner starte første tur program jogge jogging utrent hvor ofte"><b>Kom i gang med løping</b><span>Din første tur, minutt for minutt, og hvordan du øker derfra.</span></a>
+  <a href="forste-lopesko/" data-sok="første nybegynner begynne å løpe starte billig karbonplate"><b>Løpesko for nybegynnere: din første løpesko</b><span>Hva du trenger når du skal begynne å løpe, og hva du kan spare penger på.</span></a>
+  <a href="velg-lopesko/" data-sok="velge demping dropp"><b>Slik velger du riktig løpesko</b><span>Demping, dropp, passform og størrelse, forklart enkelt.</span></a>
+</div></section>
+<section class="gkat" id="storrelse"><h2>Riktig størrelse</h2>
 <div class="kort">
   <a href="omregning/" data-sok="omregning størrelse fra merke til merke nike hoka adidas salomon asics brooks saucony new balance"><b>Størrelse i løpesko: fra merke til merke</b><span>44 i Adidas, hva blir det i Hoka? Ferdige svar for åtte merker.</span></a>
   <a href="storrelse/" data-sok="storrelse størrelse merke modell omregning tabell"><b>Størrelsesguider, merke for merke</b><span>25 merker og over 600 modeller: hva merket selv sier om størrelsen, og størrelsen din i andre merker.</span></a>
   <a href="mal-foten/" data-sok="måle fotlengde cm"><b>Slik måler du foten til løpesko</b><span>Fem minutter med papir og linjal, og du vet størrelsen din i alle merker.</span></a>
-  <a href="passform/" data-sok="passform sitte tommelbredde for stor for liten retur"><b>Slik skal en løpesko sitte</b><span>Sjekkliste på to minutter når skoene kommer i posten.</span></a>
   <a href="storre-lopesko/" data-sok="større størrelse opp halv hverdagssko joggesko pensko tommelbredde plass foran tærne hovne svelle"><b>Hvor mye større bør løpesko være enn vanlige sko?</b><span>Når du bør gå opp en halv størrelse, og når du ikke skal legge til noe.</span></a>
-  <a href="bred-fot/" data-sok="bred vrist wide 2e 4e smal trang tåboks sko klemmer sidene"><b>Løpesko for bred fot</b><span>Breddekodene forklart, og hvordan du finner sko som ikke klemmer.</span></a>
-  <a href="herre-dame/" data-sok="herresko damesko herre dame kvinne mann unisex forskjell bytte bred smal motsatt kjønn"><b>Herresko eller damesko: kan du bytte?</b><span>Hva som faktisk er forskjellig, og hvordan du finner størrelsen.</span></a>
   <a href="sma-i-storrelsen/" data-sok="små liten stor store halv størrelse opp ned størrelsen"><b>Løpesko som er små i størrelsen</b><span>Modellene der merket selv råder deg til å gå opp en halv, og de som er store.</span></a>
-  <a href="gnagsar/" data-sok="gnagsår sokker sokk løpesokker maraton langtur blemmer vannblemme gnager hæl tær fotbue innersåle"><b>Gnagsår av løpesko: hvor gnager det?</b><span>Stedet på foten forteller hva som er galt med skoen. Årsak og løsning, sted for sted.</span></a>
-  <a href="hoy-vrist/" data-sok="sko klemmer vondt presser høy vrist fotrygg trykk oppå foten lisser snøre snøring knyte vindu numme tær dovner prikker pløse fotbue"><b>Løpesko for høy vrist</b><span>Når det trykker oppå foten: snør bort trykket i tre steg, med tegninger.</span></a>
-  <a href="smal-fot/" data-sok="smal narrow 2a glir hæl"><b>Løpesko for smal fot</b><span>Når foten glir i skoen: smale utgaver, knyting og hva du bør unngå.</span></a>
+  <a href="herre-dame/" data-sok="herresko damesko herre dame kvinne mann unisex forskjell bytte bred smal motsatt kjønn"><b>Herresko eller damesko: kan du bytte?</b><span>Hva som faktisk er forskjellig, og hvordan du finner størrelsen.</span></a>
 </div></section>
-<section class="gkat" id="velg-sko"><h2>Velg riktig sko</h2>
+<section class="gkat" id="passform"><h2>Passform</h2>
 <div class="kort">
+  <a href="passform/" data-sok="passform sitte tommelbredde for stor for liten retur"><b>Slik skal en løpesko sitte</b><span>Sjekkliste på to minutter når skoene kommer i posten.</span></a>
+  <a href="bred-fot/" data-sok="bred vrist wide 2e 4e smal trang tåboks sko klemmer sidene"><b>Løpesko for bred fot</b><span>Breddekodene forklart, og hvordan du finner sko som ikke klemmer.</span></a>
+  <a href="smal-fot/" data-sok="smal narrow 2a glir hæl"><b>Løpesko for smal fot</b><span>Når foten glir i skoen: smale utgaver, knyting og hva du bør unngå.</span></a>
+  <a href="hoy-vrist/" data-sok="sko klemmer vondt presser høy vrist fotrygg trykk oppå foten lisser snøre snøring knyte vindu numme tær dovner prikker pløse fotbue"><b>Løpesko for høy vrist</b><span>Når det trykker oppå foten: snør bort trykket i tre steg, med tegninger.</span></a>
+  <a href="haellas/" data-sok="hællås knyte lisser hæl hælen glir glipper løfter blå tå tær negler negl"><b>Hællås: slik knyter du løpeskoene</b><span>Holder hælen på plass og hindrer at foten glir frem. Fire steg med tegninger.</span></a>
+</div></section>
+<section class="gkat" id="vondt"><h2>Gnagsår, plager og teknikk</h2>
+<div class="kort">
+  <a href="gnagsar/" data-sok="gnagsår sokker sokk løpesokker maraton langtur blemmer vannblemme gnager hæl tær fotbue innersåle" data-topp="blå tær negler"><b>Gnagsår av løpesko: hvor gnager det?</b><span>Stedet på foten forteller hva som er galt med skoen. Årsak og løsning, sted for sted.</span></a>
+  <a href="sko-ved-plager/" data-sok="vondt smerte plager vrist oppå foten kramper lisser snøring stramt skade kne knesmerter løperkne akilles hæl hælsmerter plantar fascitt fasciitt hælspore hælkile dropp fysioterapeut"><b>Vondt i kne, akilles eller hæl: kan nye løpesko hjelpe?</b><span>Kne, akilles og hæl: hva sko kan avlaste, og når du bør få det sjekket.</span></a>
+  <a href="lopeteknikk/" data-sok="teknikk løpeteknikk skade skader forebygge kne smerte steg stegfrekvens kadens forfot hæl landing styrke beinhinne"><b>Løpeteknikk og skader</b><span>Hva forskningen sier om steget, landingen og hvor fort du kan øke.</span></a>
+  <a href="pronasjon/" data-sok="pronasjon underpronasjon supinasjon nøytral stabil støtte overpronerer supinerer"><b>Nøytral, overpronasjon eller underpronasjon?</b><span>Tre typer steg, slitasjen under skoen, og hvilken sko som passer.</span></a>
+</div></section>
+<section class="gkat" id="velg-sko"><h2>Velg og ta vare på sko</h2>
+<div class="kort">
+  <a href="underlag/" data-sok="underlag asfalt grus sti terreng terrengsko veisko knaster mønster såle tredemølle mølle hybrid gravel lysløype"><b>Løpesko til asfalt, grus, sti eller tredemølle?</b><span>Mønsteret under sålen avgjør. Når holder veiskoen, og når trenger du terrengsko?</span></a>
   <a href="finn-lopesko/" data-sok="finn filter filtrer vekt lett lette dropp plate karbon karbonplate bred"><b>Finn løpesko etter vekt, dropp og plate</b><span>Filtrer over 600 modeller på tallene merkene selv oppgir.</span></a>
   <a href="sammenlign/" data-sok="sammenlign sammenligning mot versus vs forskjell modell vekt dropp bredde"><b>Sammenlign løpesko</b><span>Velg to eller tre modeller og se størrelse, bredde, vekt og dropp side om side.</span></a>
-  <a href="kom-i-gang/" data-sok="kom i gang begynne å løpe nybegynner starte første tur program jogge jogging utrent hvor ofte"><b>Kom i gang med løping</b><span>Din første tur, minutt for minutt, og hvordan du øker derfra.</span></a>
-  <a href="forste-lopesko/" data-sok="første nybegynner begynne å løpe starte billig karbonplate"><b>Løpesko for nybegynnere: din første løpesko</b><span>Hva du trenger når du skal begynne å løpe, og hva du kan spare penger på.</span></a>
-  <a href="velg-lopesko/" data-sok="velge demping dropp"><b>Slik velger du riktig løpesko</b><span>Demping, dropp, passform og størrelse, forklart enkelt.</span></a>
+  <a href="stabile-lopesko/" data-sok="stabil støtte overpronasjon overpronerer pronasjonsstøtte kayano gts plattfot"><b>Stabile løpesko</b><span>Alle modellene samlet, merke for merke, for deg som overpronerer.</span></a>
   <a href="karbonsko/" data-sok="karbonsko supersko karbon karbonplate plate vaporfly alphafly adios pro konkurransesko fart maraton peba"><b>Karbonsko: hvem har nytte av dem?</b><span>Hva du får igjen, også i rolig fart, og hva du bør vite før du kjøper.</span></a>
   <a href="to-par/" data-sok="to par rotasjon rotere veksle bytte mellom skift flere sko variasjon"><b>Trenger du to eller flere par løpesko?</b><span>Når det er verdt pengene, og hvilke sko som utfyller hverandre.</span></a>
-  <a href="underlag/" data-sok="underlag asfalt grus sti terreng terrengsko veisko knaster mønster såle tredemølle mølle hybrid gravel lysløype"><b>Løpesko til asfalt, grus, sti eller tredemølle?</b><span>Mønsteret under sålen avgjør. Når holder veiskoen, og når trenger du terrengsko?</span></a>
-  <a href="pronasjon/" data-sok="pronasjon underpronasjon supinasjon nøytral stabil støtte overpronerer supinerer"><b>Nøytral, overpronasjon eller underpronasjon?</b><span>Tre typer steg, slitasjen under skoen, og hvilken sko som passer.</span></a>
-  <a href="stabile-lopesko/" data-sok="stabil støtte overpronasjon overpronerer pronasjonsstøtte kayano gts plattfot"><b>Stabile løpesko</b><span>Alle modellene samlet, merke for merke, for deg som overpronerer.</span></a>
+  <a href="bytte-lopesko/" data-sok="bytte slitt kilometer levetid"><b>Når bør du bytte løpesko?</b><span>Tegnene på at skoene er slitt ut, og hvordan de varer lenger.</span></a>
+  <a href="vask/" data-sok="vask vaske vaskemaskin tørke tørk rengjøre skitne gjørme lukt varmekabler avispapir stell"><b>Slik vasker og tørker du løpesko</b><span>Den trygge måten, vaskemaskin på egen risiko, og hvorfor varmekabler er en dårlig idé.</span></a>
 </div></section>
 <section class="gkat" id="vinter"><h2>Vinter</h2>
 <div class="kort">
@@ -98,18 +99,12 @@ main.inn > h1:first-child + .ingress:has(+ .gsok) { margin-bottom: 0; padding-bo
   <a href="piggsko/" data-sok="piggsko brodder pigge pigger is glatt icebug"><b>Piggsko, brodder eller pigge skoene selv?</b><span>Tre måter å få feste på is, og hvilken som passer deg.</span></a>
   <a href="vinterstorrelse/" data-sok="vinter størrelse ullsokker kalde tær fryser piggsko halv størrelse"><b>Hvilken størrelse i vintersko?</b><span>Plass til ullsokker uten at skoen blir for stor, og råd mot kalde tær.</span></a>
 </div></section>
-<section class="gkat" id="teknikk-og-stell"><h2>Teknikk, knyting og stell</h2>
-<div class="kort">
-  <a href="lopeteknikk/" data-sok="teknikk løpeteknikk skade skader forebygge kne smerte steg stegfrekvens kadens forfot hæl landing styrke beinhinne"><b>Løpeteknikk og skader</b><span>Hva forskningen sier om steget, landingen og hvor fort du kan øke.</span></a>
-  <a href="sko-ved-plager/" data-sok="vondt smerte plager vrist oppå foten kramper lisser snøring stramt skade kne knesmerter løperkne akilles hæl hælsmerter plantar fascitt fasciitt hælspore hælkile dropp fysioterapeut"><b>Vondt i kne, akilles eller hæl: kan nye løpesko hjelpe?</b><span>Kne, akilles og hæl: hva sko kan avlaste, og når du bør få det sjekket.</span></a>
-  <a href="haellas/" data-sok="hællås knyte lisser hæl hælen glir glipper løfter blå tå tær negler negl"><b>Hællås: slik knyter du løpeskoene</b><span>Holder hælen på plass og hindrer at foten glir frem. Fire steg med tegninger.</span></a>
-  <a href="vask/" data-sok="vask vaske vaskemaskin tørke tørk rengjøre skitne gjørme lukt varmekabler avispapir stell"><b>Slik vasker og tørker du løpesko</b><span>Den trygge måten, vaskemaskin på egen risiko, og hvorfor varmekabler er en dårlig idé.</span></a>
-  <a href="bytte-lopesko/" data-sok="bytte slitt kilometer levetid"><b>Når bør du bytte løpesko?</b><span>Tegnene på at skoene er slitt ut, og hvordan de varer lenger.</span></a>
-</div></section>
+<script src="sokknapp.js"></script>
 <script>
 (() => {
   const felt = document.getElementById('gsok'), tom = document.getElementById('gtom'), mod = document.getElementById('gmod');
   const kort = [...document.querySelectorAll('.gkat .kort a')], kat = [...document.querySelectorAll('.gkat')];
+  const slutt = document.createComment('her slutter emnene');
   let indeks = null, tekster = {};
   // «føtter» og «føttene» regnes som «fot», så «brede føtter» finner guiden om bred fot.
   const enkel = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/føtt(er|ene)/g, 'fot');
@@ -138,11 +133,15 @@ main.inn > h1:first-child + .ingress:has(+ .gsok) { margin-bottom: 0; padding-bo
       if (avsnitt) { const [f, m, e] = utdrag(avsnitt, ord), merket = document.createElement('mark'); merket.textContent = m; span.replaceChildren(f, merket, e); }
       a.hidden = !stikk && !avsnitt; if (!a.hidden) treff++;
       // Treff i tittelen kommer først, så treff i kortet, og til slutt treff inne i guiden.
-      const tittel = enkel(a.querySelector('b').textContent + ' ' + a.dataset.sok.split(' ')[0]);
+      const tittel = enkel(a.querySelector('b').textContent + ' ' + a.dataset.sok.split(' ')[0] + ' ' + (a.dataset.topp || ''));
       a.rang = !ord.length ? 0 : ord.every((o) => tittel.includes(o)) ? 0 : stikk ? 1 : 2;
     }
     for (const k of kat) k.hidden = ![...k.querySelectorAll('a')].some((a) => !a.hidden);
     for (const boks of document.querySelectorAll('.gkat .kort')) boks.append(...kort.filter((a) => boks.contains(a)).sort((x, y) => x.rang - y.rang));
+    // Under søk kommer emnet med det beste treffet først. Uten søk står emnene i vanlig rekkefølge.
+    const best = (k) => ord.length ? Math.min(...[...k.querySelectorAll('a')].filter((a) => !a.hidden).map((a) => a.rang)) : 0;
+    tom.parentNode.querySelector('.gkat').before(slutt);
+    slutt.before(...[...kat].sort((x, y) => best(x) - best(y) || 0));
     mod.replaceChildren();
     if (ord.length && indeks) {
       for (const m of indeks.filter((m) => ord.every((o) => enkel(m.t).includes(o))).slice(0, 8)) {

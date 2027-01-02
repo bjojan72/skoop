@@ -5,6 +5,9 @@
   // Sider som handler om oss og avtalene våre, trenger ingen deleknapp.
   const UTEN_KNAPP = ['/personvern/', '/butikker/'];
 
+  // På oversikten er søk og emner det viktigste øverst. Der står deleknappen bare nederst.
+  const BARE_NEDERST = ['/guide/'];
+
   // Dette får følge med i en delt adresse. Resten fjernes, så ingen deler sin egen størrelse uten å vite det.
   const VALG_SOM_DELES = {
     '/guide/sammenlign/': ['a', 'b', 'c', 'k'],
@@ -113,7 +116,7 @@
 
   function settInn() {
     // Øverst, i det blå feltet under tittelen.
-    document.querySelector('main.inn > h1:first-child + :is(.ingress, .lede)')?.append(lagKnapp('Del'));
+    if (!BARE_NEDERST.includes(sti)) document.querySelector('main.inn > h1:first-child + :is(.ingress, .lede)')?.append(lagKnapp('Del'));
 
     // Nederst, når leseren er ferdig.
     const foran = document.querySelector('main .butikkrad') || document.querySelector('footer');

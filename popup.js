@@ -17,7 +17,7 @@
     return;
   }
   // Sider med deleknapp under tittelen holder av plassen til knappen er på plass, så teksten ikke hopper. Se del.css og UTEN_KNAPP i del.js.
-  if (!['/personvern/', '/butikker/'].includes(location.pathname.replace(/index\.html$/, ''))) document.documentElement.classList.add('med-delknapp');
+  if (!['/personvern/', '/butikker/', '/guide/'].includes(location.pathname.replace(/index\.html$/, ''))) document.documentElement.classList.add('med-delknapp');
   stil.textContent = `
 dialog.skoop-pop{width:min(640px,96vw);height:min(88vh,900px);padding:0;border:0;border-radius: 0;overflow:hidden}
 dialog.skoop-pop::backdrop{background:rgba(0,0,0,.55)}

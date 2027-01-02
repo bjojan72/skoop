@@ -59,8 +59,8 @@ test('alle håndskrevne guider har kilder nederst, og hver henvisning peker på 
 
 test('menyen øverst i guidene peker på hver kategori, med samme navn', async () => {
   const h = await readFile(new URL('../guide/index.html', import.meta.url), 'utf8');
-  const meny = [...h.match(/<nav class="gmeny"[\s\S]*?<\/nav>/)[0].matchAll(/href="#([\w-]+)">(.*?)<\/a>/g)].map((m) => [m[1], m[2]]);
-  assert.deepEqual(meny, [...h.matchAll(/<section class="gkat" id="([\w-]+)"><h2>(.*?)<\/h2>/g)].map((m) => [m[1], m[2]]));
+  const meny = [...h.match(/<nav class="gmeny"[\s\S]*?<\/nav>/)[0].matchAll(/href="#([\w-]+)">(.*?)<small>(\d+) guider<\/small><\/a>/g)].map((m) => [m[1], m[2], Number(m[3])]);
+  assert.deepEqual(meny, [...h.matchAll(/<section class="gkat" id="([\w-]+)"><h2>(.*?)<\/h2>([\s\S]*?)<\/section>/g)].map((m) => [m[1], m[2], m[3].split('data-sok=').length - 1]));
   assert.ok(meny.length >= 4);
 });
 
@@ -79,6 +79,7 @@ test('herre-dame: droppet og Hoka-tallene i guiden stemmer med dataene', async (
 test('søket i guidene ligger øverst og dekker teksten i alle håndskrevne guider', async () => {
   const h = await readFile(new URL('../guide/index.html', import.meta.url), 'utf8'), tekst = JSON.parse(await readFile(new URL('../guide/guidetekst.json', import.meta.url), 'utf8'));
   assert.ok(h.indexOf('id="gsok"') < h.indexOf('id="gmeny"') && h.indexOf('id="gsok"') < h.indexOf('<figure'));
+  assert.ok(h.includes('id="gsokknapp"') && h.includes('src="sokknapp.js"') && h.includes('<noscript><style>#gsokfelt'));
   let antall = 0;
   for (const [, g] of h.matchAll(/<a href="([\w-]+\/)" data-sok=/g)) {
     if (!(await readFile(new URL(`../guide/${g}index.html`, import.meta.url), 'utf8')).includes('id="kilder"')) continue;

@@ -1,0 +1,58 @@
+/* Stil bare for oversikten på /guide/. Felles stil for guidene ligger i guide.css og topp.css. */
+.gsok { display: block; margin: 0; padding: 6px 0 16px; background: var(--felt); box-shadow: 0 0 0 100vmax var(--felt); clip-path: inset(-1px -100vmax); }
+.gsok .skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+main .gsok #gsok { width: 100%; min-height: 56px; padding: 0 18px; border: 0; border-radius: 16px; background: #fff !important; color: #0B1020 !important; color-scheme: light; font: 500 17px Sora, SoraReserve, sans-serif; }
+main .gsok #gsok::placeholder { color: #5A6480; opacity: 1; }
+main .gsok #gsok:focus { outline: 3px solid #A9C0FF; outline-offset: 2px; }
+/* Søkeknappen ligger i det blå feltet, mellom innledningen og emnene. */
+.gsokrad { padding: 0 0 20px; background: var(--felt); box-shadow: 0 0 0 100vmax var(--felt); clip-path: inset(-1px -100vmax); }
+.gsokknapp { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0 20px; border: 0; border-radius: 99px; background: #fff; color: #1C44A8; box-shadow: none; font: 600 16px/1 Sora, SoraReserve, system-ui, sans-serif; cursor: pointer; }
+.gsokknapp svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.gsokknapp:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.soker .gsok { padding-bottom: 28px; margin-bottom: 24px; }
+.kort mark { background: none; color: inherit; font-weight: 700; }
+.gmeny { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0 0 24px; background: var(--felt); box-shadow: 0 0 0 100vmax var(--felt); clip-path: inset(-1px -100vmax); }
+main.inn > h1:first-child + .ingress:has(+ .gsokrad) { margin-bottom: 0; padding-bottom: 20px; }
+.gmeny a { display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 8px 14px; border-radius: 16px; background: #315CC6; color: #fff; font-weight: 600; font-size: 15px; line-height: 1.25; text-decoration: none; }
+.gmeny a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (min-width: 640px) { .gmeny { grid-template-columns: repeat(3, 1fr); } }
+.gkat { scroll-margin-top: 80px; }
+.gkat h2 { margin: 28px 0 0; }
+.gkat .kort { margin: 10px 0 0; }
+[hidden] { display: none !important; }
+
+.gmeny small { font-weight: 500; font-size: 13px; color: #DCE5FB; }
+
+/* To guider på hver rad. Er antallet ulikt, fyller den siste hele raden. */
+main .gkat .kort { grid-template-columns: 1fr 1fr; }
+main .gkat .kort a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Mobil: bare tittelen i kortene. Under søk vises utdraget, og da trengs hele bredden. */
+@media (max-width: 639px) {
+  body:not(.soker) .gkat .kort a { padding: 14px; }
+  body:not(.soker) .gkat .kort b { font-size: 15px; hyphens: manual; }
+  body:not(.soker) .gkat .kort span { display: none; }
+  .soker main .gkat .kort { grid-template-columns: 1fr; }
+}
+
+/* Smale telefoner: litt mindre skrift. De aller smaleste får én guide på hver rad, så lange ord får plass. */
+@media (max-width: 379px) {
+  body:not(.soker) .gkat .kort a { padding: 12px; }
+  body:not(.soker) .gkat .kort b { font-size: 14px; }
+}
+@media (max-width: 349px) {
+  main .gkat .kort { grid-template-columns: 1fr; }
+  body:not(.soker) .gkat .kort b { font-size: 15px; }
+}
+
+/* Stor skjerm: listen bruker hele bredden, og bildet står ved siden av teksten i det blå feltet. */
+@media (min-width: 800px) {
+  body main.inn > .gkat.gkat, body main.inn > #gmod { max-width: none; }
+}
+@media (min-width: 1100px) {
+  main.inn { position: relative; }
+  body main.inn > :is(.ingress, .gsok, .gmeny).ingress, body main.inn > .gsok.gsok, body main.inn > .gmeny.gmeny { max-width: 620px; }
+  .gmeny.gmeny { padding-bottom: 40px; }
+  main.inn > .topp-foto.topp-foto { position: absolute; top: 56px; right: 20px; width: 440px; margin: 0; }
+  main .topp-foto.topp-foto::before { content: none; }
+}
