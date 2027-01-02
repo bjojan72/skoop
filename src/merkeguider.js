@@ -597,6 +597,7 @@ function oversikt() {
 <main class="inn">
 <h1>Størrelsesguider</h1>
 <p class="ingress">Løpesko fra ulike merker er ikke like store, selv med samme nummer. Velg merket ditt og se hva størrelsen betyr.</p>
+<p>Vi har guider for ${GUIDER.length} merker, og kan regne om mellom ${MERKER_MED_TABELL.length} av dem. Northug og Ezinne har ingen størrelsestabell på nettsidene sine. VJ har en, men den gjelder en trang konkurransepassform med bare noen få millimeter ledig plass foran tærne.</p>
 <a class="teaser skjul-innebygd" href="/"><span><b>Raskeste vei:</b> si hvilken sko du har, så regner vi ut resten.</span><i>→</i></a>
 <div class="kort">
 ${GUIDER.map((m) => `  <a href="${slug(m)}/"><b>${esc(MERKENAVN[m])} størrelsesguide</b><span>${UTEN_TABELL[m] ? `Rådene ${esc(MERKENAVN[m])} selv gir, og størrelsene hver modell lages i.` : EGNE_TABELLER[m] ? `Rådene ${esc(MERKENAVN[m])} selv gir per modell, og merkets egen tabell.` : `${FOTLENGDE[m].anslag ? 'Anslått fotlengde per størrelse' : 'Offisiell fotlengde per størrelse'}, og størrelsen din i andre merker.`}</span></a>`).join('\n')}
